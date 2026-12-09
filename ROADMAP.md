@@ -20,4 +20,26 @@
 - CP17: inferência indexada, cache limitado, indexação documental incremental e benchmark em Worker implementados; CI aprovado.
 - CP18: auditoria lógica, suspensão de conclusões conflitantes e correções autorizadas implementadas; CI aprovado.
 - CP19: orquestração de consultas e relatórios, painel de previsão neural e auditoria implementados; CI aprovado.
-- CP20: V1.0, backup/restauração e correções implementados; CI e validação de navegador a verificar.
+- CP20: V1.0, backup/restauração e correções implementados; CI aprovado; validação de navegador a verificar.
+
+## V2.0 — Multimodal
+- CP21: Motor universal de arquivos implementado; CI a verificar
+- CP22: Leitura Word e PDF
+- CP23: Conversão e geração de documentos
+- CP24: Processamento de imagens
+- CP25: OCR
+- CP26: Processamento e conversão de áudio
+- CP27: Transcrição de áudio
+- CP28: Processamento de vídeos
+- CP29: Planilhas
+- CP30: Apresentações
+- CP31: Códigos e projetos
+- CP32: Arquivos compactados
+- CP33: Modelos 3D
+- CP34: Biblioteca universal de conversores
+- CP35: Seleção inteligente de ferramentas
+- CP36: Aprendizado multimodal
+- CP37: Compreensão neural de linguagem
+- CP38: Validação e autocorreção de conversões
+- CP39: Otimização de processamento e memória
+- CP40: Validação V2.0

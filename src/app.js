@@ -1,3 +1,5 @@
+import {mountAudit} from './audit-view.js';
+import {audit,critique} from './audit.js';
 import {mountPerformance} from './performance-view.js';
 import {mountDashboard} from './dashboard.js';
 import {styleReply} from './personality.js';
@@ -39,7 +41,7 @@ function render(){
 }
 $('teach').onsubmit=e=>{e.preventDefault();run(()=>{commit(merge(data,{facts:[$('fact').value],rules:[]}));e.target.reset();});};
 $('rules').onsubmit=e=>{e.preventDefault();run(()=>{commit(merge(data,{facts:[],rules:[{premises:$('premises').value.split(','),conclusion:$('conclusion').value}]}));e.target.reset();});};
-$('ask').onsubmit=e=>{e.preventDefault();run(()=>status(explain(infer(data.facts,data.rules),$('goal').value)+missingText(data,$('goal').value)));};
+$('ask').onsubmit=e=>{e.preventDefault();run(()=>status(audit(data,$('goal').value).status==='conflict'?critique(data,$('goal').value):explain(infer(data.facts,data.rules),$('goal').value)+missingText(data,$('goal').value)+'\n'+critique(data,$('goal').value)));};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jarvis-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
 $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
@@ -58,6 +60,7 @@ $('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result'),input=$('me
  commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';
  }else{out.textContent=conversation.answer(data,intent);if(intent.kind==='query'&&!infer(data.facts,data.rules).has(intent.goal)){const related=semantic.suggest(intent.goal);if(related)out.textContent+='\nConceitos relacionados (não comprovam a pergunta): '+related;}}
  if(intent.kind==='query'){const excerpts=documents.suggest(intent.goal);if(excerpts)out.textContent+='\nTrechos relacionados (não são prova lógica):\n'+excerpts;}
+ if(intent.kind==='query'){const assessment=audit(data,intent.goal);out.textContent=assessment.status==='conflict'?critique(data,intent.goal):out.textContent+'\nAvaliação: '+critique(data,intent.goal);}
  out.textContent=styleReply(out.textContent,dashboard.getProfile());
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
  }catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
@@ -73,3 +76,5 @@ mountProgram();
 mountVoice();
 
 mountPerformance();
+
+mountAudit(()=>data,commit);

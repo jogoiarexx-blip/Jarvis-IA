@@ -1,3 +1,4 @@
+import {mountMultimodal} from './multimodal-view.js';
 import {mountToolRouter} from './tool-router-view.js';
 import {mountConverters} from './converters-view.js';
 import {mountModels} from './models-3d-view.js';
@@ -69,6 +70,7 @@ $('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result'),input=$('me
  if(!confirm('Salvar conhecimento? '+JSON.stringify(next))){out.textContent='Ensino cancelado.';conversation.remember(input,intent,out.textContent,false);showConversation();return;}
  commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';
  }else if(intent.kind==='query'){const r=assess(data,intent.goal,{answer:()=>conversation.answer(data,intent),related:semantic.suggest,documents:documents.suggest});out.textContent=r.answer+(r.related?'\nConceitos relacionados (não são prova): '+r.related:'')+(r.documents?'\nTrechos relacionados (não são prova):\n'+r.documents:'');}else out.textContent=conversation.answer(data,intent);
+ if(intent.kind==='query'){const sources=multimodal.suggest(intent.goal);if(sources)out.textContent+='\n\nObservações multimodais relacionadas (não são prova):\n'+sources;}
  out.textContent=styleReply(out.textContent,dashboard.getProfile());
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
  }catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
@@ -101,4 +103,5 @@ mountModels(documents.indexText);
 
 mountConverters();
 
-const toolRouter=mountToolRouter(documents.indexText);
+const multimodal=mountMultimodal();
+const toolRouter=mountToolRouter(documents.indexText,multimodal.draft);

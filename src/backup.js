@@ -1,3 +1,4 @@
+import {MULTIMODAL_KEY,validateMultimodal} from './multimodal-memory.js';
 import {TOOL_HISTORY,validateToolHistory} from './tool-router.js';
 import {HISTORY_KEY,validateConversionHistory} from './converters.js';
 import {SPEECH_KEY,validateSpeech} from './speech-learning.js';
@@ -11,6 +12,7 @@ import {Agent} from './reinforcement.js';
 import {profile} from './personality.js';
 const history=(v,n)=>{if(!Array.isArray(v)||v.length>n||v.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Histórico inválido');return v;};
 const validators=new Map([
+ [MULTIMODAL_KEY,validateMultimodal],
  [TOOL_HISTORY,validateToolHistory],
  [HISTORY_KEY,validateConversionHistory],
  [SPEECH_KEY,validateSpeech],

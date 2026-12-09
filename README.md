@@ -15,3 +15,5 @@ CP33: análise de modelos 3D GLB/glTF/OBJ, geometria, materiais, animações, es
 CP34: central de conversões em lote, rotas explícitas, validação de assinatura/estrutura básica, histórico e GLB/glTF autocontidos. Arquivos ficam locais; limites de memória e perdas documentados.
 
 CP35: seleção inteligente de ferramentas por comando explícito, compatibilidade, planos encadeados, execução local autorizada, alternativas opcionais e histórico adaptativo. No chat use tarefa: para preparar o comando.
+
+CP36: memória multimodal revisada com fontes, etiquetas, observações de relatórios, recuperação por associação lexical e integração com chat e backup. Não confunde observações com fatos comprovados.

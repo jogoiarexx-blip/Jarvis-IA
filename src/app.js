@@ -1,3 +1,5 @@
+import {assess} from './cognition.js';
+import {mountCognition} from './cognition-view.js';
 import {mountAudit} from './audit-view.js';
 import {audit,critique} from './audit.js';
 import {mountPerformance} from './performance-view.js';
@@ -58,9 +60,7 @@ $('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result'),input=$('me
  const next=intent.kind==='fact'?{facts:[intent.fact],rules:[]}:{facts:[],rules:[{premises:intent.premises,conclusion:intent.conclusion}]};
  if(!confirm('Salvar conhecimento? '+JSON.stringify(next))){out.textContent='Ensino cancelado.';conversation.remember(input,intent,out.textContent,false);showConversation();return;}
  commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';
- }else{out.textContent=conversation.answer(data,intent);if(intent.kind==='query'&&!infer(data.facts,data.rules).has(intent.goal)){const related=semantic.suggest(intent.goal);if(related)out.textContent+='\nConceitos relacionados (não comprovam a pergunta): '+related;}}
- if(intent.kind==='query'){const excerpts=documents.suggest(intent.goal);if(excerpts)out.textContent+='\nTrechos relacionados (não são prova lógica):\n'+excerpts;}
- if(intent.kind==='query'){const assessment=audit(data,intent.goal);out.textContent=assessment.status==='conflict'?critique(data,intent.goal):out.textContent+'\nAvaliação: '+critique(data,intent.goal);}
+ }else if(intent.kind==='query'){const r=assess(data,intent.goal,{answer:()=>conversation.answer(data,intent),related:semantic.suggest,documents:documents.suggest});out.textContent=r.answer+(r.related?'\nConceitos relacionados (não são prova): '+r.related:'')+(r.documents?'\nTrechos relacionados (não são prova):\n'+r.documents:'');}else out.textContent=conversation.answer(data,intent);
  out.textContent=styleReply(out.textContent,dashboard.getProfile());
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
  }catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
@@ -78,3 +78,5 @@ mountVoice();
 mountPerformance();
 
 mountAudit(()=>data,commit);
+
+mountCognition(()=>data);

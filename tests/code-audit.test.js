@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {language,maskSource,analyzeCode,auditProject,validateProject} from '../src/code-audit.js';
+test('linguagem e comentários/strings ignorados',()=>{assert.equal(language('src/main.ts'),'TypeScript');const r=analyzeCode('a.js','// eval(x)\nconst s="eval(x)";\neval(input);');assert.deepEqual(r.findings.filter(f=>f.id==='dynamic-code').map(f=>f.line),[3]);});
+test('dependências e ciclos',()=>{const r=auditProject([{path:'src/a.js',text:"import x from './b.js';\nimport y from './missing.js';"},{path:'src/b.js',text:"import './a.js';"},{path:'package.json',text:'{"dependencies":{"three":"1"}}'}]);assert.equal(r.edges.length,2);assert.equal(r.unresolved.length,1);assert.equal(r.cycles.length,1);assert.deepEqual(r.declared,['three']);});
+test('heurísticas de games',()=>{const r=analyzeCode('game.js','function animate(){\n const v=new THREE.Vector3();\n textureLoader.load(url);\n console.log(v);\n}');for(const id of ['frame-allocation','frame-texture','frame-log'])assert.ok(r.findings.some(f=>f.id===id));});
+test('delimitadores e JSON inválido',()=>{assert.ok(analyzeCode('x.js','function x(){').findings.some(f=>f.id==='delimiter'));assert.ok(analyzeCode('package.json','{').findings.some(f=>f.id==='invalid-json'));});
+test('não executa fontes',()=>{assert.equal(analyzeCode('x.js','throw new Error("não executar");').lines,1);});
+test('limites e caminhos',()=>{assert.throws(()=>validateProject([{path:'../x.js',text:''}]));assert.throws(()=>validateProject([{path:'x.js',text:''},{path:'x.js',text:''}]));assert.throws(()=>maskSource('x'.repeat(200001),'JavaScript'));});

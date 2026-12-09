@@ -14,5 +14,6 @@
 - CP11: biblioteca textual, indexação, extração revisável e recuperação contextual implementadas; CI aprovado. PDF pendente.
 - CP12: biblioteca de habilidades, composição e execução autorizada implementadas; CI aprovado.
 - CP13: interpretador restrito, worker e integração com habilidades implementados; CI aprovado.
-- CP14: integração REST GitHub, leitura, análise lexical, revisão e commits autorizados implementados; CI a verificar.
-- CP15: comunicação por voz.
+- CP14: integração REST GitHub, leitura, análise lexical, revisão e commits autorizados implementados; CI aprovado.
+- CP15: comunicação opcional por voz via navegador implementada; CI a verificar.
+- CP16: personalidade e interface.

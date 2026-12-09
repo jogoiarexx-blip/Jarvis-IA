@@ -13,5 +13,6 @@
 - CP10: contexto de sessão, histórico e referências implementados; CI aprovado.
 - CP11: biblioteca textual, indexação, extração revisável e recuperação contextual implementadas; CI aprovado. PDF pendente.
 - CP12: biblioteca de habilidades, composição e execução autorizada implementadas; CI aprovado.
-- CP13: interpretador restrito, worker e integração com habilidades implementados; CI a verificar.
-- CP14: integração autorizada com GitHub.
+- CP13: interpretador restrito, worker e integração com habilidades implementados; CI aprovado.
+- CP14: integração REST GitHub, leitura, análise lexical, revisão e commits autorizados implementados; CI a verificar.
+- CP15: comunicação por voz.

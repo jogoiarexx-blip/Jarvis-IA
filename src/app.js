@@ -1,10 +1,27 @@
-import {normalize,infer,explain} from './core.js';
+import {infer,explain} from './core.js';
+import {validate,merge} from './memory.js';
 const $=id=>document.getElementById(id), key='jarvis-memory-v1';
 let data={facts:[],rules:[]};
-try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.facts)&&Array.isArray(saved.rules))data=saved;}catch{}
-function render(){ $('memory').textContent=JSON.stringify(data,null,2); }
-function save(){try{localStorage.setItem(key,JSON.stringify(data));$('result').textContent='Conhecimento registrado.';}catch{$('result').textContent='Memória temporária: não foi possível salvar no navegador.';}render();}
-$('teach').onsubmit=e=>{e.preventDefault();const f=normalize($('fact').value);if(f&&!data.facts.includes(f)){data.facts.push(f);save();}e.target.reset();};
-$('rules').onsubmit=e=>{e.preventDefault();const premises=$('premises').value.split(',').map(normalize).filter(Boolean),conclusion=normalize($('conclusion').value);if(premises.length&&conclusion){data.rules.push({premises,conclusion});save();}e.target.reset();};
-$('ask').onsubmit=e=>{e.preventDefault();$('result').textContent=explain(infer(data.facts,data.rules),$('goal').value);};
-$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jarvis-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};render();
+const status=s=>$('result').textContent=s;
+try{const raw=localStorage.getItem(key);if(raw)data=validate(JSON.parse(raw));}catch{status('Memória anterior inválida ou indisponível.');}
+function commit(next){const valid=validate(next);localStorage.setItem(key,JSON.stringify(valid));data=valid;render();status('Conhecimento salvo.');}
+function run(fn){try{fn();}catch(e){status('Operação não concluída: '+e.message);}}
+function render(){
+ const root=$('memory');root.replaceChildren();
+ for(const kind of ['facts','rules'])data[kind].forEach((item,i)=>{
+ const row=document.createElement('div'),label=document.createElement('span');
+ label.textContent=kind==='facts'?item:item.premises.join(' + ')+' → '+item.conclusion;row.append(label,' ');
+ for(const action of ['Editar','Excluir']){const b=document.createElement('button');b.textContent=action;b.onclick=()=>run(()=>{
+ const next=JSON.parse(JSON.stringify(data));
+ if(action==='Excluir'){if(!confirm('Excluir conhecimento?'))return;next[kind].splice(i,1);}
+ else if(kind==='facts'){const v=prompt('Fato',item);if(v===null)return;next.facts[i]=v;}
+ else{const p=prompt('Condições separadas por vírgula',item.premises.join(', '));if(p===null)return;const c=prompt('Conclusão',item.conclusion);if(c===null)return;next.rules[i]={premises:p.split(','),conclusion:c};}
+ commit(next);});row.append(b);}root.append(row);
+ });$('count').textContent=data.facts.length+' fatos · '+data.rules.length+' regras';
+}
+$('teach').onsubmit=e=>{e.preventDefault();run(()=>{commit(merge(data,{facts:[$('fact').value],rules:[]}));e.target.reset();});};
+$('rules').onsubmit=e=>{e.preventDefault();run(()=>{commit(merge(data,{facts:[],rules:[{premises:$('premises').value.split(','),conclusion:$('conclusion').value}]}));e.target.reset();});};
+$('ask').onsubmit=e=>{e.preventDefault();run(()=>status(explain(infer(data.facts,data.rules),$('goal').value)));};
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jarvis-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
+render();

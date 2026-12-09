@@ -1,3 +1,4 @@
+import {mountSkills} from './skills-view.js';
 import {mountDocuments} from './documents-view.js';
 import {mountSemantic} from './semantic-view.js';
 import {mountTasks} from './task-view.js';
@@ -55,3 +56,5 @@ showConversation();
 render();
 
 mountTasks(()=>data);
+
+mountSkills(()=>data);

@@ -4,4 +4,7 @@
 - CP02: grafo de conceitos, visualização filtrável e diagnóstico implementados; CI aprovado.
 - CP03: interpretação textual limitada e conversa implementadas; CI aprovado.
 - CP04: planejamento e execução local autorizada de relatórios implementados; CI aprovado.
-- CP05: histórico de experiências e seleção adaptativa de estratégias implementados; CI a verificar.
+- CP05: histórico de experiências e seleção adaptativa de estratégias implementados; CI aprovado.
+
+- CP06: rede neural própria e laboratório XOR implementados; CI a verificar.
+- CP07: aprendizado supervisionado com dados do usuário.

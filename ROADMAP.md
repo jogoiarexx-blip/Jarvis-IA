@@ -16,5 +16,6 @@
 - CP13: interpretador restrito, worker e integração com habilidades implementados; CI aprovado.
 - CP14: integração REST GitHub, leitura, análise lexical, revisão e commits autorizados implementados; CI aprovado.
 - CP15: comunicação opcional por voz via navegador implementada; CI aprovado.
-- CP16: interface responsiva, núcleo animado, painel e perfil implementados; CI a verificar.
-- CP17: otimização cognitiva.
+- CP16: interface responsiva, núcleo animado, painel e perfil implementados; CI aprovado.
+- CP17: inferência indexada, cache limitado, indexação documental incremental e benchmark em Worker implementados; CI a verificar.
+- CP18: avaliação e autocorreção.

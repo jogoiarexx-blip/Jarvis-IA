@@ -1,3 +1,4 @@
+import {SPEECH_KEY,validateSpeech} from './speech-learning.js';
 import {validate} from './memory.js';
 import {validateLibrary} from './documents.js';
 import {associations} from './semantic.js';
@@ -8,6 +9,7 @@ import {Agent} from './reinforcement.js';
 import {profile} from './personality.js';
 const history=(v,n)=>{if(!Array.isArray(v)||v.length>n||v.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Histórico inválido');return v;};
 const validators=new Map([
+ [SPEECH_KEY,validateSpeech],
  ['jarvis-memory-v1',validate],['jarvis-documents-v1',validateLibrary],['jarvis-associations-v1',v=>{associations(v);return v;}],['jarvis-skills-v1',validateSkills],['jarvis-program-v1',v=>{compileProgram(v);return v;}],['jarvis-neural-v1',v=>NeuralNetwork.restore(v).snapshot()],['jarvis-supervised-v1',v=>NeuralNetwork.restore(v).snapshot()],['jarvis-q-v1',v=>Agent.restore(v).snapshot()],['jarvis-profile-v1',profile],['jarvis-experience-v1',v=>history(v,200)],['jarvis-skill-history-v1',v=>history(v,100)],['jarvis-corrections-v1',v=>history(v,100)],['jarvis-github-history-v1',v=>history(v,100)]
 ]);
 export function checkBackup(b){if(!b||b.format!=='jarvis-backup'||b.version!==1||!b.data||typeof b.data!=='object'||Array.isArray(b.data))throw Error('Backup incompatível');const data={};for(const [k,v] of Object.entries(b.data)){if(!validators.has(k)||typeof v!=='string')throw Error('Chave inválida');const clean=validators.get(k)(k==='jarvis-program-v1'?v:JSON.parse(v));data[k]=k==='jarvis-program-v1'?clean:JSON.stringify(clean);}if(JSON.stringify(data).length>4000000)throw Error('Backup excede limite');return data;}

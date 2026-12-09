@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {speechSegments,trainClip,learnSpeech,recognizeSpeech,transcribeClip,validateSpeech} from '../src/speech-learning.js';
+const rate=16000;
+const tone=(hz,len=.4,gain=.5)=>Float32Array.from({length:Math.round(len*rate)},(_,i)=>gain*Math.sin(2*Math.PI*hz*i/rate));
+const train=(hz,len=.4,gain=.5)=>trainClip([tone(hz,len,gain)],rate);
+test('silêncio não é palavra',()=>{assert.deepEqual(speechSegments([new Float32Array(rate)],rate).segments,[]);assert.throws(()=>trainClip([new Float32Array(rate)],rate));});
+test('reconhecimento de padrão com variação de volume e duração',()=>{let t=learnSpeech([],' Abrir ',train(440));t=learnSpeech(t,'fechar',train(1800));assert.equal(recognizeSpeech(train(440,.48,.25),t).label,'abrir');});
+test('rótulos ambíguos são rejeitados',()=>{const f=train(440);let t=learnSpeech([],'a',f);t=learnSpeech(t,'b',f);assert.equal(recognizeSpeech(f,t).label,null);});
+test('rejeita padrão distante e memória vazia',()=>{const f=train(440);assert.equal(recognizeSpeech(f,[]).label,null);assert.equal(recognizeSpeech(train(1800),learnSpeech([],'a',f),{threshold:.005}).label,null);});
+test('segmenta dois padrões separados por pausa',()=>{const a=new Float32Array(rate*1.2);a.set(tone(440),0);a.set(tone(1800),rate*.8);let t=learnSpeech([],'a',train(440));t=learnSpeech(t,'b',train(1800));assert.deepEqual(transcribeClip([a],rate,t).map(x=>x.label),['a','b']);});
+test('valida memória e limites',()=>{assert.throws(()=>validateSpeech([{label:'a',feature:{}}]));assert.throws(()=>trainClip([tone(440,3.2)],rate));let t=[];for(let i=0;i<6;i++)t=learnSpeech(t,'a',train(440));assert.throws(()=>learnSpeech(t,'a',train(440)));});

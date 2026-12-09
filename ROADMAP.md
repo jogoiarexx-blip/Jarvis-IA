@@ -28,8 +28,8 @@
 - CP23: conversão textual e geração PDF/DOCX/TXT/HTML implementadas; CI aprovado
 - CP24: conversão, filtros, redimensionamento, histograma, Sobel e binarização implementados; CI aprovado
 - CP25: OCR local experimental por moldes tipográficos, revisão, exportação e indexação implementados; CI aprovado; navegador a verificar
-- CP26: processamento local de áudio, WAV PCM16, análise de sinal, silêncio, recorte, normalização e mono implementados; CI e navegador a verificar
-- CP27: Transcrição de áudio
+- CP26: processamento local de áudio, WAV PCM16, análise de sinal, silêncio, recorte, normalização e mono implementados; CI aprovado; navegador a verificar
+- CP27: reconhecimento acústico experimental de vocabulário ensinado, segmentação, comparação DTW, rejeição, memória e exportação implementados; transcrição livre pendente; CI e navegador a verificar
 - CP28: Processamento de vídeos
 - CP29: Planilhas
 - CP30: Apresentações

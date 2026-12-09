@@ -1,3 +1,4 @@
+import {renderGraph,missingText} from './graph-view.js';
 import {infer,explain} from './core.js';
 import {validate,merge} from './memory.js';
 const $=id=>document.getElementById(id), key='jarvis-memory-v1';
@@ -7,6 +8,7 @@ try{const raw=localStorage.getItem(key);if(raw)data=validate(JSON.parse(raw));}c
 function commit(next){const valid=validate(next);localStorage.setItem(key,JSON.stringify(valid));data=valid;render();status('Conhecimento salvo.');}
 function run(fn){try{fn();}catch(e){status('Operação não concluída: '+e.message);}}
 function render(){
+ renderGraph($('graph'),data,$('graph-filter').value);
  const root=$('memory');root.replaceChildren();
  for(const kind of ['facts','rules'])data[kind].forEach((item,i)=>{
  const row=document.createElement('div'),label=document.createElement('span');
@@ -21,7 +23,8 @@ function render(){
 }
 $('teach').onsubmit=e=>{e.preventDefault();run(()=>{commit(merge(data,{facts:[$('fact').value],rules:[]}));e.target.reset();});};
 $('rules').onsubmit=e=>{e.preventDefault();run(()=>{commit(merge(data,{facts:[],rules:[{premises:$('premises').value.split(','),conclusion:$('conclusion').value}]}));e.target.reset();});};
-$('ask').onsubmit=e=>{e.preventDefault();run(()=>status(explain(infer(data.facts,data.rules),$('goal').value)));};
+$('ask').onsubmit=e=>{e.preventDefault();run(()=>status(explain(infer(data.facts,data.rules),$('goal').value)+missingText(data,$('goal').value)));};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jarvis-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
+$('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
 render();

@@ -1,5 +1,6 @@
 import {normalize,infer} from './core.js';
 export const actions=[
+ {id:'run-program',label:'Executar programa salvo',requires:[],adds:[]},
  {id:'prepare-report',label:'Preparar relatório de conhecimentos',requires:[],adds:['relatório preparado']},
  {id:'verify-report',label:'Verificar relatório',requires:['relatório preparado'],adds:['relatório verificado']},
  {id:'download-report',label:'Disponibilizar relatório para download',requires:['relatório verificado'],adds:['relatório disponível']}

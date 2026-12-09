@@ -8,3 +8,5 @@ CP03: interpretador determinístico de português por padrões explícitos, conf
 CP04: planejador regressivo com catálogo fixo de ações locais, pré-requisitos, autorização explícita e verificação de resultados. Fatos ensinados não substituem efeitos operacionais. O relatório é preparado e verificado em memória e disponibilizado por link; o usuário inicia o download. Não executa comandos externos.
 
 CP05: histórico local limitado a 200 execuções; seleção por taxa de sucesso suavizada (sucessos+1)/(tentativas+2), separada por objetivo, com desempate por menor número de tentativas. Duas estratégias fixas de preparação de relatório (direta e serialização JSON). Não altera código, não aprende novas ações e não atribui causalidade a falhas. Histórico separado da memória de fatos.
+
+CP06: rede densa 2–4–1 com sigmoide, 17 parâmetros, inicialização pseudoaleatória reproduzível, erro quadrático e retropropagação SGD. Laboratório XOR com treinamento em lotes temporais e persistência local dos pesos. Não integrado ao interpretador textual; não é modelo de linguagem.

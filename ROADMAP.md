@@ -31,8 +31,8 @@
 - CP26: processamento local de áudio, WAV PCM16, análise de sinal, silêncio, recorte, normalização e mono implementados; CI aprovado; navegador a verificar
 - CP27: reconhecimento acústico experimental de vocabulário ensinado, segmentação, comparação DTW, rejeição, memória e exportação implementados; transcrição livre pendente; CI aprovado; navegador a verificar
 - CP28: metadados, quadros PNG, miniaturas, análise amostrada de cenas/movimento, OCR e tentativa de extração de áudio implementados; CI aprovado; navegador a verificar
-- CP29: CSV/XLSX, edição textual, fórmulas restritas, estatísticas, inconsistências, gráficos, exportação e indexação implementados; CI e navegador a verificar
-- CP30: Apresentações
+- CP29: CSV/XLSX, edição textual, fórmulas restritas, estatísticas, inconsistências, gráficos, exportação e indexação implementados; CI aprovado; navegador a verificar
+- CP30: importação textual PPTX, roteiro editável, geração determinística a partir de documentos e planilhas, imagens, gráfico, análise e exportação PPTX implementados; CI e navegador a verificar
 - CP31: Códigos e projetos
 - CP32: Arquivos compactados
 - CP33: Modelos 3D

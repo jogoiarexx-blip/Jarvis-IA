@@ -3,3 +3,5 @@ Protótipo independente de IA simbólica e laboratórios neurais próprios. Abra
 
 ## V2.0 em desenvolvimento
 CP21–25: central local de arquivos, leitura PDF textual/DOCX, conversão de documentos, processamento de imagens e OCR experimental de letras maiúsculas sem acentos e dígitos. Arquivos originais ficam apenas na sessão. OCR usa moldes tipográficos gerados no navegador, sem IA externa; revise os resultados. CP26 adiciona análise local de áudio, recorte, normalização e conversão WAV PCM16 a 24 kHz. CP27 adiciona reconhecimento experimental de palavras/comandos ensinados com características acústicas locais; não transcreve fala livre. CP28 adiciona metadados e análise amostrada de vídeos, miniaturas, extração de quadros e OCR experimental; extração de áudio depende do navegador. CP29 adiciona planilhas CSV/XLSX, cálculo restrito e análise estatística local. Apresentações e OCR de PDF digitalizado ainda pendentes.
+
+CP30: apresentações com roteiro local editável, leitura textual de PPTX, uso de dados de planilhas, imagens e exportação PPTX. Layout original não preservado; biblioteca de exportação sob demanda.

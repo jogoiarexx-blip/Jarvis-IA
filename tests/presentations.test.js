@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {parseOutline,outlineText,fromText,fromStats,analyzeSlides,writePPTX} from '../src/presentations.js';
+test('roteiro editável',()=>{const a=[{title:'Teste',lines:['A','B']}];assert.deepEqual(parseOutline(outlineText(a)),a);assert.throws(()=>parseOutline('sem título'));assert.throws(()=>parseOutline('# x\n'+'- a\n'.repeat(7)));});
+test('distribuição conserva conteúdo',()=>{const text=Array.from({length:13},(_,i)=>'Linha '+i).join('\n'),a=fromText('Projeto',text);assert.equal(a.length,3);assert.equal(a.flatMap(s=>s.lines).join('\n'),text);});
+test('resumo da planilha',()=>{const a=fromStats({rows:3,duplicates:1,errors:[],columns:[{name:'Preço',numeric:3,sum:10,mean:10/3}]});assert.ok(outlineText(a).includes('Registros: 3'));assert.ok(outlineText(a).includes('total 10'));});
+test('análise de roteiro',()=>{const a=analyzeSlides([{title:'X',lines:[]},{title:'x',lines:['teste']}]);assert.deepEqual(a.duplicateTitles,[2]);assert.deepEqual(a.emptySlides,[1]);});
+test('exportador simulado verifica assinatura',async()=>{let calls=0;class Mock{addSlide(){calls++;return {addText(){},addImage(){}}}async write(){return new Blob([Uint8Array.of(80,75,3,4)])}}const b=await writePPTX([{title:'Teste',lines:['x']}],{load:async()=>Mock});assert.equal(calls,1);assert.equal(b.size,4);class Bad extends Mock{async write(){return new Blob(['bad!'])}}await assert.rejects(()=>writePPTX([{title:'Teste',lines:[]}],{load:async()=>Bad}));});

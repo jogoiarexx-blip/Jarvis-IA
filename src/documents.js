@@ -18,7 +18,8 @@ export function extract(doc){
  }
  return validate({facts,rules});
 }
-export function indexDocuments(docs){return docs.flatMap(d=>d.chunks.map((text,i)=>({name:d.name,part:i+1,text,v:vector(text)})));}
+const documentCache=new WeakMap();
+export function indexDocuments(docs){return docs.flatMap(d=>{const signature=JSON.stringify([d.name,d.chunks]);let entry=documentCache.get(d);if(!entry||entry.signature!==signature){entry={signature,rows:d.chunks.map((text,i)=>({name:d.name,part:i+1,text,v:vector(text)}))};documentCache.set(d,entry);}return entry.rows.map(r=>({...r,v:new Map(r.v)}));});}
 export function retrieve(index,query,limit=5){
  const q=vector(query);return index.map(({v,...r})=>({...r,score:cosine(q,v)})).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,limit);
 }

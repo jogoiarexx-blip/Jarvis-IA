@@ -12,3 +12,5 @@ CP05: histórico local limitado a 200 execuções; seleção por taxa de sucesso
 CP06: rede densa 2–4–1 com sigmoide, 17 parâmetros, inicialização pseudoaleatória reproduzível, erro quadrático e retropropagação SGD. Laboratório XOR com treinamento em lotes temporais e persistência local dos pesos. Não integrado ao interpretador textual; não é modelo de linguagem.
 
 CP07: laboratório supervisionado separado do XOR, classificação binária com duas entradas normalizadas, deduplicação e rejeição de rótulos contraditórios, divisão reproduzível aproximadamente 80/20 por entrada distinta, métricas de acurácia e MSE. Cada treino inicia novos pesos; validação não participa do ajuste. Pesos locais importáveis/exportáveis. Sem garantia de generalização, especialmente em amostras pequenas.
+
+CP08: Q-Learning tabular em labirinto fixo 5×5, quatro ações, alfa 0,2, gama 0,95, exploração epsilon-greedy decrescente, limite de 100 passos por episódio. Recompensas +20 objetivo, -20 armadilha, -3 colisão, -1 movimento. Avaliação gulosa sem atualizar tabela. Persistência local de 100 valores Q, semente e episódios. Laboratório isolado, não integrado ao executor.

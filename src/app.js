@@ -1,3 +1,5 @@
+import {mountDashboard} from './dashboard.js';
+import {styleReply} from './personality.js';
 import {mountVoice} from './voice-view.js';
 import {mountProgram} from './program-view.js';
 import {mountSkills} from './skills-view.js';
@@ -11,6 +13,7 @@ import {validate,merge} from './memory.js';
 const $=id=>document.getElementById(id), key='jarvis-memory-v1';
 let data={facts:[],rules:[]};
 const conversation=new Conversation();
+const dashboard=mountDashboard(()=>data,()=>conversation);
 const semantic=mountSemantic(()=>data);
 const documents=mountDocuments(k=>commit(merge(data,validate(k))));
 const status=s=>$('result').textContent=s;
@@ -18,6 +21,7 @@ try{const raw=localStorage.getItem(key);if(raw)data=validate(JSON.parse(raw));}c
 function commit(next){const valid=validate(next);localStorage.setItem(key,JSON.stringify(valid));data=valid;render();status('Conhecimento salvo.');}
 function run(fn){try{fn();}catch(e){status('Operação não concluída: '+e.message);}}
 function render(){
+ dashboard.update();
  semantic.query();
  renderGraph($('graph'),data,$('graph-filter').value);
  const root=$('memory');root.replaceChildren();
@@ -39,6 +43,7 @@ $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(
 $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
 $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
 function showConversation(){
+ dashboard.update();
  $('chat-topic').textContent='Assunto: '+(conversation.topic||'nenhum');
  const root=$('chat-history');root.replaceChildren();
  for(const turn of conversation.turns){const p=document.createElement('pre');p.textContent='Você: '+turn.input+'\nJARVIS: '+turn.answer;root.append(p);}
@@ -52,6 +57,7 @@ $('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result'),input=$('me
  commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';
  }else{out.textContent=conversation.answer(data,intent);if(intent.kind==='query'&&!infer(data.facts,data.rules).has(intent.goal)){const related=semantic.suggest(intent.goal);if(related)out.textContent+='\nConceitos relacionados (não comprovam a pergunta): '+related;}}
  if(intent.kind==='query'){const excerpts=documents.suggest(intent.goal);if(excerpts)out.textContent+='\nTrechos relacionados (não são prova lógica):\n'+excerpts;}
+ out.textContent=styleReply(out.textContent,dashboard.getProfile());
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
  }catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
 showConversation();

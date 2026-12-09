@@ -6,5 +6,6 @@
 - CP04: planejamento e execução local autorizada de relatórios implementados; CI aprovado.
 - CP05: histórico de experiências e seleção adaptativa de estratégias implementados; CI aprovado.
 
-- CP06: rede neural própria e laboratório XOR implementados; CI a verificar.
-- CP07: aprendizado supervisionado com dados do usuário.
+- CP06: rede neural própria e laboratório XOR implementados; CI aprovado.
+- CP07: aprendizado supervisionado com dados do usuário e validação implementados; CI a verificar.
+- CP08: aprendizado por reforço.

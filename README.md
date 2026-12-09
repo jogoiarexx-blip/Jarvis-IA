@@ -11,3 +11,5 @@ CP31: auditoria estática local de código e projetos, dependências e sugestõe
 CP32: inventário de arquivos ZIP e assets, extração selecionada, duplicatas por SHA-256, auditoria CP31 e criação ZIP. Limites explícitos; não executa arquivos nem remove duplicatas automaticamente.
 
 CP33: análise de modelos 3D GLB/glTF/OBJ, geometria, materiais, animações, estimativas de memória, prévia wireframe parcial e recomendações. Não altera os modelos nem carrega recursos externos.
+
+CP34: central de conversões em lote, rotas explícitas, validação de assinatura/estrutura básica, histórico e GLB/glTF autocontidos. Arquivos ficam locais; limites de memória e perdas documentados.

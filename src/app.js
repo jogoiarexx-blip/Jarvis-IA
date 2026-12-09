@@ -1,3 +1,4 @@
+import {mountConverters} from './converters-view.js';
 import {mountModels} from './models-3d-view.js';
 import {mountArchives} from './archives-view.js';
 import {mountCodeAudit} from './code-audit-view.js';
@@ -95,3 +96,5 @@ mountCodeAudit(documents.indexText);
 mountArchives(documents.indexText);
 
 mountModels(documents.indexText);
+
+mountConverters();

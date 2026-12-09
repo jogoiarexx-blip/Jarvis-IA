@@ -1,3 +1,4 @@
+import {mountSemantic} from './semantic-view.js';
 import {mountTasks} from './task-view.js';
 import {interpret,respond} from './language.js';
 import {renderGraph,missingText} from './graph-view.js';
@@ -5,11 +6,13 @@ import {infer,explain} from './core.js';
 import {validate,merge} from './memory.js';
 const $=id=>document.getElementById(id), key='jarvis-memory-v1';
 let data={facts:[],rules:[]};
+const semantic=mountSemantic(()=>data);
 const status=s=>$('result').textContent=s;
 try{const raw=localStorage.getItem(key);if(raw)data=validate(JSON.parse(raw));}catch{status('Memória anterior inválida ou indisponível.');}
 function commit(next){const valid=validate(next);localStorage.setItem(key,JSON.stringify(valid));data=valid;render();status('Conhecimento salvo.');}
 function run(fn){try{fn();}catch(e){status('Operação não concluída: '+e.message);}}
 function render(){
+ semantic.query();
  renderGraph($('graph'),data,$('graph-filter').value);
  const root=$('memory');root.replaceChildren();
  for(const kind of ['facts','rules'])data[kind].forEach((item,i)=>{
@@ -29,7 +32,7 @@ $('ask').onsubmit=e=>{e.preventDefault();run(()=>status(explain(infer(data.facts
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jarvis-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
 $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
-$('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result');try{const intent=interpret($('message').value);if(intent.kind==='fact'||intent.kind==='rule'){const next=intent.kind==='fact'?{facts:[intent.fact],rules:[]}:{facts:[],rules:[{premises:intent.premises,conclusion:intent.conclusion}]};if(!confirm('Salvar conhecimento? '+JSON.stringify(next)))return;commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';}else out.textContent=respond(data,intent);e.target.reset();}catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
+$('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result');try{const intent=interpret($('message').value);if(intent.kind==='fact'||intent.kind==='rule'){const next=intent.kind==='fact'?{facts:[intent.fact],rules:[]}:{facts:[],rules:[{premises:intent.premises,conclusion:intent.conclusion}]};if(!confirm('Salvar conhecimento? '+JSON.stringify(next)))return;commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';}else {out.textContent=respond(data,intent);if(intent.kind==='query'&&!infer(data.facts,data.rules).has(intent.goal)){const related=semantic.suggest(intent.goal);if(related)out.textContent+='\nConceitos relacionados (não comprovam a pergunta): '+related;}}e.target.reset();}catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
 render();
 
 mountTasks(()=>data);

@@ -1,0 +1,1 @@
+import {runProgram} from './program.js';self.onmessage=e=>{try{self.postMessage({ok:true,result:runProgram(e.data)});}catch(err){self.postMessage({ok:false,error:err.message});}};

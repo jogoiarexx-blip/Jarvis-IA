@@ -42,10 +42,10 @@
 - CP37: rede neural própria para classificação de intenções, treino local em Worker, exemplos corrigidos, avaliação separada, rejeição e integração simbólica implementados; CI aprovado; navegador a verificar
 - CP38: pós-condições por formato, comparação de texto/células/bytes de modelos, dimensões e PCM, bloqueio de divergências e fallback autorizado implementados; CI aprovado; navegador a verificar
 - CP39: carregamento sob demanda de 13 módulos, cache multimodal limitado com invalidação, reutilização de vocabulário neural na avaliação e benchmark comparativo em Worker implementados; CI aprovado; navegador a verificar
-- CP40: correções de integração, preservação CSV, limpeza de sessão, validação de cadeias, revisão responsiva e testes de integração implementados; release candidate 2.0.0-rc.1; CI e validação de navegador a verificar
+- CP40: correções de integração, preservação CSV, limpeza de sessão, validação de cadeias, revisão responsiva e testes de integração implementados; release candidate 2.0.0-rc.1; CI aprovado; execução específica Chromium e validação de navegador a verificar
 
-## V3.0 — Inteligência e autonomia (planejado, não implementado)
-- CP41: corpus de avaliação independente, interpretação de comandos compostos com confirmação, regressões e limites.
+## V3.0 — Inteligência e autonomia (em desenvolvimento)
+- CP41: gramática composicional restrita, corpus autoral de regressão separado do treino neural, preflight por tipo, até quatro etapas autorizadas, interrupção por falha e integração com chat implementados; CI e navegador a verificar.
 - CP42: memória de projetos e recuperação contextual com proveniência e contradições.
 - CP43: raciocínio simbólico com objetivos, dependências e explicações verificáveis.
 - CP44: classificador neural ampliado, dados revisados e testes de generalização.

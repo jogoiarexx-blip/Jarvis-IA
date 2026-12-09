@@ -58,6 +58,7 @@ function showConversation(){
 $('chat-clear').onclick=()=>{if(chatBusy)return;conversation.clear();$('chat-result').textContent='';showConversation();};
 let chatBusy=false;
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat').querySelector('button');submit.disabled=true;$('chat-clear').disabled=true;try{
+ if(/^\s*plano\s*:/i.test(input)||/^\s*tarefa\s*:[\s\S]*(?:;|\bdepois\b|\bem seguida\b|\bentão\b)/i.test(input)){out.textContent=(await modules.get('flow-command')).prepareFromChat(input.replace(/^\s*(?:plano|tarefa)\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*tarefa\s*:/i.test(input)){out.textContent=(await modules.get('tool-command')).prepareFromChat(input.replace(/^\s*tarefa\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  const intent=conversation.resolve(input);
  if(intent.kind==='fact'||intent.kind==='rule'){
@@ -112,3 +113,6 @@ modules.register("intent-status",()=>import('./intent-neural-view.js').then(m=>m
 dashboard.onOpen("intent-status",()=>modules.get("intent-status"));
 modules.register("tool-command",()=>Promise.all([import('./tool-router-view.js'),modules.get('multi-modality'),modules.get('intent-status')]).then(([m,multi,neural])=>m.mountToolRouter(documents.indexText,multi.draft,neural.resolve)));
 dashboard.onOpen("tool-command",()=>modules.get("tool-command"));
+
+modules.register('flow-command',()=>import('./workflow-view.js').then(m=>m.mountWorkflow()));
+dashboard.onOpen('flow-command',()=>modules.get('flow-command'));

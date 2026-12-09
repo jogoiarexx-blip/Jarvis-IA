@@ -9,5 +9,6 @@
 - CP06: rede neural própria e laboratório XOR implementados; CI aprovado.
 - CP07: aprendizado supervisionado com dados do usuário e validação implementados; CI aprovado.
 - CP08: Q-Learning e laboratório de reforço implementados; CI aprovado.
-- CP09: memória associativa vetorial e busca contextual implementadas; CI a verificar.
-- CP10: compreensão contextual.
+- CP09: memória associativa vetorial e busca contextual implementadas; CI aprovado.
+- CP10: contexto de sessão, histórico e referências implementados; CI a verificar.
+- CP11: aprendizado por documentos.

@@ -1,3 +1,4 @@
+import {mountProgram} from './program-view.js';
 import {mountSkills} from './skills-view.js';
 import {mountDocuments} from './documents-view.js';
 import {mountSemantic} from './semantic-view.js';
@@ -58,3 +59,5 @@ render();
 mountTasks(()=>data);
 
 mountSkills(()=>data);
+
+mountProgram();

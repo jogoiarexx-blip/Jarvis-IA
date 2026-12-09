@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {pageText,asText,readPDF} from '../src/office-readers.js';
+test('texto PDF mantém linhas',()=>assert.equal(pageText([{str:'Olá',hasEOL:true},{str:'mundo'}]),'Olá\nmundo'));
+test('tabelas entram no texto indexável',()=>assert.equal(asText({text:'A',tables:[[['B','C']]]}),'A\n\nB | C'));
+test('PDF usa páginas e sinaliza ausência de texto',async()=>{let closed=false;const d=await readPDF(new Blob(['x']),async()=>({GlobalWorkerOptions:{},getDocument:()=>({promise:Promise.resolve({numPages:1,getPage:async()=>({getTextContent:async()=>({items:[]}),cleanup(){}}),getMetadata:async()=>({info:{Title:'T'}})}),destroy:async()=>{closed=true;}})}));assert.equal(d.metadata.title,'T');assert.match(d.warning,/OCR/);assert.ok(closed);});

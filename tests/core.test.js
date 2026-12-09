@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {infer,explain} from '../src/core.js';
+import {validate,merge} from '../src/memory.js';
+test('inferência encadeada e ciclo',()=>{const k=infer(['a'],[{premises:['b'],conclusion:'c'},{premises:['a'],conclusion:'b'},{premises:['c'],conclusion:'a'}]);assert.equal(k.size,3);assert.match(explain(k,'c'),/c ← b/);});
+test('premissas conjuntivas e desconhecido',()=>{const k=infer(['a'],[{premises:['a','b'],conclusion:'c'}]);assert.equal(k.has('c'),false);assert.match(explain(k,'c'),/não tenho/);});
+test('normalização e duplicatas',()=>{assert.deepEqual(validate({facts:[' A ','a'],rules:[]}).facts,['a']);});
+test('importação inválida',()=>{for(const x of [null,{facts:[3],rules:[]},{facts:[],rules:[{premises:[],conclusion:'a'}]}])assert.throws(()=>validate(x));});
+test('mesclagem preserva fatos e deduplica regras',()=>{const r={premises:['b','a'],conclusion:'c'};const a={facts:['a'],rules:[r]},b={facts:['b'],rules:[{premises:['a','b'],conclusion:'c'}]};const m=merge(a,b);assert.deepEqual(m.facts,['a','b']);assert.equal(m.rules.length,1);assert.equal(a.facts.length,1);});
+test('remoção de fato elimina conclusão',()=>{const r=[{premises:['a'],conclusion:'b'}];assert.equal(infer([],r).has('b'),false);});

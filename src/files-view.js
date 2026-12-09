@@ -1,8 +1,12 @@
+import {recognizeImage} from './ocr.js';
 import {imageFormats,processImage,registerImageConverters} from './image-processing.js';
 import {generate,registerDocumentConverters} from './document-converters.js';
 import {readPDF,readWord,asText} from './office-readers.js';
 import {FileLibrary,createRegistry} from './files.js';
-export function mountFiles(indexText){const $=id=>document.getElementById(id),lib=new FileLibrary(),registry=createRegistry(),out=$('files-result');let busy=false;
+export function mountFiles(indexText){const $=id=>document.getElementById(id),lib=new FileLibrary(),registry=createRegistry(),out=$('files-result');let busy=false,ocrSource=null;
+ $('ocr-download').onclick=()=>{if(!ocrSource)return;download(new Blob([$('ocr-text').value],{type:'text/plain;charset=utf-8'}),ocrSource+'.txt');};
+ $('ocr-index').onclick=()=>{if(!ocrSource||busy)return;try{const t=$('ocr-text').value.trim();if(!t)throw Error('Não há texto revisado');if(confirm('Indexar o texto OCR revisado na biblioteca local?')){indexText(ocrSource+'-ocr.txt',t);out.textContent='Texto OCR indexado.';}}catch(e){out.textContent=e.message;}};
+ function clearOCR(){ocrSource=null;$('ocr-text').value='';$('ocr-download').disabled=true;$('ocr-index').disabled=true;}
  registry.registerReader('pdf',readPDF);registry.registerReader('zip',async f=>{if(!/\.docx$/i.test(f.name))throw Error('Somente DOCX nesta etapa');return readWord(f);});
  registerDocumentConverters(registry);
  registerImageConverters(registry);
@@ -13,8 +17,9 @@ export function mountFiles(indexText){const $=id=>document.getElementById(id),li
  const button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{if(busy)return;busy=true;try{await fn();}catch(e){out.textContent=e.message;}finally{busy=false;}};row.append(b);};
  if(cap.read)button('Ler texto',async()=>{const d=await registry.read(item.format,item.file);out.textContent=typeof d==='string'?d.slice(0,12000):JSON.stringify(d.metadata)+'\n'+(d.warning||'')+'\n'+asText(d).slice(0,12000);});
  if(cap.read)button('Indexar conhecimento',async()=>{const d=await registry.read(item.format,item.file),t=typeof d==='string'?d:asText(d);if(!confirm('Armazenar texto extraído na biblioteca?'))return;indexText(item.file.name,t);out.textContent='Texto indexado.';});
+ if(imageFormats.includes(item.format))button('Reconhecer texto (OCR)',async()=>{clearOCR();out.textContent='Reconhecendo caracteres localmente…';await new Promise(resolve=>setTimeout(resolve,0));const r=await recognizeImage(item.file);$('ocr-text').value=r.text;ocrSource=item.file.name.replace(/\.[^.]+$/,'');$('ocr-download').disabled=!r.text;$('ocr-index').disabled=!r.text;out.textContent='OCR experimental: '+r.characters+' caracteres, '+r.unknown+' não reconhecidos (?). Revise antes de usar.';});
  if(imageFormats.includes(item.format))button('Processar imagem',async()=>{const to=$('image-format').value,r=await processImage(item.file,{to,max:Number($('image-max').value),quality:Number($('image-quality').value),mode:$('image-mode').value,brightness:Number($('image-brightness').value),contrast:Number($('image-contrast').value),rotation:Number($('image-rotation').value)});out.textContent=JSON.stringify({original:[r.originalWidth,r.originalHeight],output:[r.width,r.height],bytes:r.blob.size,threshold:r.threshold,histogram:r.histogram},null,2);download(r.blob,item.file.name.replace(/\.[^.]+$/,'')+'.'+to);});
  for(const to of cap.convert)button('Converter para '+to,async()=>{if(!confirm(imageFormats.includes(item.format)?'Converter imagem? Animação e metadados podem ser perdidos.':'Converter conteúdo textual? Layout e imagens podem ser perdidos.'))return;download(await registry.convert(item.format,to,item.file),item.file.name.replace(/\.[^.]+$/,'')+'.'+to);out.textContent='Conversão preparada.';});
  button('Baixar original',()=>download(item.file,item.file.name));button('Remover',()=>{lib.remove(item.id);out.textContent='Arquivo removido da sessão.';render();});root.append(row);}}
  $('files-input').onchange=async e=>{if(busy){e.target.value='';return;}busy=true;const errors=[];try{for(const f of Array.from(e.target.files).slice(0,32)){try{await lib.add(f);}catch(err){errors.push(f.name+': '+err.message);}}out.textContent=errors.join('\n')||'Importação concluída.';render();}finally{busy=false;e.target.value='';}};
- $('files-clear').onclick=()=>{if(busy||!confirm('Remover todos os arquivos da sessão?'))return;lib.clear();out.textContent='Sessão limpa.';render();};render();}
+ $('files-clear').onclick=()=>{if(busy||!confirm('Remover todos os arquivos da sessão?'))return;lib.clear();clearOCR();out.textContent='Sessão limpa.';render();};render();}

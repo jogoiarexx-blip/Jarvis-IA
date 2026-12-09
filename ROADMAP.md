@@ -10,5 +10,6 @@
 - CP07: aprendizado supervisionado com dados do usuário e validação implementados; CI aprovado.
 - CP08: Q-Learning e laboratório de reforço implementados; CI aprovado.
 - CP09: memória associativa vetorial e busca contextual implementadas; CI aprovado.
-- CP10: contexto de sessão, histórico e referências implementados; CI a verificar.
-- CP11: aprendizado por documentos.
+- CP10: contexto de sessão, histórico e referências implementados; CI aprovado.
+- CP11: biblioteca textual, indexação, extração revisável e recuperação contextual implementadas; CI a verificar. PDF pendente.
+- CP12: criação de procedimentos.

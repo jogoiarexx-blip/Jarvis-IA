@@ -1,3 +1,4 @@
+import {mountBackup} from './backup-view.js';
 import {assess} from './cognition.js';
 import {mountCognition} from './cognition-view.js';
 import {mountAudit} from './audit-view.js';
@@ -80,3 +81,5 @@ mountPerformance();
 mountAudit(()=>data,commit);
 
 mountCognition(()=>data);
+
+mountBackup();

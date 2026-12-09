@@ -23,3 +23,6 @@ CP37: rede neural própria de intenções em português (6368 parâmetros), trei
 CP38: verificação de conteúdo e estrutura por formato, bloqueio de resultados divergentes e alternativa textual autorizada. Sem promessa de preservação visual ou semântica completa.
 
 CP39: módulos pesados sob demanda, índice multimodal reutilizado, avaliação neural otimizada, diagnóstico de recursos e benchmarks locais em Worker. Resultados de tempo variam por dispositivo.
+
+## V2.0 RC — CP40
+Candidato 2.0.0-rc.1. Consulte [validação e limitações](VALIDACAO-V2.md) e [roadmap V3.0](ROADMAP.md). Execute `npm test`; o smoke Chromium roda quando `CHROME_BIN` ou Chrome/Chromium estiver disponível.

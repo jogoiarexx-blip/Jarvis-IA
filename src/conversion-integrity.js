@@ -70,7 +70,7 @@ async function outputDoc(blob,to,expected){
  fail('destino textual sem verificador');
 }
 async function bitmapSize(f){const b=await createImageBitmap(f);try{return {width:b.width,height:b.height};}finally{b.close();}}
-export async function verifyConversion(file,from,blob,to,{delimiter=';',maxImage=2048}={}){
+export async function verifyConversion(file,from,blob,to,{delimiter=';',maxImage=2048,bridgeTitle}={}){
  check(file&&blob&&file.size>0&&file.size<=MAX&&blob.size>0&&blob.size<=MAX,'tamanho fora dos limites');
  let result,warnings=[];
  if(DOCS.includes(from)&&['txt','html','docx','pdf'].includes(to)){result=await outputDoc(blob,to,await inputDoc(file,from));if(from!=='text'||to==='pdf'||to==='docx')warnings.push('Layout, imagens e metadados não comparados; espaços podem ser normalizados.');}
@@ -79,7 +79,7 @@ export async function verifyConversion(file,from,blob,to,{delimiter=';',maxImage
  else if(from==='csv'&&to==='xlsx'){const expected=parseCSV(await readText(file),delimiter).map(r=>r.map(v=>v.startsWith('=')?"'"+v:v)),actual=await readXLSX(blob);check(actual.sheets.length===1,'quantidade de abas divergente');result=compareCells(expected,actual.sheets[0].rows);warnings.push('Formatação e fórmulas ativas não preservadas.');}
  else if(from==='xlsx'&&to==='csv'){const a=await readXLSX(file);const expected=parseCSV(csvText(a.sheets[0].rows,delimiter,{safe:true}),delimiter);result=compareCells(expected,parseCSV(await readText(blob),delimiter));if(a.sheets.length>1)warnings.push('Somente primeira aba exportada: '+(a.sheets.length-1)+' omitidas conforme rota.');warnings.push('Fórmulas importadas como valores em cache e proteção CSV aplicada.');}
  else if(from==='pptx'&&to==='txt'){const a=await readPPTX(file);check(!a.truncated,'slides truncados');result=compareText(outlineText(a.slides),await readText(blob));warnings.push('Somente roteiro textual, sem layout.');}
- else if(DOCS.includes(from)&&to==='pptx'){const a=await readPPTX(blob);check(!a.truncated,'slides truncados');const title=from==='text'?file.name:a.slides[0].title;result=compareText(outlineText(fromText(title,await inputDoc(file,from))),outlineText(a.slides),{whitespace:true});warnings.push('Apenas texto dos slides comparado.');}
+ else if(DOCS.includes(from)&&to==='pptx'){const a=await readPPTX(blob);check(!a.truncated,'slides truncados');const title=from==='text'?file.name:bridgeTitle;check(typeof title==='string'&&title.length>0,'título intermediário não informado');result=compareText(outlineText(fromText(title,await inputDoc(file,from))),outlineText(a.slides),{whitespace:true});warnings.push('Apenas texto dos slides comparado.');}
  else if(['glb','gltf'].includes(from)&&['glb','gltf'].includes(to))result=compareModels(new Uint8Array(await file.arrayBuffer()),from,new Uint8Array(await blob.arrayBuffer()),to);
  else fail('rota sem verificador de conteúdo');
  return {status:'verified',...result,warnings};

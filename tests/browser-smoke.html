@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Jarvis CP40 smoke</title><iframe src="../index.html" id="app" width="390" height="800"></iframe><pre id="result">running</pre><script type="module">
+const frame=document.getElementById('app'),out=document.getElementById('result'),checks=[];
+const wait=async(fn,ms=12000)=>{const start=Date.now();while(!fn()){if(Date.now()-start>ms)throw Error('timeout');await new Promise(r=>setTimeout(r,50));}};
+const verify=(condition,name)=>{if(!condition)throw Error(name);checks.push(name);};
+async function main(){
+ await wait(()=>frame.contentDocument?.querySelectorAll('#module-nav button').length>=27);
+ const w=frame.contentWindow,d=frame.contentDocument,$=id=>d.getElementById(id);w.confirm=()=>true;
+ const errors=[];w.addEventListener('error',e=>errors.push(e.message));w.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+ const buttons=[...d.querySelectorAll('#module-nav button')];const open=async title=>{const b=buttons.find(x=>x.textContent===title);if(!b)throw Error('seção ausente '+title);await b.onclick();verify(!d.querySelector('#module-load-status').textContent.includes('Falha'),'navegação '+title);};
+ for(const b of buttons){await b.onclick();verify(!d.querySelector('#module-load-status').textContent.includes('Falha'),'módulo '+b.textContent);}
+ await open('Conversar com JARVIS');$('message').value='tarefa: converter para html';await $('chat').onsubmit({preventDefault(){},target:$('chat')});verify($('tool-command').value==='converter para html','chat prepara ferramenta');
+ await open('Central universal de arquivos');$('sheet-data').value='valor\n2\n4';$('sheet-header').checked=true;await $('sheet-analyze').onclick();verify($('sheet-result').textContent.includes('3'),'análise da planilha');await $('sheet-chart').onclick();verify($('sheet-canvas').dataset.generated==='true','gráfico');$('sheet-data').dispatchEvent(new w.Event('input'));verify(!$('sheet-canvas').dataset.generated,'invalidação do gráfico');
+ $('slides-source').value='Primeiro\nSegundo';await $('slides-generate').onclick();verify($('slides-preview').textContent.includes('Primeiro'),'prévia de slides');$('files-clear').onclick();verify(!$('sheet-data').value&&!$('slides-source').value,'limpeza da sessão');
+ await open('Auditoria de código e projetos');$('code-source').value='function animate(){\nnew THREE.Vector3();\n}';await $('code-one').onclick();verify($('code-result').textContent.includes('frame-allocation'),'auditoria de jogo');
+ await open('Seleção inteligente de ferramentas');const dt=new w.DataTransfer();dt.items.add(new w.File(['Teste <ok>'],'teste.txt',{type:'text/plain'}));$('tool-file').files=dt.files;$('tool-command').value='converter para html';await $('tool-plan').onclick();verify(!$('tool-run').disabled,'plano compatível');await $('tool-run').onclick();verify($('tool-result').textContent.includes('"verified"')&&!$('tool-download').disabled,'conversão verificada');
+ await open('Rede neural de linguagem');$('intent-train').onclick();await wait(()=>$('intent-train').disabled===false,60000);verify($('intent-result').textContent.includes('"accuracy"'),'treino neural em Worker');verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
+}
+try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});
+</script>

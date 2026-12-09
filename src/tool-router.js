@@ -99,7 +99,7 @@ export async function executeTools(file,intent,{history=[],strategy,approved=fal
  if(signal?.aborted)return {ok:false,cancelled:true,log,attempts};
  log.push({strategy:c.id,tool:s.id,status:'ok'});
  }
- if(c.steps.length>1&&result?.kind==='file'&&!services.convert&&!services.validate){result.integrity=await verifyConversion(file,info.type,result.blob,c.steps.at(-1).to,{delimiter});}attempts.push({strategy:c.id,ok:true});return {ok:true,goal:plan.goal,attempts,log,result};
+ if(c.steps.length>1&&result?.kind==='file'&&!services.convert&&!services.validate){result.integrity=await verifyConversion(file,info.type,result.blob,c.steps.at(-1).to,{delimiter,bridgeTitle:outputName(file.name,'txt')});}if(signal?.aborted)return {ok:false,cancelled:true,log,attempts};attempts.push({strategy:c.id,ok:true});return {ok:true,goal:plan.goal,attempts,log,result};
  }catch(e){if(signal?.aborted)return {ok:false,cancelled:true,log,attempts};attempts.push({strategy:c.id,ok:false});log.push({strategy:c.id,status:'erro',message:String(e?.message||e).slice(0,300)});}
  }
  return {ok:false,goal:plan.goal,attempts,log};

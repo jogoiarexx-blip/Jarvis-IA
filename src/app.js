@@ -55,9 +55,9 @@ function showConversation(){
  const root=$('chat-history');root.replaceChildren();
  for(const turn of conversation.turns){const p=document.createElement('pre');p.textContent='Você: '+turn.input+'\nJARVIS: '+turn.answer;root.append(p);}
 }
-$('chat-clear').onclick=()=>{conversation.clear();$('chat-result').textContent='';showConversation();};
+$('chat-clear').onclick=()=>{if(chatBusy)return;conversation.clear();$('chat-result').textContent='';showConversation();};
 let chatBusy=false;
-$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat').querySelector('button');submit.disabled=true;try{
+$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat').querySelector('button');submit.disabled=true;$('chat-clear').disabled=true;try{
  if(/^\s*tarefa\s*:/i.test(input)){out.textContent=(await modules.get('tool-command')).prepareFromChat(input.replace(/^\s*tarefa\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  const intent=conversation.resolve(input);
  if(intent.kind==='fact'||intent.kind==='rule'){
@@ -68,7 +68,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(intent.kind==='query'){let sources='';try{if(localStorage.getItem('jarvis-multimodal-v1'))sources=(await modules.get('multi-modality')).suggest(intent.goal);}catch{}if(sources)out.textContent+='\n\nObservações multimodais relacionadas (não são prova):\n'+sources;}
  out.textContent=styleReply(out.textContent,dashboard.getProfile());
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
- }catch(err){out.textContent='Não foi possível concluir: '+err.message;}finally{chatBusy=false;submit.disabled=false;}};
+ }catch(err){out.textContent='Não foi possível concluir: '+err.message;}finally{chatBusy=false;submit.disabled=false;$('chat-clear').disabled=false;}};
 showConversation();
 render();
 

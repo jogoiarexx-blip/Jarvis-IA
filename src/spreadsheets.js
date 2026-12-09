@@ -23,7 +23,7 @@ export function parseCSV(text,delimiter=';'){
 }
 export function csvText(rows,delimiter=';',{safe=false}={}){
  if(![';',',','\t'].includes(delimiter))throw Error('Separador inválido');
- return validateGrid(rows).map(row=>row.map(value=>{let s=value;if(safe&&/^[\s\u0000-\u001f]*[=+\-@]/.test(s)&&numeric(s)===null)s="'"+s;return s.includes(delimiter)||/["\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;}).join(delimiter)).join('\r\n');
+ return validateGrid(rows).map(row=>row.map(value=>{let s=value;if(safe&&/^[\s\u0000-\u001f]*[=+\-@]/.test(s)&&numeric(s)===null)s="'"+s;return s===''||s.includes(delimiter)||/["\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;}).join(delimiter)).join('\r\n');
 }
 export function numeric(v){
  if(typeof v!=='string')return null;const s=v.trim();if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(s))return null;
@@ -90,13 +90,13 @@ export async function readXLSX(file,load=zipLoad){
  }finally{await reader.close();}
 }
 const esc=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
-export function xlsxParts(rows){
- const values=calculate(rows).values,ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
- const data=values.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>{const a=colName(j)+(i+1),n=numeric(v);return n!==null?'<c r="'+a+'"><v>'+n+'</v></c>':'<c r="'+a+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>';}).join('')+'</row>').join('');
+export function xlsxParts(rows,{literal=false}={}){
+ const values=literal?validateGrid(rows):calculate(rows).values,ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+ const data=values.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>{const a=colName(j)+(i+1),n=literal?null:numeric(v);return n!==null?'<c r="'+a+'"><v>'+n+'</v></c>':'<c r="'+a+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>';}).join('')+'</row>').join('');
  return {'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
  '_rels/.rels':'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
  'xl/workbook.xml':'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="Jarvis" sheetId="1" r:id="rId1"/></sheets></workbook>',
  'xl/_rels/workbook.xml.rels':'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
  'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ns+'"><sheetData>'+data+'</sheetData></worksheet>'};
 }
-export async function writeXLSX(rows,load=zipLoad){const z=await load(),w=new z.ZipWriter(new z.BlobWriter('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'));try{for(const [path,content] of Object.entries(xlsxParts(rows)))await w.add(path,new z.TextReader(content));}catch(e){await w.close().catch(()=>{});throw e;}return w.close();}
+export async function writeXLSX(rows,load=zipLoad,options={}){const z=await load(),w=new z.ZipWriter(new z.BlobWriter('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'));try{for(const [path,content] of Object.entries(xlsxParts(rows,options)))await w.add(path,new z.TextReader(content));}catch(e){await w.close().catch(()=>{});throw e;}return w.close();}

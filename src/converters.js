@@ -30,7 +30,7 @@ export function sourceType(info){if(info.format==='zip'&&['docx','xlsx','pptx'].
  if(info.format==='text'&&['csv','gltf'].includes(info.extension))return info.extension;
  return info.format==='zip'?'zip':info.format;}
 export async function detectSource(file){if(!file||typeof file.name!=='string'||!Number.isSafeInteger(file.size)||file.size<1||file.size>LIMIT.file)throw Error('Arquivo vazio ou acima de 32 MiB');
- return sourceType(identify(file.name,await file.slice(0,4096).arrayBuffer()));}
+ const info=identify(file.name,await file.slice(0,4096).arrayBuffer());if(info.mismatch)throw Error('Extensão divergente da assinatura');return sourceType(info);}
 export function outputName(name,to,used=new Set()){const base=String(name).split(/[\\/]/).pop().replace(/\.[^.]*$/,'').replace(/[\x00-\x1f\x7f<>:"|?*]/g,'_').slice(0,100)||'arquivo';let n=base+'.'+to,i=2;while(used.has(n.toLowerCase()))n=base+'-'+i+++'.'+to;used.add(n.toLowerCase());return n;}
 function embedded(j){if(!j||j.asset?.version!=='2.0'||(j.buffers??[]).length>1)throw Error('Modelo não autocontido ou com vários buffers');
  for(const im of j.images??[])if(im.uri!==undefined&&!(typeof im.uri==='string'&&/^data:image\/(?:png|jpeg|webp|ktx2);base64,/i.test(im.uri)))throw Error('Imagem externa não permitida');
@@ -55,7 +55,7 @@ export async function convertOne(file,from,to,{delimiter=';',maxImage=2048,quali
  if(r.kind==='document')return generate(await documentText(file,from),to);
  if(r.kind==='image')return (await processImage(file,{to,max:maxImage,quality})).blob;
  if(r.kind==='audio')return (await processAudio(file)).blob;
- if(from==='csv'){const rows=parseCSV(await readText(file),delimiter).map(row=>row.map(v=>v.startsWith('=')?"'"+v:v));return writeXLSX(rows);}
+ if(from==='csv'){const rows=parseCSV(await readText(file),delimiter).map(row=>row.map(v=>v.startsWith('=')?"'"+v:v));return writeXLSX(rows,undefined,{literal:true});}
  if(from==='xlsx'){const a=await readXLSX(file);return new Blob(['\uFEFF',csvText(a.sheets[0].rows,delimiter,{safe:true})],{type:'text/csv;charset=utf-8'});}
  if(from==='pptx'){const a=await readPPTX(file);if(a.truncated)throw Error('Slides truncados; exportação automática recusada');return new Blob([outlineText(a.slides)],{type:'text/plain;charset=utf-8'});}
  if(to==='pptx')return writePPTX(fromText(file.name,await readText(file)));

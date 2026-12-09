@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {target,encode,decode,analyze,client} from '../src/github.js';
+test('destino fixo e caminhos seguros',()=>{assert.equal(target('a/b','src/a b.js'),'https://api.github.com/repos/a/b/contents/src/a%20b.js');assert.throws(()=>target('https://evil/x'));assert.throws(()=>target('a/b','../x'));});
+test('UTF8 e análise',()=>{assert.equal(decode(encode('ação 🚀')),'ação 🚀');assert.equal(analyze('# título\nTODO x').markers[0].line,2);});
+test('commit exige autorização e SHA',async()=>{const c=client('token',()=>{throw Error('não chamar');});await assert.rejects(c.commit({},false));await assert.rejects(c.commit({path:'a',message:'x',text:'x'},true));});
+test('commit envia conteúdo e SHA revisados',async()=>{let req;const c=client('token',async(u,o)=>{req={u,o};return {ok:true,json:async()=>({commit:{sha:'new'}})};});await c.commit({repo:'a/b',path:'a.txt',branch:'main',sha:'old',message:'edit',text:'novo'},true);assert.equal(JSON.parse(req.o.body).sha,'old');assert.equal(decode(JSON.parse(req.o.body).content),'novo');assert.equal(req.o.redirect,'error');});
+test('bloqueia workflows',async()=>{await assert.rejects(client('token').commit({repo:'a/b',path:'.github/workflows/a.yml',branch:'main',sha:'old',message:'x',text:'x'},true));});

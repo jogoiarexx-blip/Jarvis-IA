@@ -17,3 +17,5 @@ CP34: central de conversões em lote, rotas explícitas, validação de assinatu
 CP35: seleção inteligente de ferramentas por comando explícito, compatibilidade, planos encadeados, execução local autorizada, alternativas opcionais e histórico adaptativo. No chat use tarefa: para preparar o comando.
 
 CP36: memória multimodal revisada com fontes, etiquetas, observações de relatórios, recuperação por associação lexical e integração com chat e backup. Não confunde observações com fatos comprovados.
+
+CP37: rede neural própria de intenções em português (6368 parâmetros), treinável no navegador, correções locais, avaliação separada e integração segura com roteador. Não usa pesos externos nem executa ações automaticamente.

@@ -1,3 +1,4 @@
+import {mountIntentNeural} from './intent-neural-view.js';
 import {mountMultimodal} from './multimodal-view.js';
 import {mountToolRouter} from './tool-router-view.js';
 import {mountConverters} from './converters-view.js';
@@ -104,4 +105,5 @@ mountModels(documents.indexText);
 mountConverters();
 
 const multimodal=mountMultimodal();
-const toolRouter=mountToolRouter(documents.indexText,multimodal.draft);
+const intentNeural=mountIntentNeural();
+const toolRouter=mountToolRouter(documents.indexText,multimodal.draft,intentNeural.resolve);

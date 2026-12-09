@@ -1,3 +1,4 @@
+import {mountVoice} from './voice-view.js';
 import {mountProgram} from './program-view.js';
 import {mountSkills} from './skills-view.js';
 import {mountDocuments} from './documents-view.js';
@@ -61,3 +62,5 @@ mountTasks(()=>data);
 mountSkills(()=>data);
 
 mountProgram();
+
+mountVoice();

@@ -23,8 +23,8 @@
 - CP20: V1.0, backup/restauração e correções implementados; CI aprovado; validação de navegador a verificar.
 
 ## V2.0 — Multimodal
-- CP21: Motor universal de arquivos implementado; CI a verificar
-- CP22: Leitura Word e PDF
+- CP21: Motor universal de arquivos implementado; CI aprovado
+- CP22: leitura PDF textual e DOCX, tabelas DOCX e indexação implementadas; CI a verificar; DOC legado e tabelas PDF pendentes
 - CP23: Conversão e geração de documentos
 - CP24: Processamento de imagens
 - CP25: OCR

@@ -18,5 +18,6 @@
 - CP15: comunicação opcional por voz via navegador implementada; CI aprovado.
 - CP16: interface responsiva, núcleo animado, painel e perfil implementados; CI aprovado.
 - CP17: inferência indexada, cache limitado, indexação documental incremental e benchmark em Worker implementados; CI aprovado.
-- CP18: auditoria lógica, suspensão de conclusões conflitantes e correções autorizadas implementadas; CI a verificar.
-- CP19: integração neuro-simbólica.
+- CP18: auditoria lógica, suspensão de conclusões conflitantes e correções autorizadas implementadas; CI aprovado.
+- CP19: orquestração de consultas e relatórios, painel de previsão neural e auditoria implementados; CI a verificar.
+- CP20: validação V1.0.

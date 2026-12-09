@@ -36,8 +36,8 @@
 - CP31: auditoria estática de código/projetos, dependências, ciclos, heurísticas de bugs e desempenho em games, relatório, GitHub e indexação implementados; CI aprovado; navegador a verificar
 - CP32: inventário ZIP, extração limitada, criação ZIP, auditoria CP31, assets e duplicatas SHA-256 implementados; CI aprovado; navegador a verificar
 - CP33: inventário GLB/glTF/OBJ, geometria, materiais, texturas, animações, estimativas e prévia wireframe parcial implementados; CI aprovado; navegador a verificar
-- CP34: catálogo explícito de conversores, fila sequencial, validação de saídas, histórico, reempacotamento GLB/glTF autocontido e limites implementados; CI e navegador a verificar
-- CP35: Seleção inteligente de ferramentas
+- CP34: catálogo explícito de conversores, fila sequencial, validação de saídas, histórico, reempacotamento GLB/glTF autocontido e limites implementados; CI aprovado; navegador a verificar
+- CP35: interpretação restrita de tarefas, seleção compatível, plano e execução autorizada, encadeamento, alternativa opcional, histórico adaptativo e integração com chat implementados; CI e navegador a verificar
 - CP36: Aprendizado multimodal
 - CP37: Compreensão neural de linguagem
 - CP38: Validação e autocorreção de conversões

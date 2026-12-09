@@ -13,3 +13,5 @@ CP32: inventário de arquivos ZIP e assets, extração selecionada, duplicatas p
 CP33: análise de modelos 3D GLB/glTF/OBJ, geometria, materiais, animações, estimativas de memória, prévia wireframe parcial e recomendações. Não altera os modelos nem carrega recursos externos.
 
 CP34: central de conversões em lote, rotas explícitas, validação de assinatura/estrutura básica, histórico e GLB/glTF autocontidos. Arquivos ficam locais; limites de memória e perdas documentados.
+
+CP35: seleção inteligente de ferramentas por comando explícito, compatibilidade, planos encadeados, execução local autorizada, alternativas opcionais e histórico adaptativo. No chat use tarefa: para preparar o comando.

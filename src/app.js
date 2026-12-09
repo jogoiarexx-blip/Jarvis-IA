@@ -1,3 +1,4 @@
+import {mountToolRouter} from './tool-router-view.js';
 import {mountConverters} from './converters-view.js';
 import {mountModels} from './models-3d-view.js';
 import {mountArchives} from './archives-view.js';
@@ -61,6 +62,7 @@ function showConversation(){
 }
 $('chat-clear').onclick=()=>{conversation.clear();$('chat-result').textContent='';showConversation();};
 $('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result'),input=$('message').value;try{
+ if(/^\s*tarefa\s*:/i.test(input)){out.textContent=toolRouter.prepareFromChat(input.replace(/^\s*tarefa\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  const intent=conversation.resolve(input);
  if(intent.kind==='fact'||intent.kind==='rule'){
  const next=intent.kind==='fact'?{facts:[intent.fact],rules:[]}:{facts:[],rules:[{premises:intent.premises,conclusion:intent.conclusion}]};
@@ -98,3 +100,5 @@ mountArchives(documents.indexText);
 mountModels(documents.indexText);
 
 mountConverters();
+
+const toolRouter=mountToolRouter(documents.indexText);

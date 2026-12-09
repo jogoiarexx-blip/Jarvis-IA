@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseDocument,extract,indexDocuments,retrieve,validateLibrary} from '../src/documents.js';
+test('segmentação e fonte',()=>{const d=parseDocument('a.txt','motor azul\n\nchave');const r=retrieve(indexDocuments([d]),'chave');assert.equal(r[0].name,'a.txt');assert.equal(r[0].part,2);});
+test('extração explícita não transforma prosa em fato',()=>{const d=parseDocument('a.md','Texto comum.\nAprenda que tenho chave.\nSe tenho chave, então posso abrir porta.');const k=extract(d);assert.deepEqual(k.facts,['tenho chave']);assert.equal(k.rules.length,1);});
+test('formatos e JSON inválido',()=>{assert.throws(()=>parseDocument('a.pdf','x'));assert.throws(()=>parseDocument('a.json','{'));assert.throws(()=>parseDocument('a.txt',' '));});
+test('limites e exclusão do índice',()=>{assert.throws(()=>validateLibrary(Array(21).fill({})));assert.deepEqual(retrieve(indexDocuments([]),'motor'),[]);assert.ok(parseDocument('a.txt','x'.repeat(1800)).chunks.every(c=>c.length<=800));});

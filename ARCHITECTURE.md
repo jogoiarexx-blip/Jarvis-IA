@@ -6,3 +6,5 @@ CP02: grafo derivado da memória, com nós de conceitos e regras conjuntivas, es
 CP03: interpretador determinístico de português por padrões explícitos, confirmação de ensino, consultas ao motor simbólico e resposta de esclarecimento. Não compreende linguagem livre, sinônimos arbitrários ou comandos externos.
 
 CP04: planejador regressivo com catálogo fixo de ações locais, pré-requisitos, autorização explícita e verificação de resultados. Fatos ensinados não substituem efeitos operacionais. O relatório é preparado e verificado em memória e disponibilizado por link; o usuário inicia o download. Não executa comandos externos.
+
+CP05: histórico local limitado a 200 execuções; seleção por taxa de sucesso suavizada (sucessos+1)/(tentativas+2), separada por objetivo, com desempate por menor número de tentativas. Duas estratégias fixas de preparação de relatório (direta e serialização JSON). Não altera código, não aprende novas ações e não atribui causalidade a falhas. Histórico separado da memória de fatos.

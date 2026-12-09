@@ -1,0 +1,2 @@
+import {infer,clearCache,cacheStats} from './core.js';
+export function benchmark(n=1000){if(!Number.isInteger(n)||n<1||n>1000)throw Error('Limite de benchmark');const facts=['n0'],rules=Array.from({length:n},(_,i)=>({premises:['n'+i],conclusion:'n'+(i+1)}));clearCache();let t=performance.now();const result=infer(facts,rules);const cold=performance.now()-t;t=performance.now();for(let i=0;i<20;i++)infer(facts,rules);return {rules:n,conclusions:result.size,coldMs:cold,warmMeanMs:(performance.now()-t)/20,...cacheStats()};}

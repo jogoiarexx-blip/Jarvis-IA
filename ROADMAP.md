@@ -1,6 +1,6 @@
 # JARVIS IA
-- CP00: interface, memória local e inferência simbólica inicial.
-- CP01: testes automatizados, edição e importação de conhecimento.
+- CP00: implementado.
+- CP01: edição, exclusão, importação validada e testes automatizados implementados; execução CI a verificar.
 - CP02: grafo de conceitos e explicações.
 - CP03: interpretação textual limitada.
 - CP04: planejamento e execução de ações autorizadas.

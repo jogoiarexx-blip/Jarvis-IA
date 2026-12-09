@@ -1,3 +1,4 @@
+import {mountTasks} from './task-view.js';
 import {interpret,respond} from './language.js';
 import {renderGraph,missingText} from './graph-view.js';
 import {infer,explain} from './core.js';
@@ -30,3 +31,5 @@ $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;
 $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
 $('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result');try{const intent=interpret($('message').value);if(intent.kind==='fact'||intent.kind==='rule'){const next=intent.kind==='fact'?{facts:[intent.fact],rules:[]}:{facts:[],rules:[{premises:intent.premises,conclusion:intent.conclusion}]};if(!confirm('Salvar conhecimento? '+JSON.stringify(next)))return;commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';}else out.textContent=respond(data,intent);e.target.reset();}catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
 render();
+
+mountTasks(()=>data);

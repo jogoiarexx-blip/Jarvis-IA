@@ -1,0 +1,1 @@
+import {benchmark} from './performance.js';self.onmessage=()=>{try{self.postMessage({ok:true,data:benchmark()});}catch(e){self.postMessage({ok:false,error:e.message});}};

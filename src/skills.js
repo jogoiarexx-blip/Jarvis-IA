@@ -1,3 +1,4 @@
+import {audit} from './audit.js';
 import {normalize,infer} from './core.js';
 import {actions} from './planner.js';
 const catalog=new Map(actions.map(a=>[a.id,a]));
@@ -32,7 +33,7 @@ export function compile(rows,name){
 export async function executeSkill(rows,name,data,handlers,approved){
  if(approved!==true)throw Error('Autorização necessária.');
  const p=compile(validateSkills(rows),name),known=infer(data.facts,data.rules),log=[];
- if(!p.requires.every(x=>known.has(x)))return {ok:false,log:['Pré-requisitos de conhecimento não satisfeitos.']};
+ if(!p.requires.every(x=>known.has(x)&&audit(data,x).status==='supported'))return {ok:false,log:['Pré-requisitos de conhecimento não satisfeitos.']};
  const effects=new Set();
  for(const id of p.steps){const a=catalog.get(id);try{
  if(!a.requires.every(x=>effects.has(x))||!Object.hasOwn(handlers,id)||typeof handlers[id]!=='function'||await handlers[id]()!==true)throw Error('Resultado não verificado.');

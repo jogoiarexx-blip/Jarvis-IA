@@ -1,3 +1,4 @@
+import {mountFiles} from './files-view.js';
 import {mountBackup} from './backup-view.js';
 import {assess} from './cognition.js';
 import {mountCognition} from './cognition-view.js';
@@ -83,3 +84,5 @@ mountAudit(()=>data,commit);
 mountCognition(()=>data);
 
 mountBackup();
+
+mountFiles();

@@ -1,0 +1,98 @@
+// CP32: local ZIP inventory and bounded extraction; never executes contents.
+import {language,auditProject} from './code-audit.js';
+const MiB=1024*1024;
+export const LIMITS=Object.freeze({archive:128*MiB,entries:4096,declared:2*1024*MiB,entry:16*MiB,hashBudget:64*MiB,code:200000,codeTotal:2000000,codeFiles:64,createTotal:64*MiB});
+const zipLoad=()=>import('https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.57/+esm');
+export function safePath(path){
+ if(typeof path!=='string'||!path||path.length>240||/[\x00-\x1f\x7f\\:]/.test(path)||path.startsWith('/'))throw Error('Caminho ZIP inseguro');
+ const p=path.endsWith('/')?path.slice(0,-1):path;
+ if(!p||p.split('/').some(x=>!x||x==='.'||x==='..'))throw Error('Caminho ZIP inseguro');
+ return p;
+}
+export function category(path){
+ const ext=path.split('/').pop().split('.').pop().toLowerCase();
+ if(/^(png|jpe?g|webp|gif|bmp|tga|dds|ktx2?|basis|avif|svg|hdr|exr)$/.test(ext))return 'texturas/imagens';
+ if(/^(glb|gltf|obj|fbx|dae|stl|ply|blend|mtl)$/.test(ext))return 'modelos 3D';
+ if(/^(wav|mp3|ogg|flac|aac|m4a|opus)$/.test(ext))return 'áudio';
+ if(/^(mp4|mov|webm|avi)$/.test(ext))return 'vídeo';
+ if(/^(zip|rar|7z|gz|tar|bz2)$/.test(ext))return 'arquivos compactados';
+ if(/^(md|txt|pdf|docx|xlsx|pptx)$/.test(ext))return 'documentos';
+ if(language(path)!=='Desconhecida')return 'código/dados';
+ return 'outros';
+}
+const ignored=p=>/(^|\/)(node_modules|\.git|dist|build|vendor)(\/|$)/i.test(p);
+export function inspectEntries(entries){
+ if(!Array.isArray(entries)||entries.length>LIMITS.entries)throw Error('ZIP excede 4096 entradas');
+ const seen=new Set(),files=[],dirs=[];let total=0,compressed=0;
+ for(const e of entries){const path=safePath(e.filename);if(seen.has(path))throw Error('Caminho duplicado: '+path);seen.add(path);
+ const u=e.uncompressedSize,c=e.compressedSize;
+ if(!Number.isSafeInteger(u)||u<0||!Number.isSafeInteger(c)||c<0||(total+=u)>LIMITS.declared)throw Error('Tamanho declarado inválido ou acima de 2 GiB');
+ compressed+=c;
+ const mode=Number(e.externalFileAttributes||0)>>>16,kind=mode&0xf000;
+ if(kind&&kind!==0x8000&&kind!==0x4000)throw Error('Link simbólico ou entrada especial recusada: '+path);
+ if(e.directory){if(u!==0)throw Error('Diretório inválido');dirs.push(path);continue;}
+ const ratio=u/Math.max(1,c),blocked=e.encrypted?'criptografado':u>LIMITS.entry?'acima de 16 MiB':u>MiB&&ratio>200?'taxa de compressão extrema':null;
+ files.push({path,bytes:u,compressed:c,category:category(path),blocked,ignored:ignored(path)});
+ }
+ const filePaths=new Set(files.map(f=>f.path));for(const p of [...filePaths,...dirs]){const parts=p.split('/');while(parts.length>1){parts.pop();if(filePaths.has(parts.join('/')))throw Error('Conflito arquivo/diretório');}}
+ const categories={};for(const f of files){const k=f.category;categories[k]??={files:0,bytes:0};categories[k].files++;categories[k].bytes+=f.bytes;}
+ const groups=new Map();for(const f of files){if(!f.bytes||f.blocked)continue;const a=groups.get(f.bytes)||[];a.push(f.path);groups.set(f.bytes,a);}
+ return {files,dirs:dirs.length,total,compressed,categories,largest:[...files].sort((a,b)=>b.bytes-a.bytes).slice(0,20),candidates:[...groups.values()].filter(a=>a.length>1),blocked:files.filter(f=>f.blocked).length};
+}
+export function summarize(info){
+ const suggestions=[];const total=info.total||1;
+ for(const [k,v] of Object.entries(info.categories)){if(v.bytes/total<.15)continue;
+ if(k==='texturas/imagens')suggestions.push('Texturas/imagens: verificar reuso, resolução, atlas e KTX2/WebP conforme finalidade; medir qualidade.');
+ if(k==='modelos 3D')suggestions.push('Modelos: avaliar geometria, materiais compartilhados, LOD e compressão glTF; preservar aparência.');
+ if(k==='áudio')suggestions.push('Áudio: avaliar codec, bitrate e canais conforme uso.');
+ if(k==='arquivos compactados')suggestions.push('Arquivos compactados: verificar se backups e pacotes redundantes precisam ser distribuídos.');
+ }
+ return {files:info.files.length,dirs:info.dirs,totalBytes:info.total,compressedEntryBytes:info.compressed,categories:info.categories,largest:info.largest,blocked:info.blocked,sameSizeGroups:info.candidates.length,suggestions,warning:'Inventário baseado em metadados declarados pelo ZIP. Mesmo tamanho não confirma duplicata.'};
+}
+async function open(file,fn,load=zipLoad){
+ if(!file||!Number.isSafeInteger(file.size)||file.size<22||file.size>LIMITS.archive)throw Error('ZIP inválido ou acima de 128 MiB');
+ const z=await load(),reader=new z.ZipReader(new z.BlobReader(file));try{const entries=await reader.getEntries(),info=inspectEntries(entries);const map=new Map(entries.filter(e=>!e.directory).map(e=>[safePath(e.filename),e]));return await fn(info,map,z);}finally{await reader.close();}
+}
+export async function readBounded(entry,limit=LIMITS.entry){
+ if(!entry||entry.encrypted||!Number.isSafeInteger(entry.uncompressedSize)||entry.uncompressedSize<0||entry.uncompressedSize>limit||entry.uncompressedSize>LIMITS.entry)throw Error('Entrada não permitida ou acima do limite');
+ const data=new Uint8Array(entry.uncompressedSize);let n=0;
+ // Writable wrapper accepted by zip.js 2.7.57; refuse excess actual output.
+ const writable=new WritableStream({write(chunk){if(!(chunk instanceof Uint8Array)||n+chunk.length>data.length||n+chunk.length>limit)throw Error('Saída descompactada excedeu limite declarado');data.set(chunk,n);n+=chunk.length;}});
+ await entry.getData({writable},{checkSignature:true});
+ if(n!==data.length)throw Error('Tamanho descompactado diverge do declarado');
+ return data;
+}
+export async function inventoryZIP(file,load=zipLoad){return open(file,async info=>({summary:summarize(info),files:info.files}),load);}
+export async function extractZIP(file,path,load=zipLoad){path=safePath(path);return open(file,async(info,map)=>{const f=info.files.find(x=>x.path===path);if(!f||f.blocked)throw Error('Entrada indisponível ou bloqueada');return {path,blob:new Blob([await readBounded(map.get(path))],{type:'application/octet-stream'})};},load);}
+export async function auditZIP(file,{load=zipLoad,onProgress=()=>{}}={}){
+ return open(file,async(info,map)=>{
+ const files=[],skipped=[];let bytes=0;
+ for(const f of info.files){if(f.ignored||language(f.path)==='Desconhecida')continue;
+ if(f.blocked||f.bytes>LIMITS.code||files.length>=LIMITS.codeFiles||bytes+f.bytes>LIMITS.codeTotal){skipped.push(f.path);continue;}
+ try{const data=await readBounded(map.get(f.path),LIMITS.code),text=new TextDecoder('utf-8',{fatal:true}).decode(data);if(text.includes('\0'))throw Error('binário');files.push({path:f.path,text});bytes+=data.length;}catch{skipped.push(f.path);}
+ onProgress(files.length);await new Promise(r=>setTimeout(r,0));
+ }
+ return {inventory:summarize(info),audit:files.length?auditProject(files):null,skipped,warning:'Auditoria limitada às fontes legíveis selecionadas; arquivos omitidos podem conter dependências.'};
+ },load);
+}
+export function duplicateGroups(items){
+ const groups=new Map();for(const x of items){const k=x.bytes+':'+x.hash;const a=groups.get(k)||[];a.push(x);groups.set(k,a);}
+ return [...groups.values()].filter(a=>a.length>1).map(a=>({paths:a.map(x=>x.path),bytesEach:a[0].bytes,sha256:a[0].hash,redundantBytes:a[0].bytes*(a.length-1)}));
+}
+export async function findDuplicates(file,{load=zipLoad,onProgress=()=>{}}={}){
+ if(!globalThis.crypto?.subtle)throw Error('SHA-256 indisponível neste navegador');
+ return open(file,async(info,map)=>{
+ const candidates=new Set(info.candidates.flat()),items=[],skipped=[];let bytes=0;
+ for(const f of info.files){if(!candidates.has(f.path))continue;if(bytes+f.bytes>LIMITS.hashBudget){skipped.push(f.path);continue;}
+ bytes+=f.bytes;try{const data=await readBounded(map.get(f.path)),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');items.push({path:f.path,bytes:f.bytes,hash});}catch{skipped.push(f.path);}
+ onProgress(items.length,candidates.size);await new Promise(r=>setTimeout(r,0));}
+ const groups=duplicateGroups(items);return {groups,hashed:items.length,skipped,blocked:info.blocked,bytesProcessed:bytes,redundantBytes:groups.reduce((s,g)=>s+g.redundantBytes,0),warning:'Duplicatas por SHA-256 e tamanho. Economia é potencial em bytes descompactados; não remover automaticamente pois referências podem depender dos caminhos.'};
+ },load);
+}
+export function validateCreate(files){
+ if(!Array.isArray(files)||!files.length||files.length>256)throw Error('Selecione de 1 a 256 arquivos');
+ let bytes=0;const seen=new Set();return files.map(f=>{const path=safePath(f.path);if(seen.has(path)||!f.blob||!Number.isSafeInteger(f.blob.size)||f.blob.size<0||f.blob.size>LIMITS.entry||(bytes+=f.blob.size)>LIMITS.createTotal)throw Error('Arquivo duplicado ou acima dos limites');seen.add(path);return {path,blob:f.blob};});
+}
+export async function createZIP(files,load=zipLoad){
+ const a=validateCreate(files),z=await load(),w=new z.ZipWriter(new z.BlobWriter('application/zip'));try{for(const f of a)await w.add(f.path,new z.BlobReader(f.blob),{level:5});}catch(e){await w.close().catch(()=>{});throw e;}return w.close();
+}

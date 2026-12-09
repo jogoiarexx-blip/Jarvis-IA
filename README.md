@@ -7,3 +7,5 @@ CP21–25: central local de arquivos, leitura PDF textual/DOCX, conversão de do
 CP30: apresentações com roteiro local editável, leitura textual de PPTX, uso de dados de planilhas, imagens e exportação PPTX. Layout original não preservado; biblioteca de exportação sob demanda.
 
 CP31: auditoria estática local de código e projetos, dependências e sugestões de desempenho para games, integração com arquivo aberto no GitHub e memória documental. Não executa fontes nem modifica projetos automaticamente.
+
+CP32: inventário de arquivos ZIP e assets, extração selecionada, duplicatas por SHA-256, auditoria CP31 e criação ZIP. Limites explícitos; não executa arquivos nem remove duplicatas automaticamente.

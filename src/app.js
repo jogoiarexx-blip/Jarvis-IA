@@ -1,3 +1,4 @@
+import {mountArchives} from './archives-view.js';
 import {mountCodeAudit} from './code-audit-view.js';
 import {mountFiles} from './files-view.js';
 import {mountBackup} from './backup-view.js';
@@ -89,3 +90,5 @@ mountBackup();
 mountFiles(documents.indexText);
 
 mountCodeAudit(documents.indexText);
+
+mountArchives(documents.indexText);

@@ -40,6 +40,6 @@
 - CP35: interpretação restrita de tarefas, seleção compatível, plano e execução autorizada, encadeamento, alternativa opcional, histórico adaptativo e integração com chat implementados; CI aprovado; navegador a verificar
 - CP36: memória de observações revisadas com origem, modalidades, extração de relatórios, recuperação lexical, associações e integração chat/roteador/backup implementadas; CI aprovado; navegador a verificar
 - CP37: rede neural própria para classificação de intenções, treino local em Worker, exemplos corrigidos, avaliação separada, rejeição e integração simbólica implementados; CI aprovado; navegador a verificar
-- CP38: pós-condições por formato, comparação de texto/células/bytes de modelos, dimensões e PCM, bloqueio de divergências e fallback autorizado implementados; CI e navegador a verificar
-- CP39: Otimização de processamento e memória
+- CP38: pós-condições por formato, comparação de texto/células/bytes de modelos, dimensões e PCM, bloqueio de divergências e fallback autorizado implementados; CI aprovado; navegador a verificar
+- CP39: carregamento sob demanda de 13 módulos, cache multimodal limitado com invalidação, reutilização de vocabulário neural na avaliação e benchmark comparativo em Worker implementados; CI e navegador a verificar
 - CP40: Validação V2.0

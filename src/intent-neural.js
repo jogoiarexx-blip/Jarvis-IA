@@ -38,13 +38,13 @@ export function trainIntent(examples=[],{epochs=100,seed=37}={}){
  return {state:validateIntentState({version:VERSION,examples,weights:w}),loss:loss/rows.length,trainCount:rows.length,epochs};
 }
 function knownWords(state){return new Set([...TRAIN,...state.examples].flatMap(r=>words(r.text)).filter(t=>!stop.has(t)));}
-function classify(state,text){if(!state.weights) return {label:null,top:null,score:0,margin:0,coverage:0,reason:'rede não treinada'};
+function classify(state,text,known=knownWords(state)){if(!state.weights) return {label:null,top:null,score:0,margin:0,coverage:0,reason:'rede não treinada'};
  const x=features(text),p=forward(state.weights,x).p,rank=LABELS.map((label,i)=>({label,score:p[i]})).sort((a,b)=>b.score-a.score),top=rank[0],margin=top.score-rank[1].score;
- const ts=words(text).filter(t=>!stop.has(t)),known=knownWords(state),coverage=ts.length?ts.filter(t=>known.has(t)).length/ts.length:0;
+ const ts=words(text).filter(t=>!stop.has(t)),coverage=ts.length?ts.filter(t=>known.has(t)).length/ts.length:0;
  const label=top.label!=='unknown'&&top.score>=.60&&margin>=.20&&coverage>=.30?top.label:null;
  return {label,top:top.label,score:top.score,margin,coverage,reason:label?'sugestão neural':'intenção desconhecida ou incerta'};}
 export function predictIntent(state,text){state=validateIntentState(state);if(typeof text!=='string'||text.length>500)throw Error('Comando inválido');return classify(state,text);}
-export function evaluateIntent(state,rows=HOLDOUT){state=validateIntentState(state);const details=rows.map(r=>{const p=classify(state,r.text);return {expected:r.label,top:p.top,predicted:p.label??'unknown',score:p.score};});
+export function evaluateIntent(state,rows=HOLDOUT){state=validateIntentState(state);const knownVocabulary=knownWords(state);const details=rows.map(r=>{const p=classify(state,r.text,knownVocabulary);return {expected:r.label,top:p.top,predicted:p.label??'unknown',score:p.score};});
  const known=details.filter(r=>r.expected!=='unknown'),unknown=details.filter(r=>r.expected==='unknown'),accepted=known.filter(r=>r.predicted!=='unknown'),correct=details.filter(r=>r.predicted===r.expected).length;
  return {total:details.length,correct,accuracy:correct/details.length,topCorrect:details.filter(r=>r.top===r.expected).length,known:known.length,knownCorrect:known.filter(r=>r.predicted===r.expected).length,knownRejected:known.length-accepted.length,wrongAccepted:details.filter(r=>r.predicted!=='unknown'&&r.predicted!==r.expected).length,unknown:unknown.length,unknownRejected:unknown.filter(r=>r.predicted==='unknown').length,details};}
 export function guardedIntent(text,state){

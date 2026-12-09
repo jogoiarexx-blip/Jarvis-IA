@@ -1,10 +1,12 @@
+import {singleMemo} from './runtime-cache.js';
 import {MULTIMODAL_KEY,validateMultimodal,makeObservation,learnObservation,removeObservation,reviseObservation,draftFromReport,buildMultimodalIndex,retrieveMultimodal,relatedObservations,summarizeMatches} from './multimodal-memory.js';
 export function mountMultimodal(){
  const $=id=>document.getElementById(id),out=$('multi-result');let list=[],editing=null,extractor='manual';
  try{list=validateMultimodal(JSON.parse(localStorage.getItem(MULTIMODAL_KEY)||'[]'));}catch{out.textContent='Memória anterior inválida ou indisponível.';}
  function pairs(){try{return JSON.parse(localStorage.getItem('jarvis-associations-v1')||'[]');}catch{return [];}}
- function index(){try{return buildMultimodalIndex(list,pairs());}catch{return buildMultimodalIndex(list);}}
- function save(a){const valid=validateMultimodal(a);localStorage.setItem(MULTIMODAL_KEY,JSON.stringify(valid));list=valid;render();}
+ const memo=singleMemo(buildMultimodalIndex);let revision=0;
+ function index(){const p=pairs(),key=revision+':'+JSON.stringify(p);try{return memo.get(key,list,p);}catch{return memo.get(revision+':fallback',list);}}
+ function save(a){const valid=validateMultimodal(a);localStorage.setItem(MULTIMODAL_KEY,JSON.stringify(valid));list=valid;revision++;memo.clear();render();}
  function fill(o){$('multi-modality').value=o.modality;$('multi-source').value=o.source;$('multi-title').value=o.title;$('multi-text').value=o.text;$('multi-tags').value=o.tags.join(', ');extractor=o.extractor;}
  function reset(){editing=null;extractor='manual';$('multi-modality').disabled=false;$('multi-source').disabled=false;fill({modality:'texto',source:'',title:'',text:'',tags:[],extractor:'manual'});$('multi-save').textContent='Aprender observação revisada';}
  function render(){const root=$('multi-list');root.replaceChildren();$('multi-count').textContent=list.length+' / 120 observações';for(const o of list){const row=document.createElement('div'),label=document.createElement('p');label.textContent=o.title+' | '+o.modality+' | '+o.source;row.append(label);

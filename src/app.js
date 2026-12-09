@@ -1,12 +1,4 @@
-import {mountIntentNeural} from './intent-neural-view.js';
-import {mountMultimodal} from './multimodal-view.js';
-import {mountToolRouter} from './tool-router-view.js';
-import {mountConverters} from './converters-view.js';
-import {mountModels} from './models-3d-view.js';
-import {mountArchives} from './archives-view.js';
-import {mountCodeAudit} from './code-audit-view.js';
-import {mountFiles} from './files-view.js';
-import {mountBackup} from './backup-view.js';
+import {createLazyRegistry} from './runtime-cache.js';
 import {assess} from './cognition.js';
 import {mountCognition} from './cognition-view.js';
 import {mountAudit} from './audit-view.js';
@@ -27,6 +19,7 @@ import {validate,merge} from './memory.js';
 const $=id=>document.getElementById(id), key='jarvis-memory-v1';
 let data={facts:[],rules:[]};
 const conversation=new Conversation();
+const modules=createLazyRegistry();
 const dashboard=mountDashboard(()=>data,()=>conversation);
 const semantic=mountSemantic(()=>data);
 const documents=mountDocuments(k=>commit(merge(data,validate(k))));
@@ -63,18 +56,19 @@ function showConversation(){
  for(const turn of conversation.turns){const p=document.createElement('pre');p.textContent='Você: '+turn.input+'\nJARVIS: '+turn.answer;root.append(p);}
 }
 $('chat-clear').onclick=()=>{conversation.clear();$('chat-result').textContent='';showConversation();};
-$('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result'),input=$('message').value;try{
- if(/^\s*tarefa\s*:/i.test(input)){out.textContent=toolRouter.prepareFromChat(input.replace(/^\s*tarefa\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+let chatBusy=false;
+$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat').querySelector('button');submit.disabled=true;try{
+ if(/^\s*tarefa\s*:/i.test(input)){out.textContent=(await modules.get('tool-command')).prepareFromChat(input.replace(/^\s*tarefa\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  const intent=conversation.resolve(input);
  if(intent.kind==='fact'||intent.kind==='rule'){
  const next=intent.kind==='fact'?{facts:[intent.fact],rules:[]}:{facts:[],rules:[{premises:intent.premises,conclusion:intent.conclusion}]};
  if(!confirm('Salvar conhecimento? '+JSON.stringify(next))){out.textContent='Ensino cancelado.';conversation.remember(input,intent,out.textContent,false);showConversation();return;}
  commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';
  }else if(intent.kind==='query'){const r=assess(data,intent.goal,{answer:()=>conversation.answer(data,intent),related:semantic.suggest,documents:documents.suggest});out.textContent=r.answer+(r.related?'\nConceitos relacionados (não são prova): '+r.related:'')+(r.documents?'\nTrechos relacionados (não são prova):\n'+r.documents:'');}else out.textContent=conversation.answer(data,intent);
- if(intent.kind==='query'){const sources=multimodal.suggest(intent.goal);if(sources)out.textContent+='\n\nObservações multimodais relacionadas (não são prova):\n'+sources;}
+ if(intent.kind==='query'){let sources='';try{if(localStorage.getItem('jarvis-multimodal-v1'))sources=(await modules.get('multi-modality')).suggest(intent.goal);}catch{}if(sources)out.textContent+='\n\nObservações multimodais relacionadas (não são prova):\n'+sources;}
  out.textContent=styleReply(out.textContent,dashboard.getProfile());
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
- }catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
+ }catch(err){out.textContent='Não foi possível concluir: '+err.message;}finally{chatBusy=false;submit.disabled=false;}};
 showConversation();
 render();
 
@@ -86,24 +80,35 @@ mountProgram();
 
 mountVoice();
 
-mountPerformance();
+mountPerformance(()=>modules.stats());
 
 mountAudit(()=>data,commit);
 
 mountCognition(()=>data);
 
-mountBackup();
-
-mountFiles(documents.indexText);
-
-mountCodeAudit(documents.indexText);
-
-mountArchives(documents.indexText);
-
-mountModels(documents.indexText);
-
-mountConverters();
-
-const multimodal=mountMultimodal();
-const intentNeural=mountIntentNeural();
-const toolRouter=mountToolRouter(documents.indexText,multimodal.draft,intentNeural.resolve);
+modules.register("gh-token",()=>import('./github-view.js'));
+dashboard.onOpen("gh-token",()=>modules.get("gh-token"));
+modules.register("neural-train",()=>import('./neural-view.js'));
+dashboard.onOpen("neural-train",()=>modules.get("neural-train"));
+modules.register("sup-train",()=>import('./supervised-view.js'));
+dashboard.onOpen("sup-train",()=>modules.get("sup-train"));
+modules.register("rl-train",()=>import('./reinforcement-view.js'));
+dashboard.onOpen("rl-train",()=>modules.get("rl-train"));
+modules.register("backup-export",()=>import('./backup-view.js').then(m=>m.mountBackup()));
+dashboard.onOpen("backup-export",()=>modules.get("backup-export"));
+modules.register("files-input",()=>import('./files-view.js').then(m=>m.mountFiles(documents.indexText)));
+dashboard.onOpen("files-input",()=>modules.get("files-input"));
+modules.register("code-path",()=>import('./code-audit-view.js').then(m=>m.mountCodeAudit(documents.indexText)));
+dashboard.onOpen("code-path",()=>modules.get("code-path"));
+modules.register("zip-input",()=>import('./archives-view.js').then(m=>m.mountArchives(documents.indexText)));
+dashboard.onOpen("zip-input",()=>modules.get("zip-input"));
+modules.register("model-file",()=>import('./models-3d-view.js').then(m=>m.mountModels(documents.indexText)));
+dashboard.onOpen("model-file",()=>modules.get("model-file"));
+modules.register("conv-files",()=>import('./converters-view.js').then(m=>m.mountConverters()));
+dashboard.onOpen("conv-files",()=>modules.get("conv-files"));
+modules.register("multi-modality",()=>import('./multimodal-view.js').then(m=>m.mountMultimodal()));
+dashboard.onOpen("multi-modality",()=>modules.get("multi-modality"));
+modules.register("intent-status",()=>import('./intent-neural-view.js').then(m=>m.mountIntentNeural()));
+dashboard.onOpen("intent-status",()=>modules.get("intent-status"));
+modules.register("tool-command",()=>Promise.all([import('./tool-router-view.js'),modules.get('multi-modality'),modules.get('intent-status')]).then(([m,multi,neural])=>m.mountToolRouter(documents.indexText,multi.draft,neural.resolve)));
+dashboard.onOpen("tool-command",()=>modules.get("tool-command"));

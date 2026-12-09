@@ -1,3 +1,4 @@
+import {mountPerformance} from './performance-view.js';
 import {mountDashboard} from './dashboard.js';
 import {styleReply} from './personality.js';
 import {mountVoice} from './voice-view.js';
@@ -70,3 +71,5 @@ mountSkills(()=>data);
 mountProgram();
 
 mountVoice();
+
+mountPerformance();

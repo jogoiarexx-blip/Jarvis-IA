@@ -39,7 +39,7 @@
 - CP34: catálogo explícito de conversores, fila sequencial, validação de saídas, histórico, reempacotamento GLB/glTF autocontido e limites implementados; CI aprovado; navegador a verificar
 - CP35: interpretação restrita de tarefas, seleção compatível, plano e execução autorizada, encadeamento, alternativa opcional, histórico adaptativo e integração com chat implementados; CI aprovado; navegador a verificar
 - CP36: memória de observações revisadas com origem, modalidades, extração de relatórios, recuperação lexical, associações e integração chat/roteador/backup implementadas; CI aprovado; navegador a verificar
-- CP37: rede neural própria para classificação de intenções, treino local em Worker, exemplos corrigidos, avaliação separada, rejeição e integração simbólica implementados; CI e navegador a verificar
-- CP38: Validação e autocorreção de conversões
+- CP37: rede neural própria para classificação de intenções, treino local em Worker, exemplos corrigidos, avaliação separada, rejeição e integração simbólica implementados; CI aprovado; navegador a verificar
+- CP38: pós-condições por formato, comparação de texto/células/bytes de modelos, dimensões e PCM, bloqueio de divergências e fallback autorizado implementados; CI e navegador a verificar
 - CP39: Otimização de processamento e memória
 - CP40: Validação V2.0

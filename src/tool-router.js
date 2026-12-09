@@ -1,4 +1,5 @@
 // CP35: deterministic intent routing and approved, bounded tool execution.
+import {verifyConversion} from './conversion-integrity.js';
 import {identify} from './files.js';
 import {ROUTES,sourceType,convertOne,validateConverted,outputName} from './converters.js';
 import {recognizeImage} from './ocr.js';
@@ -93,12 +94,12 @@ export async function executeTools(file,intent,{history=[],strategy,approved=fal
  if(signal?.aborted)return {ok:false,cancelled:true,log,attempts};
  try{let current=file,result=null;
  for(const s of c.steps){if(signal?.aborted)return {ok:false,cancelled:true,log,attempts};onProgress(s.id,c.id);
- if(s.id==='convert'){const blob=await (services.convert||convertOne)(current,s.from,s.to,{delimiter});const validation=await (services.validate||validateConverted)(blob,s.to);result={kind:'file',blob,name:outputName(file.name,s.to),validation};if(s!==c.steps[c.steps.length-1])current=new File([blob],result.name,{type:blob.type});}
+ if(s.id==='convert'){const blob=await (services.convert||convertOne)(current,s.from,s.to,{delimiter});const validation=await (services.validate||validateConverted)(blob,s.to);const verifier=services.verify||(!services.convert&&!services.validate?verifyConversion:null);const integrity=verifier?await verifier(current,s.from,blob,s.to,{delimiter}):null;if(verifier&&integrity?.status!=='verified')throw Error('Resultado sem verificação de integridade');result={kind:'file',blob,name:outputName(file.name,s.to),validation,integrity};if(s!==c.steps[c.steps.length-1])current=new File([blob],result.name,{type:blob.type});}
  else{const report=await (services.analyze||runAnalysis)(s.id,current,s.from,{delimiter,signal});if(!report||typeof report!=='object'||Array.isArray(report))throw Error('Relatório inválido');const serialized=JSON.stringify(report);if(!serialized||serialized.length>2000000)throw Error('Relatório excede limite');result={kind:'report',report};}
  if(signal?.aborted)return {ok:false,cancelled:true,log,attempts};
  log.push({strategy:c.id,tool:s.id,status:'ok'});
  }
- attempts.push({strategy:c.id,ok:true});return {ok:true,goal:plan.goal,attempts,log,result};
+ if(c.steps.length>1&&result?.kind==='file'&&!services.convert&&!services.validate){result.integrity=await verifyConversion(file,info.type,result.blob,c.steps.at(-1).to,{delimiter});}attempts.push({strategy:c.id,ok:true});return {ok:true,goal:plan.goal,attempts,log,result};
  }catch(e){if(signal?.aborted)return {ok:false,cancelled:true,log,attempts};attempts.push({strategy:c.id,ok:false});log.push({strategy:c.id,status:'erro',message:String(e?.message||e).slice(0,300)});}
  }
  return {ok:false,goal:plan.goal,attempts,log};

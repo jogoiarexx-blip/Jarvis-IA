@@ -19,3 +19,5 @@ CP35: seleção inteligente de ferramentas por comando explícito, compatibilida
 CP36: memória multimodal revisada com fontes, etiquetas, observações de relatórios, recuperação por associação lexical e integração com chat e backup. Não confunde observações com fatos comprovados.
 
 CP37: rede neural própria de intenções em português (6368 parâmetros), treinável no navegador, correções locais, avaliação separada e integração segura com roteador. Não usa pesos externos nem executa ações automaticamente.
+
+CP38: verificação de conteúdo e estrutura por formato, bloqueio de resultados divergentes e alternativa textual autorizada. Sem promessa de preservação visual ou semântica completa.

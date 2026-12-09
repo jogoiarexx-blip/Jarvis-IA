@@ -1,4 +1,5 @@
 // CP34: explicit conversion routes, sequential bounded queue, local files.
+import {verifyConversion,tryStrategies} from './conversion-integrity.js';
 import {identify} from './files.js';
 import {generate} from './document-converters.js';
 import {readPDF,readWord,asText} from './office-readers.js';
@@ -75,10 +76,10 @@ export async function validateConverted(blob,to,load=ZIP){
 }
 export function validateQueue(items){if(!Array.isArray(items)||!items.length||items.length>LIMIT.count)throw Error('Selecione de 1 a 16 arquivos');let total=0;
  for(const x of items){if(!x?.file||typeof x.file.name!=='string'||!Number.isSafeInteger(x.file.size)||x.file.size<1||x.file.size>LIMIT.file||(total+=x.file.size)>LIMIT.input)throw Error('Fila excede limites');routeFor(x.from,x.to);}return items;}
-export async function convertBatch(items,{options={},signal,onProgress=()=>{},convert=convertOne,validate=validateConverted,detect=detectSource}={}){
+export async function convertBatch(items,{options={},signal,onProgress=()=>{},convert=convertOne,validate=validateConverted,detect=detectSource,verify=convert===convertOne&&validate===validateConverted?verifyConversion:null,allowFallback=false}={}){
  validateQueue(items);const rows=[],used=new Set();let retained=0;
  for(const item of items){if(signal?.aborted)break;const {file,from,to}=item;const row={name:file.name,from,to,inputBytes:file.size,status:'erro',outputBytes:0,validation:'',error:''};
- try{if(await detect(file)!==from)throw Error('Formato de origem mudou ou é incompatível');const blob=await convert(file,from,to,options);if(signal?.aborted)break;row.validation=await validate(blob,to);if(retained+blob.size>LIMIT.output)throw Error('Limite de 64 MiB de resultados em memória');retained+=blob.size;Object.assign(row,{status:'ok',outputBytes:blob.size,outputName:outputName(file.name,to,used),blob});}
+ try{if(await detect(file)!==from)throw Error('Formato de origem mudou ou é incompatível');let blob;if(verify){const strategies=['direct'];if(['pdf','docx'].includes(from)&&to!=='txt'&&routeFor(from,'txt')&&ROUTES.some(r=>r.from==='text'&&r.to===to))strategies.push('text-bridge');const checked=await tryStrategies(strategies,async id=>{let out;if(id==='text-bridge'){const middle=await convert(file,from,'txt',options);await validate(middle,'txt');await verify(file,from,middle,'txt',options);if(signal?.aborted)throw Error('Cancelado');out=await convert(new File([middle],outputName(file.name,'txt'),{type:middle.type}),'text',to,options);}else out=await convert(file,from,to,options);const validation=await validate(out,to),integrity=await verify(file,from,out,to,options);return {blob:out,validation,integrity};},{allowFallback,signal});row.attempts=checked.attempts;if(checked.cancelled)break;if(!checked.ok)throw Error(checked.attempts.map(x=>x.id+': '+x.error).join(' | '));({blob,validation:row.validation,integrity:row.integrity}=checked.result);}else{blob=await convert(file,from,to,options);row.validation=await validate(blob,to);}if(signal?.aborted)break;if(retained+blob.size>LIMIT.output)throw Error('Limite de 64 MiB de resultados em memória');retained+=blob.size;Object.assign(row,{status:'ok',outputBytes:blob.size,outputName:outputName(file.name,to,used),blob});}
  catch(e){row.error=String(e?.message||e).slice(0,300);}
  rows.push(row);onProgress(rows.length,items.length);await new Promise(r=>setTimeout(r,0));}
  return {rows,cancelled:!!signal?.aborted,retained};

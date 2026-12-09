@@ -1,3 +1,4 @@
+import {mountDocuments} from './documents-view.js';
 import {mountSemantic} from './semantic-view.js';
 import {mountTasks} from './task-view.js';
 import {Conversation} from './context.js';
@@ -8,6 +9,7 @@ const $=id=>document.getElementById(id), key='jarvis-memory-v1';
 let data={facts:[],rules:[]};
 const conversation=new Conversation();
 const semantic=mountSemantic(()=>data);
+const documents=mountDocuments(k=>commit(merge(data,validate(k))));
 const status=s=>$('result').textContent=s;
 try{const raw=localStorage.getItem(key);if(raw)data=validate(JSON.parse(raw));}catch{status('Memória anterior inválida ou indisponível.');}
 function commit(next){const valid=validate(next);localStorage.setItem(key,JSON.stringify(valid));data=valid;render();status('Conhecimento salvo.');}
@@ -46,6 +48,7 @@ $('chat').onsubmit=e=>{e.preventDefault();const out=$('chat-result'),input=$('me
  if(!confirm('Salvar conhecimento? '+JSON.stringify(next))){out.textContent='Ensino cancelado.';conversation.remember(input,intent,out.textContent,false);showConversation();return;}
  commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';
  }else{out.textContent=conversation.answer(data,intent);if(intent.kind==='query'&&!infer(data.facts,data.rules).has(intent.goal)){const related=semantic.suggest(intent.goal);if(related)out.textContent+='\nConceitos relacionados (não comprovam a pergunta): '+related;}}
+ if(intent.kind==='query'){const excerpts=documents.suggest(intent.goal);if(excerpts)out.textContent+='\nTrechos relacionados (não são prova lógica):\n'+excerpts;}
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
  }catch(err){out.textContent='Não foi possível concluir: '+err.message;}};
 showConversation();

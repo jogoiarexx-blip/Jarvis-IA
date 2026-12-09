@@ -10,3 +10,5 @@ CP04: planejador regressivo com catálogo fixo de ações locais, pré-requisito
 CP05: histórico local limitado a 200 execuções; seleção por taxa de sucesso suavizada (sucessos+1)/(tentativas+2), separada por objetivo, com desempate por menor número de tentativas. Duas estratégias fixas de preparação de relatório (direta e serialização JSON). Não altera código, não aprende novas ações e não atribui causalidade a falhas. Histórico separado da memória de fatos.
 
 CP06: rede densa 2–4–1 com sigmoide, 17 parâmetros, inicialização pseudoaleatória reproduzível, erro quadrático e retropropagação SGD. Laboratório XOR com treinamento em lotes temporais e persistência local dos pesos. Não integrado ao interpretador textual; não é modelo de linguagem.
+
+CP07: laboratório supervisionado separado do XOR, classificação binária com duas entradas normalizadas, deduplicação e rejeição de rótulos contraditórios, divisão reproduzível aproximadamente 80/20 por entrada distinta, métricas de acurácia e MSE. Cada treino inicia novos pesos; validação não participa do ajuste. Pesos locais importáveis/exportáveis. Sem garantia de generalização, especialmente em amostras pequenas.

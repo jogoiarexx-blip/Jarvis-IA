@@ -27,8 +27,8 @@
 - CP22: leitura PDF textual e DOCX, tabelas DOCX e indexação implementadas; CI aprovado; DOC legado e tabelas PDF pendentes
 - CP23: conversão textual e geração PDF/DOCX/TXT/HTML implementadas; CI aprovado
 - CP24: conversão, filtros, redimensionamento, histograma, Sobel e binarização implementados; CI aprovado
-- CP25: OCR local experimental por moldes tipográficos, revisão, exportação e indexação implementados; CI e navegador a verificar
-- CP26: Processamento e conversão de áudio
+- CP25: OCR local experimental por moldes tipográficos, revisão, exportação e indexação implementados; CI aprovado; navegador a verificar
+- CP26: processamento local de áudio, WAV PCM16, análise de sinal, silêncio, recorte, normalização e mono implementados; CI e navegador a verificar
 - CP27: Transcrição de áudio
 - CP28: Processamento de vídeos
 - CP29: Planilhas

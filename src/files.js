@@ -1,5 +1,5 @@
 export const MAX_FILE=32*1024*1024,MAX_TOTAL=128*1024*1024,MAX_COUNT=32;
-const extensions={pdf:'pdf',doc:'ole',docx:'zip',xlsx:'zip',pptx:'zip',odt:'zip',ods:'zip',odp:'zip',zip:'zip',png:'png',jpg:'jpeg',jpeg:'jpeg',gif:'gif',webp:'webp',bmp:'bmp',wav:'wav',mp3:'mp3',ogg:'ogg',flac:'flac',mp4:'mp4',mov:'mp4',webm:'ebml',avi:'avi',glb:'glb',gz:'gzip',txt:'text',md:'text',json:'text',csv:'text',html:'text',js:'text',ts:'text',py:'text',xml:'text',svg:'text',css:'text',yaml:'text',obj:'text',gltf:'text',rtf:'text'};
+const extensions={pdf:'pdf',doc:'ole',docx:'zip',xlsx:'zip',pptx:'zip',odt:'zip',ods:'zip',odp:'zip',zip:'zip',png:'png',jpg:'jpeg',jpeg:'jpeg',gif:'gif',webp:'webp',bmp:'bmp',wav:'wav',mp3:'mp3',aac:'aac',ogg:'ogg',flac:'flac',mp4:'mp4',mov:'mp4',webm:'ebml',avi:'avi',glb:'glb',gz:'gzip',txt:'text',md:'text',json:'text',csv:'text',html:'text',js:'text',ts:'text',py:'text',xml:'text',svg:'text',css:'text',yaml:'text',obj:'text',gltf:'text',rtf:'text'};
 export function identify(name,bytes){
  const b=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),ext=name.split('.').pop().toLowerCase(),expected=extensions[ext];
  const at=(offset,...values)=>values.every((v,i)=>b[offset+i]===v),ascii=(offset,s)=>at(offset,...Array.from(s,c=>c.charCodeAt(0)));
@@ -15,6 +15,8 @@ export function identify(name,bytes){
  else if(ascii(0,'fLaC'))format='flac';
  else if(ascii(0,'OggS'))format='ogg';
  else if(ascii(0,'ID3'))format='mp3';
+ else if(b.length>=4&&b[0]===255&&(b[1]&0xf6)===0xf0&&(b[2]&0x3c)!==0x3c)format='aac';
+ else if(b.length>=4&&b[0]===255&&(b[1]&0xe0)===0xe0&&(b[1]&0x18)!==8&&(b[1]&6)!==0&&(b[2]&0xf0)!==0xf0&&(b[2]&12)!==12)format='mp3';
  else if(ascii(4,'ftyp'))format='mp4';
  else if(at(0,26,69,223,163))format='ebml';
  else if(ascii(0,'glTF'))format='glb';

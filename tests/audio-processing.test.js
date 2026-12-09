@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {analyzePCM,processPCM,encodeWav,registerAudioConverters} from '../src/audio-processing.js';
+import {createRegistry,identify} from '../src/files.js';
+const rate=8000,tone=Float32Array.from({length:rate},(_,i)=>.4*Math.sin(2*Math.PI*440*i/rate));
+test('analisa frequência, amplitude e duração',()=>{const r=analyzePCM([tone],rate);assert.ok(Math.abs(r.dominantHz-440)<5);assert.ok(Math.abs(r.peak-.4)<.001);assert.equal(r.duration,1);assert.equal(r.silenceRatio,0);});
+test('silêncio e recorte sem modificar original',()=>{const a=new Float32Array(rate*2);a.set(tone,rate/2);const r=analyzePCM([a],rate);assert.equal(r.silenceRatio,.5);const [o]=processPCM([a],rate,{trimSilence:true,normalize:true});assert.equal(o.length,rate);assert.ok(Math.abs(Math.max(...o)-.95)<.001);assert.ok(Math.abs(Math.max(...a)-.4)<.001);});
+test('conversão mono e recorte',()=>{const [o]=processPCM([tone,tone],rate,{mono:true,start:.25,end:.5});assert.equal(o.length,2000);assert.equal(o[0],tone[2000]);});
+test('WAV PCM16 válido e intercalado',()=>{const b=encodeWav([Float32Array.of(-1,1),Float32Array.of(.5,0)],rate),v=new DataView(b);assert.equal(identify('x.wav',b).format,'wav');assert.equal(v.getUint16(22,true),2);assert.equal(v.getUint32(40,true),8);assert.equal(v.getInt16(44,true),-32768);assert.equal(v.getInt16(46,true),16384);assert.equal(v.getInt16(48,true),32767);});
+test('rejeita limites e amostras inválidas',()=>{assert.throws(()=>processPCM([tone],rate,{start:2}));assert.throws(()=>analyzePCM([Float32Array.of(NaN)],rate));assert.throws(()=>processPCM([new Float32Array(100)],rate,{trimSilence:true}));});
+test('registro de formatos e assinatura MP3/AAC',()=>{const r=createRegistry();registerAudioConverters(r);assert.deepEqual(r.capabilities('mp3').convert,['wav']);assert.equal(identify('x.mp3',Uint8Array.of(255,251,144,0)).format,'mp3');assert.equal(identify('x.aac',Uint8Array.of(255,241,80,128)).format,'aac');});

@@ -9,3 +9,5 @@ CP30: apresentações com roteiro local editável, leitura textual de PPTX, uso 
 CP31: auditoria estática local de código e projetos, dependências e sugestões de desempenho para games, integração com arquivo aberto no GitHub e memória documental. Não executa fontes nem modifica projetos automaticamente.
 
 CP32: inventário de arquivos ZIP e assets, extração selecionada, duplicatas por SHA-256, auditoria CP31 e criação ZIP. Limites explícitos; não executa arquivos nem remove duplicatas automaticamente.
+
+CP33: análise de modelos 3D GLB/glTF/OBJ, geometria, materiais, animações, estimativas de memória, prévia wireframe parcial e recomendações. Não altera os modelos nem carrega recursos externos.

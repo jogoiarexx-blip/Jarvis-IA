@@ -1,3 +1,4 @@
+import {mountModels} from './models-3d-view.js';
 import {mountArchives} from './archives-view.js';
 import {mountCodeAudit} from './code-audit-view.js';
 import {mountFiles} from './files-view.js';
@@ -92,3 +93,5 @@ mountFiles(documents.indexText);
 mountCodeAudit(documents.indexText);
 
 mountArchives(documents.indexText);
+
+mountModels(documents.indexText);

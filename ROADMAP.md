@@ -34,8 +34,8 @@
 - CP29: CSV/XLSX, edição textual, fórmulas restritas, estatísticas, inconsistências, gráficos, exportação e indexação implementados; CI aprovado; navegador a verificar
 - CP30: importação textual PPTX, roteiro editável, geração determinística a partir de documentos e planilhas, imagens, gráfico, análise e exportação PPTX implementados; CI aprovado; navegador a verificar
 - CP31: auditoria estática de código/projetos, dependências, ciclos, heurísticas de bugs e desempenho em games, relatório, GitHub e indexação implementados; CI aprovado; navegador a verificar
-- CP32: inventário ZIP, extração limitada, criação ZIP, auditoria CP31, assets e duplicatas SHA-256 implementados; CI e navegador a verificar
-- CP33: Modelos 3D
+- CP32: inventário ZIP, extração limitada, criação ZIP, auditoria CP31, assets e duplicatas SHA-256 implementados; CI aprovado; navegador a verificar
+- CP33: inventário GLB/glTF/OBJ, geometria, materiais, texturas, animações, estimativas e prévia wireframe parcial implementados; CI e navegador a verificar
 - CP34: Biblioteca universal de conversores
 - CP35: Seleção inteligente de ferramentas
 - CP36: Aprendizado multimodal

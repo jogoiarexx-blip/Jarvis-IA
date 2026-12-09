@@ -85,4 +85,4 @@ mountCognition(()=>data);
 
 mountBackup();
 
-mountFiles();
+mountFiles(documents.indexText);

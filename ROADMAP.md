@@ -19,5 +19,5 @@
 - CP16: interface responsiva, núcleo animado, painel e perfil implementados; CI aprovado.
 - CP17: inferência indexada, cache limitado, indexação documental incremental e benchmark em Worker implementados; CI aprovado.
 - CP18: auditoria lógica, suspensão de conclusões conflitantes e correções autorizadas implementadas; CI aprovado.
-- CP19: orquestração de consultas e relatórios, painel de previsão neural e auditoria implementados; CI a verificar.
-- CP20: validação V1.0.
+- CP19: orquestração de consultas e relatórios, painel de previsão neural e auditoria implementados; CI aprovado.
+- CP20: V1.0, backup/restauração e correções implementados; CI e validação de navegador a verificar.

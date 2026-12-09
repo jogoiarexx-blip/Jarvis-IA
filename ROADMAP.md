@@ -24,8 +24,8 @@
 
 ## V2.0 — Multimodal
 - CP21: Motor universal de arquivos implementado; CI aprovado
-- CP22: leitura PDF textual e DOCX, tabelas DOCX e indexação implementadas; CI a verificar; DOC legado e tabelas PDF pendentes
-- CP23: Conversão e geração de documentos
+- CP22: leitura PDF textual e DOCX, tabelas DOCX e indexação implementadas; CI aprovado; DOC legado e tabelas PDF pendentes
+- CP23: conversão textual e geração PDF/DOCX/TXT/HTML implementadas; CI a verificar
 - CP24: Processamento de imagens
 - CP25: OCR
 - CP26: Processamento e conversão de áudio

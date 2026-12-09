@@ -17,5 +17,6 @@
 - CP14: integração REST GitHub, leitura, análise lexical, revisão e commits autorizados implementados; CI aprovado.
 - CP15: comunicação opcional por voz via navegador implementada; CI aprovado.
 - CP16: interface responsiva, núcleo animado, painel e perfil implementados; CI aprovado.
-- CP17: inferência indexada, cache limitado, indexação documental incremental e benchmark em Worker implementados; CI a verificar.
-- CP18: avaliação e autocorreção.
+- CP17: inferência indexada, cache limitado, indexação documental incremental e benchmark em Worker implementados; CI aprovado.
+- CP18: auditoria lógica, suspensão de conclusões conflitantes e correções autorizadas implementadas; CI a verificar.
+- CP19: integração neuro-simbólica.

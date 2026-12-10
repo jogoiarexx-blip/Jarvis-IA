@@ -81,3 +81,5 @@ CP60: em Ferramentas → Avaliação de generalização neural, compare CP44/CP5
 CP61: Ferramentas → Central de memória. Revise e salve uma anotação com assunto e fonte; edite/exclua quando necessário. Consulte no chat `memória: LOD`, `memória da conversa: LOD` ou `memória do projeto: LOD`. Cada escopo é separado; anotações persistentes entram no backup geral, conversas não. Não inclua credenciais ou informações sensíveis.
 
 CP62: na Central de memória selecione o método híbrido ou use `memória semântica: versões detalhadas objetos`. Variantes `memória semântica da conversa:` e `memória semântica do projeto:` consultam somente o escopo indicado. Aproximações são sugestões com fonte e score, não fatos confirmados.
+
+CP63: Ferramentas → Associações de conhecimento. Explore LOD e relações técnicas; selecione dois conhecimentos e justifique a associação para registrar ou reforçar (até 3). Use `associações: LOD` ou `associações do projeto: LOD`. Relações sugeridas não comprovam causas ou soluções.

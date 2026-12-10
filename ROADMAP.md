@@ -80,8 +80,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 
 ### Fase 3 — Memória e aprendizado
 - CP61: Memória de curto e longo prazo — implementado; central de memória, anotações revisadas persistentes, recuperação da conversa atual e do projeto ativo, backup validado; CI 324/324, Chromium 114 verificações e Pages aprovados.
-- CP62: Memória semântica avançada — implementado; recuperação híbrida CP57/CP61, escopos isolados, avaliação sintética; CI a verificar.
-- CP63: Associação entre conhecimentos — planejado.
+- CP62: Memória semântica avançada — implementado; recuperação híbrida CP57/CP61, escopos isolados, avaliação sintética; CI 329/329, Chromium 117 verificações; CP62 publicado.
+- CP63: Associação entre conhecimentos — implementado; grafo associativo delimitado, relações técnicas, vínculos revisados, sugestões de problemas/soluções e exploração com proveniência; CI a verificar.
 - CP64: Aprendizado com erros e correções — planejado.
 - CP65: Consolidação e revisão de conhecimentos — planejado.
 

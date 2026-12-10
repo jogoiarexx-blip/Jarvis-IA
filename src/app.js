@@ -70,6 +70,10 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?associa[cç][oõ]es(?:\s|:)/i.test(input)){
+ const m=await import('./knowledge-links.js'),req=m.associationRequest(input);
+ if(req){const answer=m.formatAssociations(m.exploreAssociations(m.readAssociationContext(localStorage,req.scope),req.query));out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();e.target.reset();return;}
+ }
  if(/^\s*(?:jarvis[, ]+)?mem[oó]ria(?:\s|:)/i.test(input)){
  const m=await import('./long-memory.js');
  if(/^\s*(?:jarvis[, ]+)?mem[oó]ria sem[aâ]ntica\b/i.test(input)){
@@ -230,3 +234,6 @@ dashboard.onOpen('generalization-run',()=>modules.get('generalization-run'));
 
 modules.register('long-save',()=>import('./long-memory-view.js').then(m=>m.mountLongMemory(()=>conversation)));
 dashboard.onOpen('long-save',async()=>{const m=await modules.get('long-save');m.refresh();});
+
+modules.register('links-search',()=>import('./knowledge-links-view.js').then(m=>m.mountKnowledgeLinks()));
+dashboard.onOpen('links-search',async()=>{const m=await modules.get('links-search');m.refresh();});

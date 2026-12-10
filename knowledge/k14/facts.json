@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k14-loop",
+      "category": "engine",
+      "answer": "O game loop recebe entradas, atualiza a simulação e renderiza; a física pode usar passo fixo.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-ecs",
+      "category": "engine",
+      "answer": "ECS separa entidades, componentes de dados e sistemas que os processam.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-2d",
+      "category": "engine",
+      "answer": "Sprites representam imagens em jogos 2D; atlas agrupam imagens para facilitar batching.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-3d",
+      "category": "engine",
+      "answer": "Transformações locais de objetos 3D são compostas com as transformações dos pais.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-scene",
+      "category": "three",
+      "answer": "Three.js organiza objetos em Scene, observa por Camera e desenha com Renderer.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-instance",
+      "category": "three",
+      "answer": "InstancedMesh permite desenhar várias instâncias de geometria e material compartilhados com menos chamadas de desenho.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-dispose",
+      "category": "three",
+      "answer": "Remover um objeto da cena não libera automaticamente geometria, material ou textura; descarte recursos quando não houver outros usuários.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-culling",
+      "category": "three",
+      "answer": "Frustum culling evita desenhar objetos fora do volume visível; não substitui descarregamento.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-chunks",
+      "category": "mundo",
+      "answer": "Chunks dividem o mundo em setores com ciclo de vida independente.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-stream",
+      "category": "mundo",
+      "answer": "Streaming carrega recursos próximos e descarrega os distantes conforme orçamento e dependências.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-preload",
+      "category": "mundo",
+      "answer": "Pré-carregamento direcional prioriza setores à frente do jogador sem ignorar regiões essenciais próximas.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-budget",
+      "category": "mundo",
+      "answer": "Limitar trabalho de integração por quadro reduz picos; operações indivisíveis ainda podem exceder o orçamento.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-lru",
+      "category": "mundo",
+      "answer": "Cache LRU remove recursos menos recentemente usados, respeitando limite e recursos ainda referenciados.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-lod",
+      "category": "mundo",
+      "answer": "LOD troca representação por distância ou tamanho projetado; histerese reduz alternância frequente.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-district",
+      "category": "mundo",
+      "answer": "District LOD é uma estratégia de projeto que representa bairros distantes por proxies agregados, mantendo colisões e navegação essenciais separadas.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-interior",
+      "category": "mundo",
+      "answer": "Interiores podem ser carregados sob demanda com transições e dependências explícitas.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-seed",
+      "category": "procedural",
+      "answer": "Uma semente e algoritmo determinístico permitem reproduzir geração procedural com os mesmos parâmetros e versão.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-noise",
+      "category": "procedural",
+      "answer": "Ruído coerente pode gerar variações espaciais suaves de terreno; não garante navegabilidade.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-rules",
+      "category": "procedural",
+      "answer": "Restrições de geração e validação posterior ajudam a evitar ruas desconectadas e objetos sobrepostos.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-fsm",
+      "category": "npc",
+      "answer": "Máquinas de estados finitos modelam estados e transições explícitas de comportamento.",
+      "reference": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-astar",
+      "category": "npc",
+      "answer": "A* usa custo acumulado e heurística; heurística admissível e condições adequadas permitem caminhos ótimos.",
+      "reference": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-navmesh",
+      "category": "npc",
+      "answer": "Navmesh representa regiões transitáveis e conexões para planejamento de caminhos.",
+      "reference": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-ai-budget",
+      "category": "npc",
+      "answer": "Atualizações de NPCs distantes podem ser escalonadas em menor frequência, preservando eventos essenciais.",
+      "reference": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-broad",
+      "category": "fisica",
+      "answer": "Broad phase identifica pares candidatos a colisão antes de testes geométricos detalhados.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-ccd",
+      "category": "fisica",
+      "answer": "Detecção contínua de colisão considera movimento entre passos e reduz tunneling.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-fixed",
+      "category": "fisica",
+      "answer": "Passo fixo e limite de subpassos ajudam a controlar estabilidade e custo da física.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-vehicle",
+      "category": "fisica",
+      "answer": "Modelos de veículos podem separar suspensão, pneus, direção e transmissão; parâmetros exigem calibração.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-collision-lod",
+      "category": "fisica",
+      "answer": "Simplificar colisões distantes exige preservar superfícies e obstáculos necessários à jogabilidade.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-mission",
+      "category": "gameplay",
+      "answer": "Missões podem ser máquinas de estados com objetivos, condições de conclusão e falha persistíveis.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-save",
+      "category": "gameplay",
+      "answer": "Saves versionados precisam de validação e migração para preservar progresso.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-camera",
+      "category": "gameplay",
+      "answer": "Câmera de terceira pessoa pode usar suavização e teste de obstáculos para evitar atravessar paredes.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-animation",
+      "category": "gameplay",
+      "answer": "Blending combina animações por pesos; estados controlam transições.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-profile",
+      "category": "otimizacao",
+      "answer": "Medir tempos de CPU e GPU, picos de frame e memória em hardware alvo antes de otimizar.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-shadow",
+      "category": "otimizacao",
+      "answer": "Reduzir resolução, distância e quantidade de sombras dinâmicas pode reduzir custo gráfico; medir impacto.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-texture",
+      "category": "otimizacao",
+      "answer": "Texturas comprimidas compatíveis e mipmaps podem reduzir memória ou custo de amostragem; medir suporte e qualidade.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-occlusion",
+      "category": "otimizacao",
+      "answer": "Occlusion culling só compensa quando o custo de teste é menor que o trabalho evitado.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k14-quality",
+      "category": "otimizacao",
+      "answer": "Perfis gráficos ajustáveis permitem reduzir resolução e efeitos conforme medições, sem prometer FPS fixo.",
+      "reference": "https://gameprogrammingpatterns.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    }
+  ]
+}

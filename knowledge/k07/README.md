@@ -1,0 +1,2 @@
+# K07 — Geografia
+54 fatos, 54 perguntas de treino e 54 de avaliação. Capitais de 12 países e 26 estados brasileiros; Distrito Federal não é estado. Modelos de continentes explicitados. Fusos civis exigem dados atuais IANA; exemplo UTC usa deslocamento fixo. Cartografia e jogos incluem exemplos locais. Referências temáticas não consultadas nesta execução. Não representa cobertura mundial completa. Avaliação por paráfrase de fatos conhecidos. Executar node knowledge/k07/validate.mjs. Sem alteração de runtime ou main.

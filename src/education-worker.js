@@ -1,0 +1,1 @@
+import {trainEducation} from './education-neural.js';self.onmessage=e=>{try{self.postMessage({ok:true,...trainEducation(e.data.pack,e.data.options)});}catch(err){self.postMessage({ok:false,error:err.message});}};

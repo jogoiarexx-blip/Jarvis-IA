@@ -1,0 +1,2 @@
+# K03 — Conhecimentos gerais
+30 fatos autorais em 9 áreas, 30 perguntas de treino e 30 de avaliação por paráfrase. Referências institucionais temáticas sugeridas, não consultadas nesta execução; revisar antes de integração. Avaliação mede reconhecimento de paráfrases de fatos conhecidos, não generalização a fatos inéditos. Não congelar dados dinâmicos (clima, notícias, agenda, preços). Não usar respostas como autorização. Nenhuma alteração de runtime ou main. Executar node knowledge/k03/validate.mjs.

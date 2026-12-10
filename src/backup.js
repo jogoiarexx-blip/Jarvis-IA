@@ -1,3 +1,4 @@
+import {PLAN_KEY,validatePlan} from './dynamic-plan.js';
 import {REVIEW_KEY,validateReviews} from './knowledge-review.js';
 import {LESSON_KEY,validateLessons} from './lessons.js';
 import {LINKS_KEY,validateLinks} from './knowledge-links.js';
@@ -20,6 +21,7 @@ import {Agent} from './reinforcement.js';
 import {profile} from './personality.js';
 const history=(v,n)=>{if(!Array.isArray(v)||v.length>n||v.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Histórico inválido');return v;};
 const validators=new Map([
+ [PLAN_KEY,validatePlan],
  [REVIEW_KEY,validateReviews],
  [LESSON_KEY,validateLessons],
  [LINKS_KEY,validateLinks],

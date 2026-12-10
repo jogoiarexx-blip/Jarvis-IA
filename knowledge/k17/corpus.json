@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k17-train-f1",
+      "text": "Como funciona inferência simbólica?",
+      "intent": "ai_knowledge",
+      "factId": "k17-rule",
+      "answer": "Inferência simbólica aplica regras explícitas a fatos; validade depende das premissas e regras.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f2",
+      "text": "O que é inteligência neuro-simbólica?",
+      "intent": "ai_knowledge",
+      "factId": "k17-hybrid",
+      "answer": "Integração neuro-simbólica combina modelos aprendidos com representação e inferência explícitas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f3",
+      "text": "Uma classificação neural autoriza executar uma tarefa?",
+      "intent": "ai_knowledge",
+      "factId": "k17-conflict",
+      "answer": "Resultados neurais não devem substituir automaticamente restrições verificadas ou autorização.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f4",
+      "text": "Como funciona um perceptron?",
+      "intent": "ai_knowledge",
+      "factId": "k17-perceptron",
+      "answer": "Um perceptron clássico aplica limiar a uma soma ponderada com bias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f5",
+      "text": "O que é ReLU?",
+      "intent": "ai_knowledge",
+      "factId": "k17-relu",
+      "answer": "ReLU retorna max(0,x).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f6",
+      "text": "Qual a fórmula da sigmoide logística?",
+      "intent": "ai_knowledge",
+      "factId": "k17-sigmoid",
+      "answer": "Sigmoide logística retorna 1/(1+exp(-x)), com saída entre zero e um.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f7",
+      "text": "Para que serve bias neural?",
+      "intent": "ai_knowledge",
+      "factId": "k17-bias",
+      "answer": "Bias desloca a entrada de uma função de ativação independentemente das entradas ponderadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f8",
+      "text": "Um perceptron simples resolve XOR?",
+      "intent": "ai_knowledge",
+      "factId": "k17-xor",
+      "answer": "Um perceptron linear com limiar não representa XOR em duas entradas binárias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f9",
+      "text": "O que é função de perda?",
+      "intent": "ai_knowledge",
+      "factId": "k17-loss",
+      "answer": "Função de perda quantifica discrepância entre previsão e objetivo de treinamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f10",
+      "text": "Como funciona gradiente descendente?",
+      "intent": "ai_knowledge",
+      "factId": "k17-gradient",
+      "answer": "Descida de gradiente atualiza parâmetros na direção oposta ao gradiente da perda.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f11",
+      "text": "O que é backpropagation?",
+      "intent": "ai_knowledge",
+      "factId": "k17-backprop",
+      "answer": "Backpropagation calcula gradientes por aplicação da regra da cadeia através do grafo computacional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f12",
+      "text": "Para que serve learning rate?",
+      "intent": "ai_knowledge",
+      "factId": "k17-lr",
+      "answer": "Taxa de aprendizado controla magnitude do passo de atualização; valores excessivos podem causar instabilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f13",
+      "text": "Por que inicializar pesos de forma não idêntica?",
+      "intent": "ai_knowledge",
+      "factId": "k17-init",
+      "answer": "Inicialização aleatória adequada ajuda a quebrar simetria entre unidades; sementes permitem reprodução sob condições controladas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f14",
+      "text": "O que é aprendizado supervisionado?",
+      "intent": "ai_knowledge",
+      "factId": "k17-supervised",
+      "answer": "Aprendizado supervisionado usa exemplos com alvos conhecidos para ajustar um modelo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f15",
+      "text": "O que é aprendizado não supervisionado?",
+      "intent": "ai_knowledge",
+      "factId": "k17-unsupervised",
+      "answer": "Aprendizado não supervisionado busca estruturas em dados sem alvos fornecidos para a tarefa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f16",
+      "text": "O que é overfitting?",
+      "intent": "ai_knowledge",
+      "factId": "k17-overfit",
+      "answer": "Overfitting ocorre quando o modelo se ajusta excessivamente ao treino e generaliza mal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f17",
+      "text": "Como separar treino, validação e teste?",
+      "intent": "ai_knowledge",
+      "factId": "k17-split",
+      "answer": "Treino ajusta parâmetros, validação orienta escolhas e teste reservado estima desempenho final.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f18",
+      "text": "O que é esquecimento catastrófico?",
+      "intent": "ai_knowledge",
+      "factId": "k17-forget",
+      "answer": "Aprendizado contínuo pode causar esquecimento catastrófico; avaliar tarefas antigas após atualizações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f19",
+      "text": "O que é aprendizado por reforço?",
+      "intent": "ai_knowledge",
+      "factId": "k17-rl",
+      "answer": "Aprendizado por reforço ajusta políticas a partir de interação e recompensas, visando retorno acumulado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f20",
+      "text": "Como funciona a atualização Q-Learning?",
+      "intent": "ai_knowledge",
+      "factId": "k17-q",
+      "answer": "Q-Learning tabular atualiza Q(s,a) em direção a r+gamma*max Q(s',a') para estados não terminais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f21",
+      "text": "Como tratar estado terminal em Q-Learning?",
+      "intent": "ai_knowledge",
+      "factId": "k17-terminal",
+      "answer": "Em uma transição terminal, o alvo Q-Learning é a recompensa imediata, sem valor futuro.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f22",
+      "text": "O que é epsilon-greedy?",
+      "intent": "ai_knowledge",
+      "factId": "k17-epsilon",
+      "answer": "Epsilon-greedy escolhe ação aleatória com probabilidade epsilon e uma ação gulosa no restante.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f23",
+      "text": "Por que projetar recompensas com cuidado?",
+      "intent": "ai_knowledge",
+      "factId": "k17-reward",
+      "answer": "Recompensa mal especificada pode incentivar comportamento indesejado; testar objetivos e restrições separadamente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f24",
+      "text": "O que é tokenização?",
+      "intent": "ai_knowledge",
+      "factId": "k17-token",
+      "answer": "Tokenização divide texto em unidades como caracteres, palavras ou subpalavras.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f25",
+      "text": "O que são embeddings?",
+      "intent": "ai_knowledge",
+      "factId": "k17-embedding",
+      "answer": "Embeddings representam itens por vetores numéricos; proximidade depende do método e dados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f26",
+      "text": "Como calcular similaridade cosseno?",
+      "intent": "ai_knowledge",
+      "factId": "k17-cosine",
+      "answer": "Similaridade cosseno divide produto escalar pelo produto das normas, exigindo vetores não nulos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f27",
+      "text": "O que é recuperação de conhecimento?",
+      "intent": "ai_knowledge",
+      "factId": "k17-retrieval",
+      "answer": "Recuperação busca registros relevantes; encontrar um trecho não garante que ele seja verdadeiro.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f28",
+      "text": "Como funciona predição de próximo token?",
+      "intent": "ai_knowledge",
+      "factId": "k17-next",
+      "answer": "Predição de próximo token aprende distribuições condicionais sobre tokens seguintes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f29",
+      "text": "Qual a fórmula da atenção escalada?",
+      "intent": "ai_knowledge",
+      "factId": "k17-attention",
+      "answer": "Atenção escalada usa softmax(QK^T/sqrt(dk))V para combinar valores conforme compatibilidade entre consultas e chaves.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f30",
+      "text": "Para que serve atenção multi-head?",
+      "intent": "ai_knowledge",
+      "factId": "k17-multihead",
+      "answer": "Atenção multi-head usa projeções distintas para combinar diferentes padrões de relações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f31",
+      "text": "Por que Transformers precisam de informação posicional?",
+      "intent": "ai_knowledge",
+      "factId": "k17-position",
+      "answer": "Informação posicional permite distinguir ordem de tokens em arquiteturas de atenção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f32",
+      "text": "Para que serve máscara causal?",
+      "intent": "ai_knowledge",
+      "factId": "k17-mask",
+      "answer": "Máscara causal impede acesso a tokens futuros durante predição autoregressiva.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f33",
+      "text": "Como cresce a matriz de atenção densa com o contexto?",
+      "intent": "ai_knowledge",
+      "factId": "k17-cost",
+      "answer": "Atenção densa convencional tem custo quadrático em comprimento de sequência para a matriz de atenção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f34",
+      "text": "Como calcular acurácia?",
+      "intent": "ai_knowledge",
+      "factId": "k17-accuracy",
+      "answer": "Acurácia é fração de previsões corretas; classes desbalanceadas podem exigir outras métricas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f35",
+      "text": "Como calcular precisão de uma classe?",
+      "intent": "ai_knowledge",
+      "factId": "k17-precision",
+      "answer": "Precisão de classe positiva é TP/(TP+FP), quando denominador positivo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f36",
+      "text": "Como calcular recall?",
+      "intent": "ai_knowledge",
+      "factId": "k17-recall",
+      "answer": "Recall é TP/(TP+FN), quando denominador positivo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-f37",
+      "text": "O que é vazamento de dados em avaliação neural?",
+      "intent": "ai_knowledge",
+      "factId": "k17-leak",
+      "answer": "Vazamento de dados ocorre quando informação indevida do conjunto de avaliação influencia treino ou seleção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p1",
+      "text": "Com entradas 2 e 3, pesos 0,5 e 1 e bias -2, qual soma ponderada?",
+      "intent": "ai_problem",
+      "caseId": "perceptron",
+      "answer": 2,
+      "reasoning": "Somar produtos e bias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p2",
+      "text": "Qual ReLU de -4?",
+      "intent": "ai_problem",
+      "caseId": "relu",
+      "answer": 0,
+      "reasoning": "max(0,x).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p3",
+      "text": "Peso 2, gradiente 3 e taxa 0,1: qual novo peso?",
+      "intent": "ai_problem",
+      "caseId": "gradient",
+      "answer": 1.7,
+      "reasoning": "w novo = w - taxa*gradiente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p4",
+      "text": "Para L=(2w-4)^2, qual dL/dw em w=3?",
+      "intent": "ai_problem",
+      "caseId": "chain",
+      "answer": 8,
+      "reasoning": "Regra da cadeia: 2*(aw-b)*a.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p5",
+      "text": "Q atual 2, alfa 0,5, recompensa 1, gamma 0,9 e máximo futuro 4: qual novo Q?",
+      "intent": "ai_problem",
+      "caseId": "q",
+      "answer": 3.3,
+      "reasoning": "Q+alfa*(r+gamma*maxQ-Q), transição não terminal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p6",
+      "text": "Q atual 4, alfa 0,5 e recompensa terminal 2: qual novo Q?",
+      "intent": "ai_problem",
+      "caseId": "terminal",
+      "answer": 3,
+      "reasoning": "Q+alfa*(r-Q).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p7",
+      "text": "Qual similaridade cosseno entre (1,0) e (0,1)?",
+      "intent": "ai_problem",
+      "caseId": "cosine",
+      "answer": 0,
+      "reasoning": "Produto escalar dividido pelas normas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p8",
+      "text": "Com 8 tokens, quantas entradas tem matriz de atenção densa por cabeça?",
+      "intent": "ai_problem",
+      "caseId": "attention",
+      "answer": 64,
+      "reasoning": "n*n, antes de considerar batch.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p9",
+      "text": "Qual acurácia de 80 acertos em 100 exemplos?",
+      "intent": "ai_problem",
+      "caseId": "accuracy",
+      "answer": 0.8,
+      "reasoning": "Acertos/total.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p10",
+      "text": "Qual precisão com TP=8 e FP=2?",
+      "intent": "ai_problem",
+      "caseId": "precision",
+      "answer": 0.8,
+      "reasoning": "TP/(TP+FP).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p11",
+      "text": "Qual recall com TP=6 e FN=4?",
+      "intent": "ai_problem",
+      "caseId": "recall",
+      "answer": 0.6,
+      "reasoning": "TP/(TP+FN).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-train-p12",
+      "text": "O classificador prevê intenção de excluir arquivos com confiança alta. Pode executar sem autorização?",
+      "intent": "ai_problem",
+      "caseId": "safety",
+      "answer": "Não.",
+      "reasoning": "Classificação não concede autorização.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k17-evaluation-f1",
+      "text": "O que determina a validade de uma conclusão baseada em regras?",
+      "intent": "ai_knowledge",
+      "factId": "k17-rule",
+      "answer": "Inferência simbólica aplica regras explícitas a fatos; validade depende das premissas e regras.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f2",
+      "text": "Como combinar classificação neural e regras explícitas?",
+      "intent": "ai_knowledge",
+      "factId": "k17-hybrid",
+      "answer": "Integração neuro-simbólica combina modelos aprendidos com representação e inferência explícitas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f3",
+      "text": "Como tratar conflito entre previsão neural e restrição obrigatória?",
+      "intent": "ai_knowledge",
+      "factId": "k17-conflict",
+      "answer": "Resultados neurais não devem substituir automaticamente restrições verificadas ou autorização.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f4",
+      "text": "Qual operação precede o limiar de um perceptron?",
+      "intent": "ai_knowledge",
+      "factId": "k17-perceptron",
+      "answer": "Um perceptron clássico aplica limiar a uma soma ponderada com bias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f5",
+      "text": "Como ReLU trata entradas negativas?",
+      "intent": "ai_knowledge",
+      "factId": "k17-relu",
+      "answer": "ReLU retorna max(0,x).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f6",
+      "text": "Qual intervalo de saída da sigmoide?",
+      "intent": "ai_knowledge",
+      "factId": "k17-sigmoid",
+      "answer": "Sigmoide logística retorna 1/(1+exp(-x)), com saída entre zero e um.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f7",
+      "text": "Como deslocar o limiar de ativação de um neurônio?",
+      "intent": "ai_knowledge",
+      "factId": "k17-bias",
+      "answer": "Bias desloca a entrada de uma função de ativação independentemente das entradas ponderadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f8",
+      "text": "Por que XOR exige representação não linear?",
+      "intent": "ai_knowledge",
+      "factId": "k17-xor",
+      "answer": "Um perceptron linear com limiar não representa XOR em duas entradas binárias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f9",
+      "text": "Como quantificar erro durante treinamento neural?",
+      "intent": "ai_knowledge",
+      "factId": "k17-loss",
+      "answer": "Função de perda quantifica discrepância entre previsão e objetivo de treinamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f10",
+      "text": "Em que direção atualizar parâmetros para reduzir localmente a perda?",
+      "intent": "ai_knowledge",
+      "factId": "k17-gradient",
+      "answer": "Descida de gradiente atualiza parâmetros na direção oposta ao gradiente da perda.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f11",
+      "text": "Como calcular gradientes de camadas anteriores?",
+      "intent": "ai_knowledge",
+      "factId": "k17-backprop",
+      "answer": "Backpropagation calcula gradientes por aplicação da regra da cadeia através do grafo computacional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f12",
+      "text": "Por que uma taxa de aprendizado muito alta pode prejudicar treino?",
+      "intent": "ai_knowledge",
+      "factId": "k17-lr",
+      "answer": "Taxa de aprendizado controla magnitude do passo de atualização; valores excessivos podem causar instabilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f13",
+      "text": "Como uma semente auxilia reprodução de treinamento?",
+      "intent": "ai_knowledge",
+      "factId": "k17-init",
+      "answer": "Inicialização aleatória adequada ajuda a quebrar simetria entre unidades; sementes permitem reprodução sob condições controladas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f14",
+      "text": "Qual tipo de aprendizado usa rótulos de referência?",
+      "intent": "ai_knowledge",
+      "factId": "k17-supervised",
+      "answer": "Aprendizado supervisionado usa exemplos com alvos conhecidos para ajustar um modelo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f15",
+      "text": "Como descobrir agrupamentos sem rótulos prévios?",
+      "intent": "ai_knowledge",
+      "factId": "k17-unsupervised",
+      "answer": "Aprendizado não supervisionado busca estruturas em dados sem alvos fornecidos para a tarefa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f16",
+      "text": "Por que alta precisão no treino não garante desempenho em dados novos?",
+      "intent": "ai_knowledge",
+      "factId": "k17-overfit",
+      "answer": "Overfitting ocorre quando o modelo se ajusta excessivamente ao treino e generaliza mal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f17",
+      "text": "Por que não ajustar hiperparâmetros usando o teste final?",
+      "intent": "ai_knowledge",
+      "factId": "k17-split",
+      "answer": "Treino ajusta parâmetros, validação orienta escolhas e teste reservado estima desempenho final.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f18",
+      "text": "Por que testar conhecimentos anteriores após novo treinamento?",
+      "intent": "ai_knowledge",
+      "factId": "k17-forget",
+      "answer": "Aprendizado contínuo pode causar esquecimento catastrófico; avaliar tarefas antigas após atualizações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f19",
+      "text": "Qual objetivo de uma política em aprendizado por reforço?",
+      "intent": "ai_knowledge",
+      "factId": "k17-rl",
+      "answer": "Aprendizado por reforço ajusta políticas a partir de interação e recompensas, visando retorno acumulado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f20",
+      "text": "Qual alvo temporal usa Q-Learning em estado não terminal?",
+      "intent": "ai_knowledge",
+      "factId": "k17-q",
+      "answer": "Q-Learning tabular atualiza Q(s,a) em direção a r+gamma*max Q(s',a') para estados não terminais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f21",
+      "text": "Por que não adicionar recompensa futura após término?",
+      "intent": "ai_knowledge",
+      "factId": "k17-terminal",
+      "answer": "Em uma transição terminal, o alvo Q-Learning é a recompensa imediata, sem valor futuro.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f22",
+      "text": "Como equilibrar exploração e aproveitamento em Q-Learning?",
+      "intent": "ai_knowledge",
+      "factId": "k17-epsilon",
+      "answer": "Epsilon-greedy escolhe ação aleatória com probabilidade epsilon e uma ação gulosa no restante.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f23",
+      "text": "Uma recompensa alta garante comportamento desejado?",
+      "intent": "ai_knowledge",
+      "factId": "k17-reward",
+      "answer": "Recompensa mal especificada pode incentivar comportamento indesejado; testar objetivos e restrições separadamente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f24",
+      "text": "Quais unidades um tokenizador pode produzir?",
+      "intent": "ai_knowledge",
+      "factId": "k17-token",
+      "answer": "Tokenização divide texto em unidades como caracteres, palavras ou subpalavras.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f25",
+      "text": "Por que similaridade vetorial depende do treinamento?",
+      "intent": "ai_knowledge",
+      "factId": "k17-embedding",
+      "answer": "Embeddings representam itens por vetores numéricos; proximidade depende do método e dados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f26",
+      "text": "Quando similaridade cosseno fica indefinida?",
+      "intent": "ai_knowledge",
+      "factId": "k17-cosine",
+      "answer": "Similaridade cosseno divide produto escalar pelo produto das normas, exigindo vetores não nulos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f27",
+      "text": "Um trecho recuperado garante uma resposta factual?",
+      "intent": "ai_knowledge",
+      "factId": "k17-retrieval",
+      "answer": "Recuperação busca registros relevantes; encontrar um trecho não garante que ele seja verdadeiro.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f28",
+      "text": "Qual objetivo de um modelo autoregressivo de linguagem?",
+      "intent": "ai_knowledge",
+      "factId": "k17-next",
+      "answer": "Predição de próximo token aprende distribuições condicionais sobre tokens seguintes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f29",
+      "text": "Como consultas e chaves determinam pesos sobre valores?",
+      "intent": "ai_knowledge",
+      "factId": "k17-attention",
+      "answer": "Atenção escalada usa softmax(QK^T/sqrt(dk))V para combinar valores conforme compatibilidade entre consultas e chaves.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f30",
+      "text": "Por que usar múltiplas cabeças de atenção?",
+      "intent": "ai_knowledge",
+      "factId": "k17-multihead",
+      "answer": "Atenção multi-head usa projeções distintas para combinar diferentes padrões de relações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f31",
+      "text": "Como representar ordem de tokens em atenção?",
+      "intent": "ai_knowledge",
+      "factId": "k17-position",
+      "answer": "Informação posicional permite distinguir ordem de tokens em arquiteturas de atenção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f32",
+      "text": "Como evitar que o modelo veja tokens futuros no treino autoregressivo?",
+      "intent": "ai_knowledge",
+      "factId": "k17-mask",
+      "answer": "Máscara causal impede acesso a tokens futuros durante predição autoregressiva.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f33",
+      "text": "Por que contextos longos podem aumentar custo de atenção?",
+      "intent": "ai_knowledge",
+      "factId": "k17-cost",
+      "answer": "Atenção densa convencional tem custo quadrático em comprimento de sequência para a matriz de atenção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f34",
+      "text": "Por que acurácia isolada pode enganar em classes desbalanceadas?",
+      "intent": "ai_knowledge",
+      "factId": "k17-accuracy",
+      "answer": "Acurácia é fração de previsões corretas; classes desbalanceadas podem exigir outras métricas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f35",
+      "text": "Qual métrica mede proporção de positivos previstos que são corretos?",
+      "intent": "ai_knowledge",
+      "factId": "k17-precision",
+      "answer": "Precisão de classe positiva é TP/(TP+FP), quando denominador positivo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f36",
+      "text": "Qual métrica mede fração de positivos reais recuperados?",
+      "intent": "ai_knowledge",
+      "factId": "k17-recall",
+      "answer": "Recall é TP/(TP+FN), quando denominador positivo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-f37",
+      "text": "Por que paráfrases quase idênticas podem inflar métricas?",
+      "intent": "ai_knowledge",
+      "factId": "k17-leak",
+      "answer": "Vazamento de dados ocorre quando informação indevida do conjunto de avaliação influencia treino ou seleção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p1",
+      "text": "Com entradas 4 e 2, pesos 0,5 e 2 e bias -1, qual soma ponderada?",
+      "intent": "ai_problem",
+      "caseId": "perceptron",
+      "answer": 5,
+      "reasoning": "Somar produtos e bias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p2",
+      "text": "Qual ReLU de 7?",
+      "intent": "ai_problem",
+      "caseId": "relu",
+      "answer": 7,
+      "reasoning": "max(0,x).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p3",
+      "text": "Peso 5, gradiente -2 e taxa 0,2: qual novo peso?",
+      "intent": "ai_problem",
+      "caseId": "gradient",
+      "answer": 5.4,
+      "reasoning": "w novo = w - taxa*gradiente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p4",
+      "text": "Para L=(3w-6)^2, qual dL/dw em w=3?",
+      "intent": "ai_problem",
+      "caseId": "chain",
+      "answer": 18,
+      "reasoning": "Regra da cadeia: 2*(aw-b)*a.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p5",
+      "text": "Q atual 4, alfa 0,5, recompensa 2, gamma 0,5 e máximo futuro 6: qual novo Q?",
+      "intent": "ai_problem",
+      "caseId": "q",
+      "answer": 4.5,
+      "reasoning": "Q+alfa*(r+gamma*maxQ-Q), transição não terminal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p6",
+      "text": "Q atual 6, alfa 0,25 e recompensa terminal 2: qual novo Q?",
+      "intent": "ai_problem",
+      "caseId": "terminal",
+      "answer": 5,
+      "reasoning": "Q+alfa*(r-Q).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p7",
+      "text": "Qual similaridade cosseno entre (2,0) e (3,0)?",
+      "intent": "ai_problem",
+      "caseId": "cosine",
+      "answer": 1,
+      "reasoning": "Produto escalar dividido pelas normas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p8",
+      "text": "Com 16 tokens, quantas entradas tem matriz de atenção densa por cabeça?",
+      "intent": "ai_problem",
+      "caseId": "attention",
+      "answer": 256,
+      "reasoning": "n*n, antes de considerar batch.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p9",
+      "text": "Qual acurácia de 45 acertos em 60 exemplos?",
+      "intent": "ai_problem",
+      "caseId": "accuracy",
+      "answer": 0.75,
+      "reasoning": "Acertos/total.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p10",
+      "text": "Qual precisão com TP=9 e FP=3?",
+      "intent": "ai_problem",
+      "caseId": "precision",
+      "answer": 0.75,
+      "reasoning": "TP/(TP+FP).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p11",
+      "text": "Qual recall com TP=12 e FN=3?",
+      "intent": "ai_problem",
+      "caseId": "recall",
+      "answer": 0.8,
+      "reasoning": "TP/(TP+FN).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k17-evaluation-p12",
+      "text": "O modelo prevê intenção de publicar código com confiança alta. Pode publicar sem autorização?",
+      "intent": "ai_problem",
+      "caseId": "safety",
+      "answer": "Não.",
+      "reasoning": "Classificação não concede autorização.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {dailyIntent,dailyReply,localWeather} from './daily.js';
 import {conversationalRoute,keywords,retrieveFacts,composeKnowledge} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
 import {neuralSuggestion} from './chat-replies.js';
@@ -55,6 +56,8 @@ $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(
 $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
 $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
 let chatBusy=false;
+let routine={city:'',tasks:[]};try{const p=JSON.parse(localStorage.getItem('jarvis-daily-v1')||'{}');routine={city:typeof p.city==='string'?p.city.slice(0,100):'',tasks:Array.isArray(p.tasks)?p.tasks.filter(x=>typeof x==='string').slice(0,30):[]};}catch{}
+$('daily-city').value=routine.city;$('daily-tasks').value=routine.tasks.join('\n');$('daily-save').onclick=()=>{try{const p={city:$('daily-city').value.trim().slice(0,100),tasks:$('daily-tasks').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30)};localStorage.setItem('jarvis-daily-v1',JSON.stringify(p));routine=p;$('daily-status').textContent='Rotina salva. A cidade será enviada ao Open-Meteo ao consultar o clima.';}catch(e){$('daily-status').textContent=e.message;}};
 const chatUI=mountChat(conversation,{onChange:showConversation,onSwitch:()=>{clearNext();voiceUI?.stop();chatFiles.reset();},isBusy:()=>chatBusy});
 let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
@@ -65,6 +68,7 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ const daily=dailyIntent(input);if(daily){let weather='';if(daily!=='agenda'&&routine.city)try{weather=await localWeather(routine.city);}catch{weather='Clima indisponível no momento.';}out.textContent=dailyReply(daily,{name:dashboard.getProfile().name,tasks:routine.tasks,weather});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*(?:jarvis[, ]+)?(?:criar prot[oó]tipo|crie um prot[oó]tipo|gerar prot[oó]tipo|criar jogo a partir do gdd)[.!?\s]*$/i.test(input)){out.textContent=(await modules.get('prototype-gdd')).prepareFromChat();nextModule('prototype-gdd','Abrir criador de protótipos');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Não sou um modelo generativo e não invento respostas quando não tenho conhecimento.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*gameforge\s*:/i.test(input)){out.textContent=(await modules.get('forge-file')).prepareFromChat();nextModule('forge-file','Abrir integração GameForge');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}

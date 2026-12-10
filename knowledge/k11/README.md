@@ -1,0 +1,2 @@
+# K11 — Informática
+45 fatos em oito áreas, oito famílias de exercícios, 53 exemplos de treino e 53 de avaliação. Segurança defensiva, diagnóstico baseado em evidências e Git com revisão. Referências temáticas não consultadas. Doze resultados numéricos conferidos por cálculo. Avaliação por paráfrases e novos valores, não prova de competência geral. Executar node knowledge/k11/validate.mjs. Sem alteração de runtime ou main.

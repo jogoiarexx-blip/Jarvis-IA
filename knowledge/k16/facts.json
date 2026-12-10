@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k16-ipc",
+      "category": "cpu",
+      "answer": "IPC mede instruções por ciclo em uma carga específica; frequência e IPC influenciam desempenho.",
+      "reference": "https://www.intel.com/content/www/us/en/developer/topic-technology/optimization/overview.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-cache",
+      "category": "cpu",
+      "answer": "Localidade espacial e temporal favorece reutilização de linhas de cache.",
+      "reference": "https://www.intel.com/content/www/us/en/developer/topic-technology/optimization/overview.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-branch",
+      "category": "cpu",
+      "answer": "Erros de previsão de desvios podem desperdiçar trabalho especulativo.",
+      "reference": "https://www.intel.com/content/www/us/en/developer/topic-technology/optimization/overview.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-simd",
+      "category": "cpu",
+      "answer": "SIMD aplica uma instrução a múltiplos elementos de dados.",
+      "reference": "https://www.intel.com/content/www/us/en/developer/topic-technology/optimization/overview.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-throughput",
+      "category": "gpu",
+      "answer": "GPUs favorecem throughput paralelo; divergência e acessos à memória podem limitar eficiência.",
+      "reference": "https://developer.nvidia.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-bandwidth",
+      "category": "gpu",
+      "answer": "Largura de banda de memória limita cargas que transferem muitos dados por unidade de tempo.",
+      "reference": "https://developer.nvidia.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-fill",
+      "category": "gpu",
+      "answer": "Fill rate e custo de fragmentos influenciam desempenho em cenas com muitos pixels e overdraw.",
+      "reference": "https://developer.nvidia.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-1050",
+      "category": "gpu",
+      "answer": "GTX 1050 possui variantes e capacidades de VRAM distintas; verificar o dispositivo real antes de definir orçamento.",
+      "reference": "https://developer.nvidia.com/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-working",
+      "category": "memoria",
+      "answer": "Conjunto de trabalho é o conjunto de dados usados em um intervalo; exceder memória disponível pode aumentar pressão e paginação.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-gc",
+      "category": "memoria",
+      "answer": "Coleta de lixo recupera objetos inalcançáveis; alocações frequentes podem aumentar pausas.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-pool",
+      "category": "memoria",
+      "answer": "Pools reutilizam recursos, mas precisam de limites para evitar retenção excessiva.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-ownership",
+      "category": "memoria",
+      "answer": "Recursos compartilhados só devem ser liberados quando não houver usuários ativos.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-vram",
+      "category": "memoria",
+      "answer": "Estimativas de VRAM devem incluir texturas, geometria, render targets e margens para custos não observáveis.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-amdahl",
+      "category": "paralelo",
+      "answer": "A lei de Amdahl limita aceleração total pela fração serial do trabalho.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-worker",
+      "category": "paralelo",
+      "answer": "Workers podem retirar trabalho computacional da thread principal; comunicação e sincronização têm custo.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-race",
+      "category": "paralelo",
+      "answer": "Condições de corrida ocorrem quando resultados dependem de interleavings não controlados de operações concorrentes.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-queue",
+      "category": "paralelo",
+      "answer": "Filas limitadas e contrapressão evitam acumular tarefas mais rapidamente do que consumidores conseguem processar.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-frame",
+      "category": "profiling",
+      "answer": "Frame time mede duração de quadro; média de FPS pode ocultar picos.",
+      "reference": "https://developer.chrome.com/docs/devtools/performance/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-percentile",
+      "category": "profiling",
+      "answer": "Percentis de frame time descrevem cauda da distribuição; p95 e p99 altos indicam quadros lentos.",
+      "reference": "https://developer.chrome.com/docs/devtools/performance/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-warmup",
+      "category": "profiling",
+      "answer": "Aquecimento, compilação de shaders e caches podem alterar medições iniciais; documentar condições frias e quentes.",
+      "reference": "https://developer.chrome.com/docs/devtools/performance/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-repeat",
+      "category": "profiling",
+      "answer": "Benchmarks comparáveis mantêm cenário, resolução, versão e condições semelhantes e repetem medições.",
+      "reference": "https://developer.chrome.com/docs/devtools/performance/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-gpu-timer",
+      "category": "profiling",
+      "answer": "Consultas de tempo GPU dependem de suporte e validade; resultados disjoint devem ser descartados.",
+      "reference": "https://developer.chrome.com/docs/devtools/performance/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-cpu-bound",
+      "category": "diagnostico",
+      "answer": "Se reduzir resolução não melhora desempenho, investigar CPU e sincronização; isso não prova gargalo isoladamente.",
+      "reference": "https://developer.chrome.com/docs/devtools/memory-problems/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-stutter",
+      "category": "diagnostico",
+      "answer": "Picos podem vir de compilação, GC, streaming, I/O ou integração de recursos; correlacionar eventos e tempos.",
+      "reference": "https://developer.chrome.com/docs/devtools/memory-problems/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-leak",
+      "category": "diagnostico",
+      "answer": "Comparar snapshots e ciclos repetidos de carga e descarga ajuda a distinguir vazamento de cache intencional.",
+      "reference": "https://developer.chrome.com/docs/devtools/memory-problems/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-thermal",
+      "category": "diagnostico",
+      "answer": "Temperatura e limites de potência podem reduzir frequência sustentada; observar telemetria antes de concluir.",
+      "reference": "https://developer.chrome.com/docs/devtools/memory-problems/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-budget",
+      "category": "otimizacao",
+      "answer": "Distribuir integração de recursos em pequenos trabalhos com orçamento por quadro reduz picos, sem garantir prazo de operações indivisíveis.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-adaptive",
+      "category": "otimizacao",
+      "answer": "Qualidade adaptativa usa métricas suavizadas e histerese para evitar oscilações de configuração.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-priority",
+      "category": "otimizacao",
+      "answer": "Priorizar colisões, navegação e recursos essenciais antes de detalhes cosméticos protege jogabilidade.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k16-measure",
+      "category": "otimizacao",
+      "answer": "Otimizar um estágio só melhora o total se ele contribuir para o caminho crítico; medir novamente após mudanças.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    }
+  ]
+}

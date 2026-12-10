@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k09-atomo",
+      "answer": "O número atômico corresponde ao número de prótons do núcleo.",
+      "q": "O que determina o número atômico?",
+      "e": "Qual partícula define a identidade de um elemento?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-isotopo",
+      "answer": "Isótopos têm o mesmo número de prótons e diferentes números de nêutrons.",
+      "q": "O que são isótopos?",
+      "e": "Como diferem isótopos de um elemento?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-ion",
+      "answer": "Um íon possui carga elétrica líquida por perda ou ganho de elétrons.",
+      "q": "O que é um íon?",
+      "e": "Por que um átomo pode adquirir carga elétrica?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-molecula",
+      "answer": "Uma molécula é uma entidade eletricamente neutra formada por mais de um átomo ligado.",
+      "q": "O que é uma molécula?",
+      "e": "Como se define uma molécula?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-agua",
+      "answer": "H₂O representa dois átomos de hidrogênio e um de oxigênio por molécula.",
+      "q": "Qual a composição molecular da água?",
+      "e": "Quantos átomos de cada elemento há em H₂O?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-ligacao",
+      "answer": "Uma ligação covalente envolve compartilhamento de densidade eletrônica entre átomos.",
+      "q": "O que é ligação covalente?",
+      "e": "Como se caracteriza uma ligação covalente?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-ionica",
+      "answer": "A ligação iônica envolve atração eletrostática entre íons de cargas opostas.",
+      "q": "O que é ligação iônica?",
+      "e": "Qual interação caracteriza uma ligação iônica?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-metalica",
+      "answer": "A ligação metálica envolve elétrons deslocalizados na estrutura metálica.",
+      "q": "O que é ligação metálica?",
+      "e": "Como se descreve a ligação entre átomos em metais?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-materia",
+      "answer": "Sólidos, líquidos e gases são estados da matéria; plasma é outro estado.",
+      "q": "Quais são exemplos de estados da matéria?",
+      "e": "Além de sólido, líquido e gás, qual estado existe?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-reacao",
+      "answer": "Uma reação química reorganiza átomos e ligações, formando espécies químicas diferentes.",
+      "q": "O que acontece numa reação química?",
+      "e": "Como uma transformação química altera as espécies presentes?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-massa",
+      "answer": "Em reações químicas usuais, a massa total é conservada em um sistema fechado à troca de matéria, na aproximação química.",
+      "q": "Como se aplica a conservação da massa em química?",
+      "e": "Por que balancear equações químicas?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-catalise",
+      "answer": "Um catalisador oferece um caminho reacional alternativo e não altera a constante de equilíbrio.",
+      "q": "O que faz um catalisador?",
+      "e": "Um catalisador altera a constante de equilíbrio?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-equilibrio",
+      "answer": "No equilíbrio químico dinâmico, as velocidades das reações direta e inversa são iguais.",
+      "q": "O que é equilíbrio químico dinâmico?",
+      "e": "Como se relacionam as velocidades direta e inversa no equilíbrio?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-ph",
+      "answer": "O pH é definido pelo negativo do logaritmo decimal da atividade dos íons hidrogênio.",
+      "q": "Como se define pH?",
+      "e": "Qual grandeza logarítmica expressa a atividade de H+?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-organica",
+      "answer": "A química orgânica estuda principalmente compostos de carbono, com exceções convencionais.",
+      "q": "O que estuda a química orgânica?",
+      "e": "Qual elemento é central na química orgânica?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-polimero",
+      "answer": "Polímeros são macromoléculas constituídas por unidades estruturais repetidas.",
+      "q": "O que são polímeros?",
+      "e": "Como se caracteriza a estrutura de um polímero?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-corrosao",
+      "answer": "Corrosão é a deterioração de materiais por interações químicas ou eletroquímicas com o ambiente.",
+      "q": "O que é corrosão?",
+      "e": "Como o ambiente pode deteriorar um metal?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-material",
+      "answer": "Dureza é resistência à deformação localizada, como risco ou indentação; não equivale a tenacidade.",
+      "q": "Qual a diferença entre dureza e tenacidade?",
+      "e": "O que significa dureza de um material?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-jogos",
+      "answer": "Em renderização PBR, metalicidade e rugosidade são parâmetros de aparência, não uma simulação química do material.",
+      "q": "O que metalicidade e rugosidade representam em PBR?",
+      "e": "Parâmetros PBR simulam reações químicas?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    },
+    {
+      "id": "k09-ambiental",
+      "answer": "O dióxido de carbono é um gás de efeito estufa que absorve radiação infravermelha em determinadas faixas.",
+      "q": "Por que CO₂ é um gás de efeito estufa?",
+      "e": "Que tipo de radiação o CO₂ absorve?",
+      "reference": "https://openstax.org/details/books/chemistry-2e"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "k09-densidade",
+      "formula": "m/V",
+      "unit": "g/cm³",
+      "conditions": "Entradas nas unidades indicadas; denominadores positivos; atividade positiva; A e Z inteiros com A>=Z quando aplicável."
+    },
+    {
+      "id": "k09-massa-molar",
+      "formula": "m/n",
+      "unit": "g/mol",
+      "conditions": "Entradas nas unidades indicadas; denominadores positivos; atividade positiva; A e Z inteiros com A>=Z quando aplicável."
+    },
+    {
+      "id": "k09-quantidade",
+      "formula": "m/M",
+      "unit": "mol",
+      "conditions": "Entradas nas unidades indicadas; denominadores positivos; atividade positiva; A e Z inteiros com A>=Z quando aplicável."
+    },
+    {
+      "id": "k09-concentracao",
+      "formula": "n/V",
+      "unit": "mol/L",
+      "conditions": "Entradas nas unidades indicadas; denominadores positivos; atividade positiva; A e Z inteiros com A>=Z quando aplicável."
+    },
+    {
+      "id": "k09-fracao-massica",
+      "formula": "100*m/total",
+      "unit": "%",
+      "conditions": "Entradas nas unidades indicadas; denominadores positivos; atividade positiva; A e Z inteiros com A>=Z quando aplicável."
+    },
+    {
+      "id": "k09-ph-ideal",
+      "formula": "-log10(a)",
+      "unit": "adimensional",
+      "conditions": "Entradas nas unidades indicadas; denominadores positivos; atividade positiva; A e Z inteiros com A>=Z quando aplicável."
+    },
+    {
+      "id": "k09-neutrons",
+      "formula": "A-Z",
+      "unit": "nêutrons",
+      "conditions": "Entradas nas unidades indicadas; denominadores positivos; atividade positiva; A e Z inteiros com A>=Z quando aplicável."
+    },
+    {
+      "id": "k09-massa-total",
+      "formula": "m1+m2",
+      "unit": "g",
+      "conditions": "Entradas nas unidades indicadas; denominadores positivos; atividade positiva; A e Z inteiros com A>=Z quando aplicável."
+    }
+  ],
+  "referenceStatus": "referências temáticas não consultadas"
+}

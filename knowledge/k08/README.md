@@ -1,0 +1,2 @@
+# K08 — Física
+24 fórmulas e 10 notas conceituais; 24 exercícios de treino e 24 de avaliação. Unidades SI e hipóteses explícitas. Resultados conferidos contra valores esperados fixos. Referências temáticas não consultadas. Modelos simplificados não substituem simulador físico, testes de veículos ou validação de segurança real. Avaliação usa novas entradas nas mesmas famílias. Executar node knowledge/k08/validate.mjs. Sem alteração de runtime ou main.

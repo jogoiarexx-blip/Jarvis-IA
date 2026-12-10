@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k05-train-1",
+      "text": "Todo quadrado tem quatro lados. A figura A é um quadrado. Quantos lados tem A?",
+      "intent": "logic_problem",
+      "conceptId": "deducao",
+      "answer": "Quatro.",
+      "reasoning": "Aplicar a regra universal ao caso particular.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-2",
+      "text": "Cinco testes do jogo tiveram sucesso. Isso garante que todos os próximos terão sucesso?",
+      "intent": "logic_problem",
+      "conceptId": "inducao",
+      "answer": "Não.",
+      "reasoning": "A amostra sustenta uma hipótese, não uma garantia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-3",
+      "text": "Se o arquivo é válido, o teste passa. O arquivo é válido. O teste passa?",
+      "intent": "logic_problem",
+      "conceptId": "modus-ponens",
+      "answer": "Sim, dadas as premissas.",
+      "reasoning": "Aplicar P implica Q e P.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-4",
+      "text": "Se o motor liga, a luz acende. A luz não acendeu. O motor ligou?",
+      "intent": "logic_problem",
+      "conceptId": "modus-tollens",
+      "answer": "Não, dadas as premissas.",
+      "reasoning": "Aplicar P implica Q e não Q.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-5",
+      "text": "Se chove, a rua molha. A rua está molhada. Isso prova chuva?",
+      "intent": "logic_problem",
+      "conceptId": "afirmacao-consequente",
+      "answer": "Não.",
+      "reasoning": "Outra causa pode produzir o mesmo efeito.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-6",
+      "text": "Se chove, a rua molha. Não chove. A rua está necessariamente seca?",
+      "intent": "logic_problem",
+      "conceptId": "negacao-antecedente",
+      "answer": "Não.",
+      "reasoning": "A implicação não exclui outras causas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-7",
+      "text": "Para executar o plano é obrigatório ter autorização. Ter autorização garante execução bem-sucedida?",
+      "intent": "logic_problem",
+      "conceptId": "necessaria",
+      "answer": "Não.",
+      "reasoning": "Uma condição necessária pode não ser suficiente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-8",
+      "text": "Se uma senha é correta, o acesso é concedido, segundo a regra dada. A senha correta basta nessa regra?",
+      "intent": "logic_problem",
+      "conceptId": "suficiente",
+      "answer": "Sim.",
+      "reasoning": "A premissa é suficiente na regra especificada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-9",
+      "text": "A memória afirma que o arquivo existe e que o mesmo arquivo não existe no mesmo instante. Há conflito?",
+      "intent": "logic_problem",
+      "conceptId": "contradicao",
+      "answer": "Sim.",
+      "reasoning": "São afirmações opostas no mesmo contexto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-10",
+      "text": "FPS subiu após trocar textura e reduzir resolução ao mesmo tempo. Podemos atribuir toda melhora à textura?",
+      "intent": "logic_problem",
+      "conceptId": "causalidade",
+      "answer": "Não.",
+      "reasoning": "Há fatores concorrentes; isole variáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-11",
+      "text": "A opção A usa 80 MB e B usa 120 MB. Limite obrigatório: 100 MB. Qual é viável pelo critério de memória?",
+      "intent": "logic_problem",
+      "conceptId": "decisao",
+      "answer": "A.",
+      "reasoning": "Filtrar pelo limite antes de comparar outros critérios.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-12",
+      "text": "Não há fatos sobre a existência de um arquivo. Podemos afirmar que ele não existe?",
+      "intent": "logic_problem",
+      "conceptId": "incerteza",
+      "answer": "Não.",
+      "reasoning": "Falta de evidência não estabelece negação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-train-13",
+      "text": "Negue a condição: A e B.",
+      "intent": "logic_problem",
+      "conceptId": "demorgan",
+      "answer": "Não A ou não B.",
+      "reasoning": "Aplicar De Morgan.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k05-evaluation-1",
+      "text": "Todo múltiplo de 6 é divisível por 3. 42 é múltiplo de 6. É divisível por 3?",
+      "intent": "logic_problem",
+      "conceptId": "deducao",
+      "answer": "Sim.",
+      "reasoning": "Aplicar a regra universal ao caso particular.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-2",
+      "text": "Dez arquivos abriram corretamente. Isso prova que qualquer arquivo abrirá?",
+      "intent": "logic_problem",
+      "conceptId": "inducao",
+      "answer": "Não.",
+      "reasoning": "A amostra sustenta uma hipótese, não uma garantia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-3",
+      "text": "Se A então B. A é verdadeiro. B é verdadeiro?",
+      "intent": "logic_problem",
+      "conceptId": "modus-ponens",
+      "answer": "Sim, dadas as premissas.",
+      "reasoning": "Aplicar P implica Q e P.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-4",
+      "text": "Se X então Y. Y é falso. X é verdadeiro?",
+      "intent": "logic_problem",
+      "conceptId": "modus-tollens",
+      "answer": "Não, dadas as premissas.",
+      "reasoning": "Aplicar P implica Q e não Q.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-5",
+      "text": "Se o servidor falha, há erro. Há erro. Isso prova falha do servidor?",
+      "intent": "logic_problem",
+      "conceptId": "afirmacao-consequente",
+      "answer": "Não.",
+      "reasoning": "Outra causa pode produzir o mesmo efeito.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-6",
+      "text": "Se uso cache, a consulta acelera. Não uso cache. A consulta é necessariamente lenta?",
+      "intent": "logic_problem",
+      "conceptId": "negacao-antecedente",
+      "answer": "Não.",
+      "reasoning": "A implicação não exclui outras causas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-7",
+      "text": "Para entrar é preciso ingresso. Ter ingresso garante entrada em qualquer situação?",
+      "intent": "logic_problem",
+      "conceptId": "necessaria",
+      "answer": "Não.",
+      "reasoning": "Uma condição necessária pode não ser suficiente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-8",
+      "text": "Se P implica Q, P basta para concluir Q?",
+      "intent": "logic_problem",
+      "conceptId": "suficiente",
+      "answer": "Sim.",
+      "reasoning": "A premissa é suficiente na regra especificada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-9",
+      "text": "Uma regra afirma P e outra afirma não P. Há contradição clássica?",
+      "intent": "logic_problem",
+      "conceptId": "contradicao",
+      "answer": "Sim.",
+      "reasoning": "São afirmações opostas no mesmo contexto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-10",
+      "text": "Dois ajustes foram aplicados juntos e o erro sumiu. Qual ajuste resolveu?",
+      "intent": "logic_problem",
+      "conceptId": "causalidade",
+      "answer": "Informação insuficiente.",
+      "reasoning": "Há fatores concorrentes; isole variáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-11",
+      "text": "Opção X custa 8 unidades e Y custa 12. Orçamento máximo 10. Qual cabe no orçamento?",
+      "intent": "logic_problem",
+      "conceptId": "decisao",
+      "answer": "X.",
+      "reasoning": "Filtrar pelo limite antes de comparar outros critérios.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-12",
+      "text": "Não sabemos se uma tarefa terminou. Podemos declarar que falhou?",
+      "intent": "logic_problem",
+      "conceptId": "incerteza",
+      "answer": "Não.",
+      "reasoning": "Falta de evidência não estabelece negação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k05-evaluation-13",
+      "text": "Negue a condição: X ou Y.",
+      "intent": "logic_problem",
+      "conceptId": "demorgan",
+      "answer": "Não X e não Y.",
+      "reasoning": "Aplicar De Morgan.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

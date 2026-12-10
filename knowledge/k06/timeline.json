@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "timeline": [
+    {
+      "factId": "k06-h1",
+      "year": -2600,
+      "precision": "aproximado",
+      "title": "Egito antigo"
+    },
+    {
+      "factId": "k06-h2",
+      "year": -1750,
+      "precision": "aproximado",
+      "title": "Mesopotâmia"
+    },
+    {
+      "factId": "k06-h3",
+      "year": -508,
+      "precision": "aproximado",
+      "title": "Atenas"
+    },
+    {
+      "factId": "k06-h4",
+      "year": -27,
+      "precision": "ano",
+      "title": "Roma"
+    },
+    {
+      "factId": "k06-h5",
+      "year": 476,
+      "precision": "ano",
+      "title": "Antiguidade tardia"
+    },
+    {
+      "factId": "k06-h6",
+      "year": 1215,
+      "precision": "ano",
+      "title": "Magna Carta"
+    },
+    {
+      "factId": "k06-h18",
+      "year": 1450,
+      "precision": "aproximado",
+      "title": "Imprensa"
+    },
+    {
+      "factId": "k06-h7",
+      "year": 1453,
+      "precision": "ano",
+      "title": "Constantinopla"
+    },
+    {
+      "factId": "k06-h11",
+      "year": 1500,
+      "precision": "ano",
+      "title": "Chegada portuguesa"
+    },
+    {
+      "factId": "k06-h8",
+      "year": 1517,
+      "precision": "ano",
+      "title": "Reforma"
+    },
+    {
+      "factId": "k06-h19",
+      "year": 1760,
+      "precision": "aproximado",
+      "title": "Industrialização"
+    },
+    {
+      "factId": "k06-h9",
+      "year": 1789,
+      "precision": "ano",
+      "title": "Revolução Francesa"
+    },
+    {
+      "factId": "k06-h12",
+      "year": 1808,
+      "precision": "ano",
+      "title": "Corte portuguesa"
+    },
+    {
+      "factId": "k06-h13",
+      "year": 1822,
+      "precision": "ano",
+      "title": "Independência"
+    },
+    {
+      "factId": "k06-h21",
+      "year": 1843,
+      "precision": "ano",
+      "title": "Ada Lovelace"
+    },
+    {
+      "factId": "k06-h14",
+      "year": 1888,
+      "precision": "ano",
+      "title": "Abolição"
+    },
+    {
+      "factId": "k06-h15",
+      "year": 1889,
+      "precision": "ano",
+      "title": "República"
+    },
+    {
+      "factId": "k06-h20",
+      "year": 1903,
+      "precision": "ano",
+      "title": "Aviação"
+    },
+    {
+      "factId": "k06-h22",
+      "year": 1936,
+      "precision": "ano",
+      "title": "Turing"
+    },
+    {
+      "factId": "k06-h10",
+      "year": 1945,
+      "precision": "ano",
+      "title": "ONU"
+    },
+    {
+      "factId": "k06-h23",
+      "year": 1946,
+      "precision": "ano",
+      "title": "ENIAC"
+    },
+    {
+      "factId": "k06-h24",
+      "year": 1947,
+      "precision": "ano",
+      "title": "Transistor"
+    },
+    {
+      "factId": "k06-h27",
+      "year": 1958,
+      "precision": "ano",
+      "title": "Tennis for Two"
+    },
+    {
+      "factId": "k06-h16",
+      "year": 1960,
+      "precision": "ano",
+      "title": "Brasília"
+    },
+    {
+      "factId": "k06-h28",
+      "year": 1962,
+      "precision": "ano",
+      "title": "Spacewar"
+    },
+    {
+      "factId": "k06-h25",
+      "year": 1971,
+      "precision": "ano",
+      "title": "Microprocessador"
+    },
+    {
+      "factId": "k06-h29",
+      "year": 1972,
+      "precision": "ano",
+      "title": "Odyssey"
+    },
+    {
+      "factId": "k06-h30",
+      "year": 1972,
+      "precision": "ano",
+      "title": "Pong"
+    },
+    {
+      "factId": "k06-h31",
+      "year": 1983,
+      "precision": "ano",
+      "title": "Famicom"
+    },
+    {
+      "factId": "k06-h17",
+      "year": 1988,
+      "precision": "ano",
+      "title": "Constituição"
+    },
+    {
+      "factId": "k06-h26",
+      "year": 1989,
+      "precision": "ano",
+      "title": "Web"
+    },
+    {
+      "factId": "k06-h32",
+      "year": 1994,
+      "precision": "ano",
+      "title": "PlayStation"
+    }
+  ]
+}

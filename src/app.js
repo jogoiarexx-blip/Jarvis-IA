@@ -1,6 +1,7 @@
 import {conversationalRoute,keywords,retrieveFacts,composeKnowledge} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
 import {neuralSuggestion} from './chat-replies.js';
+import {mountAttachments} from './chat-attachments-view.js';
 import {mountChat} from './chat-view.js';
 import {createLazyRegistry} from './runtime-cache.js';
 import {assess} from './cognition.js';
@@ -54,13 +55,16 @@ $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(
 $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
 $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
 let chatBusy=false;
-const chatUI=mountChat(conversation,{onChange:showConversation,onSwitch:()=>{clearNext();voiceUI?.stop();},isBusy:()=>chatBusy});
+const chatUI=mountChat(conversation,{onChange:showConversation,onSwitch:()=>{clearNext();voiceUI?.stop();chatFiles.reset();},isBusy:()=>chatBusy});
 let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidden=true;}
 function nextModule(id,label,prepare=null){const root=$('chat-next'),b=document.createElement('button');root.replaceChildren();b.type='button';b.textContent=label;b.onclick=async()=>{try{if(prepare)await prepare();await dashboard.open(id);}catch(e){root.append(document.createTextNode(e.message));}};root.append(b);root.hidden=false;}
+const chatFiles=mountAttachments({isBusy:()=>chatBusy,setBusy(v){chatBusy=v;chatUI.setBusy(v);chatFiles.setBusy(v);if(v)voiceUI?.beforeSend();voiceUI?.refresh();},onAnswer(input,answer){$('chat-result').textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();chatUI.save();voiceUI?.onReply(answer);}});
 function showConversation(){dashboard.update();$('chat-topic').textContent='Assunto: '+(conversation.topic||'nenhum');chatUI.render();}
-$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);clearNext();voiceUI?.beforeSend();try{
+$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
+ if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ chatFiles.resetResult();
  if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Não sou um modelo generativo e não invento respostas quando não tenho conhecimento.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*gameforge\s*:/i.test(input)){out.textContent=(await modules.get('forge-file')).prepareFromChat();nextModule('forge-file','Abrir integração GameForge');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*agentes?\s*:/i.test(input)){out.textContent=(await modules.get('agent-mission')).prepareFromChat(input.replace(/^\s*agentes?\s*:/i,'').trim());nextModule('agent-mission','Abrir missão');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -98,7 +102,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(intent.kind==='query'){let sources='';try{if(localStorage.getItem('jarvis-multimodal-v1'))sources=(await modules.get('multi-modality')).suggest(intent.goal);}catch{}if(sources)out.textContent+='\n\nObservações multimodais relacionadas (não são prova):\n'+sources;}
  out.textContent=styleReply(out.textContent,dashboard.getProfile());
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
- }catch(err){out.textContent='Não foi possível concluir: '+err.message;conversation.remember(input,{kind:'unknown'},out.textContent,false);showConversation();}finally{chatBusy=false;chatUI.setBusy(false);chatUI.save();voiceUI?.refresh();voiceUI?.onReply(out.textContent);}};
+ }catch(err){out.textContent='Não foi possível concluir: '+err.message;conversation.remember(input,{kind:'unknown'},out.textContent,false);showConversation();}finally{chatBusy=false;chatUI.setBusy(false);chatFiles.setBusy(false);chatUI.save();voiceUI?.refresh();voiceUI?.onReply(out.textContent);}};
 showConversation();
 render();
 

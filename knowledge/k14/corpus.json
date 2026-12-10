@@ -1,0 +1,833 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k14-train-f1",
+      "text": "Como organizar o game loop?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-loop",
+      "answer": "O game loop recebe entradas, atualiza a simulação e renderiza; a física pode usar passo fixo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f2",
+      "text": "O que é ECS?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-ecs",
+      "answer": "ECS separa entidades, componentes de dados e sistemas que os processam.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f3",
+      "text": "Para que serve um atlas de sprites?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-2d",
+      "answer": "Sprites representam imagens em jogos 2D; atlas agrupam imagens para facilitar batching.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f4",
+      "text": "Como funciona uma hierarquia de transformações 3D?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-3d",
+      "answer": "Transformações locais de objetos 3D são compostas com as transformações dos pais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f5",
+      "text": "Quais componentes básicos compõem uma cena Three.js?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-scene",
+      "answer": "Three.js organiza objetos em Scene, observa por Camera e desenha com Renderer.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f6",
+      "text": "Quando usar InstancedMesh?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-instance",
+      "answer": "InstancedMesh permite desenhar várias instâncias de geometria e material compartilhados com menos chamadas de desenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f7",
+      "text": "Como liberar recursos Three.js sem afetar objetos compartilhados?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-dispose",
+      "answer": "Remover um objeto da cena não libera automaticamente geometria, material ou textura; descarte recursos quando não houver outros usuários.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f8",
+      "text": "O que frustum culling economiza?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-culling",
+      "answer": "Frustum culling evita desenhar objetos fora do volume visível; não substitui descarregamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f9",
+      "text": "Por que dividir um mundo aberto em chunks?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-chunks",
+      "answer": "Chunks dividem o mundo em setores com ciclo de vida independente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f10",
+      "text": "Como funciona streaming de mapas?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-stream",
+      "answer": "Streaming carrega recursos próximos e descarrega os distantes conforme orçamento e dependências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f11",
+      "text": "Como antecipar carregamento ao dirigir rapidamente?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-preload",
+      "answer": "Pré-carregamento direcional prioriza setores à frente do jogador sem ignorar regiões essenciais próximas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f12",
+      "text": "Como reduzir travamentos ao integrar chunks?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-budget",
+      "answer": "Limitar trabalho de integração por quadro reduz picos; operações indivisíveis ainda podem exceder o orçamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f13",
+      "text": "Como limitar cache de setores com LRU?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-lru",
+      "answer": "Cache LRU remove recursos menos recentemente usados, respeitando limite e recursos ainda referenciados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f14",
+      "text": "Como evitar oscilações entre níveis de detalhe?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-lod",
+      "answer": "LOD troca representação por distância ou tamanho projetado; histerese reduz alternância frequente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f15",
+      "text": "Como aplicar District LOD em uma cidade?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-district",
+      "answer": "District LOD é uma estratégia de projeto que representa bairros distantes por proxies agregados, mantendo colisões e navegação essenciais separadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f16",
+      "text": "Como evitar manter todos os interiores carregados?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-interior",
+      "answer": "Interiores podem ser carregados sob demanda com transições e dependências explícitas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f17",
+      "text": "Para que serve uma seed procedural?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-seed",
+      "answer": "Uma semente e algoritmo determinístico permitem reproduzir geração procedural com os mesmos parâmetros e versão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f18",
+      "text": "Como gerar relevo procedural suave?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-noise",
+      "answer": "Ruído coerente pode gerar variações espaciais suaves de terreno; não garante navegabilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f19",
+      "text": "Como validar uma cidade procedural?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-rules",
+      "answer": "Restrições de geração e validação posterior ajudam a evitar ruas desconectadas e objetos sobrepostos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f20",
+      "text": "Como organizar estados de NPCs?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-fsm",
+      "answer": "Máquinas de estados finitos modelam estados e transições explícitas de comportamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f21",
+      "text": "Como funciona A* em navegação?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-astar",
+      "answer": "A* usa custo acumulado e heurística; heurística admissível e condições adequadas permitem caminhos ótimos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f22",
+      "text": "O que é navmesh?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-navmesh",
+      "answer": "Navmesh representa regiões transitáveis e conexões para planejamento de caminhos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f23",
+      "text": "Como reduzir custo de IA de NPCs distantes?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-ai-budget",
+      "answer": "Atualizações de NPCs distantes podem ser escalonadas em menor frequência, preservando eventos essenciais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f24",
+      "text": "Para que serve broad phase?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-broad",
+      "answer": "Broad phase identifica pares candidatos a colisão antes de testes geométricos detalhados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f25",
+      "text": "Como reduzir atravessamento de paredes por veículos rápidos?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-ccd",
+      "answer": "Detecção contínua de colisão considera movimento entre passos e reduz tunneling.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f26",
+      "text": "Como controlar custo de atualização física?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-fixed",
+      "answer": "Passo fixo e limite de subpassos ajudam a controlar estabilidade e custo da física.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f27",
+      "text": "Quais subsistemas compõem física de veículos?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-vehicle",
+      "answer": "Modelos de veículos podem separar suspensão, pneus, direção e transmissão; parâmetros exigem calibração.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f28",
+      "text": "Por que não remover toda colisão de um bairro distante?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-collision-lod",
+      "answer": "Simplificar colisões distantes exige preservar superfícies e obstáculos necessários à jogabilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f29",
+      "text": "Como estruturar um sistema de missões?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-mission",
+      "answer": "Missões podem ser máquinas de estados com objetivos, condições de conclusão e falha persistíveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f30",
+      "text": "Como manter compatibilidade de saves?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-save",
+      "answer": "Saves versionados precisam de validação e migração para preservar progresso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f31",
+      "text": "Como melhorar câmera de terceira pessoa?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-camera",
+      "answer": "Câmera de terceira pessoa pode usar suavização e teste de obstáculos para evitar atravessar paredes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f32",
+      "text": "Como suavizar transições entre animações?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-animation",
+      "answer": "Blending combina animações por pesos; estados controlam transições.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f33",
+      "text": "Como diagnosticar desempenho em uma GTX 1050?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-profile",
+      "answer": "Medir tempos de CPU e GPU, picos de frame e memória em hardware alvo antes de otimizar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f34",
+      "text": "Como reduzir custo de sombras em GPU limitada?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-shadow",
+      "answer": "Reduzir resolução, distância e quantidade de sombras dinâmicas pode reduzir custo gráfico; medir impacto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f35",
+      "text": "Como reduzir pressão de texturas na VRAM?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-texture",
+      "answer": "Texturas comprimidas compatíveis e mipmaps podem reduzir memória ou custo de amostragem; medir suporte e qualidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f36",
+      "text": "Quando vale usar occlusion culling?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-occlusion",
+      "answer": "Occlusion culling só compensa quando o custo de teste é menor que o trabalho evitado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-f37",
+      "text": "Como criar perfil gráfico para GTX 1050?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-quality",
+      "answer": "Perfis gráficos ajustáveis permitem reduzir resolução e efeitos conforme medições, sem prometer FPS fixo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-p1",
+      "text": "Qual índice de chunk de 128 m contém x=-1 m com origem zero?",
+      "intent": "game_development_problem",
+      "caseId": "chunk",
+      "answer": -1,
+      "reasoning": "Usar floor(x/128), não truncamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-p2",
+      "text": "A 30 m/s e latência de carregamento de 2 s, qual distância mínima teórica de antecipação?",
+      "intent": "game_development_problem",
+      "caseId": "prefetch",
+      "answer": 60,
+      "reasoning": "Multiplicar velocidade por latência; adicionar margem na prática.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-p3",
+      "text": "Com orçamento de 4 ms e tarefas de 1 ms, quantas cabem idealmente?",
+      "intent": "game_development_problem",
+      "caseId": "budget",
+      "answer": 4,
+      "reasoning": "Dividir orçamento pelo custo, sem overhead.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-p4",
+      "text": "Se 200 objetos idênticos passam de 200 draw calls para 1 em um passe, quantas chamadas são evitadas?",
+      "intent": "game_development_problem",
+      "caseId": "instances",
+      "answer": 199,
+      "reasoning": "Subtrair chamadas finais; outros passes podem alterar total.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-p5",
+      "text": "Com troca para LOD distante acima de 110 m e retorno abaixo de 90 m, estando distante a 100 m, qual nível manter?",
+      "intent": "game_development_problem",
+      "caseId": "lod",
+      "answer": "distante",
+      "reasoning": "Na faixa de histerese, preservar estado anterior.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-p6",
+      "text": "Um carro atravessa uma parede fina em alta velocidade. Qual técnica investigar?",
+      "intent": "game_development_problem",
+      "caseId": "collision",
+      "answer": "Detecção contínua de colisão.",
+      "reasoning": "Testar percurso entre estados, medir custo e validar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-p7",
+      "text": "Uma missão concluída é recarregada como inicial após abrir save. O que investigar?",
+      "intent": "game_development_problem",
+      "caseId": "mission",
+      "answer": "Persistência e restauração do estado da missão.",
+      "reasoning": "Reproduzir, inspecionar esquema e criar teste de regressão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-train-p8",
+      "text": "Um setor ainda possui referências de colisão ativas. Pode liberar todos os recursos imediatamente?",
+      "intent": "game_development_problem",
+      "caseId": "memory",
+      "answer": "Não.",
+      "reasoning": "Verificar dependências e separar recursos visuais de estado essencial.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k14-evaluation-f1",
+      "text": "Quais etapas compõem o ciclo principal de um jogo?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-loop",
+      "answer": "O game loop recebe entradas, atualiza a simulação e renderiza; a física pode usar passo fixo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f2",
+      "text": "Como separar dados e comportamento em uma engine?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-ecs",
+      "answer": "ECS separa entidades, componentes de dados e sistemas que os processam.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f3",
+      "text": "Como agrupar imagens de personagens 2D?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-2d",
+      "answer": "Sprites representam imagens em jogos 2D; atlas agrupam imagens para facilitar batching.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f4",
+      "text": "Por que mover o pai altera a posição mundial do filho?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-3d",
+      "answer": "Transformações locais de objetos 3D são compostas com as transformações dos pais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f5",
+      "text": "Como organizar cena, câmera e renderização no Three.js?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-scene",
+      "answer": "Three.js organiza objetos em Scene, observa por Camera e desenha com Renderer.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f6",
+      "text": "Como reduzir draw calls de objetos repetidos no Three.js?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-instance",
+      "answer": "InstancedMesh permite desenhar várias instâncias de geometria e material compartilhados com menos chamadas de desenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f7",
+      "text": "Remover um mesh da cena libera sua geometria automaticamente?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-dispose",
+      "answer": "Remover um objeto da cena não libera automaticamente geometria, material ou textura; descarte recursos quando não houver outros usuários.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f8",
+      "text": "Objetos fora da câmera são automaticamente removidos da memória?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-culling",
+      "answer": "Frustum culling evita desenhar objetos fora do volume visível; não substitui descarregamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f9",
+      "text": "Como organizar setores de um mapa extenso?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-chunks",
+      "answer": "Chunks dividem o mundo em setores com ciclo de vida independente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f10",
+      "text": "Como evitar carregar toda a cidade simultaneamente?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-stream",
+      "answer": "Streaming carrega recursos próximos e descarrega os distantes conforme orçamento e dependências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f11",
+      "text": "Por que considerar direção e velocidade no prefetch?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-preload",
+      "answer": "Pré-carregamento direcional prioriza setores à frente do jogador sem ignorar regiões essenciais próximas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f12",
+      "text": "Por que limitar trabalho de streaming por frame?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-budget",
+      "answer": "Limitar trabalho de integração por quadro reduz picos; operações indivisíveis ainda podem exceder o orçamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f13",
+      "text": "Quais recursos não devem ser descartados pelo cache?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-lru",
+      "answer": "Cache LRU remove recursos menos recentemente usados, respeitando limite e recursos ainda referenciados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f14",
+      "text": "Qual a função da histerese no LOD?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-lod",
+      "answer": "LOD troca representação por distância ou tamanho projetado; histerese reduz alternância frequente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f15",
+      "text": "Por que separar proxy visual de colisões de um bairro?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-district",
+      "answer": "District LOD é uma estratégia de projeto que representa bairros distantes por proxies agregados, mantendo colisões e navegação essenciais separadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f16",
+      "text": "Quando carregar recursos internos de edifícios?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-interior",
+      "answer": "Interiores podem ser carregados sob demanda com transições e dependências explícitas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f17",
+      "text": "Como reproduzir um mapa gerado proceduralmente?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-seed",
+      "answer": "Uma semente e algoritmo determinístico permitem reproduzir geração procedural com os mesmos parâmetros e versão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f18",
+      "text": "Ruído de terreno garante caminhos transitáveis?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-noise",
+      "answer": "Ruído coerente pode gerar variações espaciais suaves de terreno; não garante navegabilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f19",
+      "text": "Como reduzir erros de conectividade em mapas gerados?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-rules",
+      "answer": "Restrições de geração e validação posterior ajudam a evitar ruas desconectadas e objetos sobrepostos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f20",
+      "text": "Qual técnica representa patrulha, alerta e perseguição por estados?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-fsm",
+      "answer": "Máquinas de estados finitos modelam estados e transições explícitas de comportamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f21",
+      "text": "Qual papel da heurística no algoritmo A*?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-astar",
+      "answer": "A* usa custo acumulado e heurística; heurística admissível e condições adequadas permitem caminhos ótimos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f22",
+      "text": "Como representar superfícies caminháveis para NPCs?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-navmesh",
+      "answer": "Navmesh representa regiões transitáveis e conexões para planejamento de caminhos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f23",
+      "text": "Por que escalonar atualizações de agentes?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-ai-budget",
+      "answer": "Atualizações de NPCs distantes podem ser escalonadas em menor frequência, preservando eventos essenciais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f24",
+      "text": "Como reduzir pares testados em colisões?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-broad",
+      "answer": "Broad phase identifica pares candidatos a colisão antes de testes geométricos detalhados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f25",
+      "text": "Qual técnica considera trajetórias entre passos físicos?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-ccd",
+      "answer": "Detecção contínua de colisão considera movimento entre passos e reduz tunneling.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f26",
+      "text": "Por que limitar subpassos de simulação?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-fixed",
+      "answer": "Passo fixo e limite de subpassos ajudam a controlar estabilidade e custo da física.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f27",
+      "text": "Como organizar um modelo físico de carro?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-vehicle",
+      "answer": "Modelos de veículos podem separar suspensão, pneus, direção e transmissão; parâmetros exigem calibração.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f28",
+      "text": "Como simplificar colisões sem quebrar navegação?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-collision-lod",
+      "answer": "Simplificar colisões distantes exige preservar superfícies e obstáculos necessários à jogabilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f29",
+      "text": "Como representar progresso e falha de uma missão?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-mission",
+      "answer": "Missões podem ser máquinas de estados com objetivos, condições de conclusão e falha persistíveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f30",
+      "text": "Por que versionar dados de progresso?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-save",
+      "answer": "Saves versionados precisam de validação e migração para preservar progresso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f31",
+      "text": "Como evitar que a câmera atravesse obstáculos?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-camera",
+      "answer": "Câmera de terceira pessoa pode usar suavização e teste de obstáculos para evitar atravessar paredes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f32",
+      "text": "Para que serve animation blending?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-animation",
+      "answer": "Blending combina animações por pesos; estados controlam transições.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f33",
+      "text": "Quais métricas medir antes de otimizar um jogo?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-profile",
+      "answer": "Medir tempos de CPU e GPU, picos de frame e memória em hardware alvo antes de otimizar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f34",
+      "text": "Quais parâmetros de sombras testar para melhorar desempenho?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-shadow",
+      "answer": "Reduzir resolução, distância e quantidade de sombras dinâmicas pode reduzir custo gráfico; medir impacto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f35",
+      "text": "Por que verificar suporte a compressão de texturas?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-texture",
+      "answer": "Texturas comprimidas compatíveis e mipmaps podem reduzir memória ou custo de amostragem; medir suporte e qualidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f36",
+      "text": "Por que ocultação pode piorar desempenho?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-occlusion",
+      "answer": "Occlusion culling só compensa quando o custo de teste é menor que o trabalho evitado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-f37",
+      "text": "Por que não garantir FPS apenas pelo modelo da GPU?",
+      "intent": "game_development_knowledge",
+      "factId": "k14-quality",
+      "answer": "Perfis gráficos ajustáveis permitem reduzir resolução e efeitos conforme medições, sem prometer FPS fixo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-p1",
+      "text": "Qual índice de chunk de 128 m contém x=-129 m com origem zero?",
+      "intent": "game_development_problem",
+      "caseId": "chunk",
+      "answer": -2,
+      "reasoning": "Usar floor(x/128), não truncamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-p2",
+      "text": "A 40 m/s e latência de 3 s, qual distância mínima teórica de antecipação?",
+      "intent": "game_development_problem",
+      "caseId": "prefetch",
+      "answer": 120,
+      "reasoning": "Multiplicar velocidade por latência; adicionar margem na prática.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-p3",
+      "text": "Com orçamento de 6 ms e tarefas de 2 ms, quantas cabem idealmente?",
+      "intent": "game_development_problem",
+      "caseId": "budget",
+      "answer": 3,
+      "reasoning": "Dividir orçamento pelo custo, sem overhead.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-p4",
+      "text": "Se 500 objetos idênticos passam de 500 draw calls para 1 em um passe, quantas chamadas são evitadas?",
+      "intent": "game_development_problem",
+      "caseId": "instances",
+      "answer": 499,
+      "reasoning": "Subtrair chamadas finais; outros passes podem alterar total.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-p5",
+      "text": "Com os mesmos limiares, estando próximo a 100 m, qual nível manter?",
+      "intent": "game_development_problem",
+      "caseId": "lod",
+      "answer": "próximo",
+      "reasoning": "Na faixa de histerese, preservar estado anterior.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-p6",
+      "text": "Um projétil virtual passa por um obstáculo entre passos. Qual técnica investigar?",
+      "intent": "game_development_problem",
+      "caseId": "collision",
+      "answer": "Detecção contínua de colisão.",
+      "reasoning": "Testar percurso entre estados, medir custo e validar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-p7",
+      "text": "Uma missão falha volta a ativa após restaurar progresso. O que investigar?",
+      "intent": "game_development_problem",
+      "caseId": "mission",
+      "answer": "Persistência e restauração do estado da missão.",
+      "reasoning": "Reproduzir, inspecionar esquema e criar teste de regressão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k14-evaluation-p8",
+      "text": "Um interior ainda está em uso por NPCs. Pode descarregá-lo sem verificar dependências?",
+      "intent": "game_development_problem",
+      "caseId": "memory",
+      "answer": "Não.",
+      "reasoning": "Verificar dependências e separar recursos visuais de estado essencial.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

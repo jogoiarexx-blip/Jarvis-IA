@@ -90,10 +90,10 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP67: Investigação de causas de problemas — integrado à main 363d4b9; catálogo de hipóteses e testes controlados em cinco categorias, evidências declaradas, experiências anteriores isoladas por escopo, relatório exportável; CI do PR aprovado, deploy a verificar.
 - CP68: Comparação de soluções alternativas — integrado à main c509ef0; matriz ponderada com cinco critérios, filtro de compatibilidade, notas desconhecidas, empates, dominância e exportação; CI do PR aprovado, deploy a verificar.
 - CP69: Planejamento dinâmico — integrado à main 011e50d; grafo de tarefas, dependências, prioridades, registro de falhas e novas tentativas, revisão supervisionada, backup e exportação; CI do PR aprovado, deploy a verificar.
-- CP70: Autonomia supervisionada dos agentes — implementado na branch de revisão; orquestração local CP45/CP64/CP67/CP68/CP69, aprovação explícita, limite de ações e relatórios, cancelamento e bloqueio de falhas; CI a verificar.
+- CP70: Autonomia supervisionada dos agentes — integrado à main 3c4591b; orquestração local CP45/CP64/CP67/CP68/CP69, aprovação explícita, limite de ações e relatórios, cancelamento e bloqueio de falhas; CI do PR aprovado após correção do aviso, deploy a verificar.
 
 ### Fase 5 — Programação inteligente
-- CP71: Análise sintática profunda de códigos (AST) — planejado.
+- CP71: Análise sintática profunda de códigos (AST) — implementado na branch de revisão para JavaScript; parser Acorn local, inventário estrutural, erros sintáticos, chamadas e alertas de laços; CI a verificar.
 - CP72: Compreensão de arquiteturas de software — planejado.
 - CP73: Geração de código por componentes — planejado.
 - CP74: Correções envolvendo múltiplos arquivos — planejado.

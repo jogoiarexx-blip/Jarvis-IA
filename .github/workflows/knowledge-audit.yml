@@ -1,0 +1,20 @@
+name: Knowledge V1 audit
+on:
+  push:
+    branches: [jarvis-knowledge]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node knowledge/k20/audit.mjs
+      - run: node knowledge/k20/build.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: education-v1-corpus
+          path: knowledge/k20/dist/

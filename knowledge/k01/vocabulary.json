@@ -1,0 +1,553 @@
+{
+  "version": 1,
+  "language": "pt-BR",
+  "abbreviations": [
+    {
+      "form": "hj",
+      "expansion": "hoje",
+      "contextRequired": false
+    },
+    {
+      "form": "oq",
+      "expansion": "o que",
+      "contextRequired": false
+    },
+    {
+      "form": "q",
+      "expansion": "que",
+      "contextRequired": true
+    },
+    {
+      "form": "vc",
+      "expansion": "você",
+      "contextRequired": false
+    },
+    {
+      "form": "vcs",
+      "expansion": "vocês",
+      "contextRequired": false
+    },
+    {
+      "form": "tb",
+      "expansion": "também",
+      "contextRequired": false
+    },
+    {
+      "form": "tbm",
+      "expansion": "também",
+      "contextRequired": false
+    },
+    {
+      "form": "pq",
+      "expansion": "por que",
+      "contextRequired": true
+    },
+    {
+      "form": "blz",
+      "expansion": "beleza",
+      "contextRequired": false
+    },
+    {
+      "form": "vlw",
+      "expansion": "valeu",
+      "contextRequired": false
+    },
+    {
+      "form": "obg",
+      "expansion": "obrigado",
+      "contextRequired": false
+    },
+    {
+      "form": "pfv",
+      "expansion": "por favor",
+      "contextRequired": false
+    },
+    {
+      "form": "pf",
+      "expansion": "por favor",
+      "contextRequired": true
+    },
+    {
+      "form": "n",
+      "expansion": "não",
+      "contextRequired": true
+    },
+    {
+      "form": "s",
+      "expansion": "sim",
+      "contextRequired": true
+    },
+    {
+      "form": "msg",
+      "expansion": "mensagem",
+      "contextRequired": false
+    },
+    {
+      "form": "hrs",
+      "expansion": "horas",
+      "contextRequired": false
+    },
+    {
+      "form": "min",
+      "expansion": "minutos",
+      "contextRequired": true
+    },
+    {
+      "form": "seg",
+      "expansion": "segundos",
+      "contextRequired": true
+    },
+    {
+      "form": "prox",
+      "expansion": "próximo",
+      "contextRequired": true
+    },
+    {
+      "form": "qnd",
+      "expansion": "quando",
+      "contextRequired": false
+    },
+    {
+      "form": "qto",
+      "expansion": "quanto",
+      "contextRequired": false
+    },
+    {
+      "form": "td",
+      "expansion": "tudo",
+      "contextRequired": false
+    },
+    {
+      "form": "cmg",
+      "expansion": "comigo",
+      "contextRequired": false
+    },
+    {
+      "form": "ctg",
+      "expansion": "contigo",
+      "contextRequired": false
+    },
+    {
+      "form": "agr",
+      "expansion": "agora",
+      "contextRequired": false
+    },
+    {
+      "form": "dps",
+      "expansion": "depois",
+      "contextRequired": false
+    },
+    {
+      "form": "mt",
+      "expansion": "muito",
+      "contextRequired": true
+    },
+    {
+      "form": "eh",
+      "expansion": "é",
+      "contextRequired": false
+    },
+    {
+      "form": "aki",
+      "expansion": "aqui",
+      "contextRequired": false
+    }
+  ],
+  "concepts": [
+    {
+      "id": "saudacao",
+      "terms": [
+        "ola",
+        "oi",
+        "opa",
+        "e ai",
+        "salve",
+        "bom dia",
+        "boa tarde",
+        "boa noite"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "data",
+      "terms": [
+        "data",
+        "dia de hoje",
+        "dia atual",
+        "calendario"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "hora",
+      "terms": [
+        "hora",
+        "horario",
+        "horas",
+        "hora atual"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "clima",
+      "terms": [
+        "clima",
+        "tempo meteorologico",
+        "condicao meteorologica"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "agenda",
+      "terms": [
+        "agenda",
+        "compromissos",
+        "tarefas programadas",
+        "afazeres"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "arquivo",
+      "terms": [
+        "arquivo",
+        "ficheiro"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "imagem",
+      "terms": [
+        "imagem",
+        "figura",
+        "foto",
+        "fotografia"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "audio",
+      "terms": [
+        "audio",
+        "gravacao sonora"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "documento",
+      "terms": [
+        "documento",
+        "documentacao"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "converter",
+      "terms": [
+        "converter",
+        "transformar formato",
+        "mudar formato"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "ler",
+      "terms": [
+        "ler",
+        "consultar",
+        "examinar texto"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "salvar",
+      "terms": [
+        "salvar",
+        "guardar",
+        "armazenar"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "buscar",
+      "terms": [
+        "buscar",
+        "procurar",
+        "pesquisar"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "explicar",
+      "terms": [
+        "explicar",
+        "esclarecer",
+        "elucidar"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "ajuda",
+      "terms": [
+        "ajuda",
+        "auxilio",
+        "assistencia"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "erro",
+      "terms": [
+        "erro",
+        "falha",
+        "defeito"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "corrigir",
+      "terms": [
+        "corrigir",
+        "consertar",
+        "reparar"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "rapido",
+      "terms": [
+        "rapido",
+        "veloz",
+        "agil"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "lento",
+      "terms": [
+        "lento",
+        "devagar"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "iniciar",
+      "terms": [
+        "iniciar",
+        "comecar",
+        "dar inicio"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "terminar",
+      "terms": [
+        "terminar",
+        "finalizar",
+        "concluir"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "criar",
+      "terms": [
+        "criar",
+        "gerar",
+        "produzir"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "apagar",
+      "terms": [
+        "apagar",
+        "excluir",
+        "remover"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "computador",
+      "terms": [
+        "computador",
+        "pc"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "programa",
+      "terms": [
+        "programa",
+        "software",
+        "aplicativo"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "codigo",
+      "terms": [
+        "codigo fonte",
+        "codigo de programa"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "jogo",
+      "terms": [
+        "jogo digital",
+        "game",
+        "videogame"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "desempenho",
+      "terms": [
+        "desempenho",
+        "performance"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "memoria",
+      "terms": [
+        "memoria",
+        "armazenamento de conhecimentos"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "aprender",
+      "terms": [
+        "aprender",
+        "adquirir conhecimento"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "ensinar",
+      "terms": [
+        "ensinar",
+        "instruir"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "resumo",
+      "terms": [
+        "resumo",
+        "sintese"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "pergunta",
+      "terms": [
+        "pergunta",
+        "questao",
+        "indagacao"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "resposta",
+      "terms": [
+        "resposta",
+        "retorno"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "projeto",
+      "terms": [
+        "projeto",
+        "empreendimento"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "prioridade",
+      "terms": [
+        "prioridade",
+        "precedencia"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "obrigado",
+      "terms": [
+        "obrigado",
+        "obrigada",
+        "valeu"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "despedida",
+      "terms": [
+        "tchau",
+        "ate logo",
+        "ate mais"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "confirmacao",
+      "terms": [
+        "sim",
+        "confirmo",
+        "de acordo"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    },
+    {
+      "id": "recusa",
+      "terms": [
+        "nao",
+        "negativo",
+        "recuso"
+      ],
+      "relation": "contextual_alias",
+      "note": "Termos relacionados para recuperação; não equivalência lógica nem autorização de ação."
+    }
+  ]
+}

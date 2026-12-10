@@ -70,6 +70,9 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?revisar conhecimentos(?: do projeto)?[.!?\s]*$/i.test(input)){
+ const m=await import('./knowledge-review.js'),scope=/do projeto/i.test(input)?'projeto':'geral';out.textContent=m.formatReview(m.auditKnowledge(m.readReviewContext(localStorage),scope),m.readReviews(localStorage));nextModule('review-run','Abrir revisão de conhecimentos',()=>{$('review-scope').value=scope;});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;
+ }
  if(/^\s*(?:jarvis[, ]+)?(?:experi[eê]ncias|li[cç][oõ]es)(?:\s|:)/i.test(input)){
  const m=await import('./lessons.js'),req=m.lessonRequest(input);
  if(req){const v=await import('./lessons-view.js'),project=v.lessonProject(localStorage,req.project);out.textContent=m.formatLessons(m.recallLessons(m.readLessons(localStorage),project,req.query));conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -244,3 +247,6 @@ dashboard.onOpen('links-search',async()=>{const m=await modules.get('links-searc
 
 modules.register('lesson-search',()=>import('./lessons-view.js').then(m=>m.mountLessons()));
 dashboard.onOpen('lesson-search',async()=>{const m=await modules.get('lesson-search');m.refresh();});
+
+modules.register('review-run',()=>import('./knowledge-review-view.js').then(m=>m.mountKnowledgeReview()));
+dashboard.onOpen('review-run',async()=>{const m=await modules.get('review-run');m.refresh();});

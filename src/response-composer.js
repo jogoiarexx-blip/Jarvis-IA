@@ -59,7 +59,7 @@ export function composeContextual(query,options={}){
  const title={normal:'Sobre ',brief:'Resumo de ',practice:'Aplicação prática: ',limits:'Limites de ',sources:'Fontes sobre '}[mode]+subject;
  const footer='Informações recuperadas localmente; não comprovam o estado real do seu jogo nem substituem testes.';
  const missing='Ainda não encontrei conhecimento local suficiente. Você pode ensinar uma informação revisada ou indexar um documento. Não vou inventar uma resposta.';
- if(!all.length)return {text:[title,scope,warning,missing].filter(Boolean).join('\n\n'),sources:[],conflicts,omitted:0};
+ if(!all.length)return {text:[title,scope,warning,missing,mode!=='sources'?clean(options.related).slice(0,700):''].filter(Boolean).join('\n\n'),sources:[],conflicts,omitted:0};
  const sources=[...new Set(all.flatMap(r=>r.sources))];
  const prefix=[title,scope,warning].filter(Boolean).join('\n\n');
  if(mode==='sources'){

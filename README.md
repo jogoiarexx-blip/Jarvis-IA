@@ -69,3 +69,5 @@ CP54-UI: nova interface escura inspirada no modelo enviado, com menu lateral rec
 CP55: converse com frases como 'valeu', 'tudo bem?', 'não entendi' ou 'repita a última resposta'. Após uma consulta, 'obrigado' e 'resuma' preservam a continuidade. Configure o modo conciso ou outros estilos em Configurações. 'Ok' e 'pode continuar' não autorizam ações; use controles de revisão existentes.
 
 CP56: em Ferramentas → Rede neural de linguagem, treine e compare a rede profunda (26 mil parâmetros). O treinamento é local e cancelável; somente ative se o gate permitir e após revisar o relatório. Desative para voltar à configuração anterior. Não é um LLM.
+
+CP57: em Biblioteca técnica, use Vetores de palavras para aprender representações locais, buscar conceitos próximos, visualizar palavras em contextos semelhantes e avaliar recuperação. A opção de sugestões no chat é desligada por padrão. Afinidade não comprova significado ou verdade.

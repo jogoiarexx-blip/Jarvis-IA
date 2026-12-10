@@ -72,8 +72,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP55: Personalidade e conversação natural — implementado; diálogo social restrito, cinco estilos, retomada após agradecimento, repetição sem reexecução e pausas de voz por pontuação; CI e Pages aprovados na revisão eb0f2c9.
 
 ### Fase 2 — Redes neurais
-- CP56: Ampliação da arquitetura neural — implementado; MLP 512→48→24→8, 26.000 parâmetros, treinamento local, comparação CP44, gate e ativação reversível; CI a verificar.
-- CP57: Representação vetorial de palavras — planejado.
+- CP56: Ampliação da arquitetura neural — implementado; MLP 512→48→24→8, 26.000 parâmetros, treinamento local, comparação CP44, gate e ativação reversível; CI 305/305, Chromium 86 verificações e Pages aprovados; gate dos pesos-base bloqueado.
+- CP57: Representação vetorial de palavras — implementado; embeddings estatísticos PPMI locais, 879 palavras e 66 dimensões, busca aproximada opcional e benchmark autoral; CI a verificar.
 - CP58: Rede neural para classificação de contexto — planejado.
 - CP59: Mecanismo experimental de atenção — planejado.
 - CP60: Treinamento, generalização e avaliação neural — planejado.

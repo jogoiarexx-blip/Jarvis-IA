@@ -87,7 +87,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  const q=keywords(query).join(' '),facts=retrieveFacts(data,query,5);let observations='',project=null;
  if(q&&localStorage.getItem('jarvis-multimodal-v1'))try{observations=(await modules.get('multi-modality')).suggest(q);}catch{}
  if(projectRequested){const {PROJECT_KEY,emptyProjects,validateProjects,retrieveProject}=await import('./project-memory.js');const s=validateProjects(JSON.parse(localStorage.getItem(PROJECT_KEY)||JSON.stringify(emptyProjects()))),p=s.projects.find(x=>x.id===s.active);if(p)project={name:p.name,rows:retrieveProject(s,p.id,query,{limit:3})};}
- return composeContextual(query,{mode,technical:searchTechnical(query),facts,documents:q?documents.matches(q):[],multimodal:observations,reviewed:reviewedReplies.exact(input),project,projectRequested}).text;
+ const technical=searchTechnical(query);let related='';
+ if(!technical.length&&mode!=='sources'&&localStorage.getItem('jarvis-embedding-suggestions-v1')==='true'){try{const {approximateTechnical,formatRelated}=await import('./word-embeddings.js');related=formatRelated(approximateTechnical(query));}catch{}}
+ return composeContextual(query,{mode,technical,related,facts,documents:q?documents.matches(q):[],multimodal:observations,reviewed:reviewedReplies.exact(input),project,projectRequested}).text;
  }
  // Conversational layer: explicit symbolic teaching/query wins; draft actions remain review-only.
  let intent=conversation.resolve(input);

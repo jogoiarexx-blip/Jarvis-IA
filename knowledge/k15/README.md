@@ -1,0 +1,2 @@
+# K15 — Computação gráfica
+37 conceitos em 10 áreas, oito famílias de exercícios, 45 exemplos de treino e 45 de avaliação. Doze resultados numéricos conferidos. Fragmentos GLSL são dados inertes, não compilados. Referências temáticas não consultadas. Sem benchmarks reais de GPU; otimização depende de medição. Avaliação por paráfrases e problemas análogos. Executar node knowledge/k15/validate.mjs. Sem alteração de runtime ou main.

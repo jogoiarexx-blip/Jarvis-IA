@@ -119,3 +119,5 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP88: Aprendizado adaptativo supervisionado — planejado.
 - CP89: Auditoria geral e correção de regressões — planejado.
 - CP90: Validação e lançamento da V4.0 — planejado.
+
+- CP51-U (intermediário): interface chat-first, ferramentas recolhidas, saudação com data local, rotina manual e clima opcional Open-Meteo; CI e navegador a verificar.

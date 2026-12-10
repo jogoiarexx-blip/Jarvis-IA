@@ -80,6 +80,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  // Conversational layer: explicit symbolic teaching/query wins; draft actions remain review-only.
  let intent=conversation.resolve(input);
  if(['unknown','query','clarify'].includes(intent.kind)){
+ const complexCandidate=/\b(?:compare|diferen[cç]a|como|por qu[eê]|porque|causa|causas|explique|explica|o que|oq|o q|melhor|compara[cç][aã]o)\b/i.test(input);
+ if(complexCandidate){const {parseComplexQuestion,answerComplexQuestion}=await import('./complex-question.js');const complex=parseComplexQuestion(input);if(complex){const result=answerComplexQuestion(complex,{localLookup:q=>retrieveFacts(data,q,2).map(x=>x.text+' ['+x.source+']').join('; ')});if(result){out.textContent=styleReply(result.text,dashboard.getProfile());conversation.remember(input,{kind:'knowledge',goal:result.topic},out.textContent);showConversation();e.target.reset();return;}}}
+
  const first=conversationalRoute(input,{topic:conversation.topic});
  let route=first;
  if(first.kind==='none'&&(intent.kind==='unknown'||(intent.kind==='query'&&/\?\s*$/.test(input)&&! /^(?:é verdade que|e verdade que|consulte|verifique se|por que|porque|como sabe que|voc[eê] sabe se)\s/i.test(input.trim())))){const {parseWorkflow}=await import('./workflow.js');route=conversationalRoute(input,{topic:conversation.topic,parseWorkflow});}

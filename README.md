@@ -59,3 +59,5 @@ CP50: versão 3.0.0-rc.1. Painel Validação V3.0 executa benchmark local; GitHu
 CP51: compreensão restrita de português informal (oq, vc, pra, pfv, variantes de frases), consultas de projeto, contexto e pedidos de anexos revisáveis. Roadmap V4 ampliado para 40 checkpoints. Não é LLM e não converte perguntas em autorização.
 
 CP52: biblioteca técnica local, 66 conceitos em oito áreas. Pergunte 'O que é LOD?', 'Oq vc sabe sobre PPU?' ou use Biblioteca técnica. Definições, aplicações e limites, com referências de aprofundamento quando disponíveis. Não diagnostica automaticamente projetos.
+
+CP53: pergunte 'Qual a diferença entre CPU e GPU?', 'Como LOD afeta o FPS?' ou 'O que é LOD? O que é KTX2?'. O Jarvis separa assuntos, relaciona conceitos cadastrados e indica informações faltantes. Diagnósticos são hipóteses, nunca medição automática.

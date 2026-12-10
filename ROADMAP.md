@@ -82,8 +82,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP61: Memória de curto e longo prazo — implementado; central de memória, anotações revisadas persistentes, recuperação da conversa atual e do projeto ativo, backup validado; CI 324/324, Chromium 114 verificações e Pages aprovados.
 - CP62: Memória semântica avançada — implementado; recuperação híbrida CP57/CP61, escopos isolados, avaliação sintética; CI 329/329, Chromium 117 verificações; CP62 publicado.
 - CP63: Associação entre conhecimentos — implementado; grafo associativo delimitado, relações técnicas, vínculos revisados, sugestões de problemas/soluções e exploração com proveniência; CI a verificar.
-- CP64: Aprendizado com erros e correções — implementado na branch de revisão; registro explícito de tentativas, evidências, revisão e resultado, recuperação conservadora por escopo, backup validado; CI a verificar.
-- CP65: Consolidação e revisão de conhecimentos — planejado.
+- CP64: Aprendizado com erros e correções — integrado à main ef00c65; registro explícito de tentativas, evidências, revisão e resultado, recuperação conservadora por escopo, backup validado; CI do PR aprovado, deploy a verificar.
+- CP65: Consolidação e revisão de conhecimentos — implementado na branch de revisão; auditoria não destrutiva de duplicidades, divergências e idade, decisões justificadas com referência à versão analisada, escopos isolados, backup validado; CI a verificar.
 
 ### Fase 4 — Raciocínio e autonomia
 - CP66: Raciocínio lógico avançado — planejado.

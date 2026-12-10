@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "target": "GTX 1050 (identificar variante, VRAM, driver e sistema)",
+  "scenarios": [
+    "rota urbana repetível em alta velocidade",
+    "transição entre bairros",
+    "entrada e saída de interiores",
+    "sessão prolongada com ciclos de carga e descarga"
+  ],
+  "record": [
+    "commit",
+    "resolução interna",
+    "perfil gráfico",
+    "CPU/GPU e VRAM disponíveis",
+    "versão do navegador",
+    "frame times brutos",
+    "p50/p95/p99 em ms",
+    "picos e eventos de streaming",
+    "memória observável e limitações da medição"
+  ],
+  "procedure": [
+    "Fixar cenário e configurações",
+    "Medir partida fria separadamente",
+    "Repetir cenário aquecido pelo menos três vezes",
+    "Comparar distribuição e qualidade visual",
+    "Verificar colisões e navegação",
+    "Registrar regressões e limitações"
+  ],
+  "status": "protocolo proposto; nenhum benchmark real executado"
+}

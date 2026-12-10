@@ -70,6 +70,10 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ const dynamicRequest=input.match(/^\s*(?:jarvis[, ]+)?planejamento din[aâ]mico\s*:\s*(.{1,500})$/i);
+ if(dynamicRequest){const goal=dynamicRequest[1].trim();out.textContent='Objetivo preparado: '+goal+'\nAbra o planejamento dinâmico para revisar tarefas, dependências e prioridades. Nenhuma execução foi autorizada.';nextModule('dynamic-create','Abrir planejamento dinâmico',async()=>{(await modules.get('dynamic-create')).prepare(goal);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(/^\s*(?:jarvis[, ]+)?andamento do plano(?: do projeto)?[.!?\s]*$/i.test(input)){const m=await import('./dynamic-plan.js'),p=m.readPlan(localStorage);let project=null;const scoped=/do projeto/i.test(input);if(scoped){const v=await import('./project-memory.js');project=v.validateProjects(JSON.parse(localStorage.getItem(v.PROJECT_KEY)||JSON.stringify(v.emptyProjects()))).active;if(!project)throw Error('Selecione um projeto ativo');}out.textContent=m.formatPlan(p?.project===project?p:null);nextModule('dynamic-create','Abrir planejamento',async()=>{$('dynamic-scope').value=scoped?'projeto':'geral';(await modules.get('dynamic-create')).refresh();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?comparar solu[cç][oõ]es\s*:/i.test(input)){
  const m=await import('./solution-comparison.js'),req=m.comparisonRequest(input);if(req){out.textContent='Comparação preparada para: '+req.problem+'\nInforme de duas a seis alternativas, compatibilidade, evidências, notas e pesos no painel. Não inventarei medições.';nextModule('compare-run','Abrir comparação de soluções',async()=>{(await modules.get('compare-run')).prepare(req.problem);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  }
@@ -270,3 +274,6 @@ dashboard.onOpen('investigate-run',()=>modules.get('investigate-run'));
 
 modules.register('compare-run',()=>import('./solution-comparison-view.js').then(m=>m.mountSolutionComparison()));
 dashboard.onOpen('compare-run',()=>modules.get('compare-run'));
+
+modules.register('dynamic-create',()=>import('./dynamic-plan-view.js').then(m=>m.mountDynamicPlan()));
+dashboard.onOpen('dynamic-create',async()=>{const m=await modules.get('dynamic-create');m.refresh();});

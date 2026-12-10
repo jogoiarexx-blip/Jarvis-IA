@@ -87,8 +87,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 
 ### Fase 4 — Raciocínio e autonomia
 - CP66: Raciocínio lógico avançado — integrado à main f22a8e0; encadeamento de regras, negação explícita, suspensão por conflito, provas e comparação de hipóteses temporárias; CI do PR aprovado, deploy a verificar.
-- CP67: Investigação de causas de problemas — implementado na branch de revisão; catálogo de hipóteses e testes controlados em cinco categorias, evidências declaradas, experiências anteriores isoladas por escopo, relatório exportável; CI a verificar.
-- CP68: Comparação de soluções alternativas — planejado.
+- CP67: Investigação de causas de problemas — integrado à main 363d4b9; catálogo de hipóteses e testes controlados em cinco categorias, evidências declaradas, experiências anteriores isoladas por escopo, relatório exportável; CI do PR aprovado, deploy a verificar.
+- CP68: Comparação de soluções alternativas — implementado na branch de revisão; matriz ponderada com cinco critérios, filtro de compatibilidade, notas desconhecidas, empates, dominância e exportação; CI a verificar.
 - CP69: Planejamento dinâmico — planejado.
 - CP70: Autonomia supervisionada dos agentes — planejado.
 

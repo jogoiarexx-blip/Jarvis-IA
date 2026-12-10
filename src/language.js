@@ -4,7 +4,9 @@ const clean=s=>normalize(s).replace(/[.!?]+$/u,'').trim();
 export function interpret(input){
  if(typeof input!=='string'||input.length>2000)return {kind:'unknown'};
  const s=normalize(input), t=clean(s);
- if(/^(oi|olá|ola|bom dia|boa tarde|boa noite)$/u.test(t))return {kind:'greeting'};
+ if(/^(?:oi|olá|ola|bom dia|boa tarde|boa noite)(?:[, ]+jarvis)?$/u.test(t))return {kind:'greeting'};
+ if(/^(obrigado|obrigada|valeu|muito obrigado|muito obrigada)$/u.test(t))return {kind:'thanks'};
+ if(/^(como vai|tudo bem|como você está|como voce esta)$/u.test(t))return {kind:'checkin'};
  if(/^(o que você sabe|o que voce sabe|listar conhecimentos)$/u.test(t))return {kind:'list'};
  if(!s.endsWith('?')){
  const r=t.match(/^(?:aprenda(?: que)?[: ]+)?se (.+?),?\s+então (.+)$/u);
@@ -19,7 +21,9 @@ export function interpret(input){
 }
 export function respond(data,intent){
  switch(intent.kind){
- case 'greeting':return 'Olá! Sou JARVIS. Ensine um fato ou uma regra, ou consulte meu conhecimento.';
+ case 'greeting':return 'Olá! Sou JARVIS. Como posso ajudar? Posso consultar conhecimentos, analisar projetos e preparar tarefas.';
+ case 'thanks':return 'De nada! Estou disponível para a próxima tarefa.';
+ case 'checkin':return 'Estou disponível para conversar e trabalhar com as ferramentas locais. O que vamos fazer?';
  case 'list':return data.facts.length||data.rules.length?[...data.facts.map(f=>'Fato: '+f),...data.rules.map(r=>'Se '+r.premises.join(' e ')+', então '+r.conclusion)].slice(0,100).join('\n'):'Ainda não recebi conhecimentos.';
  case 'query':{const k=infer(data.facts,data.rules),d=diagnose(data,intent.goal);return explain(k,intent.goal)+(d.known?'':d.alternatives.length?'\nCondições diretas faltantes:\n'+d.alternatives.map(a=>a.missing.join(' + ')).join('\nOU\n'):'');}
  default:return 'Não compreendi com segurança. Use “Aprenda que ...”, “Se ... então ...” ou “É verdade que ...?”.';

@@ -39,3 +39,5 @@ CP44: rede ampliada 16680 parâmetros, 192 exemplos-base, avaliação técnica d
 CP45: equipe de agentes locais com missões de auditoria, desempenho e raciocínio, plano revisável, orçamento, dependências, supervisão, cancelamento e relatório. Use `agentes: desempenho` no chat; selecione missão e arquivo. Nenhum código executado ou alterado.
 
 CP46: importação somente leitura de backup .gameforge.json do [GameForge Studio](https://github.com/jogoiarexx-blip/gameforge-ia), arquitetura, GDD, contratos GF14 e checkpoints. Veja [guia](GAMEFORGE-INTEGRACAO.md).
+
+CP46-C: chat com mensagens separadas, novas conversas, histórico local opcional, exportação, atalhos e modo de voz. Abra Conversar com JARVIS e toque em Modo de voz. Reconhecimento depende do navegador; não é ChatGPT/Claude generativo. O histórico não integra o backup geral.

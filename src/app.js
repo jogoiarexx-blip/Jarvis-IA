@@ -1,3 +1,4 @@
+import {mountChat} from './chat-view.js';
 import {createLazyRegistry} from './runtime-cache.js';
 import {assess} from './cognition.js';
 import {mountCognition} from './cognition-view.js';
@@ -49,15 +50,12 @@ $('ask').onsubmit=e=>{e.preventDefault();run(()=>status(audit(data,$('goal').val
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jarvis-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
 $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
-function showConversation(){
- dashboard.update();
- $('chat-topic').textContent='Assunto: '+(conversation.topic||'nenhum');
- const root=$('chat-history');root.replaceChildren();
- for(const turn of conversation.turns){const p=document.createElement('pre');p.textContent='Você: '+turn.input+'\nJARVIS: '+turn.answer;root.append(p);}
-}
-$('chat-clear').onclick=()=>{if(chatBusy)return;conversation.clear();$('chat-result').textContent='';showConversation();};
 let chatBusy=false;
-$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat').querySelector('button');submit.disabled=true;$('chat-clear').disabled=true;try{
+const chatUI=mountChat(conversation,{onChange:showConversation,isBusy:()=>chatBusy});
+let voiceUI;
+function showConversation(){dashboard.update();$('chat-topic').textContent='Assunto: '+(conversation.topic||'nenhum');chatUI.render();}
+$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);voiceUI?.beforeSend();try{
+ if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Não sou um modelo generativo e não invento respostas quando não tenho conhecimento.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*gameforge\s*:/i.test(input)){out.textContent=(await modules.get('forge-file')).prepareFromChat();conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*agentes?\s*:/i.test(input)){out.textContent=(await modules.get('agent-mission')).prepareFromChat(input.replace(/^\s*agentes?\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*racioc[ií]nio\s*:/i.test(input)){out.textContent=(await modules.get('reason-goal')).query(input.replace(/^\s*racioc[ií]nio\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -73,7 +71,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(intent.kind==='query'){let sources='';try{if(localStorage.getItem('jarvis-multimodal-v1'))sources=(await modules.get('multi-modality')).suggest(intent.goal);}catch{}if(sources)out.textContent+='\n\nObservações multimodais relacionadas (não são prova):\n'+sources;}
  out.textContent=styleReply(out.textContent,dashboard.getProfile());
  conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
- }catch(err){out.textContent='Não foi possível concluir: '+err.message;}finally{chatBusy=false;submit.disabled=false;$('chat-clear').disabled=false;}};
+ }catch(err){out.textContent='Não foi possível concluir: '+err.message;conversation.remember(input,{kind:'unknown'},out.textContent,false);showConversation();}finally{chatBusy=false;chatUI.setBusy(false);chatUI.save();voiceUI?.refresh();voiceUI?.onReply(out.textContent);}};
 showConversation();
 render();
 
@@ -83,7 +81,7 @@ mountSkills(()=>data);
 
 mountProgram();
 
-mountVoice();
+voiceUI=mountVoice({isBusy:()=>chatBusy});
 
 mountPerformance(()=>modules.stats());
 

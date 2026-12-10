@@ -53,8 +53,9 @@ export function retrieveFacts(data,query,limit=5){
  const rows=[...(data.facts||[]).map(f=>({text:f,source:'Fato ensinado'})),...(data.rules||[]).map(r=>({text:'Se '+r.premises.join(' e ')+', então '+r.conclusion,source:'Regra ensinada'}))];
  return rows.map(r=>{const k=new Set(keywords(r.text));const matched=q.filter(x=>k.has(x));return {...r,matched,score:matched.length/Math.sqrt(q.length*Math.max(k.size,1))};}).filter(r=>r.matched.length&&r.score>=.18).sort((a,b)=>b.score-a.score||a.text.localeCompare(b.text)).slice(0,limit);
 }
-export function composeKnowledge(query,{facts=[],documents='',multimodal=''}={}){
+export function composeKnowledge(query,{facts=[],documents='',multimodal='',technical=''}={}){
  const parts=[];
+ if(technical)parts.push(technical.slice(0,2400));
  if(facts.length)parts.push('Conhecimentos ensinados (não verificados externamente):\n'+facts.map(x=>'• '+x.text+' ['+x.source+']').join('\n'));
  if(documents)parts.push('Trechos de documentos relacionados:\n'+documents.slice(0,1600));
  if(multimodal)parts.push('Observações multimodais relacionadas:\n'+multimodal.slice(0,900));

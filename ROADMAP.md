@@ -65,8 +65,8 @@
 Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comprovadas. Requisitos: IA independente, modular, GitHub Pages e hardware modesto. Cada checkpoint requer testes, revisão de regressões, evidência e publicação; qualidade de linguagem e desempenho reais não podem ser inferidos de notas subjetivas.
 
 ### Fase 1 — Inteligência conversacional
-- CP51: Compreensão avançada do português — implementado; corpus autoral 71/71, CI a verificar.
-- CP52: Ampliação do vocabulário e conhecimento técnico — planejado.
+- CP51: Compreensão avançada do português — implementado; corpus autoral 71/71, CI 272/272 e Chromium 63 verificações aprovadas.
+- CP52: Ampliação do vocabulário e conhecimento técnico — implementado; 66 notas autorais em 8 áreas, 236 entradas de vocabulário, busca local e integração ao chat; CI a verificar.
 - CP53: Interpretação de perguntas complexas — planejado.
 - CP54: Composição de respostas contextualizadas — planejado.
 - CP55: Personalidade e conversação natural — planejado.

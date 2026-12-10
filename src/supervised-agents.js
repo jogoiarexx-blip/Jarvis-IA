@@ -24,7 +24,7 @@ export function planSupervision(state,lessons,request,info=null){
 }
 function comparisonDraft(goal,result){
  const raw=result.results?.optimize?.items??[];
- const names=[...new Set(raw.map(x=>typeof x.proposal==='string'?x.proposal.trim().slice(0,120):'').filter(Boolean))].slice(0,6);
+ const names=[...new Map(raw.map(x=>typeof x.proposal==='string'?x.proposal.trim().slice(0,120):'').filter(Boolean).map(n=>[n.normalize('NFC').toLocaleLowerCase('pt-BR').replace(/\s+/g,' '),n])).values()].slice(0,6);
  if(names.length<2)return {status:'alternativas insuficientes',warning:'Informe ao menos duas opções revisadas no CP68; nenhuma classificação criada.'};
  return compareSolutions({problem:goal,weights:DEFAULT_WEIGHTS,alternatives:names.map((name,i)=>({id:'a'+i,name,compatibility:'desconhecida',basis:'estimativa',evidence:'',scores:Object.fromEntries(CRITERIA.map(c=>[c.id,null]))}))});
 }
@@ -36,7 +36,7 @@ export async function runSupervision(state,lessons,request,file,{expected,approv
  if(!expected||!same(expected,plan))throw Error('Plano alterado; revise novamente');
  let graph=plan.graph,retained=0,attempted=0;
  const results=Object.create(null);
- const halted=()=>signal?.aborted?'cancelado':Date.now()-started>=deadlineMs?'tempo limite':!isCurrent()?'contexto alterado':null;
+ const halted=()=>{if(signal?.aborted)return 'cancelado';if(Date.now()-started>=deadlineMs)return 'tempo limite';try{return isCurrent()?null:'contexto alterado';}catch{return 'contexto alterado';}};
  const finish=(status,error='')=>({ok:status==='concluído',status,error,plan,graph,progress:planStatus(graph),results,attempted,retained,elapsedMs:Date.now()-started});
  const event=(task,action,reason)=>{graph=recordPlanEvent(graph,{task,action,reason:text(reason,500),at:new Date().toISOString()},true);};
  while(true){

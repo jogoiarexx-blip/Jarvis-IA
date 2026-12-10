@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k15-raster",
+      "category": "renderizacao",
+      "answer": "Rasterização converte primitivas projetadas em fragmentos candidatos a pixels.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-depth",
+      "category": "renderizacao",
+      "answer": "O depth buffer armazena profundidade para testar visibilidade de fragmentos.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-projection",
+      "category": "renderizacao",
+      "answer": "Projeção perspectiva reduz o tamanho aparente de objetos distantes; projeção ortográfica não tem esse efeito.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-alpha",
+      "category": "renderizacao",
+      "answer": "Mistura alfa convencional depende da ordem de desenho; transparências frequentemente exigem ordenação.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-mesh",
+      "category": "modelagem",
+      "answer": "Uma malha representa geometria por vértices e primitivas, frequentemente triângulos.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-normal",
+      "category": "modelagem",
+      "answer": "Normais descrevem orientação local da superfície e participam do cálculo de iluminação.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-index",
+      "category": "modelagem",
+      "answer": "Geometria indexada reutiliza vértices quando seus atributos são compatíveis.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-tangent",
+      "category": "modelagem",
+      "answer": "Tangentes e normais ajudam a construir a base usada por normal maps em espaço tangente.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-uv",
+      "category": "texturas",
+      "answer": "Coordenadas UV associam pontos da superfície a posições em uma textura.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-mipmap",
+      "category": "texturas",
+      "answer": "Mipmaps são versões reduzidas de uma textura que ajudam a reduzir aliasing na minificação.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-srgb",
+      "category": "texturas",
+      "answer": "Texturas de cor normalmente usam codificação sRGB; mapas de dados como rugosidade normalmente não.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-atlas",
+      "category": "texturas",
+      "answer": "Atlas reúne imagens em uma textura; margens adequadas ajudam a evitar vazamento entre regiões.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-metal",
+      "category": "pbr",
+      "answer": "No fluxo metallic-roughness, metalicidade controla a transição entre resposta dielétrica e metálica.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-rough",
+      "category": "pbr",
+      "answer": "Rugosidade controla a distribuição angular da reflexão especular; valores altos tendem a produzir reflexos mais espalhados.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-normalmap",
+      "category": "pbr",
+      "answer": "Normal maps alteram a normal usada no sombreamento sem modificar a silhueta geométrica.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-ao",
+      "category": "pbr",
+      "answer": "Ambient occlusion aproxima redução de iluminação ambiente em regiões ocluídas; não substitui sombras diretas.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-vertex",
+      "category": "shaders",
+      "answer": "Vertex shaders processam atributos de vértices e calculam posições de saída.",
+      "reference": "https://registry.khronos.org/OpenGL/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-fragment",
+      "category": "shaders",
+      "answer": "Fragment shaders calculam saídas para fragmentos, sujeitos aos testes e operações do pipeline.",
+      "reference": "https://registry.khronos.org/OpenGL/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-uniform",
+      "category": "shaders",
+      "answer": "Uniforms fornecem valores que permanecem constantes durante uma chamada de desenho.",
+      "reference": "https://registry.khronos.org/OpenGL/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-varying",
+      "category": "shaders",
+      "answer": "Saídas do vertex shader podem ser interpoladas para entradas do fragment shader.",
+      "reference": "https://registry.khronos.org/OpenGL/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-lambert",
+      "category": "luz",
+      "answer": "O termo difuso de Lambert depende de max(0, N·L), com vetores unitários.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-shadowmap",
+      "category": "luz",
+      "answer": "Shadow mapping compara profundidade da cena com profundidade vista pela luz.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-bias",
+      "category": "luz",
+      "answer": "Bias de sombra pode reduzir acne, mas excesso pode separar visualmente sombra do objeto.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-ibl",
+      "category": "luz",
+      "answer": "Image-based lighting usa informação de iluminação de ambiente para aproximar luz incidente e reflexos.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-skin",
+      "category": "animacao",
+      "answer": "Skinning deforma vértices por transformações de ossos ponderadas.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-keyframe",
+      "category": "animacao",
+      "answer": "Keyframes definem valores em instantes; interpolação calcula valores intermediários.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-quat",
+      "category": "animacao",
+      "answer": "Quaternions unitários representam rotações 3D; slerp interpola rotações sobre a esfera.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-pool",
+      "category": "particulas",
+      "answer": "Object pooling reutiliza objetos e pode reduzir alocações durante emissão de partículas.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-billboard",
+      "category": "particulas",
+      "answer": "Billboards são superfícies orientadas para a câmera, úteis para sprites e partículas.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-overdraw",
+      "category": "particulas",
+      "answer": "Overdraw ocorre quando múltiplos fragmentos cobrem a mesma região; partículas transparentes podem aumentar esse custo.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-obj",
+      "category": "formatos",
+      "answer": "OBJ representa principalmente geometria e atributos de malha; materiais podem ser referenciados via MTL.",
+      "reference": "https://registry.khronos.org/glTF/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-gltf",
+      "category": "formatos",
+      "answer": "glTF é formato de transmissão de cenas 3D com suporte a malhas, materiais e animações.",
+      "reference": "https://registry.khronos.org/glTF/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-glb",
+      "category": "formatos",
+      "answer": "GLB é a representação binária de glTF, capaz de reunir JSON e dados binários em um arquivo.",
+      "reference": "https://registry.khronos.org/glTF/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-batch",
+      "category": "otimizacao",
+      "answer": "Batching reduz chamadas de desenho agrupando objetos compatíveis, mas pode reduzir granularidade de culling.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-resolution",
+      "category": "otimizacao",
+      "answer": "Reduzir resolução interna diminui quantidade de pixels processados, mas não resolve necessariamente gargalos de CPU.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-post",
+      "category": "otimizacao",
+      "answer": "Pós-processamento aplica operações sobre imagens renderizadas; passes adicionais consomem banda e processamento.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k15-profile",
+      "category": "otimizacao",
+      "answer": "Otimização deve comparar tempos de quadro, memória e qualidade em cenas representativas no hardware alvo.",
+      "reference": "https://threejs.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    }
+  ]
+}

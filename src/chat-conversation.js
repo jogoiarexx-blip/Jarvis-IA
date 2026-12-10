@@ -1,9 +1,10 @@
+import {portugueseQuery,portugueseDraft,informalNegation} from './portuguese.js';
 // CP46-D: bounded conversational routing. Drafts are not authorizations.
 const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const blocked=/\b(?:nao|nunca|sem|exceto|nem|caso|antes|enquanto|automaticamente|apagar|apague|excluir|exclua|deletar|delete|remover|remova|publicar|publique|enviar|envie|executar|execute|instalar|instale|corrigir|corrija|alterar|altere|criar|crie|desenvolver|desenvolva)\b/;
 const plain=s=>s.trim().replace(/[.!?]+$/,'').trim();
 const cleanTopic=s=>plain(s).slice(0,500);
-export function conversationalRoute(input,{topic=null,parseWorkflow}={}){
+export function legacyConversationalRoute(input,{topic=null,parseWorkflow}={}){
  if(typeof input!=='string'||!input.trim()||input.length>2000)return {kind:'none'};
  const raw=plain(input),s=normalize(raw);
  const recall=raw.match(/^(?:o que eu te ensinei sobre|o que voc[eê] lembra sobre|recupere minhas corre[cç][oõ]es sobre|o que corrigimos sobre)\s+(.+)$/i);if(recall)return {kind:'recall',query:cleanTopic(recall[1])};
@@ -34,6 +35,16 @@ export function conversationalRoute(input,{topic=null,parseWorkflow}={}){
  if(p.ok)return {kind:'draft',module:'flow-command',command:p.steps.map(x=>x.command).join('; ')};
  }
  return {kind:'none'};
+}
+export function conversationalRoute(input,{topic=null,parseWorkflow}={}){
+ if(typeof input!=='string'||!input.trim()||input.length>2000)return {kind:'none'};
+ const s=normalize(input);
+ if(/^(?:plano|tarefa|projeto|raciocinio|agentes?|gameforge|fato|aprenda|registre|skill)\s*:/.test(s)||/^(?:aprenda que|registre que|se |lembre que|lembre-se de que|guarde na memoria que)/.test(s))return legacyConversationalRoute(input,{topic,parseWorkflow});
+ const q=portugueseQuery(input,topic);if(q)return q;
+ const original=legacyConversationalRoute(input,{topic,parseWorkflow});
+ if(original.kind!=='none'&&(original.kind!=='draft'||!informalNegation(input)))return original;
+ if(informalNegation(input))return {kind:'none'};
+ return portugueseDraft(input,parseWorkflow)||{kind:'none'};
 }
 const stop=new Set('a o as os de do da das dos e em um uma para por com que se no na nos nas ao sobre qual quais me mostre como voce sabe temos isso mais'.split(' '));
 export function keywords(query){return [...new Set(normalize(query).match(/[a-z0-9]+/g)||[])].filter(x=>x.length>1&&!stop.has(x)).slice(0,30);}

@@ -1,3 +1,4 @@
+import {unsafeAction} from './portuguese.js';
 // CP46-E: explicit, local, revisable conversation corrections. Never execute retrieved text.
 import {keywords} from './chat-conversation.js';
 export const REPLY_KEY='jarvis-reviewed-replies-v1';
@@ -15,7 +16,7 @@ export function exactReply(a,q){return validateReplies(a).find(x=>norm(x.questio
 export function searchReplies(a,q){const terms=keywords(q);if(!terms.length)return [];return validateReplies(a).map(r=>{const k=new Set(keywords(r.question+' '+r.answer));return {r,score:terms.filter(t=>k.has(t)).length/terms.length};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.r.at.localeCompare(a.r.at)).slice(0,3).map(x=>x.r);}
 export function formatReplies(rows){return rows.map(r=>'Pergunta registrada: '+r.question+'\nResposta revisada: '+r.answer+'\nFonte declarada: '+r.source+' | '+r.at.slice(0,10)).join('\n\n');}
 export function neuralSuggestion(input,result){
- if(typeof input!=='string'||input.length>500||!input.trim()||/[;:\r\n?]/.test(input))return null;
+ if(typeof input!=='string'||input.length>500||!input.trim()||/[;:\r\n?]/.test(input)||unsafeAction(input))return null;
  const s=input.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  // Suggestions only for affirmative, single, file-related requests. No use of a predicted label as authorization.
  if(/\b(?:nao|nunca|sem|ou|mas|se|caso|depois|entao|antes|tambem|nem|apague|apagar|delete|deletar|exclua|excluir|remova|remover|publique|publicar|execute|executar|envie|enviar|corrija|corrigir|altere|alterar|crie|criar|instale|instalar|otimize|otimizar|automaticamente)\b/.test(s)||/\be\s+(?:converta|converter|analise|analisar|audite|auditar|liste|listar|extraia|extrair|encontre|encontrar)\b/.test(s))return null;

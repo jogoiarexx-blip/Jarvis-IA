@@ -18,10 +18,12 @@ export function attachmentRequest(input){
  if(/^(?:propor correcoes|proponha correcoes|proponha correcoes no codigo|corrigir codigo|corrija o codigo|gerar patch|propor patch)$/.test(n))return {kind:'patch'};
  if(/^(?:gameforge\s*:\s*analisar|analise o backup do gameforge|analisar backup gameforge)$/.test(n))return {kind:'forge'};
  const route=conversationalRoute(raw);
+ if(['knowledge','project','recall','clarify','identity','help','teach','reason'].includes(route.kind))throw Error('Com anexo, informe uma ação explícita; esta frase parece consulta ou ensino.');
  if(route.kind==='draft'&&route.module==='agent-mission')return {kind:'mission',mission:route.mission,goal:route.command};
  if(/^(?:agentes?\s*:\s*(?:desempenho|auditoria))$/.test(n))return {kind:'mission',mission:n.endsWith('desempenho')?'performance':'audit',goal:n.endsWith('desempenho')?'Investigar desempenho':'Auditoria do projeto'};
- const command=raw.replace(/^(?:tarefa|plano)\s*:\s*/i,'');
- const parsed=parseWorkflow(command);
+ let command=raw.replace(/^(?:tarefa|plano)\s*:\s*/i,'');
+ let parsed=parseWorkflow(command);
+ if(!parsed.ok){const candidate=conversationalRoute(raw,{parseWorkflow});if(candidate.kind==='draft'&&candidate.module==='flow-command'){command=candidate.command;parsed=parseWorkflow(command);}}
  if(!parsed.ok)throw Error('Não reconheci uma operação de anexo segura. Exemplos: extrair texto, converter para WebP, auditar código, analisar modelo, analisar meu jogo. '+parsed.reason);
  return {kind:'workflow',command,parsed};
 }

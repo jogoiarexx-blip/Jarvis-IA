@@ -60,10 +60,62 @@
 - CP49: geração de protótipos Canvas 2D em três gêneros, GDD estruturado, fases, controles, pontuação, vidas, plano revisável, exportação HTML offline e integração chat implementados; CI aprovado; navegador a verificar.
 - CP50: integração de propostas GameForge/GitHub com base exata e autorização, benchmark V3 em Worker e CI, checklist de lançamento e versão 3.0.0-rc.1 implementados; CI e navegador a verificar.
 
-## V4.0 — prioridades propostas (não implementadas)
-- CP51: suíte de conversação em português e recuperação de fontes mais robusta.
-- CP52: biblioteca técnica e memória de código estruturada.
-- CP53: análise de AST e propostas de patches multiarquivo.
-- CP54: runner de testes isolado local, com autorização e limites de recursos.
-- CP55: criação de jogos com componentes reutilizáveis e GDD mais expressivo.
-- CP56: integração bidirecional GameForge revisável e testes de gameplay.
+## V4.0 — 40 checkpoints (CP51–90)
+
+Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comprovadas. Requisitos: IA independente, modular, GitHub Pages e hardware modesto. Cada checkpoint requer testes, revisão de regressões, evidência e publicação; qualidade de linguagem e desempenho reais não podem ser inferidos de notas subjetivas.
+
+### Fase 1 — Inteligência conversacional
+- CP51: Compreensão avançada do português — implementado; corpus autoral 71/71, CI a verificar.
+- CP52: Ampliação do vocabulário e conhecimento técnico — planejado.
+- CP53: Interpretação de perguntas complexas — planejado.
+- CP54: Composição de respostas contextualizadas — planejado.
+- CP55: Personalidade e conversação natural — planejado.
+
+### Fase 2 — Redes neurais
+- CP56: Ampliação da arquitetura neural — planejado.
+- CP57: Representação vetorial de palavras — planejado.
+- CP58: Rede neural para classificação de contexto — planejado.
+- CP59: Mecanismo experimental de atenção — planejado.
+- CP60: Treinamento, generalização e avaliação neural — planejado.
+
+### Fase 3 — Memória e aprendizado
+- CP61: Memória de curto e longo prazo — planejado.
+- CP62: Memória semântica avançada — planejado.
+- CP63: Associação entre conhecimentos — planejado.
+- CP64: Aprendizado com erros e correções — planejado.
+- CP65: Consolidação e revisão de conhecimentos — planejado.
+
+### Fase 4 — Raciocínio e autonomia
+- CP66: Raciocínio lógico avançado — planejado.
+- CP67: Investigação de causas de problemas — planejado.
+- CP68: Comparação de soluções alternativas — planejado.
+- CP69: Planejamento dinâmico — planejado.
+- CP70: Autonomia supervisionada dos agentes — planejado.
+
+### Fase 5 — Programação inteligente
+- CP71: Análise sintática profunda de códigos (AST) — planejado.
+- CP72: Compreensão de arquiteturas de software — planejado.
+- CP73: Geração de código por componentes — planejado.
+- CP74: Correções envolvendo múltiplos arquivos — planejado.
+- CP75: Ambiente isolado de execução e testes — planejado.
+
+### Fase 6 — Desenvolvimento de jogos
+- CP76: Interpretação aprofundada de GDDs — planejado.
+- CP77: Criação de jogos 2D mais completos — planejado.
+- CP78: Criação de protótipos 3D — planejado.
+- CP79: Geração de mapas, fases e missões — planejado.
+- CP80: Evolução e otimização de jogos existentes — planejado.
+
+### Fase 7 — Integração e comunicação
+- CP81: Integração bidirecional com GameForge — planejado.
+- CP82: Integração com Open Bot — planejado.
+- CP83: Conhecimentos de emulação, recomp e decomp — planejado.
+- CP84: Comunicação por voz mais natural — planejado.
+- CP85: Compreensão multimodal de arquivos — planejado.
+
+### Fase 8 — Desempenho e validação
+- CP86: Otimização do processamento neural — planejado.
+- CP87: Redução do consumo de memória — planejado.
+- CP88: Aprendizado adaptativo supervisionado — planejado.
+- CP89: Auditoria geral e correção de regressões — planejado.
+- CP90: Validação e lançamento da V4.0 — planejado.

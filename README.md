@@ -55,3 +55,5 @@ CP48: ao aprovar um patch no chat, o Jarvis valida sintaxe sem executar código,
 CP49: peça `criar protótipo` no chat ou anexe GDD TXT/MD com Título, Gênero (coleta/sobrevivência/corrida), Fases, Dificuldade, Objetivo e Semente. Revise e baixe index.html, GDD e manifesto. Jogo 2D independente offline; não é backup nativo GameForge.
 
 CP50: versão 3.0.0-rc.1. Painel Validação V3.0 executa benchmark local; GitHub importa pacote de patch após leitura do destino e exige revisão/commit manual; GameForge exporta proposta de game.js baseada em manifesto GF14 atual. Veja [VALIDACAO-V3.md](VALIDACAO-V3.md).
+
+CP51: compreensão restrita de português informal (oq, vc, pra, pfv, variantes de frases), consultas de projeto, contexto e pedidos de anexos revisáveis. Roadmap V4 ampliado para 40 checkpoints. Não é LLM e não converte perguntas em autorização.

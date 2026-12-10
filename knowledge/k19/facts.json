@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k19-c1",
+      "category": "analise",
+      "title": "Decomposição",
+      "answer": "Dividir um problema em partes com entradas, saídas e dependências explícitas."
+    },
+    {
+      "id": "k19-c2",
+      "category": "analise",
+      "title": "Escopo",
+      "answer": "Identificar objetivo, restrições e critérios de sucesso antes de escolher solução."
+    },
+    {
+      "id": "k19-c3",
+      "category": "analise",
+      "title": "Evidência",
+      "answer": "Separar observações verificadas de hipóteses e informações ausentes."
+    },
+    {
+      "id": "k19-c4",
+      "category": "analise",
+      "title": "Abstração",
+      "answer": "Um modelo simplificado deve explicitar quais aspectos ignora."
+    },
+    {
+      "id": "k19-c5",
+      "category": "causas",
+      "title": "Reprodução",
+      "answer": "Reproduzir o problema sob condições controladas permite comparar intervenções."
+    },
+    {
+      "id": "k19-c6",
+      "category": "causas",
+      "title": "Hipótese",
+      "answer": "Uma hipótese útil produz previsões que podem ser confrontadas com observações."
+    },
+    {
+      "id": "k19-c7",
+      "category": "causas",
+      "title": "Experimento",
+      "answer": "Alterar um fator por vez quando viável ajuda a distinguir efeitos concorrentes."
+    },
+    {
+      "id": "k19-c8",
+      "category": "causas",
+      "title": "Contraexemplo",
+      "answer": "Um contraexemplo válido refuta uma afirmação universal."
+    },
+    {
+      "id": "k19-c9",
+      "category": "planejamento",
+      "title": "Dependências",
+      "answer": "Ordenar tarefas conforme pré-requisitos e identificar ciclos antes de executar."
+    },
+    {
+      "id": "k19-c10",
+      "category": "planejamento",
+      "title": "Reversibilidade",
+      "answer": "Preferir mudanças reversíveis quando incerteza e impacto são altos."
+    },
+    {
+      "id": "k19-c11",
+      "category": "planejamento",
+      "title": "Validação",
+      "answer": "Definir testes e critérios de aceitação antes de implementar ajuda a medir sucesso."
+    },
+    {
+      "id": "k19-c12",
+      "category": "decisao",
+      "title": "Restrições",
+      "answer": "Eliminar alternativas que violam requisitos obrigatórios antes de comparar preferências."
+    },
+    {
+      "id": "k19-c13",
+      "category": "decisao",
+      "title": "Critérios",
+      "answer": "Comparações multicritério exigem escalas compatíveis, pesos explícitos e análise de sensibilidade."
+    },
+    {
+      "id": "k19-c14",
+      "category": "decisao",
+      "title": "Incerteza",
+      "answer": "Quando falta informação decisiva, pedir esclarecimento ou apresentar conclusão condicional."
+    },
+    {
+      "id": "k19-c15",
+      "category": "autocritica",
+      "title": "Consistência",
+      "answer": "Conferir unidades, premissas e compatibilidade entre conclusão e evidências."
+    },
+    {
+      "id": "k19-c16",
+      "category": "autocritica",
+      "title": "Correção",
+      "answer": "Ao encontrar erro, corrigir a etapa afetada e revalidar conclusões dependentes."
+    },
+    {
+      "id": "k19-c17",
+      "category": "autocritica",
+      "title": "Calibração",
+      "answer": "Confiança declarada não substitui evidência; registrar limites da conclusão."
+    },
+    {
+      "id": "k19-c18",
+      "category": "autocritica",
+      "title": "Aprendizado",
+      "answer": "Registrar cenário, erro, correção e teste de regressão permite aprender sem assumir generalização automática."
+    },
+    {
+      "id": "k19-c19",
+      "category": "autocritica",
+      "title": "Autorização",
+      "answer": "Planejar ou recomendar uma ação não concede autorização para executá-la."
+    }
+  ]
+}

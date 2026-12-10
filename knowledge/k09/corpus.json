@@ -1,0 +1,1667 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k09-train-f1",
+      "text": "O que determina o número atômico?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-atomo",
+      "answer": "O número atômico corresponde ao número de prótons do núcleo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f2",
+      "text": "O que são isótopos?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-isotopo",
+      "answer": "Isótopos têm o mesmo número de prótons e diferentes números de nêutrons.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f3",
+      "text": "O que é um íon?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ion",
+      "answer": "Um íon possui carga elétrica líquida por perda ou ganho de elétrons.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f4",
+      "text": "O que é uma molécula?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-molecula",
+      "answer": "Uma molécula é uma entidade eletricamente neutra formada por mais de um átomo ligado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f5",
+      "text": "Qual a composição molecular da água?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-agua",
+      "answer": "H₂O representa dois átomos de hidrogênio e um de oxigênio por molécula.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f6",
+      "text": "O que é ligação covalente?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ligacao",
+      "answer": "Uma ligação covalente envolve compartilhamento de densidade eletrônica entre átomos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f7",
+      "text": "O que é ligação iônica?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ionica",
+      "answer": "A ligação iônica envolve atração eletrostática entre íons de cargas opostas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f8",
+      "text": "O que é ligação metálica?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-metalica",
+      "answer": "A ligação metálica envolve elétrons deslocalizados na estrutura metálica.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f9",
+      "text": "Quais são exemplos de estados da matéria?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-materia",
+      "answer": "Sólidos, líquidos e gases são estados da matéria; plasma é outro estado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f10",
+      "text": "O que acontece numa reação química?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-reacao",
+      "answer": "Uma reação química reorganiza átomos e ligações, formando espécies químicas diferentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f11",
+      "text": "Como se aplica a conservação da massa em química?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-massa",
+      "answer": "Em reações químicas usuais, a massa total é conservada em um sistema fechado à troca de matéria, na aproximação química.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f12",
+      "text": "O que faz um catalisador?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-catalise",
+      "answer": "Um catalisador oferece um caminho reacional alternativo e não altera a constante de equilíbrio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f13",
+      "text": "O que é equilíbrio químico dinâmico?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-equilibrio",
+      "answer": "No equilíbrio químico dinâmico, as velocidades das reações direta e inversa são iguais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f14",
+      "text": "Como se define pH?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ph",
+      "answer": "O pH é definido pelo negativo do logaritmo decimal da atividade dos íons hidrogênio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f15",
+      "text": "O que estuda a química orgânica?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-organica",
+      "answer": "A química orgânica estuda principalmente compostos de carbono, com exceções convencionais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f16",
+      "text": "O que são polímeros?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-polimero",
+      "answer": "Polímeros são macromoléculas constituídas por unidades estruturais repetidas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f17",
+      "text": "O que é corrosão?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-corrosao",
+      "answer": "Corrosão é a deterioração de materiais por interações químicas ou eletroquímicas com o ambiente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f18",
+      "text": "Qual a diferença entre dureza e tenacidade?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-material",
+      "answer": "Dureza é resistência à deformação localizada, como risco ou indentação; não equivale a tenacidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f19",
+      "text": "O que metalicidade e rugosidade representam em PBR?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-jogos",
+      "answer": "Em renderização PBR, metalicidade e rugosidade são parâmetros de aparência, não uma simulação química do material.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-f20",
+      "text": "Por que CO₂ é um gás de efeito estufa?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ambiental",
+      "answer": "O dióxido de carbono é um gás de efeito estufa que absorve radiação infravermelha em determinadas faixas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el1",
+      "text": "Qual é o símbolo químico de Hidrogênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 1,
+      "answer": "H",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el3",
+      "text": "Qual é o símbolo químico de Lítio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 3,
+      "answer": "Li",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el5",
+      "text": "Qual é o símbolo químico de Boro?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 5,
+      "answer": "B",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el7",
+      "text": "Qual é o símbolo químico de Nitrogênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 7,
+      "answer": "N",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el9",
+      "text": "Qual é o símbolo químico de Flúor?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 9,
+      "answer": "F",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el11",
+      "text": "Qual é o símbolo químico de Sódio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 11,
+      "answer": "Na",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el13",
+      "text": "Qual é o símbolo químico de Alumínio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 13,
+      "answer": "Al",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el15",
+      "text": "Qual é o símbolo químico de Fósforo?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 15,
+      "answer": "P",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el17",
+      "text": "Qual é o símbolo químico de Cloro?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 17,
+      "answer": "Cl",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el19",
+      "text": "Qual é o símbolo químico de Potássio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 19,
+      "answer": "K",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el21",
+      "text": "Qual é o símbolo químico de Escândio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 21,
+      "answer": "Sc",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el23",
+      "text": "Qual é o símbolo químico de Vanádio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 23,
+      "answer": "V",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el25",
+      "text": "Qual é o símbolo químico de Manganês?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 25,
+      "answer": "Mn",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el27",
+      "text": "Qual é o símbolo químico de Cobalto?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 27,
+      "answer": "Co",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el29",
+      "text": "Qual é o símbolo químico de Cobre?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 29,
+      "answer": "Cu",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el31",
+      "text": "Qual é o símbolo químico de Gálio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 31,
+      "answer": "Ga",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el33",
+      "text": "Qual é o símbolo químico de Arsênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 33,
+      "answer": "As",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el35",
+      "text": "Qual é o símbolo químico de Bromo?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 35,
+      "answer": "Br",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el37",
+      "text": "Qual é o símbolo químico de Rubídio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 37,
+      "answer": "Rb",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el39",
+      "text": "Qual é o símbolo químico de Ítrio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 39,
+      "answer": "Y",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el41",
+      "text": "Qual é o símbolo químico de Nióbio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 41,
+      "answer": "Nb",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el43",
+      "text": "Qual é o símbolo químico de Tecnécio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 43,
+      "answer": "Tc",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el45",
+      "text": "Qual é o símbolo químico de Ródio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 45,
+      "answer": "Rh",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el47",
+      "text": "Qual é o símbolo químico de Prata?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 47,
+      "answer": "Ag",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el49",
+      "text": "Qual é o símbolo químico de Índio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 49,
+      "answer": "In",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el51",
+      "text": "Qual é o símbolo químico de Antimônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 51,
+      "answer": "Sb",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el53",
+      "text": "Qual é o símbolo químico de Iodo?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 53,
+      "answer": "I",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el55",
+      "text": "Qual é o símbolo químico de Césio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 55,
+      "answer": "Cs",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el57",
+      "text": "Qual é o símbolo químico de Lantânio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 57,
+      "answer": "La",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el59",
+      "text": "Qual é o símbolo químico de Praseodímio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 59,
+      "answer": "Pr",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el61",
+      "text": "Qual é o símbolo químico de Promécio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 61,
+      "answer": "Pm",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el63",
+      "text": "Qual é o símbolo químico de Európio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 63,
+      "answer": "Eu",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el65",
+      "text": "Qual é o símbolo químico de Térbio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 65,
+      "answer": "Tb",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el67",
+      "text": "Qual é o símbolo químico de Hólmio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 67,
+      "answer": "Ho",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el69",
+      "text": "Qual é o símbolo químico de Túlio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 69,
+      "answer": "Tm",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el71",
+      "text": "Qual é o símbolo químico de Lutécio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 71,
+      "answer": "Lu",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el73",
+      "text": "Qual é o símbolo químico de Tântalo?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 73,
+      "answer": "Ta",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el75",
+      "text": "Qual é o símbolo químico de Rênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 75,
+      "answer": "Re",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el77",
+      "text": "Qual é o símbolo químico de Irídio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 77,
+      "answer": "Ir",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el79",
+      "text": "Qual é o símbolo químico de Ouro?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 79,
+      "answer": "Au",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el81",
+      "text": "Qual é o símbolo químico de Tálio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 81,
+      "answer": "Tl",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el83",
+      "text": "Qual é o símbolo químico de Bismuto?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 83,
+      "answer": "Bi",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el85",
+      "text": "Qual é o símbolo químico de Astato?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 85,
+      "answer": "At",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el87",
+      "text": "Qual é o símbolo químico de Frâncio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 87,
+      "answer": "Fr",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el89",
+      "text": "Qual é o símbolo químico de Actínio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 89,
+      "answer": "Ac",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el91",
+      "text": "Qual é o símbolo químico de Protactínio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 91,
+      "answer": "Pa",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el93",
+      "text": "Qual é o símbolo químico de Netúnio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 93,
+      "answer": "Np",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el95",
+      "text": "Qual é o símbolo químico de Amerício?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 95,
+      "answer": "Am",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el97",
+      "text": "Qual é o símbolo químico de Berquélio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 97,
+      "answer": "Bk",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el99",
+      "text": "Qual é o símbolo químico de Einstênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 99,
+      "answer": "Es",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el101",
+      "text": "Qual é o símbolo químico de Mendelévio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 101,
+      "answer": "Md",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el103",
+      "text": "Qual é o símbolo químico de Laurêncio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 103,
+      "answer": "Lr",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el105",
+      "text": "Qual é o símbolo químico de Dúbnio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 105,
+      "answer": "Db",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el107",
+      "text": "Qual é o símbolo químico de Bóhrio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 107,
+      "answer": "Bh",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el109",
+      "text": "Qual é o símbolo químico de Meitnério?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 109,
+      "answer": "Mt",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el111",
+      "text": "Qual é o símbolo químico de Roentgênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 111,
+      "answer": "Rg",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el113",
+      "text": "Qual é o símbolo químico de Nihônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 113,
+      "answer": "Nh",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el115",
+      "text": "Qual é o símbolo químico de Moscóvio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 115,
+      "answer": "Mc",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-el117",
+      "text": "Qual é o símbolo químico de Tenessino?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 117,
+      "answer": "Ts",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-p1",
+      "text": "Qual a densidade de 60 g em 20 cm³?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-densidade",
+      "inputs": [
+        60,
+        20
+      ],
+      "answer": 3,
+      "unit": "g/cm³",
+      "reasoning": "Aplicar m/V aos valores 60, 20: 3 g/cm³.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-p2",
+      "text": "Qual a massa molar de uma amostra de 36 g com 2 mol?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-massa-molar",
+      "inputs": [
+        36,
+        2
+      ],
+      "answer": 18,
+      "unit": "g/mol",
+      "reasoning": "Aplicar m/n aos valores 36, 2: 18 g/mol.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-p3",
+      "text": "Quantos mol há em 18 g de substância com massa molar 18 g/mol?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-quantidade",
+      "inputs": [
+        18,
+        18
+      ],
+      "answer": 1,
+      "unit": "mol",
+      "reasoning": "Aplicar m/M aos valores 18, 18: 1 mol.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-p4",
+      "text": "Qual a concentração molar de 2 mol em 4 L de solução?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-concentracao",
+      "inputs": [
+        2,
+        4
+      ],
+      "answer": 0.5,
+      "unit": "mol/L",
+      "reasoning": "Aplicar n/V aos valores 2, 4: 0.5 mol/L.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-p5",
+      "text": "Qual a porcentagem em massa de 5 g de componente em 100 g de mistura?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-fracao-massica",
+      "inputs": [
+        5,
+        100
+      ],
+      "answer": 5,
+      "unit": "%",
+      "reasoning": "Aplicar 100*m/total aos valores 5, 100: 5 %.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-p6",
+      "text": "Qual o pH para atividade de H+ igual a 0.0001?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-ph-ideal",
+      "inputs": [
+        0.0001
+      ],
+      "answer": 4,
+      "unit": "adimensional",
+      "reasoning": "Aplicar -log10(a) aos valores 0.0001: 4 adimensional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-p7",
+      "text": "Quantos nêutrons tem um núcleo com A=12 e Z=6?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-neutrons",
+      "inputs": [
+        12,
+        6
+      ],
+      "answer": 6,
+      "unit": "nêutrons",
+      "reasoning": "Aplicar A-Z aos valores 12, 6: 6 nêutrons.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-train-p8",
+      "text": "Em um sistema fechado, qual a massa total de duas porções de 15 g e 25 g?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-massa-total",
+      "inputs": [
+        15,
+        25
+      ],
+      "answer": 40,
+      "unit": "g",
+      "reasoning": "Aplicar m1+m2 aos valores 15, 25: 40 g.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k09-evaluation-f1",
+      "text": "Qual partícula define a identidade de um elemento?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-atomo",
+      "answer": "O número atômico corresponde ao número de prótons do núcleo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f2",
+      "text": "Como diferem isótopos de um elemento?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-isotopo",
+      "answer": "Isótopos têm o mesmo número de prótons e diferentes números de nêutrons.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f3",
+      "text": "Por que um átomo pode adquirir carga elétrica?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ion",
+      "answer": "Um íon possui carga elétrica líquida por perda ou ganho de elétrons.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f4",
+      "text": "Como se define uma molécula?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-molecula",
+      "answer": "Uma molécula é uma entidade eletricamente neutra formada por mais de um átomo ligado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f5",
+      "text": "Quantos átomos de cada elemento há em H₂O?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-agua",
+      "answer": "H₂O representa dois átomos de hidrogênio e um de oxigênio por molécula.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f6",
+      "text": "Como se caracteriza uma ligação covalente?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ligacao",
+      "answer": "Uma ligação covalente envolve compartilhamento de densidade eletrônica entre átomos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f7",
+      "text": "Qual interação caracteriza uma ligação iônica?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ionica",
+      "answer": "A ligação iônica envolve atração eletrostática entre íons de cargas opostas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f8",
+      "text": "Como se descreve a ligação entre átomos em metais?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-metalica",
+      "answer": "A ligação metálica envolve elétrons deslocalizados na estrutura metálica.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f9",
+      "text": "Além de sólido, líquido e gás, qual estado existe?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-materia",
+      "answer": "Sólidos, líquidos e gases são estados da matéria; plasma é outro estado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f10",
+      "text": "Como uma transformação química altera as espécies presentes?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-reacao",
+      "answer": "Uma reação química reorganiza átomos e ligações, formando espécies químicas diferentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f11",
+      "text": "Por que balancear equações químicas?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-massa",
+      "answer": "Em reações químicas usuais, a massa total é conservada em um sistema fechado à troca de matéria, na aproximação química.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f12",
+      "text": "Um catalisador altera a constante de equilíbrio?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-catalise",
+      "answer": "Um catalisador oferece um caminho reacional alternativo e não altera a constante de equilíbrio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f13",
+      "text": "Como se relacionam as velocidades direta e inversa no equilíbrio?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-equilibrio",
+      "answer": "No equilíbrio químico dinâmico, as velocidades das reações direta e inversa são iguais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f14",
+      "text": "Qual grandeza logarítmica expressa a atividade de H+?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ph",
+      "answer": "O pH é definido pelo negativo do logaritmo decimal da atividade dos íons hidrogênio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f15",
+      "text": "Qual elemento é central na química orgânica?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-organica",
+      "answer": "A química orgânica estuda principalmente compostos de carbono, com exceções convencionais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f16",
+      "text": "Como se caracteriza a estrutura de um polímero?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-polimero",
+      "answer": "Polímeros são macromoléculas constituídas por unidades estruturais repetidas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f17",
+      "text": "Como o ambiente pode deteriorar um metal?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-corrosao",
+      "answer": "Corrosão é a deterioração de materiais por interações químicas ou eletroquímicas com o ambiente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f18",
+      "text": "O que significa dureza de um material?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-material",
+      "answer": "Dureza é resistência à deformação localizada, como risco ou indentação; não equivale a tenacidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f19",
+      "text": "Parâmetros PBR simulam reações químicas?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-jogos",
+      "answer": "Em renderização PBR, metalicidade e rugosidade são parâmetros de aparência, não uma simulação química do material.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-f20",
+      "text": "Que tipo de radiação o CO₂ absorve?",
+      "intent": "chemistry_knowledge",
+      "factId": "k09-ambiental",
+      "answer": "O dióxido de carbono é um gás de efeito estufa que absorve radiação infravermelha em determinadas faixas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el2",
+      "text": "Qual é o símbolo químico de Hélio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 2,
+      "answer": "He",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el4",
+      "text": "Qual é o símbolo químico de Berílio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 4,
+      "answer": "Be",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el6",
+      "text": "Qual é o símbolo químico de Carbono?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 6,
+      "answer": "C",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el8",
+      "text": "Qual é o símbolo químico de Oxigênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 8,
+      "answer": "O",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el10",
+      "text": "Qual é o símbolo químico de Neônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 10,
+      "answer": "Ne",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el12",
+      "text": "Qual é o símbolo químico de Magnésio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 12,
+      "answer": "Mg",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el14",
+      "text": "Qual é o símbolo químico de Silício?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 14,
+      "answer": "Si",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el16",
+      "text": "Qual é o símbolo químico de Enxofre?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 16,
+      "answer": "S",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el18",
+      "text": "Qual é o símbolo químico de Argônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 18,
+      "answer": "Ar",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el20",
+      "text": "Qual é o símbolo químico de Cálcio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 20,
+      "answer": "Ca",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el22",
+      "text": "Qual é o símbolo químico de Titânio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 22,
+      "answer": "Ti",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el24",
+      "text": "Qual é o símbolo químico de Cromo?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 24,
+      "answer": "Cr",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el26",
+      "text": "Qual é o símbolo químico de Ferro?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 26,
+      "answer": "Fe",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el28",
+      "text": "Qual é o símbolo químico de Níquel?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 28,
+      "answer": "Ni",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el30",
+      "text": "Qual é o símbolo químico de Zinco?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 30,
+      "answer": "Zn",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el32",
+      "text": "Qual é o símbolo químico de Germânio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 32,
+      "answer": "Ge",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el34",
+      "text": "Qual é o símbolo químico de Selênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 34,
+      "answer": "Se",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el36",
+      "text": "Qual é o símbolo químico de Criptônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 36,
+      "answer": "Kr",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el38",
+      "text": "Qual é o símbolo químico de Estrôncio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 38,
+      "answer": "Sr",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el40",
+      "text": "Qual é o símbolo químico de Zircônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 40,
+      "answer": "Zr",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el42",
+      "text": "Qual é o símbolo químico de Molibdênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 42,
+      "answer": "Mo",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el44",
+      "text": "Qual é o símbolo químico de Rutênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 44,
+      "answer": "Ru",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el46",
+      "text": "Qual é o símbolo químico de Paládio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 46,
+      "answer": "Pd",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el48",
+      "text": "Qual é o símbolo químico de Cádmio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 48,
+      "answer": "Cd",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el50",
+      "text": "Qual é o símbolo químico de Estanho?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 50,
+      "answer": "Sn",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el52",
+      "text": "Qual é o símbolo químico de Telúrio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 52,
+      "answer": "Te",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el54",
+      "text": "Qual é o símbolo químico de Xenônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 54,
+      "answer": "Xe",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el56",
+      "text": "Qual é o símbolo químico de Bário?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 56,
+      "answer": "Ba",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el58",
+      "text": "Qual é o símbolo químico de Cério?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 58,
+      "answer": "Ce",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el60",
+      "text": "Qual é o símbolo químico de Neodímio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 60,
+      "answer": "Nd",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el62",
+      "text": "Qual é o símbolo químico de Samário?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 62,
+      "answer": "Sm",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el64",
+      "text": "Qual é o símbolo químico de Gadolínio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 64,
+      "answer": "Gd",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el66",
+      "text": "Qual é o símbolo químico de Disprósio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 66,
+      "answer": "Dy",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el68",
+      "text": "Qual é o símbolo químico de Érbio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 68,
+      "answer": "Er",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el70",
+      "text": "Qual é o símbolo químico de Itérbio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 70,
+      "answer": "Yb",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el72",
+      "text": "Qual é o símbolo químico de Háfnio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 72,
+      "answer": "Hf",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el74",
+      "text": "Qual é o símbolo químico de Tungstênio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 74,
+      "answer": "W",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el76",
+      "text": "Qual é o símbolo químico de Ósmio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 76,
+      "answer": "Os",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el78",
+      "text": "Qual é o símbolo químico de Platina?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 78,
+      "answer": "Pt",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el80",
+      "text": "Qual é o símbolo químico de Mercúrio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 80,
+      "answer": "Hg",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el82",
+      "text": "Qual é o símbolo químico de Chumbo?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 82,
+      "answer": "Pb",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el84",
+      "text": "Qual é o símbolo químico de Polônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 84,
+      "answer": "Po",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el86",
+      "text": "Qual é o símbolo químico de Radônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 86,
+      "answer": "Rn",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el88",
+      "text": "Qual é o símbolo químico de Rádio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 88,
+      "answer": "Ra",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el90",
+      "text": "Qual é o símbolo químico de Tório?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 90,
+      "answer": "Th",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el92",
+      "text": "Qual é o símbolo químico de Urânio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 92,
+      "answer": "U",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el94",
+      "text": "Qual é o símbolo químico de Plutônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 94,
+      "answer": "Pu",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el96",
+      "text": "Qual é o símbolo químico de Cúrio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 96,
+      "answer": "Cm",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el98",
+      "text": "Qual é o símbolo químico de Califórnio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 98,
+      "answer": "Cf",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el100",
+      "text": "Qual é o símbolo químico de Férmio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 100,
+      "answer": "Fm",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el102",
+      "text": "Qual é o símbolo químico de Nobélio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 102,
+      "answer": "No",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el104",
+      "text": "Qual é o símbolo químico de Rutherfórdio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 104,
+      "answer": "Rf",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el106",
+      "text": "Qual é o símbolo químico de Seabórgio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 106,
+      "answer": "Sg",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el108",
+      "text": "Qual é o símbolo químico de Hássio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 108,
+      "answer": "Hs",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el110",
+      "text": "Qual é o símbolo químico de Darmstádtio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 110,
+      "answer": "Ds",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el112",
+      "text": "Qual é o símbolo químico de Copernício?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 112,
+      "answer": "Cn",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el114",
+      "text": "Qual é o símbolo químico de Fleróvio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 114,
+      "answer": "Fl",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el116",
+      "text": "Qual é o símbolo químico de Livermório?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 116,
+      "answer": "Lv",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-el118",
+      "text": "Qual é o símbolo químico de Oganessônio?",
+      "intent": "chemistry_knowledge",
+      "elementAtomicNumber": 118,
+      "answer": "Og",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-p1",
+      "text": "Qual a densidade de 120 g em 40 cm³?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-densidade",
+      "inputs": [
+        120,
+        40
+      ],
+      "answer": 3,
+      "unit": "g/cm³",
+      "reasoning": "Aplicar m/V aos valores 120, 40: 3 g/cm³.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-p2",
+      "text": "Qual a massa molar de uma amostra de 88 g com 2 mol?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-massa-molar",
+      "inputs": [
+        88,
+        2
+      ],
+      "answer": 44,
+      "unit": "g/mol",
+      "reasoning": "Aplicar m/n aos valores 88, 2: 44 g/mol.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-p3",
+      "text": "Quantos mol há em 44 g de substância com massa molar 44 g/mol?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-quantidade",
+      "inputs": [
+        44,
+        44
+      ],
+      "answer": 1,
+      "unit": "mol",
+      "reasoning": "Aplicar m/M aos valores 44, 44: 1 mol.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-p4",
+      "text": "Qual a concentração molar de 3 mol em 2 L de solução?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-concentracao",
+      "inputs": [
+        3,
+        2
+      ],
+      "answer": 1.5,
+      "unit": "mol/L",
+      "reasoning": "Aplicar n/V aos valores 3, 2: 1.5 mol/L.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-p5",
+      "text": "Qual a porcentagem em massa de 12 g de componente em 80 g de mistura?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-fracao-massica",
+      "inputs": [
+        12,
+        80
+      ],
+      "answer": 15,
+      "unit": "%",
+      "reasoning": "Aplicar 100*m/total aos valores 12, 80: 15 %.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-p6",
+      "text": "Qual o pH para atividade de H+ igual a 0.000001?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-ph-ideal",
+      "inputs": [
+        0.000001
+      ],
+      "answer": 6,
+      "unit": "adimensional",
+      "reasoning": "Aplicar -log10(a) aos valores 0.000001: 6 adimensional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-p7",
+      "text": "Quantos nêutrons tem um núcleo com A=23 e Z=11?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-neutrons",
+      "inputs": [
+        23,
+        11
+      ],
+      "answer": 12,
+      "unit": "nêutrons",
+      "reasoning": "Aplicar A-Z aos valores 23, 11: 12 nêutrons.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k09-evaluation-p8",
+      "text": "Em um sistema fechado, qual a massa total de duas porções de 30 g e 45 g?",
+      "intent": "chemistry_problem",
+      "conceptId": "k09-massa-total",
+      "inputs": [
+        30,
+        45
+      ],
+      "answer": 75,
+      "unit": "g",
+      "reasoning": "Aplicar m1+m2 aos valores 30, 45: 75 g.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

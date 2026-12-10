@@ -1,0 +1,3 @@
+# K02 — Conversação cotidiana
+Corpus autoral sintético: 90 exemplos de treino, 30 de avaliação, 15 intenções. 12 diálogos de quatro turnos (9 treino, 3 avaliação). Rótulos propostos, não contrato CP56. Templates com chaves são exemplos, não dados reais; preencher apenas por ferramentas verificadas. Nenhuma ação é autorizada por classificação neural. Preferências e tarefas exigem fluxo de autorização e resultado verificado. Não usar avaliação no treino. Diálogos são conjunto separado; revisar similaridade e vazamento semântico antes de combinar com outros corpora. Sem alteração de runtime ou main.
+Executar: node knowledge/k02/validate.mjs

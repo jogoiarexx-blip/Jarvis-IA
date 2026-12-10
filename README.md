@@ -71,3 +71,5 @@ CP55: converse com frases como 'valeu', 'tudo bem?', 'não entendi' ou 'repita a
 CP56: em Ferramentas → Rede neural de linguagem, treine e compare a rede profunda (26 mil parâmetros). O treinamento é local e cancelável; somente ative se o gate permitir e após revisar o relatório. Desative para voltar à configuração anterior. Não é um LLM.
 
 CP57: em Biblioteca técnica, use Vetores de palavras para aprender representações locais, buscar conceitos próximos, visualizar palavras em contextos semelhantes e avaliar recuperação. A opção de sugestões no chat é desligada por padrão. Afinidade não comprova significado ou verdade.
+
+CP58: em Ferramentas → Contexto neural experimental, treine e compare classificadores com e sem assunto anterior. Use o assunto atual do chat ou digite outro e classifique uma nova mensagem. A rede é experimental e não altera o roteamento de ações.

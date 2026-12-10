@@ -73,8 +73,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 
 ### Fase 2 — Redes neurais
 - CP56: Ampliação da arquitetura neural — implementado; MLP 512→48→24→8, 26.000 parâmetros, treinamento local, comparação CP44, gate e ativação reversível; CI 305/305, Chromium 86 verificações e Pages aprovados; gate dos pesos-base bloqueado.
-- CP57: Representação vetorial de palavras — implementado; embeddings estatísticos PPMI locais, 879 palavras e 66 dimensões, busca aproximada opcional e benchmark autoral; CI a verificar.
-- CP58: Rede neural para classificação de contexto — planejado.
+- CP57: Representação vetorial de palavras — implementado; embeddings estatísticos PPMI locais, 879 palavras e 66 dimensões, busca aproximada opcional e benchmark autoral; CI 308/308, Chromium 91 verificações e Pages aprovados.
+- CP58: Rede neural para classificação de contexto — implementado; MLP 12→16→3, 259 parâmetros, comparação com/sem histórico, laboratório local ligado ao assunto do chat; CI a verificar.
 - CP59: Mecanismo experimental de atenção — planejado.
 - CP60: Treinamento, generalização e avaliação neural — planejado.
 

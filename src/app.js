@@ -204,3 +204,6 @@ dashboard.onOpen('release-run',()=>modules.get('release-run'));
 
 modules.register('technical-query',()=>import('./technical-view.js').then(m=>m.mountTechnical()));
 dashboard.onOpen('technical-query',()=>modules.get('technical-query'));
+
+modules.register('context-neural-train',()=>import('./context-neural-view.js').then(m=>m.mountContextLab(()=>conversation)));
+dashboard.onOpen('context-neural-train',()=>modules.get('context-neural-train'));

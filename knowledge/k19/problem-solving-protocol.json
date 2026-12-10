@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "status": "educacional, não executor",
+  "steps": [
+    "Definir objetivo e restrições",
+    "Separar fatos, hipóteses e lacunas",
+    "Decompor problema e mapear dependências",
+    "Propor alternativas e testes discriminantes",
+    "Comparar opções viáveis",
+    "Solicitar autorização quando necessária",
+    "Verificar resultados e corrigir erros",
+    "Registrar evidências e regressões"
+  ],
+  "rules": [
+    "Não inventar medições",
+    "Não confundir hipótese com causa comprovada",
+    "Não declarar execução sem resultado",
+    "Não alterar main sem autorização"
+  ]
+}

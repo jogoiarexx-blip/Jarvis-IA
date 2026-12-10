@@ -1,0 +1,2 @@
+# K16 — Hardware e otimização
+30 conceitos em sete áreas, dez famílias de exercícios, 40 exemplos de treino e 40 de avaliação. Quatorze resultados numéricos conferidos. Protocolo de benchmark proposto, sem medições reais. GTX 1050 é alvo de teste, não garantia de FPS. Referências temáticas não consultadas. Dados sintéticos; avaliação por paráfrases e problemas análogos. Executar node knowledge/k16/validate.mjs. Sem alteração de runtime ou main.

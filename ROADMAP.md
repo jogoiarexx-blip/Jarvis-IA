@@ -46,8 +46,8 @@
 
 ## V3.0 — Inteligência e autonomia (em desenvolvimento)
 - CP41: gramática composicional restrita, corpus autoral de regressão separado do treino neural, preflight por tipo, até quatro etapas autorizadas, interrupção por falha e integração com chat implementados; CI aprovado; navegador a verificar.
-- CP42: memória isolada por projeto, registros revisados com fonte/versão/situação, histórico de revisões, divergências por assunto, recuperação lexical, integração com auditoria, chat e backup implementados; CI e navegador a verificar.
-- CP43: raciocínio simbólico com objetivos, dependências e explicações verificáveis.
+- CP42: memória isolada por projeto, registros revisados com fonte/versão/situação, histórico de revisões, divergências por assunto, recuperação lexical, integração com auditoria, chat e backup implementados; CI aprovado; navegador a verificar.
+- CP43: raciocínio por objetivos com evidências explícitas do projeto, regras condicionais, provas com fontes, alternativas e lacunas, bloqueio de contradições, detecção de ciclos, chat e relatório implementados; CI e navegador a verificar.
 - CP44: classificador neural ampliado, dados revisados e testes de generalização.
 - CP45: planejamento de agentes com orçamento de ações, cancelamento e revisão.
 - CP46: análise de projetos GameForge, GDD e arquitetura por contratos de arquivos.

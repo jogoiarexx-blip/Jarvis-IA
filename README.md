@@ -31,3 +31,5 @@ Candidato 2.0.0-rc.1. Consulte [validação e limitações](VALIDACAO-V2.md) e [
 Planos locais de até quatro etapas. Use `plano: inventariar assets; auditar projeto; encontrar duplicatas` no chat, selecione o ZIP e revise o plano. Conversões verificadas alimentam a etapa seguinte; relatórios mantêm o arquivo atual. Nenhuma ação externa automática.
 
 CP42: memória de projetos com fontes, versões, histórico, divergências e recuperação contextual isolada. Selecione um projeto e use `projeto: carregamento de texturas` no chat. Auditoria estática pode preparar registro revisável.
+
+CP43: raciocínio simbólico por objetivos com evidências explícitas do projeto, fontes, hipóteses de desempenho, lacunas, alternativas, ciclos e suspensão de contradições. Use `raciocínio: candidato a teste de lod` após selecionar um projeto. Não executa ações nem comprova causalidade.

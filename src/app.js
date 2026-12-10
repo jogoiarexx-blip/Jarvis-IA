@@ -58,6 +58,7 @@ function showConversation(){
 $('chat-clear').onclick=()=>{if(chatBusy)return;conversation.clear();$('chat-result').textContent='';showConversation();};
 let chatBusy=false;
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat').querySelector('button');submit.disabled=true;$('chat-clear').disabled=true;try{
+ if(/^\s*racioc[ií]nio\s*:/i.test(input)){out.textContent=(await modules.get('reason-goal')).query(input.replace(/^\s*racioc[ií]nio\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*projeto\s*:/i.test(input)){out.textContent=(await modules.get('project-select')).query(input.replace(/^\s*projeto\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*plano\s*:/i.test(input)||/^\s*tarefa\s*:[\s\S]*(?:;|\bdepois\b|\bem seguida\b|\bentão\b)/i.test(input)){out.textContent=(await modules.get('flow-command')).prepareFromChat(input.replace(/^\s*(?:plano|tarefa)\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*tarefa\s*:/i.test(input)){out.textContent=(await modules.get('tool-command')).prepareFromChat(input.replace(/^\s*tarefa\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -119,4 +120,7 @@ modules.register('flow-command',()=>import('./workflow-view.js').then(m=>m.mount
 dashboard.onOpen('flow-command',()=>modules.get('flow-command'));
 
 modules.register('project-select',()=>import('./project-memory-view.js').then(m=>m.mountProjectMemory()));
-dashboard.onOpen('project-select',()=>modules.get('project-select'));
+dashboard.onOpen('project-select',async()=>{const m=await modules.get('project-select');m.refresh();});
+
+modules.register('reason-goal',()=>import('./project-reasoning-view.js').then(m=>m.mountProjectReasoning()));
+dashboard.onOpen('reason-goal',()=>modules.get('reason-goal'));

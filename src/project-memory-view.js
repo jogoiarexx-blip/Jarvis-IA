@@ -24,5 +24,5 @@ export function mountProjectMemory(){
  function pairs(){try{return JSON.parse(localStorage.getItem('jarvis-associations-v1')||'[]');}catch{return [];}}
  function query(q,history=false){const p=current();let rows;try{rows=retrieveProject(state,p.id,q,{pairs:pairs(),includeHistory:history});}catch{rows=retrieveProject(state,p.id,q,{includeHistory:history});}return 'Projeto: '+p.name+'\n'+(formatProjectMatches(rows)||'Nenhum registro relacionado.');}
  try{state=load();render();}catch(e){out.textContent=e.message;}reset();
- return {query,prepareAudit(report,source){const p=current(),d=auditDraft(report,source);reset();fill(d);out.textContent='Rascunho para '+p.name+'. Confirme projeto, fonte e versão antes de salvar.';},suggest(q){try{return query(q);}catch{return '';}}};
+ return {refresh(){state=load();render();},query,prepareAudit(report,source){const p=current(),d=auditDraft(report,source);reset();fill(d);out.textContent='Rascunho para '+p.name+'. Confirme projeto, fonte e versão antes de salvar.';},suggest(q){try{return query(q);}catch{return '';}}};
 }

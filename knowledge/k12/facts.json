@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k12-const",
+      "category": "javascript",
+      "answer": "const impede reatribuição da variável, mas não torna objetos imutáveis.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-equality",
+      "category": "javascript",
+      "answer": "=== compara sem coerção de tipos; objetos são comparados por identidade.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-map",
+      "category": "javascript",
+      "answer": "Array.map cria um novo array com resultados da função aplicada aos elementos presentes.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-async",
+      "category": "javascript",
+      "answer": "Uma função async retorna uma Promise; await suspende a função até a resolução ou rejeição.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-closure",
+      "category": "javascript",
+      "answer": "Uma closure permite que uma função acesse vínculos do ambiente léxico em que foi criada.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-eventloop",
+      "category": "javascript",
+      "answer": "O event loop coordena tarefas e microtarefas; código síncrono longo pode bloquear a interface.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-types",
+      "category": "typescript",
+      "answer": "TypeScript verifica tipos estaticamente; anotações geralmente são removidas na compilação.",
+      "reference": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-union",
+      "category": "typescript",
+      "answer": "Um tipo união admite valores de qualquer um dos tipos componentes.",
+      "reference": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-narrow",
+      "category": "typescript",
+      "answer": "Narrowing refina tipos por verificações de fluxo, como typeof.",
+      "reference": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-generic",
+      "category": "typescript",
+      "answer": "Genéricos expressam relações entre tipos sem fixar antecipadamente um tipo concreto.",
+      "reference": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-indent",
+      "category": "python",
+      "answer": "Python usa indentação para delimitar blocos de código.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-list",
+      "category": "python",
+      "answer": "Listas Python são sequências mutáveis; tuplas são sequências imutáveis quanto às referências de seus itens.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-dict",
+      "category": "python",
+      "answer": "Dicionários Python associam chaves hashable a valores.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-exception",
+      "category": "python",
+      "answer": "try/except trata exceções específicas; finally executa limpeza ao sair do bloco em condições normais de execução.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-generator",
+      "category": "python",
+      "answer": "Geradores produzem valores sob demanda por yield, preservando estado entre retomadas.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-pointer",
+      "category": "c",
+      "answer": "Um ponteiro C representa um endereço ou valor especial como ponteiro nulo; desreferenciar exige validade.",
+      "reference": "https://en.cppreference.com/w/c",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-bounds",
+      "category": "c",
+      "answer": "Acessar um array C fora dos limites produz comportamento indefinido.",
+      "reference": "https://en.cppreference.com/w/c",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-malloc",
+      "category": "c",
+      "answer": "malloc pode falhar e retornar ponteiro nulo; memória alocada deve ser liberada quando não for mais necessária.",
+      "reference": "https://en.cppreference.com/w/c",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-string",
+      "category": "c",
+      "answer": "Strings C convencionais terminam com caractere nulo; o buffer precisa acomodá-lo.",
+      "reference": "https://en.cppreference.com/w/c",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-raii",
+      "category": "cpp",
+      "answer": "RAII vincula a duração de recursos à vida de objetos, usando destrutores para limpeza.",
+      "reference": "https://en.cppreference.com/w/cpp",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-vector",
+      "category": "cpp",
+      "answer": "std::vector é uma sequência dinâmica contígua; realocação pode invalidar referências e iteradores.",
+      "reference": "https://en.cppreference.com/w/cpp",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-unique",
+      "category": "cpp",
+      "answer": "std::unique_ptr representa propriedade exclusiva de um objeto gerenciado.",
+      "reference": "https://en.cppreference.com/w/cpp",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-virtual",
+      "category": "cpp",
+      "answer": "Funções virtuais permitem despacho dinâmico através de referências ou ponteiros apropriados.",
+      "reference": "https://en.cppreference.com/w/cpp",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-function",
+      "category": "fundamentos",
+      "answer": "Funções encapsulam operações com entradas e possíveis resultados; efeitos colaterais devem ser considerados.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-loop",
+      "category": "fundamentos",
+      "answer": "Um laço repete operações segundo condição ou sequência; é necessário garantir progresso quando se espera término.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-recursion",
+      "category": "fundamentos",
+      "answer": "Recursão resolve problemas por chamadas menores e precisa de condição de parada e progresso.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-pure",
+      "category": "fundamentos",
+      "answer": "Uma função pura não produz efeitos observáveis externos e retorna o mesmo resultado para as mesmas entradas.",
+      "reference": "https://docs.python.org/3/tutorial/",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-encapsulation",
+      "category": "oop",
+      "answer": "Encapsulamento protege invariantes ao controlar acesso ao estado interno.",
+      "reference": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-composition",
+      "category": "oop",
+      "answer": "Composição combina objetos por colaboração, sem exigir relação de subtipo.",
+      "reference": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-polymorphism",
+      "category": "oop",
+      "answer": "Polimorfismo permite tratar implementações distintas por uma interface comum.",
+      "reference": "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-test",
+      "category": "qualidade",
+      "answer": "Testes unitários verificam unidades isoladas; testes de integração verificam colaboração entre componentes.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-refactor",
+      "category": "qualidade",
+      "answer": "Refatoração altera estrutura interna preservando comportamento observável pretendido.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-edge",
+      "category": "qualidade",
+      "answer": "Casos de borda incluem entradas vazias, limites e valores inválidos; devem ser testados conforme contrato.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k12-validation",
+      "category": "qualidade",
+      "answer": "Validação de entradas deve ocorrer antes de operações que dependem de suas propriedades.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática não consultada"
+    }
+  ]
+}

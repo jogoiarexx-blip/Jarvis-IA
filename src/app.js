@@ -71,7 +71,13 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
  if(/^\s*(?:jarvis[, ]+)?mem[oó]ria(?:\s|:)/i.test(input)){
- const m=await import('./long-memory.js'),request=m.memoryRequest(input);
+ const m=await import('./long-memory.js');
+ if(/^\s*(?:jarvis[, ]+)?mem[oó]ria sem[aâ]ntica\b/i.test(input)){
+ const s=await import('./semantic-memory.js'),req=s.semanticRequest(input);
+ if(req){let result;if(req.scope==='working')result=s.semanticWorking(conversation.turns,req.query);else if(req.scope==='long')result=s.semanticLong(m.readLongMemory(localStorage),req.query);else{const p=await import('./project-memory.js');result=s.semanticProject(p.validateProjects(JSON.parse(localStorage.getItem(p.PROJECT_KEY)||JSON.stringify(p.emptyProjects()))),req.query);}
+ out.textContent=s.formatSemanticMemory(result,req.scope);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ }
+ const request=m.memoryRequest(input);
  if(request){let answer;
  if(request.scope==='working')answer=m.formatWorking(m.recallWorking(conversation.turns,request.query));
  else if(request.scope==='long')answer=m.formatLong(m.recallLong(m.readLongMemory(localStorage),request.query));

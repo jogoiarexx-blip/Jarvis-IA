@@ -79,3 +79,5 @@ CP59: em Ferramentas → Atenção neural experimental, treine Q/K/V e veja peso
 CP60: em Ferramentas → Avaliação de generalização neural, compare CP44/CP56 com e sem ampliação do corpus, limiares calibrados e resultados finais separados. Exporte relatório JSON. As redes atuais não são alteradas.
 
 CP61: Ferramentas → Central de memória. Revise e salve uma anotação com assunto e fonte; edite/exclua quando necessário. Consulte no chat `memória: LOD`, `memória da conversa: LOD` ou `memória do projeto: LOD`. Cada escopo é separado; anotações persistentes entram no backup geral, conversas não. Não inclua credenciais ou informações sensíveis.
+
+CP62: na Central de memória selecione o método híbrido ou use `memória semântica: versões detalhadas objetos`. Variantes `memória semântica da conversa:` e `memória semântica do projeto:` consultam somente o escopo indicado. Aproximações são sugestões com fonte e score, não fatos confirmados.

@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k10-membrana",
+      "category": "celulas",
+      "answer": "A membrana plasmática delimita a célula e regula seletivamente a passagem de substâncias.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-ribossomo",
+      "category": "celulas",
+      "answer": "Ribossomos sintetizam proteínas a partir da informação do RNA mensageiro.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-mitocondria",
+      "category": "celulas",
+      "answer": "Mitocôndrias participam da respiração celular aeróbia e da produção de ATP em muitas células eucarióticas.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-procarionte",
+      "category": "celulas",
+      "answer": "Células procarióticas não possuem núcleo delimitado por membrana.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-mitose",
+      "category": "celulas",
+      "answer": "A mitose separa cromossomos duplicados em dois núcleos, normalmente preservando o número cromossômico.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-coracao",
+      "category": "anatomia",
+      "answer": "O coração bombeia sangue pelos circuitos pulmonar e sistêmico.",
+      "reference": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-pulmao",
+      "category": "anatomia",
+      "answer": "Nos alvéolos pulmonares ocorre troca de gases entre ar e sangue.",
+      "reference": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-rim",
+      "category": "anatomia",
+      "answer": "Os rins filtram o plasma e regulam água, eletrólitos e equilíbrio ácido-base, formando urina.",
+      "reference": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-intestino",
+      "category": "anatomia",
+      "answer": "O intestino delgado é o principal local de absorção de nutrientes da digestão.",
+      "reference": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-esqueleto",
+      "category": "anatomia",
+      "answer": "O esqueleto sustenta o corpo, protege órgãos e participa do movimento em conjunto com músculos.",
+      "reference": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-musculo",
+      "category": "anatomia",
+      "answer": "Músculos esqueléticos produzem força por contração e movimentam segmentos corporais através de articulações.",
+      "reference": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-dna",
+      "category": "genetica",
+      "answer": "DNA armazena informação genética em sequências de nucleotídeos.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-bases",
+      "category": "genetica",
+      "answer": "No DNA de dupla fita, adenina pareia com timina e citosina com guanina.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-gene",
+      "category": "genetica",
+      "answer": "Um gene é uma região de DNA cuja expressão contribui para produzir um RNA funcional ou um produto proteico.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-alelo",
+      "category": "genetica",
+      "answer": "Alelos são versões de uma sequência genética em determinado locus.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-meiose",
+      "category": "genetica",
+      "answer": "A meiose reduz o número de conjuntos cromossômicos e contribui para a diversidade genética.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-mutacao",
+      "category": "genetica",
+      "answer": "Mutações são alterações na sequência do material genético; seus efeitos podem ser neutros, prejudiciais ou benéficos.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-selecao",
+      "category": "evolucao",
+      "answer": "Seleção natural ocorre quando diferenças hereditárias afetam o sucesso reprodutivo em determinado ambiente.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-deriva",
+      "category": "evolucao",
+      "answer": "Deriva genética é a mudança aleatória de frequências alélicas, especialmente relevante em populações pequenas.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-adaptacao",
+      "category": "evolucao",
+      "answer": "Adaptações evolutivas são características hereditárias favorecidas pela seleção em determinado contexto ambiental.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-ancestral",
+      "category": "evolucao",
+      "answer": "Espécies podem compartilhar ancestrais comuns; evolução não é uma escada de progresso obrigatório.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-ecossistema",
+      "category": "ecologia",
+      "answer": "Um ecossistema inclui organismos, ambiente físico e suas interações.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-cadeia",
+      "category": "ecologia",
+      "answer": "Uma cadeia alimentar representa transferências de matéria e energia entre organismos por alimentação.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-decompositor",
+      "category": "ecologia",
+      "answer": "Decompositores transformam matéria orgânica e contribuem para a reciclagem de nutrientes.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-biodiversidade",
+      "category": "ecologia",
+      "answer": "Biodiversidade abrange diversidade genética, de espécies e de ecossistemas.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-capacidade",
+      "category": "ecologia",
+      "answer": "Capacidade de suporte é o tamanho populacional que um ambiente consegue sustentar sob determinadas condições, podendo variar.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-fotossintese",
+      "category": "botanica",
+      "answer": "Na fotossíntese oxigênica, energia luminosa permite formar compostos orgânicos a partir de CO₂ e água, liberando oxigênio.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-xilema",
+      "category": "botanica",
+      "answer": "O xilema transporta principalmente água e sais minerais nas plantas vasculares.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-floema",
+      "category": "botanica",
+      "answer": "O floema distribui compostos orgânicos entre regiões produtoras e consumidoras ou armazenadoras.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-bacteria",
+      "category": "microbiologia",
+      "answer": "Bactérias são organismos celulares procarióticos; muitas são inofensivas ou benéficas.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-virus",
+      "category": "microbiologia",
+      "answer": "Vírus dependem de células hospedeiras para produzir novas partículas virais.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-fungos",
+      "category": "microbiologia",
+      "answer": "Fungos são eucariontes heterotróficos que obtêm nutrientes por absorção.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-neuronio",
+      "category": "neurociencia",
+      "answer": "Neurônios são células especializadas na recepção, integração e transmissão de sinais.",
+      "reference": "https://www.brainfacts.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-dendrito",
+      "category": "neurociencia",
+      "answer": "Dendritos geralmente recebem sinais de outras células.",
+      "reference": "https://www.brainfacts.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-axonio",
+      "category": "neurociencia",
+      "answer": "O axônio geralmente conduz potenciais de ação até regiões de comunicação com outras células.",
+      "reference": "https://www.brainfacts.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-sinapse",
+      "category": "neurociencia",
+      "answer": "Sinapses são junções de comunicação entre células; podem ser químicas ou elétricas.",
+      "reference": "https://www.brainfacts.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-plasticidade",
+      "category": "neurociencia",
+      "answer": "Plasticidade neural é a capacidade de circuitos nervosos mudarem suas propriedades e conexões com experiência ou outros fatores.",
+      "reference": "https://www.brainfacts.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-glia",
+      "category": "neurociencia",
+      "answer": "Células gliais exercem funções de suporte, regulação e proteção, entre outras, no sistema nervoso.",
+      "reference": "https://www.brainfacts.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-rede",
+      "category": "neurociencia",
+      "answer": "Redes neurais artificiais são abstrações matemáticas inspiradas parcialmente em sistemas nervosos, não réplicas de cérebros.",
+      "reference": "https://www.brainfacts.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-articulacao",
+      "category": "jogos",
+      "answer": "Esqueletos digitais e articulações podem aproximar movimentos anatômicos, mas não simulam toda a fisiologia.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k10-ecologia-sim",
+      "category": "jogos",
+      "answer": "Uma simulação ecológica de jogo pode representar recursos, reprodução e competição por regras simplificadas, sem equivaler a um ecossistema real.",
+      "reference": "https://openstax.org/details/books/biology-2e",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    }
+  ]
+}

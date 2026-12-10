@@ -1,0 +1,2 @@
+ # K04 — Matemática
+24 conceitos, 24 exercícios de treino e 24 de avaliação com valores diferentes. Fórmulas, condições e resolução curta. Dados sintéticos; referências temáticas não consultadas. Avaliação mede transferência numérica dentro das mesmas famílias, não raciocínio geral. Respostas calculadas por funções explícitas; validador usa as mesmas fórmulas e não é verificação independente. Executar node knowledge/k04/validate.mjs. Sem alteração de runtime ou main.

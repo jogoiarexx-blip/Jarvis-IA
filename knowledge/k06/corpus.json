@@ -1,0 +1,583 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k06-train-1",
+      "text": "Em que período foi construída a Grande Pirâmide?",
+      "intent": "history_knowledge",
+      "factId": "k06-h1",
+      "answer": "A Grande Pirâmide de Gizé foi construída no terceiro milênio a.C., durante o Reino Antigo egípcio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-2",
+      "text": "Onde surgiu o Código de Hamurábi?",
+      "intent": "history_knowledge",
+      "factId": "k06-h2",
+      "answer": "O Código de Hamurábi foi elaborado na Babilônia no século XVIII a.C.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-3",
+      "text": "Quem promoveu reformas democráticas em Atenas?",
+      "intent": "history_knowledge",
+      "factId": "k06-h3",
+      "answer": "As reformas de Clístenes, por volta de 508 a.C., contribuíram para a democracia ateniense, que excluía grande parte da população.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-4",
+      "text": "Quando começou convencionalmente o Império Romano?",
+      "intent": "history_knowledge",
+      "factId": "k06-h4",
+      "answer": "Em 27 a.C., Otaviano recebeu o título de Augusto, marco convencional do início do Império Romano.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-5",
+      "text": "O que ocorreu em Roma em 476?",
+      "intent": "history_knowledge",
+      "factId": "k06-h5",
+      "answer": "A deposição de Rômulo Augústulo em 476 é um marco convencional do fim do Império Romano do Ocidente; o Império do Oriente continuou.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-6",
+      "text": "Quando foi concedida a Magna Carta?",
+      "intent": "history_knowledge",
+      "factId": "k06-h6",
+      "answer": "A Magna Carta foi concedida pelo rei João da Inglaterra em 1215, limitando certos poderes reais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-7",
+      "text": "Quando ocorreu a conquista otomana de Constantinopla?",
+      "intent": "history_knowledge",
+      "factId": "k06-h7",
+      "answer": "Constantinopla foi conquistada pelos otomanos em 1453, encerrando o Império Bizantino.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-8",
+      "text": "Qual acontecimento marcou a Reforma em 1517?",
+      "intent": "history_knowledge",
+      "factId": "k06-h8",
+      "answer": "A divulgação das 95 teses de Martinho Lutero em 1517 é um marco convencional da Reforma Protestante.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-9",
+      "text": "Quando começou a Revolução Francesa?",
+      "intent": "history_knowledge",
+      "factId": "k06-h9",
+      "answer": "A Revolução Francesa começou em 1789 e transformou instituições políticas e sociais francesas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-10",
+      "text": "Quando entrou em vigor a Carta da ONU?",
+      "intent": "history_knowledge",
+      "factId": "k06-h10",
+      "answer": "A Carta das Nações Unidas entrou em vigor em 24 de outubro de 1945.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-11",
+      "text": "O que ocorreu com a expedição de Cabral em 1500?",
+      "intent": "history_knowledge",
+      "factId": "k06-h11",
+      "answer": "A expedição de Pedro Álvares Cabral chegou ao território do atual Brasil em 1500, já habitado por diversos povos indígenas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-12",
+      "text": "Quando a corte portuguesa chegou ao Brasil?",
+      "intent": "history_knowledge",
+      "factId": "k06-h12",
+      "answer": "A corte portuguesa chegou ao Brasil em 1808, no contexto das guerras napoleônicas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-13",
+      "text": "Quando foi proclamada a independência brasileira?",
+      "intent": "history_knowledge",
+      "factId": "k06-h13",
+      "answer": "A independência do Brasil foi proclamada em 7 de setembro de 1822; seu reconhecimento internacional ocorreu posteriormente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-14",
+      "text": "O que estabeleceu a Lei Áurea?",
+      "intent": "history_knowledge",
+      "factId": "k06-h14",
+      "answer": "A Lei Áurea, assinada em 13 de maio de 1888, aboliu legalmente a escravidão no Brasil, sem eliminar desigualdades decorrentes dela.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-15",
+      "text": "Quando foi proclamada a República brasileira?",
+      "intent": "history_knowledge",
+      "factId": "k06-h15",
+      "answer": "A República foi proclamada no Brasil em 15 de novembro de 1889.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-16",
+      "text": "Quando Brasília foi inaugurada?",
+      "intent": "history_knowledge",
+      "factId": "k06-h16",
+      "answer": "Brasília foi inaugurada como capital federal em 21 de abril de 1960.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-17",
+      "text": "Quando foi promulgada a Constituição de 1988?",
+      "intent": "history_knowledge",
+      "factId": "k06-h17",
+      "answer": "A Constituição brasileira vigente foi promulgada em 5 de outubro de 1988.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-18",
+      "text": "Qual foi a contribuição de Gutenberg para a impressão?",
+      "intent": "history_knowledge",
+      "factId": "k06-h18",
+      "answer": "Por volta de 1450, Gutenberg desenvolveu na Europa um sistema de impressão com tipos móveis metálicos; técnicas de impressão e tipos móveis já existiam na Ásia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-19",
+      "text": "Onde começou a Primeira Revolução Industrial?",
+      "intent": "history_knowledge",
+      "factId": "k06-h19",
+      "answer": "A Primeira Revolução Industrial começou na Grã-Bretanha na segunda metade do século XVIII, envolvendo mecanização e mudanças na produção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-20",
+      "text": "Quando ocorreram os voos motorizados dos irmãos Wright?",
+      "intent": "history_knowledge",
+      "factId": "k06-h20",
+      "answer": "Os irmãos Wright realizaram voos motorizados controlados em 17 de dezembro de 1903; outros pioneiros contribuíram para a aviação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-21",
+      "text": "Qual contribuição Ada Lovelace publicou em 1843?",
+      "intent": "history_knowledge",
+      "factId": "k06-h21",
+      "answer": "Em 1843, Ada Lovelace publicou notas sobre a Máquina Analítica de Babbage, incluindo um procedimento para calcular números de Bernoulli.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-22",
+      "text": "Quando Turing apresentou seu modelo abstrato?",
+      "intent": "history_knowledge",
+      "factId": "k06-h22",
+      "answer": "Em 1936, Alan Turing apresentou um modelo abstrato de computação hoje conhecido como máquina de Turing.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-23",
+      "text": "Quando o ENIAC foi apresentado publicamente?",
+      "intent": "history_knowledge",
+      "factId": "k06-h23",
+      "answer": "O ENIAC foi apresentado publicamente em 1946 como um computador eletrônico digital de propósito geral.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-24",
+      "text": "Onde foi demonstrado o transistor de contato pontual?",
+      "intent": "history_knowledge",
+      "factId": "k06-h24",
+      "answer": "O primeiro transistor funcional de contato pontual foi demonstrado nos Bell Labs em 1947.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-25",
+      "text": "Quando foi lançado o Intel 4004?",
+      "intent": "history_knowledge",
+      "factId": "k06-h25",
+      "answer": "O Intel 4004 foi lançado em 1971, um marco comercial dos microprocessadores.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-26",
+      "text": "Quem propôs a World Wide Web?",
+      "intent": "history_knowledge",
+      "factId": "k06-h26",
+      "answer": "Tim Berners-Lee propôs a World Wide Web no CERN em 1989; a Web é um serviço que utiliza a internet, não a própria internet.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-27",
+      "text": "Quando foi demonstrado Tennis for Two?",
+      "intent": "history_knowledge",
+      "factId": "k06-h27",
+      "answer": "Tennis for Two foi demonstrado em 1958 no Brookhaven National Laboratory, um dos primeiros exemplos de jogo eletrônico interativo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-28",
+      "text": "Em qual computador rodava Spacewar!?",
+      "intent": "history_knowledge",
+      "factId": "k06-h28",
+      "answer": "Spacewar! foi desenvolvido no MIT em 1962 para o computador PDP-1.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-29",
+      "text": "Qual foi o primeiro console doméstico comercial?",
+      "intent": "history_knowledge",
+      "factId": "k06-h29",
+      "answer": "O Magnavox Odyssey foi lançado em 1972 como o primeiro console doméstico comercial de videogames.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-30",
+      "text": "Qual jogo de arcade a Atari lançou em 1972?",
+      "intent": "history_knowledge",
+      "factId": "k06-h30",
+      "answer": "A Atari lançou Pong como jogo de arcade em 1972, contribuindo para a popularização comercial dos videogames.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-31",
+      "text": "Quando o Famicom foi lançado no Japão?",
+      "intent": "history_knowledge",
+      "factId": "k06-h31",
+      "answer": "A Nintendo lançou o Family Computer, ou Famicom, no Japão em 1983.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-train-32",
+      "text": "Quando o primeiro PlayStation chegou ao Japão?",
+      "intent": "history_knowledge",
+      "factId": "k06-h32",
+      "answer": "O primeiro PlayStation foi lançado no Japão em dezembro de 1994.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k06-evaluation-1",
+      "text": "A qual fase do Egito antigo pertence a pirâmide de Quéops?",
+      "intent": "history_knowledge",
+      "factId": "k06-h1",
+      "answer": "A Grande Pirâmide de Gizé foi construída no terceiro milênio a.C., durante o Reino Antigo egípcio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-2",
+      "text": "Qual civilização produziu as leis de Hamurábi?",
+      "intent": "history_knowledge",
+      "factId": "k06-h2",
+      "answer": "O Código de Hamurábi foi elaborado na Babilônia no século XVIII a.C.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-3",
+      "text": "Qual foi o papel de Clístenes na política ateniense?",
+      "intent": "history_knowledge",
+      "factId": "k06-h3",
+      "answer": "As reformas de Clístenes, por volta de 508 a.C., contribuíram para a democracia ateniense, que excluía grande parte da população.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-4",
+      "text": "Em que ano Otaviano recebeu o título de Augusto?",
+      "intent": "history_knowledge",
+      "factId": "k06-h4",
+      "answer": "Em 27 a.C., Otaviano recebeu o título de Augusto, marco convencional do início do Império Romano.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-5",
+      "text": "Qual marco costuma indicar o fim do Império Romano ocidental?",
+      "intent": "history_knowledge",
+      "factId": "k06-h5",
+      "answer": "A deposição de Rômulo Augústulo em 476 é um marco convencional do fim do Império Romano do Ocidente; o Império do Oriente continuou.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-6",
+      "text": "Qual documento inglês de 1215 limitou poderes do rei?",
+      "intent": "history_knowledge",
+      "factId": "k06-h6",
+      "answer": "A Magna Carta foi concedida pelo rei João da Inglaterra em 1215, limitando certos poderes reais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-7",
+      "text": "Qual acontecimento encerrou o Império Bizantino?",
+      "intent": "history_knowledge",
+      "factId": "k06-h7",
+      "answer": "Constantinopla foi conquistada pelos otomanos em 1453, encerrando o Império Bizantino.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-8",
+      "text": "Que papel tiveram as 95 teses de Lutero?",
+      "intent": "history_knowledge",
+      "factId": "k06-h8",
+      "answer": "A divulgação das 95 teses de Martinho Lutero em 1517 é um marco convencional da Reforma Protestante.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-9",
+      "text": "Em qual ano teve início a revolução na França do século XVIII?",
+      "intent": "history_knowledge",
+      "factId": "k06-h9",
+      "answer": "A Revolução Francesa começou em 1789 e transformou instituições políticas e sociais francesas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-10",
+      "text": "Qual data marca a entrada em vigor da Carta das Nações Unidas?",
+      "intent": "history_knowledge",
+      "factId": "k06-h10",
+      "answer": "A Carta das Nações Unidas entrou em vigor em 24 de outubro de 1945.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-11",
+      "text": "Quem chegou ao litoral brasileiro em 1500?",
+      "intent": "history_knowledge",
+      "factId": "k06-h11",
+      "answer": "A expedição de Pedro Álvares Cabral chegou ao território do atual Brasil em 1500, já habitado por diversos povos indígenas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-12",
+      "text": "Em que contexto ocorreu a transferência da corte portuguesa em 1808?",
+      "intent": "history_knowledge",
+      "factId": "k06-h12",
+      "answer": "A corte portuguesa chegou ao Brasil em 1808, no contexto das guerras napoleônicas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-13",
+      "text": "Qual acontecimento brasileiro é celebrado em 7 de setembro?",
+      "intent": "history_knowledge",
+      "factId": "k06-h13",
+      "answer": "A independência do Brasil foi proclamada em 7 de setembro de 1822; seu reconhecimento internacional ocorreu posteriormente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-14",
+      "text": "Em que data foi abolida legalmente a escravidão brasileira?",
+      "intent": "history_knowledge",
+      "factId": "k06-h14",
+      "answer": "A Lei Áurea, assinada em 13 de maio de 1888, aboliu legalmente a escravidão no Brasil, sem eliminar desigualdades decorrentes dela.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-15",
+      "text": "Qual mudança política ocorreu no Brasil em novembro de 1889?",
+      "intent": "history_knowledge",
+      "factId": "k06-h15",
+      "answer": "A República foi proclamada no Brasil em 15 de novembro de 1889.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-16",
+      "text": "Em que data a capital federal passou a ser Brasília?",
+      "intent": "history_knowledge",
+      "factId": "k06-h16",
+      "answer": "Brasília foi inaugurada como capital federal em 21 de abril de 1960.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-17",
+      "text": "Qual data marca a promulgação da atual Constituição brasileira?",
+      "intent": "history_knowledge",
+      "factId": "k06-h17",
+      "answer": "A Constituição brasileira vigente foi promulgada em 5 de outubro de 1988.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-18",
+      "text": "O que mudou na impressão europeia em meados do século XV?",
+      "intent": "history_knowledge",
+      "factId": "k06-h18",
+      "answer": "Por volta de 1450, Gutenberg desenvolveu na Europa um sistema de impressão com tipos móveis metálicos; técnicas de impressão e tipos móveis já existiam na Ásia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-19",
+      "text": "Que transformações caracterizaram a industrialização britânica inicial?",
+      "intent": "history_knowledge",
+      "factId": "k06-h19",
+      "answer": "A Primeira Revolução Industrial começou na Grã-Bretanha na segunda metade do século XVIII, envolvendo mecanização e mudanças na produção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-20",
+      "text": "Qual marco da aviação ocorreu em Kitty Hawk em 1903?",
+      "intent": "history_knowledge",
+      "factId": "k06-h20",
+      "answer": "Os irmãos Wright realizaram voos motorizados controlados em 17 de dezembro de 1903; outros pioneiros contribuíram para a aviação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-21",
+      "text": "Que cálculo aparece nas notas de Lovelace sobre a Máquina Analítica?",
+      "intent": "history_knowledge",
+      "factId": "k06-h21",
+      "answer": "Em 1843, Ada Lovelace publicou notas sobre a Máquina Analítica de Babbage, incluindo um procedimento para calcular números de Bernoulli.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-22",
+      "text": "Qual modelo de computação foi descrito por Turing em 1936?",
+      "intent": "history_knowledge",
+      "factId": "k06-h22",
+      "answer": "Em 1936, Alan Turing apresentou um modelo abstrato de computação hoje conhecido como máquina de Turing.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-23",
+      "text": "Que tipo de computador era o ENIAC?",
+      "intent": "history_knowledge",
+      "factId": "k06-h23",
+      "answer": "O ENIAC foi apresentado publicamente em 1946 como um computador eletrônico digital de propósito geral.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-24",
+      "text": "Em que ano ocorreu a demonstração inicial do transistor funcional?",
+      "intent": "history_knowledge",
+      "factId": "k06-h24",
+      "answer": "O primeiro transistor funcional de contato pontual foi demonstrado nos Bell Labs em 1947.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-25",
+      "text": "Qual microprocessador comercial marcou o ano de 1971?",
+      "intent": "history_knowledge",
+      "factId": "k06-h25",
+      "answer": "O Intel 4004 foi lançado em 1971, um marco comercial dos microprocessadores.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-26",
+      "text": "Onde e quando surgiu a proposta inicial da Web?",
+      "intent": "history_knowledge",
+      "factId": "k06-h26",
+      "answer": "Tim Berners-Lee propôs a World Wide Web no CERN em 1989; a Web é um serviço que utiliza a internet, não a própria internet.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-27",
+      "text": "Onde surgiu Tennis for Two?",
+      "intent": "history_knowledge",
+      "factId": "k06-h27",
+      "answer": "Tennis for Two foi demonstrado em 1958 no Brookhaven National Laboratory, um dos primeiros exemplos de jogo eletrônico interativo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-28",
+      "text": "Onde foi desenvolvido Spacewar! em 1962?",
+      "intent": "history_knowledge",
+      "factId": "k06-h28",
+      "answer": "Spacewar! foi desenvolvido no MIT em 1962 para o computador PDP-1.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-29",
+      "text": "Em que ano chegou ao mercado o Magnavox Odyssey?",
+      "intent": "history_knowledge",
+      "factId": "k06-h29",
+      "answer": "O Magnavox Odyssey foi lançado em 1972 como o primeiro console doméstico comercial de videogames.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-30",
+      "text": "Qual foi a importância comercial de Pong?",
+      "intent": "history_knowledge",
+      "factId": "k06-h30",
+      "answer": "A Atari lançou Pong como jogo de arcade em 1972, contribuindo para a popularização comercial dos videogames.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-31",
+      "text": "Qual console japonês a Nintendo lançou em 1983?",
+      "intent": "history_knowledge",
+      "factId": "k06-h31",
+      "answer": "A Nintendo lançou o Family Computer, ou Famicom, no Japão em 1983.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k06-evaluation-32",
+      "text": "Qual console da Sony estreou no Japão em 1994?",
+      "intent": "history_knowledge",
+      "factId": "k06-h32",
+      "answer": "O primeiro PlayStation foi lançado no Japão em dezembro de 1994.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k17-rule",
+      "category": "simbolica",
+      "answer": "Inferência simbólica aplica regras explícitas a fatos; validade depende das premissas e regras.",
+      "reference": "https://www.aaai.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-hybrid",
+      "category": "simbolica",
+      "answer": "Integração neuro-simbólica combina modelos aprendidos com representação e inferência explícitas.",
+      "reference": "https://www.aaai.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-conflict",
+      "category": "simbolica",
+      "answer": "Resultados neurais não devem substituir automaticamente restrições verificadas ou autorização.",
+      "reference": "https://www.aaai.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-perceptron",
+      "category": "neural",
+      "answer": "Um perceptron clássico aplica limiar a uma soma ponderada com bias.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-relu",
+      "category": "neural",
+      "answer": "ReLU retorna max(0,x).",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-sigmoid",
+      "category": "neural",
+      "answer": "Sigmoide logística retorna 1/(1+exp(-x)), com saída entre zero e um.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-bias",
+      "category": "neural",
+      "answer": "Bias desloca a entrada de uma função de ativação independentemente das entradas ponderadas.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-xor",
+      "category": "neural",
+      "answer": "Um perceptron linear com limiar não representa XOR em duas entradas binárias.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-loss",
+      "category": "treino",
+      "answer": "Função de perda quantifica discrepância entre previsão e objetivo de treinamento.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-gradient",
+      "category": "treino",
+      "answer": "Descida de gradiente atualiza parâmetros na direção oposta ao gradiente da perda.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-backprop",
+      "category": "treino",
+      "answer": "Backpropagation calcula gradientes por aplicação da regra da cadeia através do grafo computacional.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-lr",
+      "category": "treino",
+      "answer": "Taxa de aprendizado controla magnitude do passo de atualização; valores excessivos podem causar instabilidade.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-init",
+      "category": "treino",
+      "answer": "Inicialização aleatória adequada ajuda a quebrar simetria entre unidades; sementes permitem reprodução sob condições controladas.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-supervised",
+      "category": "aprendizado",
+      "answer": "Aprendizado supervisionado usa exemplos com alvos conhecidos para ajustar um modelo.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-unsupervised",
+      "category": "aprendizado",
+      "answer": "Aprendizado não supervisionado busca estruturas em dados sem alvos fornecidos para a tarefa.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-overfit",
+      "category": "aprendizado",
+      "answer": "Overfitting ocorre quando o modelo se ajusta excessivamente ao treino e generaliza mal.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-split",
+      "category": "aprendizado",
+      "answer": "Treino ajusta parâmetros, validação orienta escolhas e teste reservado estima desempenho final.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-forget",
+      "category": "aprendizado",
+      "answer": "Aprendizado contínuo pode causar esquecimento catastrófico; avaliar tarefas antigas após atualizações.",
+      "reference": "https://www.deeplearningbook.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-rl",
+      "category": "reforco",
+      "answer": "Aprendizado por reforço ajusta políticas a partir de interação e recompensas, visando retorno acumulado.",
+      "reference": "http://incompleteideas.net/book/the-book-2nd.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-q",
+      "category": "reforco",
+      "answer": "Q-Learning tabular atualiza Q(s,a) em direção a r+gamma*max Q(s',a') para estados não terminais.",
+      "reference": "http://incompleteideas.net/book/the-book-2nd.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-terminal",
+      "category": "reforco",
+      "answer": "Em uma transição terminal, o alvo Q-Learning é a recompensa imediata, sem valor futuro.",
+      "reference": "http://incompleteideas.net/book/the-book-2nd.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-epsilon",
+      "category": "reforco",
+      "answer": "Epsilon-greedy escolhe ação aleatória com probabilidade epsilon e uma ação gulosa no restante.",
+      "reference": "http://incompleteideas.net/book/the-book-2nd.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-reward",
+      "category": "reforco",
+      "answer": "Recompensa mal especificada pode incentivar comportamento indesejado; testar objetivos e restrições separadamente.",
+      "reference": "http://incompleteideas.net/book/the-book-2nd.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-token",
+      "category": "linguagem",
+      "answer": "Tokenização divide texto em unidades como caracteres, palavras ou subpalavras.",
+      "reference": "https://web.stanford.edu/~jurafsky/slp3/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-embedding",
+      "category": "linguagem",
+      "answer": "Embeddings representam itens por vetores numéricos; proximidade depende do método e dados.",
+      "reference": "https://web.stanford.edu/~jurafsky/slp3/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-cosine",
+      "category": "linguagem",
+      "answer": "Similaridade cosseno divide produto escalar pelo produto das normas, exigindo vetores não nulos.",
+      "reference": "https://web.stanford.edu/~jurafsky/slp3/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-retrieval",
+      "category": "linguagem",
+      "answer": "Recuperação busca registros relevantes; encontrar um trecho não garante que ele seja verdadeiro.",
+      "reference": "https://web.stanford.edu/~jurafsky/slp3/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-next",
+      "category": "linguagem",
+      "answer": "Predição de próximo token aprende distribuições condicionais sobre tokens seguintes.",
+      "reference": "https://web.stanford.edu/~jurafsky/slp3/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-attention",
+      "category": "transformer",
+      "answer": "Atenção escalada usa softmax(QK^T/sqrt(dk))V para combinar valores conforme compatibilidade entre consultas e chaves.",
+      "reference": "https://arxiv.org/abs/1706.03762",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-multihead",
+      "category": "transformer",
+      "answer": "Atenção multi-head usa projeções distintas para combinar diferentes padrões de relações.",
+      "reference": "https://arxiv.org/abs/1706.03762",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-position",
+      "category": "transformer",
+      "answer": "Informação posicional permite distinguir ordem de tokens em arquiteturas de atenção.",
+      "reference": "https://arxiv.org/abs/1706.03762",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-mask",
+      "category": "transformer",
+      "answer": "Máscara causal impede acesso a tokens futuros durante predição autoregressiva.",
+      "reference": "https://arxiv.org/abs/1706.03762",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-cost",
+      "category": "transformer",
+      "answer": "Atenção densa convencional tem custo quadrático em comprimento de sequência para a matriz de atenção.",
+      "reference": "https://arxiv.org/abs/1706.03762",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-accuracy",
+      "category": "avaliacao",
+      "answer": "Acurácia é fração de previsões corretas; classes desbalanceadas podem exigir outras métricas.",
+      "reference": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-precision",
+      "category": "avaliacao",
+      "answer": "Precisão de classe positiva é TP/(TP+FP), quando denominador positivo.",
+      "reference": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-recall",
+      "category": "avaliacao",
+      "answer": "Recall é TP/(TP+FN), quando denominador positivo.",
+      "reference": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k17-leak",
+      "category": "avaliacao",
+      "answer": "Vazamento de dados ocorre quando informação indevida do conjunto de avaliação influencia treino ou seleção.",
+      "reference": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    }
+  ]
+}

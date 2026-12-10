@@ -1,0 +1,847 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k02-train-greeting-1",
+      "text": "Olá, como vai?",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-greeting-2",
+      "text": "Bom dia, meu amigo",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-greeting-3",
+      "text": "Boa noite, assistente",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-greeting-4",
+      "text": "Oi, tudo tranquilo?",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-greeting-5",
+      "text": "E aí, parceiro",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-greeting-6",
+      "text": "Olá, podemos começar?",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-thanks-1",
+      "text": "Muito obrigado pela ajuda",
+      "intent": "thanks",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-thanks-2",
+      "text": "Valeu pela força",
+      "intent": "thanks",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-thanks-3",
+      "text": "Agradeço a explicação",
+      "intent": "thanks",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-thanks-4",
+      "text": "Obg, ajudou bastante",
+      "intent": "thanks",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-thanks-5",
+      "text": "Obrigado por esclarecer",
+      "intent": "thanks",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-thanks-6",
+      "text": "Valeu mesmo",
+      "intent": "thanks",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-farewell-1",
+      "text": "Até amanhã",
+      "intent": "farewell",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-farewell-2",
+      "text": "Vou sair agora, tchau",
+      "intent": "farewell",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-farewell-3",
+      "text": "Nos falamos depois",
+      "intent": "farewell",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-farewell-4",
+      "text": "Até a próxima",
+      "intent": "farewell",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-farewell-5",
+      "text": "Boa noite, vou dormir",
+      "intent": "farewell",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-farewell-6",
+      "text": "Até mais, assistente",
+      "intent": "farewell",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-date-1",
+      "text": "Olá Jarvis, que dia é hj?",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-date-2",
+      "text": "Em qual dia da semana estamos?",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-date-3",
+      "text": "Pode consultar o calendário de hoje?",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-date-4",
+      "text": "Me lembra a data atual",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-date-5",
+      "text": "Qual é o dia do mês agora?",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-date-6",
+      "text": "Que dia estamos vivendo hoje?",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-time-1",
+      "text": "Pode olhar o relógio?",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-time-2",
+      "text": "Me diz a hora, por favor",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-time-3",
+      "text": "Qual horário marca agora?",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-time-4",
+      "text": "Jarvis, q horas são aí?",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-time-5",
+      "text": "Quanto marca o relógio agora?",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-time-6",
+      "text": "Informe a hora deste momento",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-weather-1",
+      "text": "Preciso saber se está chovendo",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-weather-2",
+      "text": "Como está a temperatura lá fora?",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-weather-3",
+      "text": "Consulte as condições do tempo",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-weather-4",
+      "text": "Está fazendo calor hoje?",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-weather-5",
+      "text": "Me fala se está frio",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-weather-6",
+      "text": "Qual o clima da minha cidade agora?",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-agenda-1",
+      "text": "Tem algo marcado para hoje?",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-agenda-2",
+      "text": "O que ficou pendente na agenda?",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-agenda-3",
+      "text": "Quais atividades estão programadas?",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-agenda-4",
+      "text": "Mostra os compromissos do dia",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-agenda-5",
+      "text": "O que temos para fazer agora?",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-agenda-6",
+      "text": "Me lembra dos afazeres de hoje",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_add-1",
+      "text": "Anote que preciso revisar o jogo",
+      "intent": "task_add",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_add-2",
+      "text": "Registre a tarefa de estudar matemática",
+      "intent": "task_add",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_add-3",
+      "text": "Inclua comprar pão na lista",
+      "intent": "task_add",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_add-4",
+      "text": "Adicione revisar o código à agenda",
+      "intent": "task_add",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_add-5",
+      "text": "Preciso lembrar de testar o mapa",
+      "intent": "task_add",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_add-6",
+      "text": "Coloque ler o relatório nas tarefas",
+      "intent": "task_add",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_complete-1",
+      "text": "Marque a tarefa de estudar como concluída",
+      "intent": "task_complete",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_complete-2",
+      "text": "Já terminei de revisar o jogo",
+      "intent": "task_complete",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_complete-3",
+      "text": "Concluí a leitura do relatório",
+      "intent": "task_complete",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_complete-4",
+      "text": "Pode dar baixa na tarefa comprar pão",
+      "intent": "task_complete",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_complete-5",
+      "text": "Finalizei o teste do mapa",
+      "intent": "task_complete",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-task_complete-6",
+      "text": "A revisão do código já está pronta",
+      "intent": "task_complete",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-preference-1",
+      "text": "Me chame de senhor",
+      "intent": "preference",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-preference-2",
+      "text": "Prefiro respostas curtas",
+      "intent": "preference",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-preference-3",
+      "text": "Pode usar um tom informal comigo",
+      "intent": "preference",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-preference-4",
+      "text": "Quero explicações mais detalhadas",
+      "intent": "preference",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-preference-5",
+      "text": "Prefiro conversar em português",
+      "intent": "preference",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-preference-6",
+      "text": "Me trate pelo meu primeiro nome",
+      "intent": "preference",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-identity-1",
+      "text": "Quem é você?",
+      "intent": "identity",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-identity-2",
+      "text": "Qual é o seu nome?",
+      "intent": "identity",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-identity-3",
+      "text": "Você é um assistente?",
+      "intent": "identity",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-identity-4",
+      "text": "Me diga quem você é",
+      "intent": "identity",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-identity-5",
+      "text": "O que você é exatamente?",
+      "intent": "identity",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-identity-6",
+      "text": "Como devo chamar você?",
+      "intent": "identity",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-clarify-1",
+      "text": "Não entendi sua pergunta",
+      "intent": "clarify",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-clarify-2",
+      "text": "Pode explicar melhor o que quer dizer?",
+      "intent": "clarify",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-clarify-3",
+      "text": "A qual arquivo você se refere?",
+      "intent": "clarify",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-clarify-4",
+      "text": "Qual das opções você quis dizer?",
+      "intent": "clarify",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-clarify-5",
+      "text": "Não sei qual tarefa você mencionou",
+      "intent": "clarify",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-clarify-6",
+      "text": "Pode especificar o assunto?",
+      "intent": "clarify",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-repeat-1",
+      "text": "Repita a última resposta",
+      "intent": "repeat",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-repeat-2",
+      "text": "Pode dizer isso novamente?",
+      "intent": "repeat",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-repeat-3",
+      "text": "Fala de novo, por favor",
+      "intent": "repeat",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-repeat-4",
+      "text": "Mostre sua resposta anterior",
+      "intent": "repeat",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-repeat-5",
+      "text": "Não ouvi, repete",
+      "intent": "repeat",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-repeat-6",
+      "text": "Diga novamente o que acabou de falar",
+      "intent": "repeat",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-cancel-1",
+      "text": "Não execute essa tarefa",
+      "intent": "cancel",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-cancel-2",
+      "text": "Cancele o plano",
+      "intent": "cancel",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-cancel-3",
+      "text": "Deixa isso para depois",
+      "intent": "cancel",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-cancel-4",
+      "text": "Não prossiga com a alteração",
+      "intent": "cancel",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-cancel-5",
+      "text": "Pare a operação",
+      "intent": "cancel",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-cancel-6",
+      "text": "Desista desse pedido",
+      "intent": "cancel",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-unknown-1",
+      "text": "O céu parece uma pintura",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-unknown-2",
+      "text": "Meu gato gosta da janela",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-unknown-3",
+      "text": "Ontem sonhei com uma ilha",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-unknown-4",
+      "text": "A música ficou na cabeça",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-unknown-5",
+      "text": "Azul combina com verde",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-train-unknown-6",
+      "text": "O livro está sobre a mesa",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k02-eval-greeting-1",
+      "text": "Oi meu companheiro digital",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-greeting-2",
+      "text": "Bom dia, pronto para conversar?",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-thanks-1",
+      "text": "Sua ajuda foi muito útil, obrigado",
+      "intent": "thanks",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-thanks-2",
+      "text": "Grato pelo esclarecimento",
+      "intent": "thanks",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-farewell-1",
+      "text": "Encerramos por aqui, até breve",
+      "intent": "farewell",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-farewell-2",
+      "text": "Vou descansar, nos vemos amanhã",
+      "intent": "farewell",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-date-1",
+      "text": "Jarvis, consulte o dia do calendário",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-date-2",
+      "text": "Que dia da semana é hj?",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-time-1",
+      "text": "Me informa a hora que aparece no relógio",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-time-2",
+      "text": "Qual o horário neste instante?",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-weather-1",
+      "text": "Como estão as condições atmosféricas agora?",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-weather-2",
+      "text": "Será que está garoando neste momento?",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-agenda-1",
+      "text": "Quais atividades tenho agendadas para o dia?",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-agenda-2",
+      "text": "Temos alguma obrigação registrada hoje?",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-task_add-1",
+      "text": "Acrescente estudar física à minha lista",
+      "intent": "task_add",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-task_add-2",
+      "text": "Guarde uma tarefa: conferir os arquivos",
+      "intent": "task_add",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-task_complete-1",
+      "text": "Terminei a atividade de conferir arquivos",
+      "intent": "task_complete",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-task_complete-2",
+      "text": "Assinale estudar física como feito",
+      "intent": "task_complete",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-preference-1",
+      "text": "Use respostas objetivas comigo",
+      "intent": "preference",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-preference-2",
+      "text": "Gostaria que me chamasse de chefe",
+      "intent": "preference",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-identity-1",
+      "text": "Qual é sua identidade como assistente?",
+      "intent": "identity",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-identity-2",
+      "text": "Como você se apresenta?",
+      "intent": "identity",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-clarify-1",
+      "text": "Qual documento especificamente?",
+      "intent": "clarify",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-clarify-2",
+      "text": "Preciso que esclareça a referência",
+      "intent": "clarify",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-repeat-1",
+      "text": "Reproduza a mensagem que acabou de enviar",
+      "intent": "repeat",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-repeat-2",
+      "text": "Pode repetir sua explicação anterior?",
+      "intent": "repeat",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-cancel-1",
+      "text": "Interrompa a execução desse plano",
+      "intent": "cancel",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-cancel-2",
+      "text": "Não autorizo continuar",
+      "intent": "cancel",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-unknown-1",
+      "text": "A cadeira tem quatro pernas",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k02-eval-unknown-2",
+      "text": "Vi uma borboleta no jardim",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

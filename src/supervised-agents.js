@@ -20,7 +20,7 @@ export function planSupervision(state,lessons,request,info=null){
  if(q.mission==='performance')tasks.push({id:'comparison',title:'Preparar alternativas sem notas inventadas',priority:4,deps:['mission']});
  tasks.push({id:'review',title:'Consolidar relatório e pendências',priority:5,deps:tasks.map(t=>t.id)});
  const graph=makePlan({goal:q.goal,project,revision:q.revision,tasks},true);
- return {version:1,request:q,mission,prior,graph,limits:{agentActions:q.budget,stages:tasks.length,reportBytes:MAX_BYTES,deadlineMs:120000},warning:'Somente leitura e relatórios locais. Não altera projetos, executa código de anexos, publica ou aprova correções. Uma etapa concluída não comprova resolução do problema.'};
+ return {version:1,request:q,mission,prior,graph,limits:{agentActions:q.budget,stages:tasks.length,reportBytes:MAX_BYTES,deadlineMs:120000},warning:'Somente leitura e relatórios locais. Não altera projetos, não executa código de anexos, não publica e não aprova correções. Uma etapa concluída não comprova resolução do problema.'};
 }
 function comparisonDraft(goal,result){
  const raw=result.results?.optimize?.items??[];

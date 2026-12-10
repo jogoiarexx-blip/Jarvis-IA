@@ -75,3 +75,5 @@ CP57: em Biblioteca técnica, use Vetores de palavras para aprender representaç
 CP58: em Ferramentas → Contexto neural experimental, treine e compare classificadores com e sem assunto anterior. Use o assunto atual do chat ou digite outro e classifique uma nova mensagem. A rede é experimental e não altera o roteamento de ações.
 
 CP59: em Ferramentas → Atenção neural experimental, treine Q/K/V e veja pesos para palavras candidatas. Compare com cosseno CP57. Experimento de recuperação supervisionada; não é Transformer completo e não modifica o chat.
+
+CP60: em Ferramentas → Avaliação de generalização neural, compare CP44/CP56 com e sem ampliação do corpus, limiares calibrados e resultados finais separados. Exporte relatório JSON. As redes atuais não são alteradas.

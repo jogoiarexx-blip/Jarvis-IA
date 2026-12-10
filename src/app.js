@@ -210,3 +210,6 @@ dashboard.onOpen('context-neural-train',()=>modules.get('context-neural-train'))
 
 modules.register('attention-train',()=>import('./attention-view.js').then(m=>m.mountAttention()));
 dashboard.onOpen('attention-train',()=>modules.get('attention-train'));
+
+modules.register('generalization-run',()=>import('./generalization-view.js').then(m=>m.mountGeneralization()));
+dashboard.onOpen('generalization-run',()=>modules.get('generalization-run'));

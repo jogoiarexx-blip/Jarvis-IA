@@ -56,6 +56,6 @@
 - CP46-E (intermediário): respostas revisadas persistentes com recuperação explícita, sugestões neurais restritas e revisáveis, expansão de perguntas naturais e leitura de voz segmentada; CI aprovado; navegador a verificar.
 - CP46-F (intermediário): anexo no chat, revisão de plano CP41/CP45/CP46, execução aprovada, progresso, cancelamento cooperativo, resultados e downloads temporários, resumo de missão em memória; CI aprovado; navegador a verificar.
 - CP47: propostas restritas de patches JS/JSON, diff unificado, SHA-256, aprovação e reversão verificada, cópia original e integração com anexos do chat implementados; CI aprovado; navegador a verificar.
-- CP48: validação estática de patches com parser em Worker/Node --check, comparação de alertas, dependências e linhas, reversão SHA-256, descarte de candidatas reprovadas, dois padrões adicionais e feedback explícito por regra implementados; CI e navegador a verificar.
-- CP49: criação de protótipos de jogos a partir de templates e requisitos verificáveis.
+- CP48: validação estática de patches com parser em Worker/Node --check, comparação de alertas, dependências e linhas, reversão SHA-256, descarte de candidatas reprovadas, dois padrões adicionais e feedback explícito por regra implementados; CI aprovado; navegador a verificar.
+- CP49: geração de protótipos Canvas 2D em três gêneros, GDD estruturado, fases, controles, pontuação, vidas, plano revisável, exportação HTML offline e integração chat implementados; CI e navegador a verificar.
 - CP50: integração autorizada GameForge/GitHub, benchmarks e validação V3.0.

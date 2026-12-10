@@ -6,6 +6,7 @@ import {planMission,runMission} from './agents.js';
 import {decodeForge,inspectForge} from './gameforge-bridge.js';
 import {proposePatch} from './code-patch.js';
 import {validatePatch} from './patch-validation.js';
+import {planPrototype,generatePrototype} from './prototype-generator.js';
 import {validateProjects} from './project-memory.js';
 export const CHAT_FILE_LIMIT=32*1024*1024;
 function requireFile(file){if(!file||typeof file.name!=='string'||!file.name||file.name.length>240||!Number.isSafeInteger(file.size)||file.size<1||file.size>CHAT_FILE_LIMIT)throw Error('Anexe um arquivo de até 32 MiB, não vazio.');}
@@ -13,6 +14,7 @@ export function attachmentRequest(input){
  if(typeof input!=='string'||!input.trim()||input.length>1000)throw Error('Informe a tarefa em até 1000 caracteres.');
  const raw=input.trim().replace(/^jarvis[, ]+/i,'');
  const n=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.!?]+$/,'').trim();
+ if(/^(?:criar prototipo|crie um prototipo|gerar prototipo|criar jogo a partir do gdd)$/.test(n))return {kind:'prototype'};
  if(/^(?:propor correcoes|proponha correcoes|proponha correcoes no codigo|corrigir codigo|corrija o codigo|gerar patch|propor patch)$/.test(n))return {kind:'patch'};
  if(/^(?:gameforge\s*:\s*analisar|analise o backup do gameforge|analisar backup gameforge)$/.test(n))return {kind:'forge'};
  const route=conversationalRoute(raw);
@@ -26,6 +28,9 @@ export function attachmentRequest(input){
 export async function prepareAttachment(file,input,{history=[],projectState=null,delimiter=';'}={}){
  requireFile(file);if(![';',','].includes(delimiter))throw Error('Separador inválido');
  const request=attachmentRequest(input),meta={name:file.name,bytes:file.size,lastModified:file.lastModified};
+ if(request.kind==='prototype'){
+ if(!/\.(?:txt|md)$/i.test(file.name)||file.size>120000)throw Error('Anexe GDD TXT/MD de até 120 KB.');const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());return {request,meta,delimiter,plan:planPrototype(raw)};
+ }
  if(request.kind==='patch'){
  if(file.size>800000)throw Error('Arquivo acima do limite de patch');const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());const p=await proposePatch(file.name,raw);return {request,meta,delimiter,plan:{title:'Propostas de correção estática',bundle:p.bundle,diff:p.rows.length?p.diff:'Nenhuma correção candidata',manualFindings:p.manualFindings,validation:p.validation,warning:'Aprovar valida a sintaxe e regressões estáticas antes de liberar cópia local e patch reversível; original intacto.'}};
  }
@@ -48,6 +53,9 @@ export async function executeAttachment(file,input,expected,{approved=false,sign
  const check=await prepareAttachment(file,input,{history:expected?.history||[],projectState,delimiter:expected?.delimiter});
  if(JSON.stringify(check)!==JSON.stringify(expected))throw Error('Plano ou projeto mudou; prepare novamente.');
  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+ if(check.request.kind==='prototype'){
+ onProgress('Gerando protótipo Canvas 2D');const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());const r=generatePrototype(raw,check.plan,{approved:true});if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};return {ok:true,outputs:[{kind:'file',name:'index.html',blob:new Blob([r.html],{type:'text/html'}),integrity:{status:'gerado por template',warnings:[r.manifest.validation]}},{kind:'report',name:'jarvis-prototype.json',report:r.manifest},{kind:'file',name:'GDD.md',blob:new Blob([r.gdd],{type:'text/plain'}),integrity:{status:'GDD original'}}],summary:'Protótipo '+r.manifest.plan.spec.title+' gerado. '+r.manifest.plan.spec.stages+' fases; '+r.manifest.plan.unmapped.length+' linhas não implementadas automaticamente. Baixe index.html e abra no navegador; ainda não testei este jogo no seu dispositivo.'};
+ }
  if(check.request.kind==='patch'){
  const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());const plan=check.plan;if(!plan.bundle.edits.length)return {ok:true,outputs:[{kind:'report',name:'jarvis-revisao-codigo.json',report:plan}],summary:'Nenhuma correção automática segura no catálogo. Revise os alertas manuais; nenhum arquivo alterado.'};
  onProgress('Verificando base e gerando cópia candidata');const checked=await validatePatch(file.name,raw,plan.bundle,{approved:true,signal,onProgress});if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};

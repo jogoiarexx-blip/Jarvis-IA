@@ -65,6 +65,7 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:criar prot[oó]tipo|crie um prot[oó]tipo|gerar prot[oó]tipo|criar jogo a partir do gdd)[.!?\s]*$/i.test(input)){out.textContent=(await modules.get('prototype-gdd')).prepareFromChat();nextModule('prototype-gdd','Abrir criador de protótipos');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Não sou um modelo generativo e não invento respostas quando não tenho conhecimento.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*gameforge\s*:/i.test(input)){out.textContent=(await modules.get('forge-file')).prepareFromChat();nextModule('forge-file','Abrir integração GameForge');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*agentes?\s*:/i.test(input)){out.textContent=(await modules.get('agent-mission')).prepareFromChat(input.replace(/^\s*agentes?\s*:/i,'').trim());nextModule('agent-mission','Abrir missão');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -161,3 +162,6 @@ dashboard.onOpen('agent-mission',async()=>{const m=await modules.get('agent-miss
 
 modules.register('forge-file',()=>import('./gameforge-bridge-view.js').then(m=>m.mountGameForgeBridge()));
 dashboard.onOpen('forge-file',()=>modules.get('forge-file'));
+
+modules.register('prototype-gdd',()=>import('./prototype-view.js').then(m=>m.mountPrototype()));
+dashboard.onOpen('prototype-gdd',()=>modules.get('prototype-gdd'));

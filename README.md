@@ -51,3 +51,5 @@ CP46-F: anexe um arquivo no chat e peça 'converter para WebP', 'extrair texto',
 CP47: anexe JS/JSON no chat e peça `proponha correções no código`. Revise diff e alertas, aprove e baixe a cópia candidata, patch, pacote de reversão, original e relatório. Não substitui nem executa o arquivo; JS exige testes reais.
 
 CP48: ao aprovar um patch no chat, o Jarvis valida sintaxe sem executar código, compara alertas/dependências e verifica reversão. Falhas liberam somente original e relatório. Parser JS no navegador depende de Acorn fixado via CDN; offline falha fechado. Após testar no jogo, registre sucesso/falha declarados; isso não retreina automaticamente a rede.
+
+CP49: peça `criar protótipo` no chat ou anexe GDD TXT/MD com Título, Gênero (coleta/sobrevivência/corrida), Fases, Dificuldade, Objetivo e Semente. Revise e baixe index.html, GDD e manifesto. Jogo 2D independente offline; não é backup nativo GameForge.

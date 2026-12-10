@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k11-cpu",
+      "category": "hardware",
+      "answer": "A CPU executa instruções de programas; frequência isolada não determina desempenho.",
+      "reference": "https://www.intel.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-gpu",
+      "category": "hardware",
+      "answer": "A GPU executa operações paralelas adequadas a gráficos e determinados cálculos.",
+      "reference": "https://www.intel.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-ram",
+      "category": "hardware",
+      "answer": "RAM guarda dados de trabalho temporários e normalmente perde conteúdo sem energia.",
+      "reference": "https://www.intel.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-ssd",
+      "category": "hardware",
+      "answer": "SSDs armazenam dados em memória não volátil e não usam pratos mecânicos.",
+      "reference": "https://www.intel.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-cache",
+      "category": "hardware",
+      "answer": "Cache guarda dados próximos ao processamento para reduzir latência média de acesso.",
+      "reference": "https://www.intel.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-vram",
+      "category": "hardware",
+      "answer": "VRAM armazena recursos gráficos, como texturas e buffers; capacidade não determina sozinha desempenho.",
+      "reference": "https://www.intel.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-processo",
+      "category": "sistemas",
+      "answer": "Um processo é uma instância de programa em execução com recursos e espaço de endereçamento próprios.",
+      "reference": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-thread",
+      "category": "sistemas",
+      "answer": "Threads de um processo normalmente compartilham seu espaço de endereçamento, mas têm estado de execução próprio.",
+      "reference": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-virtual",
+      "category": "sistemas",
+      "answer": "Memória virtual abstrai endereços e permite isolamento e mapeamento de memória.",
+      "reference": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-filesystem",
+      "category": "sistemas",
+      "answer": "Um sistema de arquivos organiza nomes, diretórios, metadados e conteúdo em armazenamento.",
+      "reference": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-permissao",
+      "category": "sistemas",
+      "answer": "Permissões de arquivos limitam operações conforme identidade e política do sistema.",
+      "reference": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-ip",
+      "category": "redes",
+      "answer": "IP fornece endereçamento e encaminhamento de pacotes entre redes.",
+      "reference": "https://www.rfc-editor.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-dns",
+      "category": "redes",
+      "answer": "DNS resolve nomes em registros, incluindo endereços IP; não se limita a endereços.",
+      "reference": "https://www.rfc-editor.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-tcp",
+      "category": "redes",
+      "answer": "TCP fornece fluxo de bytes confiável e ordenado entre aplicações conectadas.",
+      "reference": "https://www.rfc-editor.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-udp",
+      "category": "redes",
+      "answer": "UDP envia datagramas sem garantir entrega ou ordenação.",
+      "reference": "https://www.rfc-editor.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-https",
+      "category": "redes",
+      "answer": "HTTPS usa TLS para proteger HTTP em trânsito e autenticar o servidor quando a validação é correta.",
+      "reference": "https://www.rfc-editor.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-latencia",
+      "category": "redes",
+      "answer": "Latência mede atraso; largura de banda mede capacidade de transferência por tempo.",
+      "reference": "https://www.rfc-editor.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-mfa",
+      "category": "seguranca",
+      "answer": "Autenticação multifator combina fatores de categorias distintas para reduzir risco de acesso indevido.",
+      "reference": "https://www.cisa.gov/secure-our-world",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-backup",
+      "category": "seguranca",
+      "answer": "Backups devem ser separados dos dados originais e ter restauração testada.",
+      "reference": "https://www.cisa.gov/secure-our-world",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-privilegio",
+      "category": "seguranca",
+      "answer": "Privilégio mínimo concede somente permissões necessárias para uma tarefa.",
+      "reference": "https://www.cisa.gov/secure-our-world",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-phishing",
+      "category": "seguranca",
+      "answer": "Phishing tenta induzir pessoas a revelar dados ou executar ações por mensagens enganosas.",
+      "reference": "https://www.cisa.gov/secure-our-world",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-hash",
+      "category": "seguranca",
+      "answer": "Hash criptográfico produz um resumo de tamanho fixo; não é criptografia reversível.",
+      "reference": "https://www.cisa.gov/secure-our-world",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-segredos",
+      "category": "seguranca",
+      "answer": "Credenciais não devem ser incluídas em repositórios; se expostas, devem ser revogadas ou rotacionadas.",
+      "reference": "https://www.cisa.gov/secure-our-world",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-relacional",
+      "category": "dados",
+      "answer": "Bancos relacionais organizam dados em relações, frequentemente representadas por tabelas.",
+      "reference": "https://www.postgresql.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-pk",
+      "category": "dados",
+      "answer": "Chave primária identifica unicamente cada linha de uma tabela.",
+      "reference": "https://www.postgresql.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-fk",
+      "category": "dados",
+      "answer": "Chave estrangeira referencia uma chave válida de outra relação ou da mesma relação.",
+      "reference": "https://www.postgresql.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-indice",
+      "category": "dados",
+      "answer": "Índices podem acelerar consultas, com custo de armazenamento e manutenção em escritas.",
+      "reference": "https://www.postgresql.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-transacao",
+      "category": "dados",
+      "answer": "Uma transação agrupa operações em uma unidade lógica; atomicidade exige tudo ou nada.",
+      "reference": "https://www.postgresql.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-sql",
+      "category": "dados",
+      "answer": "Consultas parametrizadas separam valores de entrada da estrutura SQL, reduzindo risco de injeção.",
+      "reference": "https://www.postgresql.org/docs/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-commit",
+      "category": "git",
+      "answer": "Um commit registra um snapshot do projeto e metadados, com referência aos pais quando existem.",
+      "reference": "https://git-scm.com/book/en/v2",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-branch",
+      "category": "git",
+      "answer": "Uma branch Git é uma referência móvel a um commit.",
+      "reference": "https://git-scm.com/book/en/v2",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-merge",
+      "category": "git",
+      "answer": "Merge integra históricos; conflitos exigem resolução e testes.",
+      "reference": "https://git-scm.com/book/en/v2",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-fetch",
+      "category": "git",
+      "answer": "Git fetch obtém objetos e atualiza referências remotas locais sem integrar automaticamente à branch atual.",
+      "reference": "https://git-scm.com/book/en/v2",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-pr",
+      "category": "git",
+      "answer": "Pull request é uma proposta de integração de alterações com revisão, não um commit por si só.",
+      "reference": "https://git-scm.com/book/en/v2",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-linear",
+      "category": "algoritmos",
+      "answer": "Busca linear examina elementos sequencialmente e tem custo de pior caso O(n).",
+      "reference": "https://www.nist.gov/dads",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-binaria",
+      "category": "algoritmos",
+      "answer": "Busca binária divide o intervalo de busca em dados ordenados e tem O(log n) comparações no pior caso.",
+      "reference": "https://www.nist.gov/dads",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-pilha",
+      "category": "algoritmos",
+      "answer": "Pilha segue LIFO: último elemento inserido é o primeiro removido.",
+      "reference": "https://www.nist.gov/dads",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-fila",
+      "category": "algoritmos",
+      "answer": "Fila convencional segue FIFO: primeiro elemento inserido é o primeiro removido.",
+      "reference": "https://www.nist.gov/dads",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-hashmap",
+      "category": "algoritmos",
+      "answer": "Tabela hash associa chaves a valores; acesso médio pode ser constante sob hipóteses adequadas.",
+      "reference": "https://www.nist.gov/dads",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-complexidade",
+      "category": "algoritmos",
+      "answer": "Notação O descreve limite assintótico de crescimento, não tempo exato em segundos.",
+      "reference": "https://www.nist.gov/dads",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-repro",
+      "category": "diagnostico",
+      "answer": "Reproduzir um defeito com passos mínimos e registrar ambiente ajuda a investigar causas.",
+      "reference": "https://developer.mozilla.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-perfil",
+      "category": "diagnostico",
+      "answer": "Perfilamento mede gargalos antes de otimizar; métricas devem corresponder ao objetivo.",
+      "reference": "https://developer.mozilla.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-memoria",
+      "category": "diagnostico",
+      "answer": "Crescimento persistente de memória pode indicar retenção indevida; confirme com medições e análise de referências.",
+      "reference": "https://developer.mozilla.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-rede",
+      "category": "diagnostico",
+      "answer": "Para diagnosticar falha de acesso, diferencie resolução DNS, conectividade, TLS e resposta HTTP.",
+      "reference": "https://developer.mozilla.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    },
+    {
+      "id": "k11-regressao",
+      "category": "diagnostico",
+      "answer": "Um teste de regressão reproduz um defeito corrigido para detectar seu retorno.",
+      "reference": "https://developer.mozilla.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução"
+    }
+  ]
+}

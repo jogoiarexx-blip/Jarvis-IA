@@ -1,6 +1,8 @@
+import {mountForgePatch} from './forge-patch-view.js';
 import {decodeForge,inspectForge,memoryDraft} from './gameforge-bridge.js';
 import {PROJECT_KEY,emptyProjects,validateProjects,recordProject} from './project-memory.js';
 export function mountGameForgeBridge(){
+ mountForgePatch();
  const $=id=>document.getElementById(id),out=$('forge-result');let report=null,busy=false;
  function reset(){report=null;$('forge-export').disabled=$('forge-save').disabled=true;}
  $('forge-file').onchange=()=>{if(!busy)reset();};

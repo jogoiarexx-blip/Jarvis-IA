@@ -57,5 +57,13 @@
 - CP46-F (intermediário): anexo no chat, revisão de plano CP41/CP45/CP46, execução aprovada, progresso, cancelamento cooperativo, resultados e downloads temporários, resumo de missão em memória; CI aprovado; navegador a verificar.
 - CP47: propostas restritas de patches JS/JSON, diff unificado, SHA-256, aprovação e reversão verificada, cópia original e integração com anexos do chat implementados; CI aprovado; navegador a verificar.
 - CP48: validação estática de patches com parser em Worker/Node --check, comparação de alertas, dependências e linhas, reversão SHA-256, descarte de candidatas reprovadas, dois padrões adicionais e feedback explícito por regra implementados; CI aprovado; navegador a verificar.
-- CP49: geração de protótipos Canvas 2D em três gêneros, GDD estruturado, fases, controles, pontuação, vidas, plano revisável, exportação HTML offline e integração chat implementados; CI e navegador a verificar.
-- CP50: integração autorizada GameForge/GitHub, benchmarks e validação V3.0.
+- CP49: geração de protótipos Canvas 2D em três gêneros, GDD estruturado, fases, controles, pontuação, vidas, plano revisável, exportação HTML offline e integração chat implementados; CI aprovado; navegador a verificar.
+- CP50: integração de propostas GameForge/GitHub com base exata e autorização, benchmark V3 em Worker e CI, checklist de lançamento e versão 3.0.0-rc.1 implementados; CI e navegador a verificar.
+
+## V4.0 — prioridades propostas (não implementadas)
+- CP51: suíte de conversação em português e recuperação de fontes mais robusta.
+- CP52: biblioteca técnica e memória de código estruturada.
+- CP53: análise de AST e propostas de patches multiarquivo.
+- CP54: runner de testes isolado local, com autorização e limites de recursos.
+- CP55: criação de jogos com componentes reutilizáveis e GDD mais expressivo.
+- CP56: integração bidirecional GameForge revisável e testes de gameplay.

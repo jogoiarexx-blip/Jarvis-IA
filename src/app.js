@@ -165,3 +165,6 @@ dashboard.onOpen('forge-file',()=>modules.get('forge-file'));
 
 modules.register('prototype-gdd',()=>import('./prototype-view.js').then(m=>m.mountPrototype()));
 dashboard.onOpen('prototype-gdd',()=>modules.get('prototype-gdd'));
+
+modules.register('release-run',()=>import('./release-view.js').then(m=>m.mountRelease()));
+dashboard.onOpen('release-run',()=>modules.get('release-run'));

@@ -83,10 +83,10 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP62: Memória semântica avançada — implementado; recuperação híbrida CP57/CP61, escopos isolados, avaliação sintética; CI 329/329, Chromium 117 verificações; CP62 publicado.
 - CP63: Associação entre conhecimentos — implementado; grafo associativo delimitado, relações técnicas, vínculos revisados, sugestões de problemas/soluções e exploração com proveniência; CI a verificar.
 - CP64: Aprendizado com erros e correções — integrado à main ef00c65; registro explícito de tentativas, evidências, revisão e resultado, recuperação conservadora por escopo, backup validado; CI do PR aprovado, deploy a verificar.
-- CP65: Consolidação e revisão de conhecimentos — implementado na branch de revisão; auditoria não destrutiva de duplicidades, divergências e idade, decisões justificadas com referência à versão analisada, escopos isolados, backup validado; CI a verificar.
+- CP65: Consolidação e revisão de conhecimentos — integrado à main c712cdf; auditoria não destrutiva de duplicidades, divergências e idade, decisões justificadas com referência à versão analisada, escopos isolados, backup validado; CI do PR aprovado, deploy a verificar.
 
 ### Fase 4 — Raciocínio e autonomia
-- CP66: Raciocínio lógico avançado — planejado.
+- CP66: Raciocínio lógico avançado — implementado na branch de revisão; encadeamento de regras, negação explícita, suspensão por conflito, provas e comparação de hipóteses temporárias; CI a verificar.
 - CP67: Investigação de causas de problemas — planejado.
 - CP68: Comparação de soluções alternativas — planejado.
 - CP69: Planejamento dinâmico — planejado.

@@ -70,6 +70,10 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?comparar solu[cç][oõ]es\s*:/i.test(input)){
+ const m=await import('./solution-comparison.js'),req=m.comparisonRequest(input);if(req){out.textContent='Comparação preparada para: '+req.problem+'\nInforme de duas a seis alternativas, compatibilidade, evidências, notas e pesos no painel. Não inventarei medições.';nextModule('compare-run','Abrir comparação de soluções',async()=>{(await modules.get('compare-run')).prepare(req.problem);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ }
+
  if(/^\s*(?:jarvis[, ]+)?investigar(?: do projeto)?\s*:/i.test(input)){
  const m=await import('./investigation.js'),req=m.investigationRequest(input);if(req){const r=m.investigate(req),prior=m.priorExperiences(localStorage,req.scope,req.problem);out.textContent=m.formatInvestigation(r,prior);nextModule('investigate-run','Abrir investigação',async()=>{$('investigate-scope').value=req.scope;$('investigate-category').value=req.symptom;$('investigate-problem').value=req.problem;$('investigate-revision').value='';(await modules.get('investigate-run')).refresh();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  }
@@ -263,3 +267,6 @@ dashboard.onOpen('logic-run',()=>modules.get('logic-run'));
 
 modules.register('investigate-run',()=>import('./investigation-view.js').then(m=>m.mountInvestigation()));
 dashboard.onOpen('investigate-run',()=>modules.get('investigate-run'));
+
+modules.register('compare-run',()=>import('./solution-comparison-view.js').then(m=>m.mountSolutionComparison()));
+dashboard.onOpen('compare-run',()=>modules.get('compare-run'));

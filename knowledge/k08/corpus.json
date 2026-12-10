@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k08-train-1",
+      "text": "Qual a velocidade média para deslocamento de 120 m em 10 s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p1",
+      "inputs": [
+        120,
+        10
+      ],
+      "answer": 12,
+      "unit": "m/s",
+      "reasoning": "Aplicar d/t sob as condições: Deslocamento em linha reta, t>0. Resultado: 12 m/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-2",
+      "text": "Qual a aceleração média de 2 a 14 m/s em 4 s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p2",
+      "inputs": [
+        2,
+        14,
+        4
+      ],
+      "answer": 3,
+      "unit": "m/s²",
+      "reasoning": "Aplicar (vf-vi)/t sob as condições: Tempo positivo. Resultado: 3 m/s².",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-3",
+      "text": "Qual a posição após 4 s, partindo de 0 m com velocidade 3 m/s e aceleração constante 2 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p3",
+      "inputs": [
+        0,
+        3,
+        2,
+        4
+      ],
+      "answer": 28,
+      "unit": "m",
+      "reasoning": "Aplicar x0+v0*t+a*t²/2 sob as condições: Movimento unidimensional. Resultado: 28 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-4",
+      "text": "Qual a força resultante sobre 10 kg com aceleração 3 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p4",
+      "inputs": [
+        10,
+        3
+      ],
+      "answer": 30,
+      "unit": "N",
+      "reasoning": "Aplicar m*a sob as condições: Massa constante; força resultante. Resultado: 30 N.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-5",
+      "text": "Qual o peso de 10 kg em gravidade 9.8 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p5",
+      "inputs": [
+        10,
+        9.8
+      ],
+      "answer": 98,
+      "unit": "N",
+      "reasoning": "Aplicar m*g sob as condições: Campo gravitacional local uniforme. Resultado: 98 N.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-6",
+      "text": "Qual a distância de queda livre a partir do repouso em 2 s com g=9.8 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p6",
+      "inputs": [
+        9.8,
+        2
+      ],
+      "answer": 19.6,
+      "unit": "m",
+      "reasoning": "Aplicar g*t²/2 sob as condições: Repouso inicial, sem resistência do ar. Resultado: 19.6 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-7",
+      "text": "Qual a energia cinética de 4 kg a 5 m/s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p7",
+      "inputs": [
+        4,
+        5
+      ],
+      "answer": 50,
+      "unit": "J",
+      "reasoning": "Aplicar m*v²/2 sob as condições: Mecânica clássica. Resultado: 50 J.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-8",
+      "text": "Qual a energia potencial de 2 kg a 5 m acima da referência, g=9.8?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p8",
+      "inputs": [
+        2,
+        9.8,
+        5
+      ],
+      "answer": 98,
+      "unit": "J",
+      "reasoning": "Aplicar m*g*h sob as condições: Campo uniforme, referência h=0. Resultado: 98 J.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-9",
+      "text": "Qual o trabalho de força constante 20 N paralela a deslocamento de 4 m?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p9",
+      "inputs": [
+        20,
+        4
+      ],
+      "answer": 80,
+      "unit": "J",
+      "reasoning": "Aplicar F*d sob as condições: Força constante paralela ao deslocamento. Resultado: 80 J.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-10",
+      "text": "Qual a potência média para trabalho de 600 J em 3 s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p10",
+      "inputs": [
+        600,
+        3
+      ],
+      "answer": 200,
+      "unit": "W",
+      "reasoning": "Aplicar W/t sob as condições: Tempo positivo. Resultado: 200 W.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-11",
+      "text": "Qual o momento linear de 3 kg a 4 m/s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p11",
+      "inputs": [
+        3,
+        4
+      ],
+      "answer": 12,
+      "unit": "kg·m/s",
+      "reasoning": "Aplicar m*v sob as condições: Uma dimensão. Resultado: 12 kg·m/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-12",
+      "text": "Qual o impulso de 50 N durante 0.2 s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p12",
+      "inputs": [
+        50,
+        0.2
+      ],
+      "answer": 10,
+      "unit": "N·s",
+      "reasoning": "Aplicar F*dt sob as condições: Força constante. Resultado: 10 N·s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-13",
+      "text": "Após colisão perfeitamente inelástica entre 2 kg a 6 m/s e 4 kg a 0 m/s, qual a velocidade comum?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p13",
+      "inputs": [
+        2,
+        6,
+        4,
+        0
+      ],
+      "answer": 2,
+      "unit": "m/s",
+      "reasoning": "Aplicar (m1*v1+m2*v2)/(m1+m2) sob as condições: Corpos unidos, impulso externo desprezível. Resultado: 2 m/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-14",
+      "text": "Qual a magnitude do atrito cinético com coeficiente 0.4 e normal 100 N?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p14",
+      "inputs": [
+        0.4,
+        100
+      ],
+      "answer": 40,
+      "unit": "N",
+      "reasoning": "Aplicar mu*N sob as condições: Modelo de Coulomb, superfícies deslizando. Resultado: 40 N.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-15",
+      "text": "Qual a distância de frenagem de 20 m/s até parar com desaceleração constante de magnitude 5 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p15",
+      "inputs": [
+        20,
+        5
+      ],
+      "answer": 40,
+      "unit": "m",
+      "reasoning": "Aplicar v²/(2*a) sob as condições: Desaceleração constante de magnitude positiva, sem tempo de reação. Resultado: 40 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-16",
+      "text": "Qual a aceleração centrípeta a 10 m/s em curva de raio 20 m?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p16",
+      "inputs": [
+        10,
+        20
+      ],
+      "answer": 5,
+      "unit": "m/s²",
+      "reasoning": "Aplicar v²/r sob as condições: Trajetória circular, raio positivo. Resultado: 5 m/s².",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-17",
+      "text": "Qual a velocidade angular de roda de raio 0.3 m rolando sem deslizar a 12 m/s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p17",
+      "inputs": [
+        12,
+        0.3
+      ],
+      "answer": 40,
+      "unit": "rad/s",
+      "reasoning": "Aplicar v/r sob as condições: Rolamento sem deslizamento. Resultado: 40 rad/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-18",
+      "text": "Qual o ângulo de reflexão especular para incidência de 35 graus em relação à normal?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p18",
+      "inputs": [
+        35
+      ],
+      "answer": 35,
+      "unit": "graus",
+      "reasoning": "Aplicar theta_r=theta_i sob as condições: Ângulos medidos a partir da normal. Resultado: 35 graus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-19",
+      "text": "Qual a iluminância normal de fonte pontual de intensidade 100 cd a 2 m?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p19",
+      "inputs": [
+        100,
+        2
+      ],
+      "answer": 25,
+      "unit": "lx",
+      "reasoning": "Aplicar I/r² sob as condições: Fonte pontual isotrópica, incidência normal, sem absorção; I em cd. Resultado: 25 lx.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-20",
+      "text": "Qual o comprimento de onda sonora com velocidade 340 m/s e frequência 170 Hz?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p20",
+      "inputs": [
+        340,
+        170
+      ],
+      "answer": 2,
+      "unit": "m",
+      "reasoning": "Aplicar v/f sob as condições: Meio uniforme, frequência positiva. Resultado: 2 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-21",
+      "text": "Qual o período de uma onda de 50 Hz?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p21",
+      "inputs": [
+        50
+      ],
+      "answer": 0.02,
+      "unit": "s",
+      "reasoning": "Aplicar 1/f sob as condições: Frequência positiva. Resultado: 0.02 s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-22",
+      "text": "Qual o passo fixo de simulação física a 50 atualizações por segundo?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p22",
+      "inputs": [
+        50
+      ],
+      "answer": 0.02,
+      "unit": "s",
+      "reasoning": "Aplicar 1/hz sob as condições: Taxa positiva de atualizações. Resultado: 0.02 s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-23",
+      "text": "No passo semi-implícito, qual a nova velocidade com v=3, a=10 e dt=0.1 em unidades SI?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p23",
+      "inputs": [
+        3,
+        10,
+        0.1
+      ],
+      "answer": 4,
+      "unit": "m/s",
+      "reasoning": "Aplicar v+a*dt sob as condições: Aceleração constante durante o passo. Resultado: 4 m/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-train-24",
+      "text": "No Euler semi-implícito, qual a nova posição com x=2, v=3, a=10, dt=0.1 em unidades SI?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p24",
+      "inputs": [
+        2,
+        3,
+        10,
+        0.1
+      ],
+      "answer": 2.4,
+      "unit": "m",
+      "reasoning": "Aplicar x+(v+a*dt)*dt sob as condições: Atualizar velocidade antes da posição. Resultado: 2.4 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k08-evaluation-1",
+      "text": "Qual a velocidade média para deslocamento de 90 m em 6 s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p1",
+      "inputs": [
+        90,
+        6
+      ],
+      "answer": 15,
+      "unit": "m/s",
+      "reasoning": "Aplicar d/t sob as condições: Deslocamento em linha reta, t>0. Resultado: 15 m/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-2",
+      "text": "Qual a aceleração média de 5 a 25 m/s em 10 s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p2",
+      "inputs": [
+        5,
+        25,
+        10
+      ],
+      "answer": 2,
+      "unit": "m/s²",
+      "reasoning": "Aplicar (vf-vi)/t sob as condições: Tempo positivo. Resultado: 2 m/s².",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-3",
+      "text": "Qual a posição após 3 s, partindo de 5 m com velocidade 2 m/s e aceleração constante 4 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p3",
+      "inputs": [
+        5,
+        2,
+        4,
+        3
+      ],
+      "answer": 29,
+      "unit": "m",
+      "reasoning": "Aplicar x0+v0*t+a*t²/2 sob as condições: Movimento unidimensional. Resultado: 29 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-4",
+      "text": "Qual a força resultante sobre 8 kg com aceleração 5 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p4",
+      "inputs": [
+        8,
+        5
+      ],
+      "answer": 40,
+      "unit": "N",
+      "reasoning": "Aplicar m*a sob as condições: Massa constante; força resultante. Resultado: 40 N.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-5",
+      "text": "Qual o peso de 20 kg em gravidade 9.8 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p5",
+      "inputs": [
+        20,
+        9.8
+      ],
+      "answer": 196,
+      "unit": "N",
+      "reasoning": "Aplicar m*g sob as condições: Campo gravitacional local uniforme. Resultado: 196 N.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-6",
+      "text": "Qual a distância de queda livre a partir do repouso em 3 s com g=9.8 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p6",
+      "inputs": [
+        9.8,
+        3
+      ],
+      "answer": 44.1,
+      "unit": "m",
+      "reasoning": "Aplicar g*t²/2 sob as condições: Repouso inicial, sem resistência do ar. Resultado: 44.1 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-7",
+      "text": "Qual a energia cinética de 8 kg a 3 m/s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p7",
+      "inputs": [
+        8,
+        3
+      ],
+      "answer": 36,
+      "unit": "J",
+      "reasoning": "Aplicar m*v²/2 sob as condições: Mecânica clássica. Resultado: 36 J.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-8",
+      "text": "Qual a energia potencial de 3 kg a 4 m acima da referência, g=9.8?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p8",
+      "inputs": [
+        3,
+        9.8,
+        4
+      ],
+      "answer": 117.6,
+      "unit": "J",
+      "reasoning": "Aplicar m*g*h sob as condições: Campo uniforme, referência h=0. Resultado: 117.6 J.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-9",
+      "text": "Qual o trabalho de força constante 15 N paralela a deslocamento de 6 m?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p9",
+      "inputs": [
+        15,
+        6
+      ],
+      "answer": 90,
+      "unit": "J",
+      "reasoning": "Aplicar F*d sob as condições: Força constante paralela ao deslocamento. Resultado: 90 J.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-10",
+      "text": "Qual a potência média para trabalho de 900 J em 5 s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p10",
+      "inputs": [
+        900,
+        5
+      ],
+      "answer": 180,
+      "unit": "W",
+      "reasoning": "Aplicar W/t sob as condições: Tempo positivo. Resultado: 180 W.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-11",
+      "text": "Qual o momento linear de 7 kg a 2 m/s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p11",
+      "inputs": [
+        7,
+        2
+      ],
+      "answer": 14,
+      "unit": "kg·m/s",
+      "reasoning": "Aplicar m*v sob as condições: Uma dimensão. Resultado: 14 kg·m/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-12",
+      "text": "Qual o impulso de 80 N durante 0.5 s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p12",
+      "inputs": [
+        80,
+        0.5
+      ],
+      "answer": 40,
+      "unit": "N·s",
+      "reasoning": "Aplicar F*dt sob as condições: Força constante. Resultado: 40 N·s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-13",
+      "text": "Após colisão perfeitamente inelástica entre 3 kg a 8 m/s e 1 kg a 0 m/s, qual a velocidade comum?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p13",
+      "inputs": [
+        3,
+        8,
+        1,
+        0
+      ],
+      "answer": 6,
+      "unit": "m/s",
+      "reasoning": "Aplicar (m1*v1+m2*v2)/(m1+m2) sob as condições: Corpos unidos, impulso externo desprezível. Resultado: 6 m/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-14",
+      "text": "Qual a magnitude do atrito cinético com coeficiente 0.25 e normal 200 N?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p14",
+      "inputs": [
+        0.25,
+        200
+      ],
+      "answer": 50,
+      "unit": "N",
+      "reasoning": "Aplicar mu*N sob as condições: Modelo de Coulomb, superfícies deslizando. Resultado: 50 N.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-15",
+      "text": "Qual a distância de frenagem de 30 m/s até parar com desaceleração constante de magnitude 6 m/s²?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p15",
+      "inputs": [
+        30,
+        6
+      ],
+      "answer": 75,
+      "unit": "m",
+      "reasoning": "Aplicar v²/(2*a) sob as condições: Desaceleração constante de magnitude positiva, sem tempo de reação. Resultado: 75 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-16",
+      "text": "Qual a aceleração centrípeta a 15 m/s em curva de raio 25 m?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p16",
+      "inputs": [
+        15,
+        25
+      ],
+      "answer": 9,
+      "unit": "m/s²",
+      "reasoning": "Aplicar v²/r sob as condições: Trajetória circular, raio positivo. Resultado: 9 m/s².",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-17",
+      "text": "Qual a velocidade angular de roda de raio 0.4 m rolando sem deslizar a 20 m/s?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p17",
+      "inputs": [
+        20,
+        0.4
+      ],
+      "answer": 50,
+      "unit": "rad/s",
+      "reasoning": "Aplicar v/r sob as condições: Rolamento sem deslizamento. Resultado: 50 rad/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-18",
+      "text": "Qual o ângulo de reflexão especular para incidência de 60 graus em relação à normal?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p18",
+      "inputs": [
+        60
+      ],
+      "answer": 60,
+      "unit": "graus",
+      "reasoning": "Aplicar theta_r=theta_i sob as condições: Ângulos medidos a partir da normal. Resultado: 60 graus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-19",
+      "text": "Qual a iluminância normal de fonte pontual de intensidade 144 cd a 3 m?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p19",
+      "inputs": [
+        144,
+        3
+      ],
+      "answer": 16,
+      "unit": "lx",
+      "reasoning": "Aplicar I/r² sob as condições: Fonte pontual isotrópica, incidência normal, sem absorção; I em cd. Resultado: 16 lx.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-20",
+      "text": "Qual o comprimento de onda sonora com velocidade 340 m/s e frequência 680 Hz?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p20",
+      "inputs": [
+        340,
+        680
+      ],
+      "answer": 0.5,
+      "unit": "m",
+      "reasoning": "Aplicar v/f sob as condições: Meio uniforme, frequência positiva. Resultado: 0.5 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-21",
+      "text": "Qual o período de uma onda de 200 Hz?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p21",
+      "inputs": [
+        200
+      ],
+      "answer": 0.005,
+      "unit": "s",
+      "reasoning": "Aplicar 1/f sob as condições: Frequência positiva. Resultado: 0.005 s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-22",
+      "text": "Qual o passo fixo de simulação física a 100 atualizações por segundo?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p22",
+      "inputs": [
+        100
+      ],
+      "answer": 0.01,
+      "unit": "s",
+      "reasoning": "Aplicar 1/hz sob as condições: Taxa positiva de atualizações. Resultado: 0.01 s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-23",
+      "text": "No passo semi-implícito, qual a nova velocidade com v=5, a=-4 e dt=0.25 em unidades SI?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p23",
+      "inputs": [
+        5,
+        -4,
+        0.25
+      ],
+      "answer": 4,
+      "unit": "m/s",
+      "reasoning": "Aplicar v+a*dt sob as condições: Aceleração constante durante o passo. Resultado: 4 m/s.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k08-evaluation-24",
+      "text": "No Euler semi-implícito, qual a nova posição com x=4, v=5, a=-4, dt=0.25 em unidades SI?",
+      "intent": "physics_problem",
+      "conceptId": "k08-p24",
+      "inputs": [
+        4,
+        5,
+        -4,
+        0.25
+      ],
+      "answer": 5,
+      "unit": "m",
+      "reasoning": "Aplicar x+(v+a*dt)*dt sob as condições: Atualizar velocidade antes da posição. Resultado: 5 m.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

@@ -35,3 +35,5 @@ CP42: memória de projetos com fontes, versões, histórico, divergências e rec
 CP43: raciocínio simbólico por objetivos com evidências explícitas do projeto, fontes, hipóteses de desempenho, lacunas, alternativas, ciclos e suspensão de contradições. Use `raciocínio: candidato a teste de lod` após selecionar um projeto. Não executa ações nem comprova causalidade.
 
 CP44: rede ampliada 16680 parâmetros, 192 exemplos-base, avaliação técnica de 48 frases e regressão CP37. Treine e compare no painel neural, ative opcionalmente ou volte à original. Sem modelos externos.
+
+CP45: equipe de agentes locais com missões de auditoria, desempenho e raciocínio, plano revisável, orçamento, dependências, supervisão, cancelamento e relatório. Use `agentes: desempenho` no chat; selecione missão e arquivo. Nenhum código executado ou alterado.

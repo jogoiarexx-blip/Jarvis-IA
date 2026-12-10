@@ -73,3 +73,5 @@ CP56: em Ferramentas → Rede neural de linguagem, treine e compare a rede profu
 CP57: em Biblioteca técnica, use Vetores de palavras para aprender representações locais, buscar conceitos próximos, visualizar palavras em contextos semelhantes e avaliar recuperação. A opção de sugestões no chat é desligada por padrão. Afinidade não comprova significado ou verdade.
 
 CP58: em Ferramentas → Contexto neural experimental, treine e compare classificadores com e sem assunto anterior. Use o assunto atual do chat ou digite outro e classifique uma nova mensagem. A rede é experimental e não altera o roteamento de ações.
+
+CP59: em Ferramentas → Atenção neural experimental, treine Q/K/V e veja pesos para palavras candidatas. Compare com cosseno CP57. Experimento de recuperação supervisionada; não é Transformer completo e não modifica o chat.

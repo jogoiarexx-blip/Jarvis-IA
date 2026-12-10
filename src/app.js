@@ -207,3 +207,6 @@ dashboard.onOpen('technical-query',()=>modules.get('technical-query'));
 
 modules.register('context-neural-train',()=>import('./context-neural-view.js').then(m=>m.mountContextLab(()=>conversation)));
 dashboard.onOpen('context-neural-train',()=>modules.get('context-neural-train'));
+
+modules.register('attention-train',()=>import('./attention-view.js').then(m=>m.mountAttention()));
+dashboard.onOpen('attention-train',()=>modules.get('attention-train'));

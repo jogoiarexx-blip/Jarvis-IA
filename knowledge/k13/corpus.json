@@ -1,0 +1,1003 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k13-train-f1",
+      "text": "Para que servem elementos semânticos HTML?",
+      "intent": "web_knowledge",
+      "factId": "k13-semantic",
+      "answer": "Elementos semânticos como main e nav descrevem a função do conteúdo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f2",
+      "text": "Como associar um rótulo a um campo HTML?",
+      "intent": "web_knowledge",
+      "factId": "k13-label",
+      "answer": "Um label associado ao id de um controle fornece um nome acessível.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f3",
+      "text": "Como definir alt em imagens HTML?",
+      "intent": "web_knowledge",
+      "factId": "k13-alt",
+      "answer": "Texto alternativo descreve a função de imagens informativas; imagens decorativas normalmente usam alt vazio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f4",
+      "text": "Como evitar que um botão auxiliar envie um formulário?",
+      "intent": "web_knowledge",
+      "factId": "k13-button",
+      "answer": "Um button nativo oferece semântica e interação por teclado; type=button evita submissão involuntária.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f5",
+      "text": "Quando usar Flexbox?",
+      "intent": "web_knowledge",
+      "factId": "k13-flex",
+      "answer": "Flexbox organiza itens principalmente em um eixo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f6",
+      "text": "Para que serve CSS Grid?",
+      "intent": "web_knowledge",
+      "factId": "k13-grid",
+      "answer": "CSS Grid organiza conteúdo em linhas e colunas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f7",
+      "text": "Como adaptar estilos CSS à largura da tela?",
+      "intent": "web_knowledge",
+      "factId": "k13-responsive",
+      "answer": "Media queries permitem adaptar estilos às características do dispositivo ou viewport.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f8",
+      "text": "Como funciona border-box?",
+      "intent": "web_knowledge",
+      "factId": "k13-box",
+      "answer": "Com box-sizing border-box, largura e altura incluem padding e borda.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f9",
+      "text": "Como respeitar preferência de movimento reduzido?",
+      "intent": "web_knowledge",
+      "factId": "k13-motion",
+      "answer": "prefers-reduced-motion permite respeitar a preferência por menos animações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f10",
+      "text": "O que é DOM no navegador?",
+      "intent": "web_knowledge",
+      "factId": "k13-dom",
+      "answer": "O DOM representa a estrutura do documento como objetos manipuláveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f11",
+      "text": "Como registrar eventos sem sobrescrever outros listeners?",
+      "intent": "web_knowledge",
+      "factId": "k13-event",
+      "answer": "addEventListener registra uma função para tratar eventos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f12",
+      "text": "O que é delegação de eventos no DOM?",
+      "intent": "web_knowledge",
+      "factId": "k13-delegate",
+      "answer": "Delegação de eventos usa propagação para tratar eventos de descendentes em um ancestral.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f13",
+      "text": "Por que validar respostas de API mesmo usando TypeScript?",
+      "intent": "web_knowledge",
+      "factId": "k13-types",
+      "answer": "Tipos TypeScript não substituem validação de JSON recebido pela rede.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f14",
+      "text": "Como representar o estado de uma requisição na interface?",
+      "intent": "web_knowledge",
+      "factId": "k13-state",
+      "answer": "Estado da interface deve refletir dados reais e distinguir carregamento, sucesso e falha.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f15",
+      "text": "O que significa uma API REST?",
+      "intent": "web_knowledge",
+      "factId": "k13-rest",
+      "answer": "REST é um estilo arquitetural; APIs HTTP podem seguir seus princípios sem que todo endpoint HTTP seja REST.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f16",
+      "text": "Qual a semântica esperada de HTTP GET?",
+      "intent": "web_knowledge",
+      "factId": "k13-get",
+      "answer": "GET deve ter semântica segura, sem solicitar alteração de estado do recurso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f17",
+      "text": "Como detectar erro HTTP usando fetch?",
+      "intent": "web_knowledge",
+      "factId": "k13-status",
+      "answer": "fetch normalmente resolve a Promise mesmo para respostas HTTP 404 ou 500; verifique response.ok.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f18",
+      "text": "O que é CORS?",
+      "intent": "web_knowledge",
+      "factId": "k13-cors",
+      "answer": "CORS permite ao servidor declarar quais origens podem ler respostas no navegador; não substitui autenticação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f19",
+      "text": "JSON.parse valida campos obrigatórios?",
+      "intent": "web_knowledge",
+      "factId": "k13-json",
+      "answer": "JSON é formato textual de dados; parsear não valida o esquema.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f20",
+      "text": "Qual a função do backend?",
+      "intent": "web_knowledge",
+      "factId": "k13-server",
+      "answer": "Backend executa lógica no servidor, controla acesso e pode persistir dados compartilhados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f21",
+      "text": "Qual a diferença entre autenticação e autorização?",
+      "intent": "web_knowledge",
+      "factId": "k13-auth",
+      "answer": "Autenticação identifica o usuário; autorização verifica o que ele pode fazer.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f22",
+      "text": "Onde manter chaves privadas de uma aplicação web?",
+      "intent": "web_knowledge",
+      "factId": "k13-secret",
+      "answer": "Segredos de servidor não devem ser enviados ao bundle frontend.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f23",
+      "text": "Para que serve Vite?",
+      "intent": "web_knowledge",
+      "factId": "k13-vite",
+      "answer": "Vite oferece servidor de desenvolvimento e build de produção para aplicações web.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f24",
+      "text": "Como configurar caminhos de assets Vite para Pages de projeto?",
+      "intent": "web_knowledge",
+      "factId": "k13-base",
+      "answer": "Em GitHub Pages de projeto, a base de assets deve corresponder ao subcaminho do repositório.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f25",
+      "text": "GitHub Pages executa um servidor Node.js?",
+      "intent": "web_knowledge",
+      "factId": "k13-pages",
+      "answer": "GitHub Pages hospeda conteúdo estático e não executa backend Node.js por requisição.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f26",
+      "text": "Por que atualizar uma rota SPA pode retornar 404?",
+      "intent": "web_knowledge",
+      "factId": "k13-spa",
+      "answer": "Rotas SPA por histórico precisam de fallback no servidor; rotas por hash evitam depender desse fallback.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f27",
+      "text": "Para que serve Web Worker?",
+      "intent": "web_knowledge",
+      "factId": "k13-worker",
+      "answer": "Web Workers executam JavaScript fora da thread principal e comunicam por mensagens; não acessam diretamente o DOM.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f28",
+      "text": "Como reduzir cópia de buffers entre Workers?",
+      "intent": "web_knowledge",
+      "factId": "k13-transfer",
+      "answer": "Transferir ArrayBuffer por postMessage pode evitar cópia e desanexa o buffer do remetente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f29",
+      "text": "O que é WebAssembly?",
+      "intent": "web_knowledge",
+      "factId": "k13-wasm",
+      "answer": "WebAssembly é formato de instruções portátil executado em ambiente controlado; não garante aceleração em toda tarefa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f30",
+      "text": "Para que serve Canvas 2D?",
+      "intent": "web_knowledge",
+      "factId": "k13-canvas",
+      "answer": "Canvas 2D desenha pixels e formas em uma superfície; seu conteúdo não é uma árvore de elementos HTML.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f31",
+      "text": "O que é WebGL?",
+      "intent": "web_knowledge",
+      "factId": "k13-webgl",
+      "answer": "WebGL fornece API gráfica acelerada para renderização em canvas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f32",
+      "text": "Como sincronizar animação com repintura do navegador?",
+      "intent": "web_knowledge",
+      "factId": "k13-raf",
+      "answer": "requestAnimationFrame agenda atualização antes de uma repintura; use o timestamp para movimento independente da taxa de quadros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f33",
+      "text": "Como evitar acumular recursos gráficos descartados?",
+      "intent": "web_knowledge",
+      "factId": "k13-dispose",
+      "answer": "Recursos gráficos não utilizados devem ser liberados conforme a API, evitando retenção de memória.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f34",
+      "text": "Quais limitações possui localStorage?",
+      "intent": "web_knowledge",
+      "factId": "k13-local",
+      "answer": "localStorage armazena strings por origem de modo síncrono e tem limites variáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f35",
+      "text": "Quando usar IndexedDB?",
+      "intent": "web_knowledge",
+      "factId": "k13-indexed",
+      "answer": "IndexedDB oferece armazenamento estruturado assíncrono com transações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f36",
+      "text": "Como inserir texto importado sem interpretá-lo como HTML?",
+      "intent": "web_knowledge",
+      "factId": "k13-xss",
+      "answer": "Para inserir texto não confiável no DOM, use textContent em vez de interpretá-lo como HTML.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f37",
+      "text": "Para que serve CSP?",
+      "intent": "web_knowledge",
+      "factId": "k13-csp",
+      "answer": "Content Security Policy restringe fontes e execução de conteúdo, como defesa adicional contra injeção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f38",
+      "text": "Como reduzir risco de CSRF em aplicações com cookies?",
+      "intent": "web_knowledge",
+      "factId": "k13-csrf",
+      "answer": "Em aplicações com autenticação por cookies, proteção CSRF deve considerar tokens e atributos de cookies conforme arquitetura.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f39",
+      "text": "Por que validar conteúdo de arquivos enviados?",
+      "intent": "web_knowledge",
+      "factId": "k13-upload",
+      "answer": "Arquivos importados devem ter limites de tamanho e validação de conteúdo; extensão não garante formato.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f40",
+      "text": "O que é lazy loading na web?",
+      "intent": "web_knowledge",
+      "factId": "k13-lazy",
+      "answer": "Carregamento sob demanda adia recursos não essenciais até serem necessários.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f41",
+      "text": "Como verificar se uma otimização web realmente ajudou?",
+      "intent": "web_knowledge",
+      "factId": "k13-measure",
+      "answer": "Medições de desempenho devem preceder otimizações e usar cenários representativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-f42",
+      "text": "O que pode causar layout thrashing?",
+      "intent": "web_knowledge",
+      "factId": "k13-layout",
+      "answer": "Alternar leituras de geometria e escritas de estilo pode provocar cálculos de layout repetidos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p1",
+      "text": "Corrija o botão auxiliar que envia um formulário indevidamente.",
+      "intent": "web_problem",
+      "topic": "html",
+      "code": "<button>Ajuda</button>",
+      "answer": "<button type=\"button\">Ajuda</button>",
+      "reasoning": "Declare type explicitamente.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p2",
+      "text": "Crie CSS para uma grade de duas colunas iguais.",
+      "intent": "web_problem",
+      "topic": "css",
+      "code": "",
+      "answer": "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));",
+      "reasoning": "Use Grid e frações iguais.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p3",
+      "text": "Corrija a inserção de texto não confiável em um elemento.",
+      "intent": "web_problem",
+      "topic": "javascript",
+      "code": "el.innerHTML = input;",
+      "answer": "el.textContent = input;",
+      "reasoning": "Não interpretar texto como HTML.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p4",
+      "text": "Corrija a leitura de JSON para detectar falhas HTTP.",
+      "intent": "web_problem",
+      "topic": "javascript",
+      "code": "const r = await fetch(url); return r.json();",
+      "answer": "const r = await fetch(url); if (!r.ok) throw new Error('HTTP '+r.status); return r.json();",
+      "reasoning": "Verificar status antes de ler corpo.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p5",
+      "text": "Qual base Vite usar para site de projeto em /Jarvis-IA/?",
+      "intent": "web_problem",
+      "topic": "vite",
+      "code": "",
+      "answer": "base: '/Jarvis-IA/'",
+      "reasoning": "Base corresponde ao subcaminho publicado.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p6",
+      "text": "Crie um Worker de módulo relativo ao módulo atual.",
+      "intent": "web_problem",
+      "topic": "worker",
+      "code": "",
+      "answer": "new Worker(new URL('./worker.js', import.meta.url), {type:'module'})",
+      "reasoning": "URL relativa ao módulo facilita resolução de assets.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p7",
+      "text": "Valide se um valor unknown é string antes de chamar trim.",
+      "intent": "web_problem",
+      "topic": "typescript",
+      "code": "",
+      "answer": "if (typeof value === 'string') value.trim();",
+      "reasoning": "Use narrowing em runtime.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p8",
+      "text": "Quantos bytes ocupa uma textura RGBA8 de 256 por 256 sem mipmaps?",
+      "intent": "web_problem",
+      "topic": "graphics",
+      "code": "",
+      "answer": "262144",
+      "reasoning": "Multiplique largura, altura e quatro bytes; exclui overhead.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p9",
+      "text": "Onde executar uma operação que exige segredo privado em site Pages?",
+      "intent": "web_problem",
+      "topic": "backend",
+      "code": "",
+      "answer": "Em backend separado e autorizado, não no bundle estático.",
+      "reasoning": "O navegador não é fronteira confiável de autorização.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-train-p10",
+      "text": "Corrija campo sem rótulo acessível visível.",
+      "intent": "web_problem",
+      "topic": "accessibility",
+      "code": "<input id=\"email\">",
+      "answer": "<label for=\"email\">E-mail</label><input id=\"email\">",
+      "reasoning": "Associe for ao id único.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k13-evaluation-f1",
+      "text": "Por que usar main e nav em vez de apenas div?",
+      "intent": "web_knowledge",
+      "factId": "k13-semantic",
+      "answer": "Elementos semânticos como main e nav descrevem a função do conteúdo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f2",
+      "text": "Por que usar label com for em formulários?",
+      "intent": "web_knowledge",
+      "factId": "k13-label",
+      "answer": "Um label associado ao id de um controle fornece um nome acessível.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f3",
+      "text": "Quando uma imagem decorativa deve ter alt vazio?",
+      "intent": "web_knowledge",
+      "factId": "k13-alt",
+      "answer": "Texto alternativo descreve a função de imagens informativas; imagens decorativas normalmente usam alt vazio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f4",
+      "text": "Qual type usar em botão HTML que não deve submeter formulário?",
+      "intent": "web_knowledge",
+      "factId": "k13-button",
+      "answer": "Um button nativo oferece semântica e interação por teclado; type=button evita submissão involuntária.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f5",
+      "text": "Qual modelo CSS facilita alinhamento em uma dimensão?",
+      "intent": "web_knowledge",
+      "factId": "k13-flex",
+      "answer": "Flexbox organiza itens principalmente em um eixo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f6",
+      "text": "Qual layout CSS permite controlar dois eixos?",
+      "intent": "web_knowledge",
+      "factId": "k13-grid",
+      "answer": "CSS Grid organiza conteúdo em linhas e colunas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f7",
+      "text": "Para que servem media queries?",
+      "intent": "web_knowledge",
+      "factId": "k13-responsive",
+      "answer": "Media queries permitem adaptar estilos às características do dispositivo ou viewport.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f8",
+      "text": "Como incluir borda e padding na largura declarada?",
+      "intent": "web_knowledge",
+      "factId": "k13-box",
+      "answer": "Com box-sizing border-box, largura e altura incluem padding e borda.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f9",
+      "text": "Qual media query identifica preferência por menos movimento?",
+      "intent": "web_knowledge",
+      "factId": "k13-motion",
+      "answer": "prefers-reduced-motion permite respeitar a preferência por menos animações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f10",
+      "text": "Como JavaScript representa a árvore de um documento HTML?",
+      "intent": "web_knowledge",
+      "factId": "k13-dom",
+      "answer": "O DOM representa a estrutura do documento como objetos manipuláveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f11",
+      "text": "Para que serve addEventListener?",
+      "intent": "web_knowledge",
+      "factId": "k13-event",
+      "answer": "addEventListener registra uma função para tratar eventos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f12",
+      "text": "Como tratar cliques de vários filhos em um único ancestral?",
+      "intent": "web_knowledge",
+      "factId": "k13-delegate",
+      "answer": "Delegação de eventos usa propagação para tratar eventos de descendentes em um ancestral.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f13",
+      "text": "Uma interface TypeScript garante o formato de JSON remoto?",
+      "intent": "web_knowledge",
+      "factId": "k13-types",
+      "answer": "Tipos TypeScript não substituem validação de JSON recebido pela rede.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f14",
+      "text": "Por que separar carregamento de erro no frontend?",
+      "intent": "web_knowledge",
+      "factId": "k13-state",
+      "answer": "Estado da interface deve refletir dados reais e distinguir carregamento, sucesso e falha.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f15",
+      "text": "Toda API HTTP é necessariamente REST?",
+      "intent": "web_knowledge",
+      "factId": "k13-rest",
+      "answer": "REST é um estilo arquitetural; APIs HTTP podem seguir seus princípios sem que todo endpoint HTTP seja REST.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f16",
+      "text": "Por que não usar GET para solicitar exclusão de dados?",
+      "intent": "web_knowledge",
+      "factId": "k13-get",
+      "answer": "GET deve ter semântica segura, sem solicitar alteração de estado do recurso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f17",
+      "text": "Fetch rejeita automaticamente toda resposta HTTP 500?",
+      "intent": "web_knowledge",
+      "factId": "k13-status",
+      "answer": "fetch normalmente resolve a Promise mesmo para respostas HTTP 404 ou 500; verifique response.ok.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f18",
+      "text": "CORS substitui controle de acesso no servidor?",
+      "intent": "web_knowledge",
+      "factId": "k13-cors",
+      "answer": "CORS permite ao servidor declarar quais origens podem ler respostas no navegador; não substitui autenticação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f19",
+      "text": "Qual a diferença entre interpretar JSON e validar seu esquema?",
+      "intent": "web_knowledge",
+      "factId": "k13-json",
+      "answer": "JSON é formato textual de dados; parsear não valida o esquema.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f20",
+      "text": "Onde implementar autorização confiável de recursos compartilhados?",
+      "intent": "web_knowledge",
+      "factId": "k13-server",
+      "answer": "Backend executa lógica no servidor, controla acesso e pode persistir dados compartilhados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f21",
+      "text": "Identificar um usuário basta para permitir qualquer operação?",
+      "intent": "web_knowledge",
+      "factId": "k13-auth",
+      "answer": "Autenticação identifica o usuário; autorização verifica o que ele pode fazer.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f22",
+      "text": "Por que uma chave secreta não deve estar no JavaScript entregue ao navegador?",
+      "intent": "web_knowledge",
+      "factId": "k13-secret",
+      "answer": "Segredos de servidor não devem ser enviados ao bundle frontend.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f23",
+      "text": "Qual ferramenta fornece servidor de desenvolvimento e build frontend?",
+      "intent": "web_knowledge",
+      "factId": "k13-vite",
+      "answer": "Vite oferece servidor de desenvolvimento e build de produção para aplicações web.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f24",
+      "text": "Por que assets podem retornar 404 em Pages com base incorreta?",
+      "intent": "web_knowledge",
+      "factId": "k13-base",
+      "answer": "Em GitHub Pages de projeto, a base de assets deve corresponder ao subcaminho do repositório.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f25",
+      "text": "Qual a limitação de backend do GitHub Pages?",
+      "intent": "web_knowledge",
+      "factId": "k13-pages",
+      "answer": "GitHub Pages hospeda conteúdo estático e não executa backend Node.js por requisição.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f26",
+      "text": "Como rotas por hash ajudam em hospedagem estática?",
+      "intent": "web_knowledge",
+      "factId": "k13-spa",
+      "answer": "Rotas SPA por histórico precisam de fallback no servidor; rotas por hash evitam depender desse fallback.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f27",
+      "text": "Um Worker pode alterar diretamente elementos DOM?",
+      "intent": "web_knowledge",
+      "factId": "k13-worker",
+      "answer": "Web Workers executam JavaScript fora da thread principal e comunicam por mensagens; não acessam diretamente o DOM.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f28",
+      "text": "O que acontece com ArrayBuffer transferido ao Worker?",
+      "intent": "web_knowledge",
+      "factId": "k13-transfer",
+      "answer": "Transferir ArrayBuffer por postMessage pode evitar cópia e desanexa o buffer do remetente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f29",
+      "text": "WebAssembly sempre é mais rápido que JavaScript?",
+      "intent": "web_knowledge",
+      "factId": "k13-wasm",
+      "answer": "WebAssembly é formato de instruções portátil executado em ambiente controlado; não garante aceleração em toda tarefa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f30",
+      "text": "Desenhos Canvas são elementos DOM individuais?",
+      "intent": "web_knowledge",
+      "factId": "k13-canvas",
+      "answer": "Canvas 2D desenha pixels e formas em uma superfície; seu conteúdo não é uma árvore de elementos HTML.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f31",
+      "text": "Qual API permite renderizar gráficos 3D acelerados no navegador?",
+      "intent": "web_knowledge",
+      "factId": "k13-webgl",
+      "answer": "WebGL fornece API gráfica acelerada para renderização em canvas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f32",
+      "text": "Por que usar timestamp de requestAnimationFrame?",
+      "intent": "web_knowledge",
+      "factId": "k13-raf",
+      "answer": "requestAnimationFrame agenda atualização antes de uma repintura; use o timestamp para movimento independente da taxa de quadros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f33",
+      "text": "Por que liberar texturas e buffers que não serão mais usados?",
+      "intent": "web_knowledge",
+      "factId": "k13-dispose",
+      "answer": "Recursos gráficos não utilizados devem ser liberados conforme a API, evitando retenção de memória.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f34",
+      "text": "localStorage é adequado para grandes operações síncronas?",
+      "intent": "web_knowledge",
+      "factId": "k13-local",
+      "answer": "localStorage armazena strings por origem de modo síncrono e tem limites variáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f35",
+      "text": "Qual armazenamento web permite dados estruturados e transações assíncronas?",
+      "intent": "web_knowledge",
+      "factId": "k13-indexed",
+      "answer": "IndexedDB oferece armazenamento estruturado assíncrono com transações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f36",
+      "text": "Qual propriedade DOM evita interpretar texto como marcação?",
+      "intent": "web_knowledge",
+      "factId": "k13-xss",
+      "answer": "Para inserir texto não confiável no DOM, use textContent em vez de interpretá-lo como HTML.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f37",
+      "text": "Qual política do navegador restringe fontes de scripts?",
+      "intent": "web_knowledge",
+      "factId": "k13-csp",
+      "answer": "Content Security Policy restringe fontes e execução de conteúdo, como defesa adicional contra injeção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f38",
+      "text": "Por que requisições autenticadas por cookies exigem proteção contra CSRF?",
+      "intent": "web_knowledge",
+      "factId": "k13-csrf",
+      "answer": "Em aplicações com autenticação por cookies, proteção CSRF deve considerar tokens e atributos de cookies conforme arquitetura.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f39",
+      "text": "É seguro confiar apenas na extensão de um upload?",
+      "intent": "web_knowledge",
+      "factId": "k13-upload",
+      "answer": "Arquivos importados devem ter limites de tamanho e validação de conteúdo; extensão não garante formato.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f40",
+      "text": "Como reduzir recursos carregados inicialmente?",
+      "intent": "web_knowledge",
+      "factId": "k13-lazy",
+      "answer": "Carregamento sob demanda adia recursos não essenciais até serem necessários.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f41",
+      "text": "Por que comparar métricas antes e depois de otimizar?",
+      "intent": "web_knowledge",
+      "factId": "k13-measure",
+      "answer": "Medições de desempenho devem preceder otimizações e usar cenários representativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-f42",
+      "text": "Por que agrupar leituras e escritas DOM pode melhorar desempenho?",
+      "intent": "web_knowledge",
+      "factId": "k13-layout",
+      "answer": "Alternar leituras de geometria e escritas de estilo pode provocar cálculos de layout repetidos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p1",
+      "text": "Corrija o botão de prévia que não deve enviar o formulário.",
+      "intent": "web_problem",
+      "topic": "html",
+      "code": "<button>Prévia</button>",
+      "answer": "<button type=\"button\">Prévia</button>",
+      "reasoning": "Declare type explicitamente.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p2",
+      "text": "Crie CSS para uma grade de três colunas iguais.",
+      "intent": "web_problem",
+      "topic": "css",
+      "code": "",
+      "answer": "display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));",
+      "reasoning": "Use Grid e frações iguais.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p3",
+      "text": "Corrija a exibição de nome não confiável como texto.",
+      "intent": "web_problem",
+      "topic": "javascript",
+      "code": "nameEl.innerHTML = name;",
+      "answer": "nameEl.textContent = name;",
+      "reasoning": "Não interpretar texto como HTML.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p4",
+      "text": "Corrija a leitura de texto remoto para detectar falhas HTTP.",
+      "intent": "web_problem",
+      "topic": "javascript",
+      "code": "const r = await fetch(url); return r.text();",
+      "answer": "const r = await fetch(url); if (!r.ok) throw new Error('HTTP '+r.status); return r.text();",
+      "reasoning": "Verificar status antes de ler corpo.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p5",
+      "text": "Qual base Vite usar para site de projeto em /MeuJogo/?",
+      "intent": "web_problem",
+      "topic": "vite",
+      "code": "",
+      "answer": "base: '/MeuJogo/'",
+      "reasoning": "Base corresponde ao subcaminho publicado.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p6",
+      "text": "Crie um Worker de módulo chamado parser.js.",
+      "intent": "web_problem",
+      "topic": "worker",
+      "code": "",
+      "answer": "new Worker(new URL('./parser.js', import.meta.url), {type:'module'})",
+      "reasoning": "URL relativa ao módulo facilita resolução de assets.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p7",
+      "text": "Valide se um valor unknown é número antes de chamar toFixed.",
+      "intent": "web_problem",
+      "topic": "typescript",
+      "code": "",
+      "answer": "if (typeof value === 'number') value.toFixed(2);",
+      "reasoning": "Use narrowing em runtime.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p8",
+      "text": "Quantos bytes ocupa uma textura RGBA8 de 512 por 256 sem mipmaps?",
+      "intent": "web_problem",
+      "topic": "graphics",
+      "code": "",
+      "answer": "524288",
+      "reasoning": "Multiplique largura, altura e quatro bytes; exclui overhead.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p9",
+      "text": "Onde validar autorização para gravar dados compartilhados de um frontend estático?",
+      "intent": "web_problem",
+      "topic": "backend",
+      "code": "",
+      "answer": "Em backend separado e autorizado, não no bundle estático.",
+      "reasoning": "O navegador não é fronteira confiável de autorização.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k13-evaluation-p10",
+      "text": "Corrija campo de nome sem rótulo acessível visível.",
+      "intent": "web_problem",
+      "topic": "accessibility",
+      "code": "<input id=\"nome\">",
+      "answer": "<label for=\"nome\">Nome</label><input id=\"nome\">",
+      "reasoning": "Associe for ao id único.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

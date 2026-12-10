@@ -70,6 +70,14 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?mem[oó]ria(?:\s|:)/i.test(input)){
+ const m=await import('./long-memory.js'),request=m.memoryRequest(input);
+ if(request){let answer;
+ if(request.scope==='working')answer=m.formatWorking(m.recallWorking(conversation.turns,request.query));
+ else if(request.scope==='long')answer=m.formatLong(m.recallLong(m.readLongMemory(localStorage),request.query));
+ else{const p=await import('./project-memory.js'),state=p.validateProjects(JSON.parse(localStorage.getItem(p.PROJECT_KEY)||JSON.stringify(p.emptyProjects()))),active=state.projects.find(x=>x.id===state.active);answer=active?'Memória do projeto ativo: '+active.name+'\n\n'+(p.formatProjectMatches(p.retrieveProject(state,active.id,request.query,{limit:4}))||'Nenhum registro relacionado.'):'Nenhum projeto ativo selecionado.';}
+ out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();e.target.reset();return;}
+ }
  const social=socialIntent(input);
  if(social){const reply=socialReply(social,dashboard.getProfile(),conversation.turns);if(reply){out.textContent=reply.text;conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
  const previous=conversation.turns.at(-1)?.input||'';const daily=dailyPlan(input,dailyPlan(previous));if(daily.length){let weather='';if(daily.some(k=>['greeting','weather'].includes(k))&&routine.city)try{weather=await localWeather(routine.city);}catch{weather='Clima indisponível no momento.';}out.textContent=dailyCombined(daily,{name:dashboard.getProfile().name,tasks:routine.tasks,weather});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -213,3 +221,6 @@ dashboard.onOpen('attention-train',()=>modules.get('attention-train'));
 
 modules.register('generalization-run',()=>import('./generalization-view.js').then(m=>m.mountGeneralization()));
 dashboard.onOpen('generalization-run',()=>modules.get('generalization-run'));
+
+modules.register('long-save',()=>import('./long-memory-view.js').then(m=>m.mountLongMemory(()=>conversation)));
+dashboard.onOpen('long-save',async()=>{const m=await modules.get('long-save');m.refresh();});

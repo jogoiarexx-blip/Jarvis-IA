@@ -76,10 +76,10 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP57: Representação vetorial de palavras — implementado; embeddings estatísticos PPMI locais, 879 palavras e 66 dimensões, busca aproximada opcional e benchmark autoral; CI 308/308, Chromium 91 verificações e Pages aprovados.
 - CP58: Rede neural para classificação de contexto — implementado; MLP 12→16→3, 259 parâmetros, comparação com/sem histórico, laboratório local ligado ao assunto do chat; CI 312/312, Chromium 95 verificações; deploy não confirmado.
 - CP59: Mecanismo experimental de atenção — implementado; atenção cruzada Q/K/V, 5940 parâmetros, treinamento local, gradientes verificados, comparação com cosseno; CI 316/316, Chromium 100 verificações e Pages aprovados.
-- CP60: Treinamento, generalização e avaliação neural — implementado; corpus ampliado, calibração separada, comparação CP44/CP56 e relatório exportável; CI a verificar.
+- CP60: Treinamento, generalização e avaliação neural — implementado; corpus ampliado, calibração separada, comparação CP44/CP56 e relatório exportável; CI 319/319, Chromium 105 verificações e Pages aprovados.
 
 ### Fase 3 — Memória e aprendizado
-- CP61: Memória de curto e longo prazo — planejado.
+- CP61: Memória de curto e longo prazo — implementado; central de memória, anotações revisadas persistentes, recuperação da conversa atual e do projeto ativo, backup validado; CI a verificar.
 - CP62: Memória semântica avançada — planejado.
 - CP63: Associação entre conhecimentos — planejado.
 - CP64: Aprendizado com erros e correções — planejado.

@@ -77,3 +77,5 @@ CP58: em Ferramentas → Contexto neural experimental, treine e compare classifi
 CP59: em Ferramentas → Atenção neural experimental, treine Q/K/V e veja pesos para palavras candidatas. Compare com cosseno CP57. Experimento de recuperação supervisionada; não é Transformer completo e não modifica o chat.
 
 CP60: em Ferramentas → Avaliação de generalização neural, compare CP44/CP56 com e sem ampliação do corpus, limiares calibrados e resultados finais separados. Exporte relatório JSON. As redes atuais não são alteradas.
+
+CP61: Ferramentas → Central de memória. Revise e salve uma anotação com assunto e fonte; edite/exclua quando necessário. Consulte no chat `memória: LOD`, `memória da conversa: LOD` ou `memória do projeto: LOD`. Cada escopo é separado; anotações persistentes entram no backup geral, conversas não. Não inclua credenciais ou informações sensíveis.

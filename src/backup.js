@@ -1,3 +1,4 @@
+import {MEMORY_KEY,validateLongMemory} from './long-memory.js';
 import {DEEP_KEY,validateDeepBundle} from './intent-deep.js';
 import {V2_KEY,validateBundle} from './intent-v2.js';
 import {PROJECT_KEY,validateProjects} from './project-memory.js';
@@ -16,6 +17,7 @@ import {Agent} from './reinforcement.js';
 import {profile} from './personality.js';
 const history=(v,n)=>{if(!Array.isArray(v)||v.length>n||v.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Histórico inválido');return v;};
 const validators=new Map([
+ [MEMORY_KEY,validateLongMemory],
  [DEEP_KEY,validateDeepBundle],
  [V2_KEY,validateBundle],
  [PROJECT_KEY,validateProjects],

@@ -1,0 +1,747 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k16-train-f1",
+      "text": "O que significa IPC de CPU?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-ipc",
+      "answer": "IPC mede instruções por ciclo em uma carga específica; frequência e IPC influenciam desempenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f2",
+      "text": "Como localidade afeta cache de processador?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-cache",
+      "answer": "Localidade espacial e temporal favorece reutilização de linhas de cache.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f3",
+      "text": "Qual custo de uma previsão de desvio incorreta?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-branch",
+      "answer": "Erros de previsão de desvios podem desperdiçar trabalho especulativo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f4",
+      "text": "O que significa SIMD?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-simd",
+      "answer": "SIMD aplica uma instrução a múltiplos elementos de dados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f5",
+      "text": "Por que uma GPU favorece processamento paralelo?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-throughput",
+      "answer": "GPUs favorecem throughput paralelo; divergência e acessos à memória podem limitar eficiência.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f6",
+      "text": "Como largura de banda limita renderização?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-bandwidth",
+      "answer": "Largura de banda de memória limita cargas que transferem muitos dados por unidade de tempo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f7",
+      "text": "Como overdraw afeta custo de preenchimento?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-fill",
+      "answer": "Fill rate e custo de fragmentos influenciam desempenho em cenas com muitos pixels e overdraw.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f8",
+      "text": "Como escolher orçamento de VRAM para GTX 1050?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-1050",
+      "answer": "GTX 1050 possui variantes e capacidades de VRAM distintas; verificar o dispositivo real antes de definir orçamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f9",
+      "text": "O que é conjunto de trabalho de memória?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-working",
+      "answer": "Conjunto de trabalho é o conjunto de dados usados em um intervalo; exceder memória disponível pode aumentar pressão e paginação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f10",
+      "text": "Como alocações afetam coleta de lixo?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-gc",
+      "answer": "Coleta de lixo recupera objetos inalcançáveis; alocações frequentes podem aumentar pausas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f11",
+      "text": "Qual risco de um pool sem limite?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-pool",
+      "answer": "Pools reutilizam recursos, mas precisam de limites para evitar retenção excessiva.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f12",
+      "text": "Como gerenciar vida útil de recursos compartilhados?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-ownership",
+      "answer": "Recursos compartilhados só devem ser liberados quando não houver usuários ativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f13",
+      "text": "Quais recursos compõem orçamento gráfico de memória?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-vram",
+      "answer": "Estimativas de VRAM devem incluir texturas, geometria, render targets e margens para custos não observáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f14",
+      "text": "O que limita ganho de paralelização segundo Amdahl?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-amdahl",
+      "answer": "A lei de Amdahl limita aceleração total pela fração serial do trabalho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f15",
+      "text": "Quando vale mover processamento para um Worker?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-worker",
+      "answer": "Workers podem retirar trabalho computacional da thread principal; comunicação e sincronização têm custo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f16",
+      "text": "O que é condição de corrida?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-race",
+      "answer": "Condições de corrida ocorrem quando resultados dependem de interleavings não controlados de operações concorrentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f17",
+      "text": "Como evitar fila de processamento ilimitada?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-queue",
+      "answer": "Filas limitadas e contrapressão evitam acumular tarefas mais rapidamente do que consumidores conseguem processar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f18",
+      "text": "Por que analisar frame time além de FPS médio?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-frame",
+      "answer": "Frame time mede duração de quadro; média de FPS pode ocultar picos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f19",
+      "text": "O que significa p99 de frame time?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-percentile",
+      "answer": "Percentis de frame time descrevem cauda da distribuição; p95 e p99 altos indicam quadros lentos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f20",
+      "text": "Por que separar benchmark frio de aquecido?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-warmup",
+      "answer": "Aquecimento, compilação de shaders e caches podem alterar medições iniciais; documentar condições frias e quentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f21",
+      "text": "Como comparar desempenho antes e depois de uma alteração?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-repeat",
+      "answer": "Benchmarks comparáveis mantêm cenário, resolução, versão e condições semelhantes e repetem medições.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f22",
+      "text": "Como medir tempo GPU no navegador quando há suporte?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-gpu-timer",
+      "answer": "Consultas de tempo GPU dependem de suporte e validade; resultados disjoint devem ser descartados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f23",
+      "text": "O que investigar quando reduzir resolução não melhora FPS?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-cpu-bound",
+      "answer": "Se reduzir resolução não melhora desempenho, investigar CPU e sincronização; isso não prova gargalo isoladamente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f24",
+      "text": "Como investigar travadas ocasionais ao atravessar bairros?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-stutter",
+      "answer": "Picos podem vir de compilação, GC, streaming, I/O ou integração de recursos; correlacionar eventos e tempos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f25",
+      "text": "Como distinguir cache de vazamento de memória?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-leak",
+      "answer": "Comparar snapshots e ciclos repetidos de carga e descarga ajuda a distinguir vazamento de cache intencional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f26",
+      "text": "Como investigar queda de desempenho após longo uso?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-thermal",
+      "answer": "Temperatura e limites de potência podem reduzir frequência sustentada; observar telemetria antes de concluir.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f27",
+      "text": "Como limitar custo de integração de assets por frame?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-budget",
+      "answer": "Distribuir integração de recursos em pequenos trabalhos com orçamento por quadro reduz picos, sem garantir prazo de operações indivisíveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f28",
+      "text": "Como evitar alternância constante de qualidade gráfica?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-adaptive",
+      "answer": "Qualidade adaptativa usa métricas suavizadas e histerese para evitar oscilações de configuração.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f29",
+      "text": "Quais assets priorizar durante streaming sob pressão?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-priority",
+      "answer": "Priorizar colisões, navegação e recursos essenciais antes de detalhes cosméticos protege jogabilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-f30",
+      "text": "Por que otimizar uma função rápida pode não melhorar FPS?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-measure",
+      "answer": "Otimizar um estágio só melhora o total se ele contribuir para o caminho crítico; medir novamente após mudanças.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p1",
+      "text": "Qual orçamento em ms para 60 quadros por segundo?",
+      "intent": "optimization_problem",
+      "caseId": "frame",
+      "answer": 16.666666666666668,
+      "reasoning": "1000/FPS.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p2",
+      "text": "Com 50% do trabalho paralelizável e 4 trabalhadores ideais, qual aceleração de Amdahl?",
+      "intent": "optimization_problem",
+      "caseId": "amdahl",
+      "answer": 1.6,
+      "reasoning": "1/((1-p)+p/n), sem overhead.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p3",
+      "text": "Qual memória em MiB de 16 texturas RGBA8 de 512×512 sem mipmaps?",
+      "intent": "optimization_problem",
+      "caseId": "texture",
+      "answer": 16,
+      "reasoning": "largura*altura*4*quantidade/1048576.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p4",
+      "text": "Pelo método nearest rank, qual p95 dos tempos ordenados [10,12,14,16,40] ms?",
+      "intent": "optimization_problem",
+      "caseId": "p95",
+      "answer": 40,
+      "reasoning": "Índice de ordem ceil(0,95*n), começando em 1.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p5",
+      "text": "Um cache tem limite de 100 MiB e usa 90 MiB. Novo recurso ocupa 30 MiB. Quanto liberar no mínimo?",
+      "intent": "optimization_problem",
+      "caseId": "cache",
+      "answer": 20,
+      "reasoning": "max(0, uso+novo-limite), sem descartar recursos ativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p6",
+      "text": "Com 3 ms disponíveis e trabalhos indivisíveis de 0,5 ms, quantos cabem idealmente?",
+      "intent": "optimization_problem",
+      "caseId": "budget",
+      "answer": 6,
+      "reasoning": "floor(orçamento/custo), sem overhead.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p7",
+      "text": "Qual tempo ideal em ms para transferir 40 MB a 2000 MB/s?",
+      "intent": "optimization_problem",
+      "caseId": "bandwidth",
+      "answer": 20,
+      "reasoning": "1000*volume/taxa, sem overhead.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p8",
+      "text": "Ao reduzir resolução, GPU cai de 20 para 10 ms mas CPU continua em 25 ms. Qual estágio medido permanece mais lento?",
+      "intent": "optimization_problem",
+      "caseId": "diagnostic",
+      "answer": "CPU",
+      "reasoning": "Comparar tempos; confirmar caminho crítico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p9",
+      "text": "FPS médio estável mas há picos ao carregar setores. Qual procedimento inicial?",
+      "intent": "optimization_problem",
+      "caseId": "stutter",
+      "answer": "Registrar frame times e correlacionar com eventos de carregamento.",
+      "reasoning": "Medir antes de alterar sistemas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-train-p10",
+      "text": "VRAM real disponível não foi medida. É correto prometer 60 FPS em GTX 1050?",
+      "intent": "optimization_problem",
+      "caseId": "memory",
+      "answer": "Não.",
+      "reasoning": "Validar em hardware representativo e documentar condições.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k16-evaluation-f1",
+      "text": "Por que comparar apenas frequência de processadores é insuficiente?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-ipc",
+      "answer": "IPC mede instruções por ciclo em uma carga específica; frequência e IPC influenciam desempenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f2",
+      "text": "Por que percorrer dados contíguos pode melhorar acesso à memória?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-cache",
+      "answer": "Localidade espacial e temporal favorece reutilização de linhas de cache.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f3",
+      "text": "Como desvios imprevisíveis podem afetar o pipeline?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-branch",
+      "answer": "Erros de previsão de desvios podem desperdiçar trabalho especulativo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f4",
+      "text": "Como operações vetoriais podem acelerar cálculos repetitivos?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-simd",
+      "answer": "SIMD aplica uma instrução a múltiplos elementos de dados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f5",
+      "text": "Quais fatores reduzem eficiência de grupos de threads na GPU?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-throughput",
+      "answer": "GPUs favorecem throughput paralelo; divergência e acessos à memória podem limitar eficiência.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f6",
+      "text": "O que caracteriza uma carga limitada por transferência de memória?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-bandwidth",
+      "answer": "Largura de banda de memória limita cargas que transferem muitos dados por unidade de tempo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f7",
+      "text": "Por que transparências sobrepostas podem limitar renderização?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-fill",
+      "answer": "Fill rate e custo de fragmentos influenciam desempenho em cenas com muitos pixels e overdraw.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f8",
+      "text": "Por que não presumir capacidade de memória idêntica em toda GTX 1050?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-1050",
+      "answer": "GTX 1050 possui variantes e capacidades de VRAM distintas; verificar o dispositivo real antes de definir orçamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f9",
+      "text": "Como excesso de dados ativos pode provocar paginação?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-working",
+      "answer": "Conjunto de trabalho é o conjunto de dados usados em um intervalo; exceder memória disponível pode aumentar pressão e paginação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f10",
+      "text": "Por que reduzir objetos temporários no game loop?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-gc",
+      "answer": "Coleta de lixo recupera objetos inalcançáveis; alocações frequentes podem aumentar pausas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f11",
+      "text": "Como limitar retenção em object pooling?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-pool",
+      "answer": "Pools reutilizam recursos, mas precisam de limites para evitar retenção excessiva.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f12",
+      "text": "Por que contar referências antes de liberar texturas?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-ownership",
+      "answer": "Recursos compartilhados só devem ser liberados quando não houver usuários ativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f13",
+      "text": "Por que somar apenas texturas subestima uso de VRAM?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-vram",
+      "answer": "Estimativas de VRAM devem incluir texturas, geometria, render targets e margens para custos não observáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f14",
+      "text": "Por que adicionar threads não acelera indefinidamente um programa?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-amdahl",
+      "answer": "A lei de Amdahl limita aceleração total pela fração serial do trabalho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f15",
+      "text": "Por que paralelizar tarefas pequenas pode não compensar?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-worker",
+      "answer": "Workers podem retirar trabalho computacional da thread principal; comunicação e sincronização têm custo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f16",
+      "text": "Por que acesso concorrente a estado compartilhado exige coordenação?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-race",
+      "answer": "Condições de corrida ocorrem quando resultados dependem de interleavings não controlados de operações concorrentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f17",
+      "text": "O que significa contrapressão em um pipeline?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-queue",
+      "answer": "Filas limitadas e contrapressão evitam acumular tarefas mais rapidamente do que consumidores conseguem processar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f18",
+      "text": "Como identificar stuttering escondido pela média de FPS?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-frame",
+      "answer": "Frame time mede duração de quadro; média de FPS pode ocultar picos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f19",
+      "text": "Qual métrica mostra duração dos quadros na cauda lenta?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-percentile",
+      "answer": "Percentis de frame time descrevem cauda da distribuição; p95 e p99 altos indicam quadros lentos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f20",
+      "text": "Como compilação inicial de shaders afeta benchmark?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-warmup",
+      "answer": "Aquecimento, compilação de shaders e caches podem alterar medições iniciais; documentar condições frias e quentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f21",
+      "text": "Quais condições controlar em benchmark de jogo?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-repeat",
+      "answer": "Benchmarks comparáveis mantêm cenário, resolução, versão e condições semelhantes e repetem medições.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f22",
+      "text": "Por que descartar medições GPU marcadas como disjoint?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-gpu-timer",
+      "answer": "Consultas de tempo GPU dependem de suporte e validade; resultados disjoint devem ser descartados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f23",
+      "text": "Como interpretar teste de escala de resolução sem ganho?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-cpu-bound",
+      "answer": "Se reduzir resolução não melhora desempenho, investigar CPU e sincronização; isso não prova gargalo isoladamente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f24",
+      "text": "Quais eventos correlacionar com picos de frame time?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-stutter",
+      "answer": "Picos podem vir de compilação, GC, streaming, I/O ou integração de recursos; correlacionar eventos e tempos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f25",
+      "text": "Qual teste ajuda a verificar retenção após descarregar setores?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-leak",
+      "answer": "Comparar snapshots e ciclos repetidos de carga e descarga ajuda a distinguir vazamento de cache intencional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f26",
+      "text": "Por que medir frequência e temperatura durante benchmark?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-thermal",
+      "answer": "Temperatura e limites de potência podem reduzir frequência sustentada; observar telemetria antes de concluir.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f27",
+      "text": "Por que dividir trabalho de streaming em etapas?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-budget",
+      "answer": "Distribuir integração de recursos em pequenos trabalhos com orçamento por quadro reduz picos, sem garantir prazo de operações indivisíveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f28",
+      "text": "Por que usar histerese em resolução dinâmica?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-adaptive",
+      "answer": "Qualidade adaptativa usa métricas suavizadas e histerese para evitar oscilações de configuração.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f29",
+      "text": "Como preservar jogabilidade quando orçamento de carregamento é limitado?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-priority",
+      "answer": "Priorizar colisões, navegação e recursos essenciais antes de detalhes cosméticos protege jogabilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-f30",
+      "text": "Como verificar impacto de uma otimização no caminho crítico?",
+      "intent": "hardware_knowledge",
+      "factId": "k16-measure",
+      "answer": "Otimizar um estágio só melhora o total se ele contribuir para o caminho crítico; medir novamente após mudanças.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p1",
+      "text": "Qual orçamento em ms para 30 quadros por segundo?",
+      "intent": "optimization_problem",
+      "caseId": "frame",
+      "answer": 33.333333333333336,
+      "reasoning": "1000/FPS.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p2",
+      "text": "Com 75% paralelizável e 4 trabalhadores ideais, qual aceleração de Amdahl?",
+      "intent": "optimization_problem",
+      "caseId": "amdahl",
+      "answer": 2.2857142857142856,
+      "reasoning": "1/((1-p)+p/n), sem overhead.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p3",
+      "text": "Qual memória em MiB de 8 texturas RGBA8 de 1024×1024 sem mipmaps?",
+      "intent": "optimization_problem",
+      "caseId": "texture",
+      "answer": 32,
+      "reasoning": "largura*altura*4*quantidade/1048576.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p4",
+      "text": "Pelo método nearest rank, qual p95 dos tempos ordenados [8,9,10,11,25] ms?",
+      "intent": "optimization_problem",
+      "caseId": "p95",
+      "answer": 25,
+      "reasoning": "Índice de ordem ceil(0,95*n), começando em 1.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p5",
+      "text": "Um cache tem limite de 200 MiB e usa 180 MiB. Novo recurso ocupa 60 MiB. Quanto liberar no mínimo?",
+      "intent": "optimization_problem",
+      "caseId": "cache",
+      "answer": 40,
+      "reasoning": "max(0, uso+novo-limite), sem descartar recursos ativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p6",
+      "text": "Com 5 ms disponíveis e trabalhos indivisíveis de 2 ms, quantos cabem idealmente?",
+      "intent": "optimization_problem",
+      "caseId": "budget",
+      "answer": 2,
+      "reasoning": "floor(orçamento/custo), sem overhead.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p7",
+      "text": "Qual tempo ideal em ms para transferir 90 MB a 3000 MB/s?",
+      "intent": "optimization_problem",
+      "caseId": "bandwidth",
+      "answer": 30,
+      "reasoning": "1000*volume/taxa, sem overhead.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p8",
+      "text": "GPU cai de 18 para 9 ms mas CPU permanece em 22 ms. Qual estágio medido permanece mais lento?",
+      "intent": "optimization_problem",
+      "caseId": "diagnostic",
+      "answer": "CPU",
+      "reasoning": "Comparar tempos; confirmar caminho crítico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p9",
+      "text": "Há travadas ao entrar em interiores apesar de média alta. Qual procedimento inicial?",
+      "intent": "optimization_problem",
+      "caseId": "stutter",
+      "answer": "Registrar frame times e correlacionar com eventos de carregamento.",
+      "reasoning": "Medir antes de alterar sistemas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k16-evaluation-p10",
+      "text": "Não há benchmark do jogo no hardware alvo. É correto garantir ausência de travadas?",
+      "intent": "optimization_problem",
+      "caseId": "memory",
+      "answer": "Não.",
+      "reasoning": "Validar em hardware representativo e documentar condições.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k03-ano-bissexto",
+      "category": "calendario",
+      "categoryLabel": "Calendário",
+      "answer": "No calendário gregoriano, um ano é bissexto se divisível por 4, exceto os divisíveis por 100 que não sejam divisíveis por 400.",
+      "reference": "https://www.timeanddate.com/calendar/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-semana",
+      "category": "calendario",
+      "categoryLabel": "Calendário",
+      "answer": "Uma semana tem sete dias.",
+      "reference": "https://www.timeanddate.com/calendar/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-ano",
+      "category": "calendario",
+      "categoryLabel": "Calendário",
+      "answer": "Um ano comum do calendário gregoriano tem 365 dias.",
+      "reference": "https://www.timeanddate.com/calendar/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-metro",
+      "category": "medidas",
+      "categoryLabel": "Medidas",
+      "answer": "O metro é a unidade de comprimento do Sistema Internacional.",
+      "reference": "https://www.bipm.org/en/measurement-units",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-segundo",
+      "category": "medidas",
+      "categoryLabel": "Medidas",
+      "answer": "O segundo é a unidade de tempo do Sistema Internacional.",
+      "reference": "https://www.bipm.org/en/measurement-units",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-quilograma",
+      "category": "medidas",
+      "categoryLabel": "Medidas",
+      "answer": "O quilograma é a unidade de massa do Sistema Internacional.",
+      "reference": "https://www.bipm.org/en/measurement-units",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-quilometro",
+      "category": "medidas",
+      "categoryLabel": "Medidas",
+      "answer": "Um quilômetro equivale a mil metros.",
+      "reference": "https://www.bipm.org/en/measurement-units",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-litro",
+      "category": "medidas",
+      "categoryLabel": "Medidas",
+      "answer": "Um litro equivale a mil mililitros.",
+      "reference": "https://www.bipm.org/en/measurement-units",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-sol",
+      "category": "astronomia",
+      "categoryLabel": "Astronomia",
+      "answer": "O Sol é a estrela central do Sistema Solar.",
+      "reference": "https://science.nasa.gov/solar-system/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-lua",
+      "category": "astronomia",
+      "categoryLabel": "Astronomia",
+      "answer": "A Lua é o satélite natural da Terra.",
+      "reference": "https://science.nasa.gov/solar-system/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-planetas",
+      "category": "astronomia",
+      "categoryLabel": "Astronomia",
+      "answer": "O Sistema Solar possui oito planetas reconhecidos.",
+      "reference": "https://science.nasa.gov/solar-system/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-rotacao",
+      "category": "astronomia",
+      "categoryLabel": "Astronomia",
+      "answer": "A rotação da Terra em torno de seu eixo explica a alternância entre dia e noite.",
+      "reference": "https://science.nasa.gov/earth/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaporacao",
+      "category": "natureza",
+      "categoryLabel": "Natureza",
+      "answer": "Evaporação é a passagem de uma substância do estado líquido para o gasoso pela superfície.",
+      "reference": "https://www.usgs.gov/special-topics/water-science-school",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-condensacao",
+      "category": "natureza",
+      "categoryLabel": "Natureza",
+      "answer": "Condensação é a passagem do estado gasoso para o líquido.",
+      "reference": "https://www.usgs.gov/special-topics/water-science-school",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-ciclo-agua",
+      "category": "natureza",
+      "categoryLabel": "Natureza",
+      "answer": "O ciclo da água envolve processos como evaporação, condensação, precipitação e circulação da água.",
+      "reference": "https://www.usgs.gov/special-topics/water-science-school",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-agua-subterranea",
+      "category": "natureza",
+      "categoryLabel": "Natureza",
+      "answer": "Água subterrânea é a água que ocupa poros e fraturas abaixo da superfície terrestre.",
+      "reference": "https://www.usgs.gov/special-topics/water-science-school",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-onu",
+      "category": "sociedade",
+      "categoryLabel": "Sociedade",
+      "answer": "A Organização das Nações Unidas foi fundada em 1945.",
+      "reference": "https://www.un.org/en/about-us",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-unesco",
+      "category": "sociedade",
+      "categoryLabel": "Sociedade",
+      "answer": "A UNESCO atua na cooperação internacional em educação, ciência e cultura, entre outras áreas.",
+      "reference": "https://www.unesco.org/en",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-capital",
+      "category": "brasil",
+      "categoryLabel": "Brasil",
+      "answer": "Brasília é a capital federal do Brasil.",
+      "reference": "https://educa.ibge.gov.br/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-regioes",
+      "category": "brasil",
+      "categoryLabel": "Brasil",
+      "answer": "O IBGE divide o Brasil em cinco grandes regiões: Norte, Nordeste, Centro-Oeste, Sudeste e Sul.",
+      "reference": "https://educa.ibge.gov.br/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-html",
+      "category": "tecnologia",
+      "categoryLabel": "Tecnologia",
+      "answer": "HTML é uma linguagem de marcação usada para estruturar conteúdo na web.",
+      "reference": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-css",
+      "category": "tecnologia",
+      "categoryLabel": "Tecnologia",
+      "answer": "CSS é uma linguagem de folhas de estilo usada para definir a apresentação de documentos web.",
+      "reference": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-javascript",
+      "category": "tecnologia",
+      "categoryLabel": "Tecnologia",
+      "answer": "JavaScript é uma linguagem de programação usada, entre outras aplicações, para adicionar comportamento interativo a páginas web.",
+      "reference": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-url",
+      "category": "tecnologia",
+      "categoryLabel": "Tecnologia",
+      "answer": "Uma URL identifica a localização de um recurso e o modo de acessá-lo.",
+      "reference": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-renovavel",
+      "category": "energia",
+      "categoryLabel": "Energia",
+      "answer": "Fontes renováveis são repostas por processos naturais em escalas de tempo humanas.",
+      "reference": "https://www.eia.gov/energyexplained/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-solar",
+      "category": "energia",
+      "categoryLabel": "Energia",
+      "answer": "A energia solar aproveita a radiação proveniente do Sol.",
+      "reference": "https://www.eia.gov/energyexplained/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-eolica",
+      "category": "energia",
+      "categoryLabel": "Energia",
+      "answer": "A energia eólica aproveita a energia cinética do vento.",
+      "reference": "https://www.eia.gov/energyexplained/",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-par",
+      "category": "matematica",
+      "categoryLabel": "Matemática",
+      "answer": "Um número inteiro é par quando é divisível por dois.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-triangulo",
+      "category": "matematica",
+      "categoryLabel": "Matemática",
+      "answer": "Um triângulo é um polígono de três lados.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-porcentagem",
+      "category": "matematica",
+      "categoryLabel": "Matemática",
+      "answer": "Uma porcentagem representa uma razão em relação a cem.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática sugerida; não consultada nesta execução",
+      "stability": "stable",
+      "language": "pt-BR"
+    }
+  ]
+}

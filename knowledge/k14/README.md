@@ -1,0 +1,2 @@
+# K14 — Desenvolvimento de jogos
+37 conceitos em oito áreas, oito famílias de exercícios, 45 exemplos de treino e 45 de avaliação. Oito resultados numéricos conferidos. District LOD é estratégia de projeto, não API Three.js. GTX 1050 é alvo de medição, sem garantia de FPS; não foram executados benchmarks reais. Referências temáticas não consultadas. Dados sintéticos, sem execução automática. Executar node knowledge/k14/validate.mjs. Sem alteração de runtime ou main.

@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k19-train-f1",
+      "text": "Como decompor um problema complexo?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c1",
+      "answer": "Dividir um problema em partes com entradas, saídas e dependências explícitas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f2",
+      "text": "Como delimitar um problema?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c2",
+      "answer": "Identificar objetivo, restrições e critérios de sucesso antes de escolher solução.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f3",
+      "text": "Como organizar evidências de um defeito?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c3",
+      "answer": "Separar observações verificadas de hipóteses e informações ausentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f4",
+      "text": "Como usar abstrações sem confundir modelo e realidade?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c4",
+      "answer": "Um modelo simplificado deve explicitar quais aspectos ignora.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f5",
+      "text": "Como iniciar investigação de uma falha intermitente?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c5",
+      "answer": "Reproduzir o problema sob condições controladas permite comparar intervenções.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f6",
+      "text": "Como formular hipótese testável?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c6",
+      "answer": "Uma hipótese útil produz previsões que podem ser confrontadas com observações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f7",
+      "text": "Como investigar duas causas concorrentes?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c7",
+      "answer": "Alterar um fator por vez quando viável ajuda a distinguir efeitos concorrentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f8",
+      "text": "Como refutar uma regra universal?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c8",
+      "answer": "Um contraexemplo válido refuta uma afirmação universal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f9",
+      "text": "Como planejar tarefas com pré-requisitos?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c9",
+      "answer": "Ordenar tarefas conforme pré-requisitos e identificar ciclos antes de executar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f10",
+      "text": "Como reduzir risco de uma intervenção incerta?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c10",
+      "answer": "Preferir mudanças reversíveis quando incerteza e impacto são altos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f11",
+      "text": "Como planejar a validação de uma solução?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c11",
+      "answer": "Definir testes e critérios de aceitação antes de implementar ajuda a medir sucesso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f12",
+      "text": "Como selecionar opções sob restrições obrigatórias?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c12",
+      "answer": "Eliminar alternativas que violam requisitos obrigatórios antes de comparar preferências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f13",
+      "text": "Como comparar alternativas por vários critérios?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c13",
+      "answer": "Comparações multicritério exigem escalas compatíveis, pesos explícitos e análise de sensibilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f14",
+      "text": "Como decidir com dados essenciais ausentes?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c14",
+      "answer": "Quando falta informação decisiva, pedir esclarecimento ou apresentar conclusão condicional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f15",
+      "text": "Como revisar uma solução calculada?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c15",
+      "answer": "Conferir unidades, premissas e compatibilidade entre conclusão e evidências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f16",
+      "text": "Como proceder após detectar erro em uma solução?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c16",
+      "answer": "Ao encontrar erro, corrigir a etapa afetada e revalidar conclusões dependentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f17",
+      "text": "Como expressar confiança em uma hipótese?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c17",
+      "answer": "Confiança declarada não substitui evidência; registrar limites da conclusão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f18",
+      "text": "Como transformar um erro em aprendizado reutilizável?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c18",
+      "answer": "Registrar cenário, erro, correção e teste de regressão permite aprender sem assumir generalização automática.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-f19",
+      "text": "Um plano aprovado pelo classificador autoriza alterar arquivos?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c19",
+      "answer": "Planejar ou recomendar uma ação não concede autorização para executá-la.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p1",
+      "text": "Carro a 25 m/s; carregamento leva 3 s; margem de 15 m. Qual distância de antecipação?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "streaming",
+      "answer": 90,
+      "reasoning": "Multiplicar velocidade pela latência e somar margem; medir latência real.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p2",
+      "text": "Cache usa 180 MiB, novo setor usa 70 MiB, limite 200 MiB. Quanto liberar no mínimo?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "memoria",
+      "answer": 50,
+      "reasoning": "Uso mais novo menos limite; preservar referências ativas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p3",
+      "text": "Meta de 50 FPS; trabalho serial medido soma 14 ms. Qual margem teórica em ms?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "frame",
+      "answer": 6,
+      "reasoning": "1000/FPS menos trabalho serial; não assumir sobreposição.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p4",
+      "text": "Mapa de 600 por 400 m dividido em setores de 100 m. Quantos setores?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "geometria",
+      "answer": 24,
+      "reasoning": "Dividir cada dimensão pelo tamanho e multiplicar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p5",
+      "text": "Veículo virtual a 20 m/s avança por passo de 0,05 s. Qual deslocamento em metros?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "fisica",
+      "answer": 1,
+      "reasoning": "Multiplicar velocidade constante pelo passo; investigar CCD se obstáculos forem finos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p6",
+      "text": "De 120 exemplos, 30 são reservados para teste e 20 para validação. Quantos restam para treino?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "dados",
+      "answer": 70,
+      "reasoning": "Subtrair conjuntos reservados, sem sobreposição.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p7",
+      "text": "FPS melhorou após reduzir sombras e resolução juntas. Qual mudança causou o ganho?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "causa",
+      "answer": "Informação insuficiente.",
+      "reasoning": "Comparar intervenções isoladas em cenário controlado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p8",
+      "text": "A cidade trava na transição entre bairros, mas FPS médio é alto. Qual plano inicial?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "diagnostico",
+      "answer": "Medir frame times e correlacionar picos com carregamento, integração e GC.",
+      "reasoning": "Não escolher causa sem evidência; repetir rota.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p9",
+      "text": "A opção A custa 80 MiB e B 120 MiB; limite 100 MiB. Ambas preservam colisões. Qual atende ao limite?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "decisao",
+      "answer": "A",
+      "reasoning": "Filtrar pela restrição obrigatória.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p10",
+      "text": "Um cálculo usou 72 km/h como 72 m/s. Qual velocidade correta em m/s?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "correcao",
+      "answer": 20,
+      "reasoning": "Dividir por 3,6 e recalcular resultados dependentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p11",
+      "text": "Outro chat altera main enquanto a base educacional cresce. Como preparar integração?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "git",
+      "answer": "Revisar diferenças e testar em branch de integração antes de mesclar.",
+      "reasoning": "Não sobrescrever main; obter autorização para integração.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p12",
+      "text": "O usuário pede previsão do clima sem informar cidade e não há localização configurada. O que fazer?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "incerteza",
+      "answer": "Pedir a cidade ou explicar que falta localização.",
+      "reasoning": "Não inventar dados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p13",
+      "text": "Uma correção foi publicada, mas o teste ainda está em execução. Qual status declarar?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "validacao",
+      "answer": "Publicado; validação pendente.",
+      "reasoning": "Separar publicação de resultado de testes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-train-p14",
+      "text": "A resposta afirma que um arquivo existe sem evidência. Como corrigir?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "autocritica",
+      "answer": "Retirar a afirmação não verificada e consultar evidência disponível.",
+      "reasoning": "Registrar incerteza e não inventar sucesso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k19-evaluation-f1",
+      "text": "Como separar um desafio grande em partes verificáveis?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c1",
+      "answer": "Dividir um problema em partes com entradas, saídas e dependências explícitas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f2",
+      "text": "O que definir antes de propor uma solução?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c2",
+      "answer": "Identificar objetivo, restrições e critérios de sucesso antes de escolher solução.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f3",
+      "text": "Por que distinguir fatos observados de suposições?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c3",
+      "answer": "Separar observações verificadas de hipóteses e informações ausentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f4",
+      "text": "O que declarar ao simplificar um problema?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c4",
+      "answer": "Um modelo simplificado deve explicitar quais aspectos ignora.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f5",
+      "text": "Por que controlar condições ao reproduzir defeitos?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c5",
+      "answer": "Reproduzir o problema sob condições controladas permite comparar intervenções.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f6",
+      "text": "O que torna uma hipótese passível de teste?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c6",
+      "answer": "Uma hipótese útil produz previsões que podem ser confrontadas com observações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f7",
+      "text": "Por que isolar variáveis em um experimento?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c7",
+      "answer": "Alterar um fator por vez quando viável ajuda a distinguir efeitos concorrentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f8",
+      "text": "O que um único contraexemplo demonstra sobre uma generalização universal?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c8",
+      "answer": "Um contraexemplo válido refuta uma afirmação universal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f9",
+      "text": "O que verificar em um grafo de dependências?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c9",
+      "answer": "Ordenar tarefas conforme pré-requisitos e identificar ciclos antes de executar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f10",
+      "text": "Por que considerar reversibilidade ao planejar?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c10",
+      "answer": "Preferir mudanças reversíveis quando incerteza e impacto são altos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f11",
+      "text": "Quando definir os critérios de sucesso de uma intervenção?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c11",
+      "answer": "Definir testes e critérios de aceitação antes de implementar ajuda a medir sucesso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f12",
+      "text": "Uma opção barata que viola requisito obrigatório deve ser escolhida?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c12",
+      "answer": "Eliminar alternativas que violam requisitos obrigatórios antes de comparar preferências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f13",
+      "text": "Por que testar sensibilidade aos pesos de uma decisão?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c13",
+      "answer": "Comparações multicritério exigem escalas compatíveis, pesos explícitos e análise de sensibilidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f14",
+      "text": "O que fazer quando uma escolha depende de uma medida desconhecida?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c14",
+      "answer": "Quando falta informação decisiva, pedir esclarecimento ou apresentar conclusão condicional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f15",
+      "text": "Quais aspectos conferir antes de aceitar um resultado?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c15",
+      "answer": "Conferir unidades, premissas e compatibilidade entre conclusão e evidências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f16",
+      "text": "Por que revisar resultados derivados de uma premissa corrigida?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c16",
+      "answer": "Ao encontrar erro, corrigir a etapa afetada e revalidar conclusões dependentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f17",
+      "text": "Uma previsão de alta confiança dispensa verificação?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c17",
+      "answer": "Confiança declarada não substitui evidência; registrar limites da conclusão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f18",
+      "text": "O que registrar após corrigir um defeito?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c18",
+      "answer": "Registrar cenário, erro, correção e teste de regressão permite aprender sem assumir generalização automática.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-f19",
+      "text": "Qual a diferença entre recomendar e executar uma ação?",
+      "intent": "problem_solving_knowledge",
+      "factId": "k19-c19",
+      "answer": "Planejar ou recomendar uma ação não concede autorização para executá-la.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p1",
+      "text": "Carro a 40 m/s; carregamento leva 2 s; margem de 20 m. Qual distância de antecipação?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "streaming",
+      "answer": 100,
+      "reasoning": "Multiplicar velocidade pela latência e somar margem; medir latência real.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p2",
+      "text": "Cache usa 300 MiB, novo setor usa 90 MiB, limite 320 MiB. Quanto liberar no mínimo?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "memoria",
+      "answer": 70,
+      "reasoning": "Uso mais novo menos limite; preservar referências ativas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p3",
+      "text": "Meta de 40 FPS; trabalho serial medido soma 18 ms. Qual margem teórica em ms?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "frame",
+      "answer": 7,
+      "reasoning": "1000/FPS menos trabalho serial; não assumir sobreposição.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p4",
+      "text": "Mapa de 750 por 450 m dividido em setores de 150 m. Quantos setores?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "geometria",
+      "answer": 15,
+      "reasoning": "Dividir cada dimensão pelo tamanho e multiplicar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p5",
+      "text": "Veículo virtual a 30 m/s avança por passo de 0,02 s. Qual deslocamento em metros?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "fisica",
+      "answer": 0.6,
+      "reasoning": "Multiplicar velocidade constante pelo passo; investigar CCD se obstáculos forem finos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p6",
+      "text": "De 200 exemplos, 50 são reservados para teste e 30 para validação. Quantos restam para treino?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "dados",
+      "answer": 120,
+      "reasoning": "Subtrair conjuntos reservados, sem sobreposição.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p7",
+      "text": "Travadas sumiram após mudar cache e física juntas. Qual mudança resolveu?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "causa",
+      "answer": "Informação insuficiente.",
+      "reasoning": "Comparar intervenções isoladas em cenário controlado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p8",
+      "text": "O jogo trava ao entrar em interiores, mas FPS médio é alto. Qual plano inicial?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "diagnostico",
+      "answer": "Medir frame times e correlacionar picos com carregamento, integração e GC.",
+      "reasoning": "Não escolher causa sem evidência; repetir rota.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p9",
+      "text": "A opção X custa 150 MiB e Y 90 MiB; limite 110 MiB. Ambas preservam navegação. Qual atende ao limite?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "decisao",
+      "answer": "Y",
+      "reasoning": "Filtrar pela restrição obrigatória.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p10",
+      "text": "Um cálculo usou 108 km/h como 108 m/s. Qual velocidade correta em m/s?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "correcao",
+      "answer": 30,
+      "reasoning": "Dividir por 3,6 e recalcular resultados dependentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p11",
+      "text": "A branch educacional divergiu do runtime principal. Como avaliar compatibilidade?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "git",
+      "answer": "Revisar diferenças e testar em branch de integração antes de mesclar.",
+      "reasoning": "Não sobrescrever main; obter autorização para integração.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p12",
+      "text": "O usuário pede diagnóstico de GPU sem informar modelo nem medições. O que fazer?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "incerteza",
+      "answer": "Pedir modelo e medições relevantes.",
+      "reasoning": "Não inventar dados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p13",
+      "text": "Um build foi enviado, mas o teste de integração não terminou. Qual status declarar?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "validacao",
+      "answer": "Publicado; validação pendente.",
+      "reasoning": "Separar publicação de resultado de testes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k19-evaluation-p14",
+      "text": "A resposta afirma que um benchmark passou sem resultado disponível. Como corrigir?",
+      "intent": "multidisciplinary_problem",
+      "caseId": "autocritica",
+      "answer": "Retirar a afirmação não verificada e consultar evidência disponível.",
+      "reasoning": "Registrar incerteza e não inventar sucesso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

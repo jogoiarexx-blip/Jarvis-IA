@@ -1,0 +1,922 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k12-train-f1",
+      "text": "O que const garante em JavaScript?",
+      "intent": "programming_knowledge",
+      "factId": "k12-const",
+      "answer": "const impede reatribuição da variável, mas não torna objetos imutáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f2",
+      "text": "Como funciona === em JavaScript?",
+      "intent": "programming_knowledge",
+      "factId": "k12-equality",
+      "answer": "=== compara sem coerção de tipos; objetos são comparados por identidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f3",
+      "text": "Para que serve Array.map?",
+      "intent": "programming_knowledge",
+      "factId": "k12-map",
+      "answer": "Array.map cria um novo array com resultados da função aplicada aos elementos presentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f4",
+      "text": "O que retorna uma função async?",
+      "intent": "programming_knowledge",
+      "factId": "k12-async",
+      "answer": "Uma função async retorna uma Promise; await suspende a função até a resolução ou rejeição.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f5",
+      "text": "O que é closure em JavaScript?",
+      "intent": "programming_knowledge",
+      "factId": "k12-closure",
+      "answer": "Uma closure permite que uma função acesse vínculos do ambiente léxico em que foi criada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f6",
+      "text": "Por que um loop síncrono longo trava a interface web?",
+      "intent": "programming_knowledge",
+      "factId": "k12-eventloop",
+      "answer": "O event loop coordena tarefas e microtarefas; código síncrono longo pode bloquear a interface.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f7",
+      "text": "O que TypeScript acrescenta ao JavaScript?",
+      "intent": "programming_knowledge",
+      "factId": "k12-types",
+      "answer": "TypeScript verifica tipos estaticamente; anotações geralmente são removidas na compilação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f8",
+      "text": "O que significa string | number em TypeScript?",
+      "intent": "programming_knowledge",
+      "factId": "k12-union",
+      "answer": "Um tipo união admite valores de qualquer um dos tipos componentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f9",
+      "text": "O que é narrowing em TypeScript?",
+      "intent": "programming_knowledge",
+      "factId": "k12-narrow",
+      "answer": "Narrowing refina tipos por verificações de fluxo, como typeof.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f10",
+      "text": "Para que servem genéricos em TypeScript?",
+      "intent": "programming_knowledge",
+      "factId": "k12-generic",
+      "answer": "Genéricos expressam relações entre tipos sem fixar antecipadamente um tipo concreto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f11",
+      "text": "Como Python delimita blocos?",
+      "intent": "programming_knowledge",
+      "factId": "k12-indent",
+      "answer": "Python usa indentação para delimitar blocos de código.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f12",
+      "text": "Qual a diferença entre lista e tupla Python?",
+      "intent": "programming_knowledge",
+      "factId": "k12-list",
+      "answer": "Listas Python são sequências mutáveis; tuplas são sequências imutáveis quanto às referências de seus itens.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f13",
+      "text": "Para que serve dict em Python?",
+      "intent": "programming_knowledge",
+      "factId": "k12-dict",
+      "answer": "Dicionários Python associam chaves hashable a valores.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f14",
+      "text": "Como tratar exceções em Python?",
+      "intent": "programming_knowledge",
+      "factId": "k12-exception",
+      "answer": "try/except trata exceções específicas; finally executa limpeza ao sair do bloco em condições normais de execução.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f15",
+      "text": "O que é um gerador Python?",
+      "intent": "programming_knowledge",
+      "factId": "k12-generator",
+      "answer": "Geradores produzem valores sob demanda por yield, preservando estado entre retomadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f16",
+      "text": "O que é um ponteiro em C?",
+      "intent": "programming_knowledge",
+      "factId": "k12-pointer",
+      "answer": "Um ponteiro C representa um endereço ou valor especial como ponteiro nulo; desreferenciar exige validade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f17",
+      "text": "O que ocorre ao acessar um array C fora dos limites?",
+      "intent": "programming_knowledge",
+      "factId": "k12-bounds",
+      "answer": "Acessar um array C fora dos limites produz comportamento indefinido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f18",
+      "text": "Quais cuidados tomar com malloc?",
+      "intent": "programming_knowledge",
+      "factId": "k12-malloc",
+      "answer": "malloc pode falhar e retornar ponteiro nulo; memória alocada deve ser liberada quando não for mais necessária.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f19",
+      "text": "Como termina uma string em C?",
+      "intent": "programming_knowledge",
+      "factId": "k12-string",
+      "answer": "Strings C convencionais terminam com caractere nulo; o buffer precisa acomodá-lo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f20",
+      "text": "O que é RAII em C++?",
+      "intent": "programming_knowledge",
+      "factId": "k12-raii",
+      "answer": "RAII vincula a duração de recursos à vida de objetos, usando destrutores para limpeza.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f21",
+      "text": "Para que serve std::vector?",
+      "intent": "programming_knowledge",
+      "factId": "k12-vector",
+      "answer": "std::vector é uma sequência dinâmica contígua; realocação pode invalidar referências e iteradores.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f22",
+      "text": "O que representa unique_ptr?",
+      "intent": "programming_knowledge",
+      "factId": "k12-unique",
+      "answer": "std::unique_ptr representa propriedade exclusiva de um objeto gerenciado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f23",
+      "text": "Para que serve virtual em C++?",
+      "intent": "programming_knowledge",
+      "factId": "k12-virtual",
+      "answer": "Funções virtuais permitem despacho dinâmico através de referências ou ponteiros apropriados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f24",
+      "text": "Por que dividir código em funções?",
+      "intent": "programming_knowledge",
+      "factId": "k12-function",
+      "answer": "Funções encapsulam operações com entradas e possíveis resultados; efeitos colaterais devem ser considerados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f25",
+      "text": "O que é um laço de repetição?",
+      "intent": "programming_knowledge",
+      "factId": "k12-loop",
+      "answer": "Um laço repete operações segundo condição ou sequência; é necessário garantir progresso quando se espera término.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f26",
+      "text": "O que é recursão?",
+      "intent": "programming_knowledge",
+      "factId": "k12-recursion",
+      "answer": "Recursão resolve problemas por chamadas menores e precisa de condição de parada e progresso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f27",
+      "text": "O que é função pura?",
+      "intent": "programming_knowledge",
+      "factId": "k12-pure",
+      "answer": "Uma função pura não produz efeitos observáveis externos e retorna o mesmo resultado para as mesmas entradas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f28",
+      "text": "O que é encapsulamento?",
+      "intent": "programming_knowledge",
+      "factId": "k12-encapsulation",
+      "answer": "Encapsulamento protege invariantes ao controlar acesso ao estado interno.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f29",
+      "text": "O que é composição de objetos?",
+      "intent": "programming_knowledge",
+      "factId": "k12-composition",
+      "answer": "Composição combina objetos por colaboração, sem exigir relação de subtipo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f30",
+      "text": "O que é polimorfismo?",
+      "intent": "programming_knowledge",
+      "factId": "k12-polymorphism",
+      "answer": "Polimorfismo permite tratar implementações distintas por uma interface comum.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f31",
+      "text": "Qual a diferença entre teste unitário e de integração?",
+      "intent": "programming_knowledge",
+      "factId": "k12-test",
+      "answer": "Testes unitários verificam unidades isoladas; testes de integração verificam colaboração entre componentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f32",
+      "text": "O que é refatoração?",
+      "intent": "programming_knowledge",
+      "factId": "k12-refactor",
+      "answer": "Refatoração altera estrutura interna preservando comportamento observável pretendido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f33",
+      "text": "O que são casos de borda em testes?",
+      "intent": "programming_knowledge",
+      "factId": "k12-edge",
+      "answer": "Casos de borda incluem entradas vazias, limites e valores inválidos; devem ser testados conforme contrato.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-f34",
+      "text": "Por que validar entradas de uma função?",
+      "intent": "programming_knowledge",
+      "factId": "k12-validation",
+      "answer": "Validação de entradas deve ocorrer antes de operações que dependem de suas propriedades.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p1",
+      "text": "Qual o resultado de [2,3,4].map(x => x*2)?",
+      "intent": "programming_trace",
+      "languageId": "javascript",
+      "code": "[2,3,4].map(x => x*2)",
+      "answer": [
+        4,
+        6,
+        8
+      ],
+      "reasoning": "map transforma cada elemento.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p2",
+      "text": "Corrija a comparação de tipos sem coerção: 0 == '0'.",
+      "intent": "programming_bug",
+      "languageId": "javascript",
+      "code": "0 == '0'",
+      "answer": "0 === '0'",
+      "reasoning": "Usar igualdade estrita quando o contrato exige tipos iguais.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p3",
+      "text": "Corrija a atribuição numérica inválida em TypeScript.",
+      "intent": "programming_bug",
+      "languageId": "typescript",
+      "code": "const n: number = '5';",
+      "answer": "const n: number = 5;",
+      "reasoning": "O valor deve corresponder ao tipo declarado.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p4",
+      "text": "Escreva uma função TypeScript que some dois números.",
+      "intent": "programming_generation",
+      "languageId": "typescript",
+      "code": "",
+      "answer": "function add(a: number, b: number): number { return a + b; }",
+      "reasoning": "Declare tipos de parâmetros e retorno.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p5",
+      "text": "Qual o resultado de list(range(3)) em Python?",
+      "intent": "programming_trace",
+      "languageId": "python",
+      "code": "list(range(3))",
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "reasoning": "O limite final de range é exclusivo.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p6",
+      "text": "Corrija o acesso ao último item de uma lista Python não vazia.",
+      "intent": "programming_bug",
+      "languageId": "python",
+      "code": "xs[len(xs)]",
+      "answer": "xs[-1]",
+      "reasoning": "O último índice positivo é len(xs)-1.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p7",
+      "text": "Corrija o limite do laço C para array de n elementos, n não negativo.",
+      "intent": "programming_bug",
+      "languageId": "c",
+      "code": "for (int i=0; i<=n; ++i) { a[i]=0; }",
+      "answer": "for (int i=0; i<n; ++i) { a[i]=0; }",
+      "reasoning": "Índices válidos vão de zero a n-1.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p8",
+      "text": "Escreva uma função C que retorne o maior de dois inteiros.",
+      "intent": "programming_generation",
+      "languageId": "c",
+      "code": "",
+      "answer": "int max2(int a, int b) { return a > b ? a : b; }",
+      "reasoning": "Compare os argumentos sem aritmética sujeita a overflow.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p9",
+      "text": "Corrija o acesso ao primeiro item de um vector possivelmente vazio; retorne zero se vazio.",
+      "intent": "programming_bug",
+      "languageId": "cpp",
+      "code": "return v[0];",
+      "answer": "return v.empty() ? 0 : v[0];",
+      "reasoning": "Verifique o tamanho antes de indexar; vector de int.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p10",
+      "text": "Escreva uma função C++ que retorne o tamanho de um vector de int sem copiá-lo.",
+      "intent": "programming_generation",
+      "languageId": "cpp",
+      "code": "",
+      "answer": "std::size_t count(const std::vector<int>& v) { return v.size(); }",
+      "reasoning": "Use referência const; requer <vector> e <cstddef>.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p11",
+      "text": "Escreva uma função JavaScript que calcule a soma de um array de números, inclusive vazio.",
+      "intent": "programming_generation",
+      "languageId": "javascript",
+      "code": "",
+      "answer": "const sum = xs => xs.reduce((a,b) => a+b, 0);",
+      "reasoning": "Use acumulador inicial zero.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-train-p12",
+      "text": "Escreva uma função Python que retorne os números pares de uma lista de inteiros.",
+      "intent": "programming_generation",
+      "languageId": "python",
+      "code": "",
+      "answer": "def evens(xs):\n    return [x for x in xs if x % 2 == 0]",
+      "reasoning": "Filtre pelo resto da divisão por dois.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k12-evaluation-f1",
+      "text": "Um objeto declarado com const pode ter propriedades alteradas?",
+      "intent": "programming_knowledge",
+      "factId": "k12-const",
+      "answer": "const impede reatribuição da variável, mas não torna objetos imutáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f2",
+      "text": "Por que dois objetos distintos com propriedades iguais não são ===?",
+      "intent": "programming_knowledge",
+      "factId": "k12-equality",
+      "answer": "=== compara sem coerção de tipos; objetos são comparados por identidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f3",
+      "text": "Como transformar elementos de um array sem alterar sua estrutura original?",
+      "intent": "programming_knowledge",
+      "factId": "k12-map",
+      "answer": "Array.map cria um novo array com resultados da função aplicada aos elementos presentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f4",
+      "text": "O que await faz dentro de uma função assíncrona?",
+      "intent": "programming_knowledge",
+      "factId": "k12-async",
+      "answer": "Uma função async retorna uma Promise; await suspende a função até a resolução ou rejeição.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f5",
+      "text": "Como uma função interna mantém acesso a variáveis externas?",
+      "intent": "programming_knowledge",
+      "factId": "k12-closure",
+      "answer": "Uma closure permite que uma função acesse vínculos do ambiente léxico em que foi criada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f6",
+      "text": "Qual relação existe entre event loop e responsividade?",
+      "intent": "programming_knowledge",
+      "factId": "k12-eventloop",
+      "answer": "O event loop coordena tarefas e microtarefas; código síncrono longo pode bloquear a interface.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f7",
+      "text": "Tipos TypeScript são automaticamente validados em runtime?",
+      "intent": "programming_knowledge",
+      "factId": "k12-types",
+      "answer": "TypeScript verifica tipos estaticamente; anotações geralmente são removidas na compilação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f8",
+      "text": "Como declarar um valor que aceita texto ou número?",
+      "intent": "programming_knowledge",
+      "factId": "k12-union",
+      "answer": "Um tipo união admite valores de qualquer um dos tipos componentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f9",
+      "text": "Como typeof ajuda a refinar um tipo união?",
+      "intent": "programming_knowledge",
+      "factId": "k12-narrow",
+      "answer": "Narrowing refina tipos por verificações de fluxo, como typeof.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f10",
+      "text": "Como preservar o tipo de entrada em uma função reutilizável?",
+      "intent": "programming_knowledge",
+      "factId": "k12-generic",
+      "answer": "Genéricos expressam relações entre tipos sem fixar antecipadamente um tipo concreto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f11",
+      "text": "Por que indentação incorreta pode mudar um programa Python?",
+      "intent": "programming_knowledge",
+      "factId": "k12-indent",
+      "answer": "Python usa indentação para delimitar blocos de código.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f12",
+      "text": "Uma tupla permite substituir diretamente um item?",
+      "intent": "programming_knowledge",
+      "factId": "k12-list",
+      "answer": "Listas Python são sequências mutáveis; tuplas são sequências imutáveis quanto às referências de seus itens.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f13",
+      "text": "Qual estrutura Python associa chaves a valores?",
+      "intent": "programming_knowledge",
+      "factId": "k12-dict",
+      "answer": "Dicionários Python associam chaves hashable a valores.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f14",
+      "text": "Para que serve finally em Python?",
+      "intent": "programming_knowledge",
+      "factId": "k12-exception",
+      "answer": "try/except trata exceções específicas; finally executa limpeza ao sair do bloco em condições normais de execução.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f15",
+      "text": "Como yield permite produzir valores sob demanda?",
+      "intent": "programming_knowledge",
+      "factId": "k12-generator",
+      "answer": "Geradores produzem valores sob demanda por yield, preservando estado entre retomadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f16",
+      "text": "Quando é válido desreferenciar um ponteiro C?",
+      "intent": "programming_knowledge",
+      "factId": "k12-pointer",
+      "answer": "Um ponteiro C representa um endereço ou valor especial como ponteiro nulo; desreferenciar exige validade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f17",
+      "text": "Por que índices de arrays C precisam ser verificados?",
+      "intent": "programming_knowledge",
+      "factId": "k12-bounds",
+      "answer": "Acessar um array C fora dos limites produz comportamento indefinido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f18",
+      "text": "Como tratar falha de alocação dinâmica em C?",
+      "intent": "programming_knowledge",
+      "factId": "k12-malloc",
+      "answer": "malloc pode falhar e retornar ponteiro nulo; memória alocada deve ser liberada quando não for mais necessária.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f19",
+      "text": "Por que reservar espaço adicional para o terminador de uma string C?",
+      "intent": "programming_knowledge",
+      "factId": "k12-string",
+      "answer": "Strings C convencionais terminam com caractere nulo; o buffer precisa acomodá-lo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f20",
+      "text": "Como C++ pode liberar recursos automaticamente ao sair de escopo?",
+      "intent": "programming_knowledge",
+      "factId": "k12-raii",
+      "answer": "RAII vincula a duração de recursos à vida de objetos, usando destrutores para limpeza.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f21",
+      "text": "O que uma realocação de vector pode invalidar?",
+      "intent": "programming_knowledge",
+      "factId": "k12-vector",
+      "answer": "std::vector é uma sequência dinâmica contígua; realocação pode invalidar referências e iteradores.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f22",
+      "text": "Qual ponteiro inteligente C++ modela propriedade exclusiva?",
+      "intent": "programming_knowledge",
+      "factId": "k12-unique",
+      "answer": "std::unique_ptr representa propriedade exclusiva de um objeto gerenciado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f23",
+      "text": "Como C++ seleciona uma implementação polimórfica em runtime?",
+      "intent": "programming_knowledge",
+      "factId": "k12-virtual",
+      "answer": "Funções virtuais permitem despacho dinâmico através de referências ou ponteiros apropriados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f24",
+      "text": "Qual benefício de encapsular operações reutilizáveis?",
+      "intent": "programming_knowledge",
+      "factId": "k12-function",
+      "answer": "Funções encapsulam operações com entradas e possíveis resultados; efeitos colaterais devem ser considerados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f25",
+      "text": "Como evitar laços que nunca terminam?",
+      "intent": "programming_knowledge",
+      "factId": "k12-loop",
+      "answer": "Um laço repete operações segundo condição ou sequência; é necessário garantir progresso quando se espera término.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f26",
+      "text": "Quais condições ajudam uma função recursiva a terminar?",
+      "intent": "programming_knowledge",
+      "factId": "k12-recursion",
+      "answer": "Recursão resolve problemas por chamadas menores e precisa de condição de parada e progresso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f27",
+      "text": "Como reconhecer uma função sem efeitos colaterais?",
+      "intent": "programming_knowledge",
+      "factId": "k12-pure",
+      "answer": "Uma função pura não produz efeitos observáveis externos e retorna o mesmo resultado para as mesmas entradas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f28",
+      "text": "Por que controlar alterações no estado de um objeto?",
+      "intent": "programming_knowledge",
+      "factId": "k12-encapsulation",
+      "answer": "Encapsulamento protege invariantes ao controlar acesso ao estado interno.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f29",
+      "text": "Como reutilizar comportamento sem herança?",
+      "intent": "programming_knowledge",
+      "factId": "k12-composition",
+      "answer": "Composição combina objetos por colaboração, sem exigir relação de subtipo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f30",
+      "text": "Como diferentes objetos podem responder à mesma interface?",
+      "intent": "programming_knowledge",
+      "factId": "k12-polymorphism",
+      "answer": "Polimorfismo permite tratar implementações distintas por uma interface comum.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f31",
+      "text": "Que tipo de teste verifica interação entre módulos?",
+      "intent": "programming_knowledge",
+      "factId": "k12-test",
+      "answer": "Testes unitários verificam unidades isoladas; testes de integração verificam colaboração entre componentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f32",
+      "text": "Como melhorar estrutura de código sem mudar sua funcionalidade?",
+      "intent": "programming_knowledge",
+      "factId": "k12-refactor",
+      "answer": "Refatoração altera estrutura interna preservando comportamento observável pretendido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f33",
+      "text": "Por que testar entradas vazias e limites?",
+      "intent": "programming_knowledge",
+      "factId": "k12-edge",
+      "answer": "Casos de borda incluem entradas vazias, limites e valores inválidos; devem ser testados conforme contrato.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-f34",
+      "text": "Quando verificar dados antes de processá-los?",
+      "intent": "programming_knowledge",
+      "factId": "k12-validation",
+      "answer": "Validação de entradas deve ocorrer antes de operações que dependem de suas propriedades.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p1",
+      "text": "Qual o resultado de [1,5].map(x => x*3)?",
+      "intent": "programming_trace",
+      "languageId": "javascript",
+      "code": "[1,5].map(x => x*3)",
+      "answer": [
+        3,
+        15
+      ],
+      "reasoning": "map transforma cada elemento.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p2",
+      "text": "Corrija a comparação de tipos sem coerção: 1 == '1'.",
+      "intent": "programming_bug",
+      "languageId": "javascript",
+      "code": "1 == '1'",
+      "answer": "1 === '1'",
+      "reasoning": "Usar igualdade estrita quando o contrato exige tipos iguais.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p3",
+      "text": "Corrija a atribuição booleana inválida em TypeScript.",
+      "intent": "programming_bug",
+      "languageId": "typescript",
+      "code": "const ok: boolean = 'true';",
+      "answer": "const ok: boolean = true;",
+      "reasoning": "O valor deve corresponder ao tipo declarado.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p4",
+      "text": "Escreva uma função TypeScript que multiplique dois números.",
+      "intent": "programming_generation",
+      "languageId": "typescript",
+      "code": "",
+      "answer": "function multiply(a: number, b: number): number { return a * b; }",
+      "reasoning": "Declare tipos de parâmetros e retorno.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p5",
+      "text": "Qual o resultado de list(range(2,5)) em Python?",
+      "intent": "programming_trace",
+      "languageId": "python",
+      "code": "list(range(2,5))",
+      "answer": [
+        2,
+        3,
+        4
+      ],
+      "reasoning": "O limite final de range é exclusivo.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p6",
+      "text": "Corrija o acesso ao último item da lista Python ys não vazia.",
+      "intent": "programming_bug",
+      "languageId": "python",
+      "code": "ys[len(ys)]",
+      "answer": "ys[-1]",
+      "reasoning": "O último índice positivo é len(xs)-1.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p7",
+      "text": "Corrija o limite do laço C para array de m elementos, m não negativo.",
+      "intent": "programming_bug",
+      "languageId": "c",
+      "code": "for (int j=0; j<=m; ++j) { b[j]=1; }",
+      "answer": "for (int j=0; j<m; ++j) { b[j]=1; }",
+      "reasoning": "Índices válidos vão de zero a n-1.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p8",
+      "text": "Escreva uma função C que retorne o menor de dois inteiros.",
+      "intent": "programming_generation",
+      "languageId": "c",
+      "code": "",
+      "answer": "int min2(int a, int b) { return a < b ? a : b; }",
+      "reasoning": "Compare os argumentos sem aritmética sujeita a overflow.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p9",
+      "text": "Corrija o acesso ao último item de um vector de int possivelmente vazio; retorne zero se vazio.",
+      "intent": "programming_bug",
+      "languageId": "cpp",
+      "code": "return v.back();",
+      "answer": "return v.empty() ? 0 : v.back();",
+      "reasoning": "Verifique o tamanho antes de indexar; vector de int.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p10",
+      "text": "Escreva uma função C++ que verifique se um vector de int está vazio sem copiá-lo.",
+      "intent": "programming_generation",
+      "languageId": "cpp",
+      "code": "",
+      "answer": "bool isEmpty(const std::vector<int>& v) { return v.empty(); }",
+      "reasoning": "Use referência const; requer <vector> e <cstddef>.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p11",
+      "text": "Escreva uma função JavaScript que calcule o produto de um array de números, inclusive vazio.",
+      "intent": "programming_generation",
+      "languageId": "javascript",
+      "code": "",
+      "answer": "const product = xs => xs.reduce((a,b) => a*b, 1);",
+      "reasoning": "Use acumulador inicial zero.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k12-evaluation-p12",
+      "text": "Escreva uma função Python que retorne os números ímpares de uma lista de inteiros.",
+      "intent": "programming_generation",
+      "languageId": "python",
+      "code": "",
+      "answer": "def odds(xs):\n    return [x for x in xs if x % 2 != 0]",
+      "reasoning": "Filtre pelo resto da divisão por dois.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

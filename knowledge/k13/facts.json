@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k13-semantic",
+      "category": "html",
+      "answer": "Elementos semânticos como main e nav descrevem a função do conteúdo.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-label",
+      "category": "html",
+      "answer": "Um label associado ao id de um controle fornece um nome acessível.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-alt",
+      "category": "html",
+      "answer": "Texto alternativo descreve a função de imagens informativas; imagens decorativas normalmente usam alt vazio.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-button",
+      "category": "html",
+      "answer": "Um button nativo oferece semântica e interação por teclado; type=button evita submissão involuntária.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-flex",
+      "category": "css",
+      "answer": "Flexbox organiza itens principalmente em um eixo.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-grid",
+      "category": "css",
+      "answer": "CSS Grid organiza conteúdo em linhas e colunas.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-responsive",
+      "category": "css",
+      "answer": "Media queries permitem adaptar estilos às características do dispositivo ou viewport.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-box",
+      "category": "css",
+      "answer": "Com box-sizing border-box, largura e altura incluem padding e borda.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-motion",
+      "category": "css",
+      "answer": "prefers-reduced-motion permite respeitar a preferência por menos animações.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-dom",
+      "category": "frontend",
+      "answer": "O DOM representa a estrutura do documento como objetos manipuláveis.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-event",
+      "category": "frontend",
+      "answer": "addEventListener registra uma função para tratar eventos.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-delegate",
+      "category": "frontend",
+      "answer": "Delegação de eventos usa propagação para tratar eventos de descendentes em um ancestral.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-types",
+      "category": "frontend",
+      "answer": "Tipos TypeScript não substituem validação de JSON recebido pela rede.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-state",
+      "category": "frontend",
+      "answer": "Estado da interface deve refletir dados reais e distinguir carregamento, sucesso e falha.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-rest",
+      "category": "api",
+      "answer": "REST é um estilo arquitetural; APIs HTTP podem seguir seus princípios sem que todo endpoint HTTP seja REST.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-get",
+      "category": "api",
+      "answer": "GET deve ter semântica segura, sem solicitar alteração de estado do recurso.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-status",
+      "category": "api",
+      "answer": "fetch normalmente resolve a Promise mesmo para respostas HTTP 404 ou 500; verifique response.ok.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-cors",
+      "category": "api",
+      "answer": "CORS permite ao servidor declarar quais origens podem ler respostas no navegador; não substitui autenticação.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-json",
+      "category": "api",
+      "answer": "JSON é formato textual de dados; parsear não valida o esquema.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-server",
+      "category": "backend",
+      "answer": "Backend executa lógica no servidor, controla acesso e pode persistir dados compartilhados.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-auth",
+      "category": "backend",
+      "answer": "Autenticação identifica o usuário; autorização verifica o que ele pode fazer.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-secret",
+      "category": "backend",
+      "answer": "Segredos de servidor não devem ser enviados ao bundle frontend.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-vite",
+      "category": "build",
+      "answer": "Vite oferece servidor de desenvolvimento e build de produção para aplicações web.",
+      "reference": "https://vite.dev/guide/static-deploy.html",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-base",
+      "category": "build",
+      "answer": "Em GitHub Pages de projeto, a base de assets deve corresponder ao subcaminho do repositório.",
+      "reference": "https://vite.dev/guide/static-deploy.html",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-pages",
+      "category": "build",
+      "answer": "GitHub Pages hospeda conteúdo estático e não executa backend Node.js por requisição.",
+      "reference": "https://vite.dev/guide/static-deploy.html",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-spa",
+      "category": "build",
+      "answer": "Rotas SPA por histórico precisam de fallback no servidor; rotas por hash evitam depender desse fallback.",
+      "reference": "https://vite.dev/guide/static-deploy.html",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-worker",
+      "category": "workers",
+      "answer": "Web Workers executam JavaScript fora da thread principal e comunicam por mensagens; não acessam diretamente o DOM.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-transfer",
+      "category": "workers",
+      "answer": "Transferir ArrayBuffer por postMessage pode evitar cópia e desanexa o buffer do remetente.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-wasm",
+      "category": "workers",
+      "answer": "WebAssembly é formato de instruções portátil executado em ambiente controlado; não garante aceleração em toda tarefa.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-canvas",
+      "category": "graphics",
+      "answer": "Canvas 2D desenha pixels e formas em uma superfície; seu conteúdo não é uma árvore de elementos HTML.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-webgl",
+      "category": "graphics",
+      "answer": "WebGL fornece API gráfica acelerada para renderização em canvas.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-raf",
+      "category": "graphics",
+      "answer": "requestAnimationFrame agenda atualização antes de uma repintura; use o timestamp para movimento independente da taxa de quadros.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-dispose",
+      "category": "graphics",
+      "answer": "Recursos gráficos não utilizados devem ser liberados conforme a API, evitando retenção de memória.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-local",
+      "category": "storage",
+      "answer": "localStorage armazena strings por origem de modo síncrono e tem limites variáveis.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-indexed",
+      "category": "storage",
+      "answer": "IndexedDB oferece armazenamento estruturado assíncrono com transações.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-xss",
+      "category": "security",
+      "answer": "Para inserir texto não confiável no DOM, use textContent em vez de interpretá-lo como HTML.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-csp",
+      "category": "security",
+      "answer": "Content Security Policy restringe fontes e execução de conteúdo, como defesa adicional contra injeção.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-csrf",
+      "category": "security",
+      "answer": "Em aplicações com autenticação por cookies, proteção CSRF deve considerar tokens e atributos de cookies conforme arquitetura.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-upload",
+      "category": "security",
+      "answer": "Arquivos importados devem ter limites de tamanho e validação de conteúdo; extensão não garante formato.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-lazy",
+      "category": "performance",
+      "answer": "Carregamento sob demanda adia recursos não essenciais até serem necessários.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-measure",
+      "category": "performance",
+      "answer": "Medições de desempenho devem preceder otimizações e usar cenários representativos.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    },
+    {
+      "id": "k13-layout",
+      "category": "performance",
+      "answer": "Alternar leituras de geometria e escritas de estilo pode provocar cálculos de layout repetidos.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+      "referenceStatus": "referência temática não consultada nesta execução"
+    }
+  ]
+}

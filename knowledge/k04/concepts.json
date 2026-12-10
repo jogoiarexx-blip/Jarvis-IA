@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "k04-m1",
+      "category": "aritmetica",
+      "title": "Soma",
+      "formula": "a+b",
+      "conditions": "Somar quantidades.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m2",
+      "category": "aritmetica",
+      "title": "Subtração",
+      "formula": "a-b",
+      "conditions": "Calcular a diferença.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m3",
+      "category": "aritmetica",
+      "title": "Multiplicação",
+      "formula": "a*b",
+      "conditions": "Somar parcelas iguais.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m4",
+      "category": "aritmetica",
+      "title": "Divisão",
+      "formula": "a/b",
+      "conditions": "Divisor diferente de zero.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m5",
+      "category": "fracoes",
+      "title": "Fração de quantidade",
+      "formula": "n*p/q",
+      "conditions": "q diferente de zero.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m6",
+      "category": "porcentagem",
+      "title": "Percentual",
+      "formula": "n*p/100",
+      "conditions": "p em porcentagem.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m7",
+      "category": "porcentagem",
+      "title": "Desconto",
+      "formula": "n*(1-p/100)",
+      "conditions": "Desconto sobre preço inicial.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m8",
+      "category": "potencias",
+      "title": "Potência",
+      "formula": "a^b",
+      "conditions": "Expoente inteiro positivo neste exercício.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m9",
+      "category": "potencias",
+      "title": "Raiz quadrada",
+      "formula": "sqrt(a)",
+      "conditions": "Raiz real não negativa, a >= 0.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m10",
+      "category": "algebra",
+      "title": "Equação linear",
+      "formula": "x=(c-b)/a",
+      "conditions": "ax+b=c, a diferente de zero.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m11",
+      "category": "geometria",
+      "title": "Área do retângulo",
+      "formula": "b*h",
+      "conditions": "Dimensões na mesma unidade.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m12",
+      "category": "geometria",
+      "title": "Área do triângulo",
+      "formula": "b*h/2",
+      "conditions": "Altura perpendicular à base.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m13",
+      "category": "geometria",
+      "title": "Pitágoras",
+      "formula": "sqrt(a²+b²)",
+      "conditions": "Triângulo retângulo.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m14",
+      "category": "vetores",
+      "title": "Produto escalar 2D",
+      "formula": "ax*bx+ay*by",
+      "conditions": "Vetores no mesmo sistema de coordenadas.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m15",
+      "category": "vetores",
+      "title": "Magnitude 2D",
+      "formula": "sqrt(x²+y²)",
+      "conditions": "Norma euclidiana.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m16",
+      "category": "trigonometria",
+      "title": "Seno em graus",
+      "formula": "sin(g*pi/180)",
+      "conditions": "Converter graus em radianos antes de usar Math.sin.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m17",
+      "category": "estatistica",
+      "title": "Média aritmética",
+      "formula": "sum(x)/n",
+      "conditions": "Conjunto não vazio.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m18",
+      "category": "probabilidade",
+      "title": "Probabilidade equiprovável",
+      "formula": "favoraveis/total",
+      "conditions": "Resultados igualmente prováveis, total positivo.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m19",
+      "category": "jogos",
+      "title": "Deslocamento",
+      "formula": "v*dt",
+      "conditions": "Velocidade constante em m/s e tempo em segundos.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m20",
+      "category": "jogos",
+      "title": "Tempo de quadro",
+      "formula": "1000/fps",
+      "conditions": "FPS positivo; resultado médio em ms.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m21",
+      "category": "jogos",
+      "title": "Interpolação linear",
+      "formula": "a+(b-a)*t",
+      "conditions": "t entre 0 e 1 para interpolação.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m22",
+      "category": "jogos",
+      "title": "Distância 2D",
+      "formula": "sqrt((x2-x1)^2+(y2-y1)^2)",
+      "conditions": "Coordenadas cartesianas.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m23",
+      "category": "calculo",
+      "title": "Derivada de potência",
+      "formula": "n*x^(n-1)",
+      "conditions": "n inteiro positivo.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "k04-m24",
+      "category": "matrizes",
+      "title": "Determinante 2x2",
+      "formula": "a*d-b*c",
+      "conditions": "Matriz quadrada 2x2.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática não consultada"
+    }
+  ]
+}

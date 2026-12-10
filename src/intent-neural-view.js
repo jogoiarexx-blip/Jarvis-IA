@@ -1,3 +1,5 @@
+import {routeIntent} from './intent-v2.js';
+import {mountExpanded,readExpanded} from './intent-v2-view.js';
 import {LABELS,TRAIN,HOLDOUT} from './intent-data.js';
 import {INTENT_KEY,PARAMETERS,emptyState,validateIntentState,addExample,predictIntent,evaluateIntent,guardedIntent} from './intent-neural.js';
 export function mountIntentNeural(){
@@ -13,6 +15,6 @@ export function mountIntentNeural(){
  $('intent-test').onclick=()=>{try{const s=load();if(!s.weights)throw Error('Treine a rede primeiro');out.textContent=JSON.stringify({previsao:predictIntent(s,$('intent-input').value),roteamento:guardedIntent($('intent-input').value,s)},null,2);}catch(e){out.textContent=e.message;}};
  $('intent-evaluate').onclick=()=>{try{const s=load();if(!s.weights)throw Error('Treine a rede primeiro');out.textContent=JSON.stringify(evaluateIntent(s),null,2);}catch(e){out.textContent=e.message;}};
  $('intent-reset').onclick=()=>{if(!worker&&confirm('Apagar exemplos e pesos locais?'))try{localStorage.removeItem(INTENT_KEY);render();out.textContent='Rede reiniciada.';}catch(e){out.textContent=e.message;}};
- render();
- return {resolve(command){return guardedIntent(command,load());}};
+ render();mountExpanded();
+ return {resolve(command){return routeIntent(command,load(),readExpanded());}};
 }

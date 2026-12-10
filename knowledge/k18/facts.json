@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k18-modular",
+      "category": "arquitetura",
+      "answer": "Módulos com interfaces explícitas e responsabilidades coesas reduzem dependências desnecessárias.",
+      "reference": "https://martinfowler.com/architecture/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-coupling",
+      "category": "arquitetura",
+      "answer": "Baixo acoplamento reduz propagação de mudanças; alta coesão agrupa responsabilidades relacionadas.",
+      "reference": "https://martinfowler.com/architecture/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-layers",
+      "category": "arquitetura",
+      "answer": "Separar domínio, aplicação e infraestrutura pode proteger regras de negócio de detalhes externos.",
+      "reference": "https://martinfowler.com/architecture/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-adr",
+      "category": "arquitetura",
+      "answer": "Um registro de decisão arquitetural documenta contexto, decisão e consequências.",
+      "reference": "https://martinfowler.com/architecture/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-srp",
+      "category": "solid",
+      "answer": "Responsabilidade única sugere que um módulo tenha um motivo coeso para mudar.",
+      "reference": "https://www.agilealliance.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-ocp",
+      "category": "solid",
+      "answer": "Aberto-fechado favorece extensão de comportamento sem modificar desnecessariamente código estável.",
+      "reference": "https://www.agilealliance.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-lsp",
+      "category": "solid",
+      "answer": "Subtipos devem preservar contratos comportamentais esperados pelo tipo base.",
+      "reference": "https://www.agilealliance.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-isp",
+      "category": "solid",
+      "answer": "Segregação de interfaces evita obrigar clientes a depender de operações que não utilizam.",
+      "reference": "https://www.agilealliance.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-dip",
+      "category": "solid",
+      "answer": "Inversão de dependência favorece abstrações compartilhadas em vez de dependência direta de detalhes concretos.",
+      "reference": "https://www.agilealliance.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-strategy",
+      "category": "patterns",
+      "answer": "Strategy encapsula algoritmos intercambiáveis atrás de um contrato.",
+      "reference": "https://refactoring.guru/design-patterns",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-factory",
+      "category": "patterns",
+      "answer": "Uma fábrica encapsula decisões de criação de objetos.",
+      "reference": "https://refactoring.guru/design-patterns",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-adapter",
+      "category": "patterns",
+      "answer": "Adapter traduz uma interface existente para o contrato esperado pelo cliente.",
+      "reference": "https://refactoring.guru/design-patterns",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-observer",
+      "category": "patterns",
+      "answer": "Observer notifica assinantes de eventos; inscrições precisam de gerenciamento de ciclo de vida.",
+      "reference": "https://refactoring.guru/design-patterns",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-facade",
+      "category": "patterns",
+      "answer": "Facade oferece interface simplificada para um conjunto de componentes.",
+      "reference": "https://refactoring.guru/design-patterns",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-functional",
+      "category": "requisitos",
+      "answer": "Requisitos funcionais descrevem comportamentos esperados do sistema.",
+      "reference": "https://www.sebokwiki.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-nonfunctional",
+      "category": "requisitos",
+      "answer": "Requisitos não funcionais descrevem atributos ou restrições como desempenho e segurança, preferencialmente mensuráveis.",
+      "reference": "https://www.sebokwiki.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-acceptance",
+      "category": "requisitos",
+      "answer": "Critérios de aceitação definem condições observáveis para considerar uma entrega adequada.",
+      "reference": "https://www.sebokwiki.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-trace",
+      "category": "requisitos",
+      "answer": "Rastreabilidade liga requisitos a implementação e testes.",
+      "reference": "https://www.sebokwiki.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-scope",
+      "category": "planejamento",
+      "answer": "Escopo define entregas e exclusões; mudanças devem ser avaliadas quanto a impacto.",
+      "reference": "https://www.pmi.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-dependency",
+      "category": "planejamento",
+      "answer": "Dependências entre tarefas influenciam ordem e possibilidade de execução paralela.",
+      "reference": "https://www.pmi.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-risk",
+      "category": "planejamento",
+      "answer": "Riscos devem ser descritos com impacto, probabilidade e mitigação, revisando hipóteses.",
+      "reference": "https://www.pmi.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-checkpoint",
+      "category": "planejamento",
+      "answer": "Checkpoints devem produzir entregas verificáveis e registrar pendências, sem confundir publicação com validação.",
+      "reference": "https://www.pmi.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-unit",
+      "category": "testes",
+      "answer": "Testes unitários verificam comportamentos de unidades sob condições controladas.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-integration",
+      "category": "testes",
+      "answer": "Testes de integração verificam contratos e interações entre componentes reais ou representativos.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-e2e",
+      "category": "testes",
+      "answer": "Testes ponta a ponta exercitam fluxos completos em ambiente representativo.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-coverage",
+      "category": "testes",
+      "answer": "Cobertura indica código exercitado, mas não garante qualidade das asserções.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-regression",
+      "category": "testes",
+      "answer": "Testes de regressão verificam comportamentos anteriormente corrigidos ou preservados.",
+      "reference": "https://nodejs.org/api/test.html",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-review",
+      "category": "auditoria",
+      "answer": "Revisão de código avalia correção, segurança, manutenção e aderência aos requisitos.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-refactor",
+      "category": "auditoria",
+      "answer": "Refatorar em passos pequenos com testes reduz risco de alterar comportamento involuntariamente.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-static",
+      "category": "auditoria",
+      "answer": "Análise estática examina código sem executá-lo e pode produzir falsos positivos ou deixar falhas passar.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-security",
+      "category": "auditoria",
+      "answer": "Auditoria de segurança deve examinar fronteiras de confiança, permissões, entradas e dependências.",
+      "reference": "https://owasp.org/",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-ci",
+      "category": "cicd",
+      "answer": "Integração contínua automatiza verificações frequentes de alterações integradas ou propostas.",
+      "reference": "https://docs.github.com/en/actions",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-delivery",
+      "category": "cicd",
+      "answer": "Entrega contínua mantém versões prontas para publicação; implantação contínua automatiza publicação quando critérios são satisfeitos.",
+      "reference": "https://docs.github.com/en/actions",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-artifact",
+      "category": "cicd",
+      "answer": "Artefatos versionados permitem identificar exatamente o build testado e publicado.",
+      "reference": "https://docs.github.com/en/actions",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-rollback",
+      "category": "cicd",
+      "answer": "Rollback exige versão anterior compatível e plano para dados e migrações.",
+      "reference": "https://docs.github.com/en/actions",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-branch",
+      "category": "cicd",
+      "answer": "Branches isolam alterações; integração deve revisar diferenças, conflitos e testes antes de mesclar.",
+      "reference": "https://docs.github.com/en/actions",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-readme",
+      "category": "documentacao",
+      "answer": "README deve explicar propósito, instalação, execução, testes e limitações relevantes.",
+      "reference": "https://docs.github.com/en/repositories",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-contract",
+      "category": "documentacao",
+      "answer": "Documentar contratos inclui entradas, saídas, erros e invariantes.",
+      "reference": "https://docs.github.com/en/repositories",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-changelog",
+      "category": "documentacao",
+      "answer": "Changelog registra mudanças relevantes por versão, incluindo incompatibilidades.",
+      "reference": "https://docs.github.com/en/repositories",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    },
+    {
+      "id": "k18-runbook",
+      "category": "documentacao",
+      "answer": "Runbook descreve procedimentos operacionais, verificações e recuperação.",
+      "reference": "https://docs.github.com/en/repositories",
+      "referenceStatus": "referência temática sugerida, não consultada"
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k01-train-greeting-1",
+      "text": "oi jarvis",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-greeting-2",
+      "text": "ola tudo bem",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-greeting-3",
+      "text": "bom dia assistente",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-greeting-4",
+      "text": "boa tarde jarvis",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-greeting-5",
+      "text": "salve jarvis",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-greeting-6",
+      "text": "e ai tudo certo",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-date-1",
+      "text": "que dia é hj",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-date-2",
+      "text": "qual a data de hoje",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-date-3",
+      "text": "em que dia estamos",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-date-4",
+      "text": "me diga a data",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-date-5",
+      "text": "qual o dia atual",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-date-6",
+      "text": "hoje é que dia",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-time-1",
+      "text": "q hrs são",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-time-2",
+      "text": "me informe o horário",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-time-3",
+      "text": "que horas são agora",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-time-4",
+      "text": "qual a hora atual",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-time-5",
+      "text": "vc sabe as horas",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-time-6",
+      "text": "diga a hora",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-weather-1",
+      "text": "como está o clima",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-weather-2",
+      "text": "está chovendo agora",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-weather-3",
+      "text": "qual a temperatura",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-weather-4",
+      "text": "como está o tempo hoje",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-weather-5",
+      "text": "me informe o clima",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-weather-6",
+      "text": "faz frio agora",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-agenda-1",
+      "text": "oq temos que fazer hj",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-agenda-2",
+      "text": "quais minhas tarefas",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-agenda-3",
+      "text": "mostre minha agenda",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-agenda-4",
+      "text": "tenho compromissos hoje",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-agenda-5",
+      "text": "liste meus afazeres",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-agenda-6",
+      "text": "o que precisamos fazer hoje",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-explain-1",
+      "text": "explique o conceito de memória",
+      "intent": "explain",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-explain-2",
+      "text": "oq é um algoritmo",
+      "intent": "explain",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-explain-3",
+      "text": "me explique o que é LOD",
+      "intent": "explain",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-explain-4",
+      "text": "qual o significado de pixel",
+      "intent": "explain",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-explain-5",
+      "text": "como funciona a CPU",
+      "intent": "explain",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-explain-6",
+      "text": "vc sabe explicar cache",
+      "intent": "explain",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-convert-1",
+      "text": "converta este pdf em txt",
+      "intent": "convert",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-convert-2",
+      "text": "mude o formato da foto para png",
+      "intent": "convert",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-convert-3",
+      "text": "transforme este wav em mp3",
+      "intent": "convert",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-convert-4",
+      "text": "converter docx para pdf",
+      "intent": "convert",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-convert-5",
+      "text": "quero converter a imagem em webp",
+      "intent": "convert",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-convert-6",
+      "text": "transforme csv em json",
+      "intent": "convert",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-unknown-1",
+      "text": "meu cachorro está dormindo",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-unknown-2",
+      "text": "a parede é azul",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-unknown-3",
+      "text": "não quero falar disso",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-unknown-4",
+      "text": "qualquer coisa aleatória",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-unknown-5",
+      "text": "ontem vi um filme",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-train-unknown-6",
+      "text": "essa frase não contém pedido claro",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k01-eval-greeting-1",
+      "text": "olá meu assistente",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-greeting-2",
+      "text": "bom dia meu caro",
+      "intent": "greeting",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-date-1",
+      "text": "jarvis me fala a data de hj",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-date-2",
+      "text": "qual é a data atual",
+      "intent": "date",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-time-1",
+      "text": "jarvis pode dizer que horas são",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-time-2",
+      "text": "me fala o horário de agora",
+      "intent": "time",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-weather-1",
+      "text": "qual a condição meteorológica atual",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-weather-2",
+      "text": "jarvis tá chovendo",
+      "intent": "weather",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-agenda-1",
+      "text": "o que consta na minha agenda hoje",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-agenda-2",
+      "text": "quais são os compromissos de hj",
+      "intent": "agenda",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-explain-1",
+      "text": "pode esclarecer o conceito de vetor",
+      "intent": "explain",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-explain-2",
+      "text": "oq significa frustum culling",
+      "intent": "explain",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-convert-1",
+      "text": "passe este documento para pdf",
+      "intent": "convert",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-convert-2",
+      "text": "troque o formato desta fotografia para jpeg",
+      "intent": "convert",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-unknown-1",
+      "text": "a janela está aberta",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k01-eval-unknown-2",
+      "text": "gosto de música",
+      "intent": "unknown",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# K17 — Inteligência artificial
+37 conceitos em 8 áreas, 12 famílias de exercícios, 49 exemplos de treino e 49 de avaliação. 22 resultados numéricos conferidos. Dados sintéticos, referências temáticas não consultadas. Avaliação por paráfrases e problemas análogos, não prova de generalização. Separar validação de teste final antes de treinamento real. Não inclui pesos, modelos externos ou alterações de runtime. Classificação não concede autorização. Executar node knowledge/k17/validate.mjs. Sem alteração de main.

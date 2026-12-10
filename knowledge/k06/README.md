@@ -1,0 +1,2 @@
+# K06 — História
+32 fatos, seis áreas, 32 perguntas de treino e 32 de avaliação por paráfrase. Cronologia com anos negativos para a.C., sem ano zero, datas aproximadas sinalizadas. Referências temáticas sugeridas, não consultadas nesta execução; revisão historiográfica necessária antes de integração. Não representa cobertura completa da história. Executar node knowledge/k06/validate.mjs. Sem alteração de runtime ou main.

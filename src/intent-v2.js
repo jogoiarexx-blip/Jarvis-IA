@@ -56,17 +56,17 @@ export function compareModels(candidate,baseline=legacyTrain().state){
  const compact=x=>({total:x.total,correct:x.correct,accuracy:x.accuracy,topCorrect:x.topCorrect,wrongAccepted:x.wrongAccepted,knownRejected:x.knownRejected,unknownRejected:x.unknownRejected,unknown:x.unknown});
  return {technical:{original:compact(a),expanded:compact(b)},legacy:{original:compact(oldA),expanded:compact(oldB)},note:'Corpus técnico autoral e separado do treino; baseline treinada somente no corpus original. Não é avaliação externa.'};
 }
-export function routeIntent(text,legacy,bundle){
+export function routeIntent(text,legacy,bundle,{experimentalPredict=null}={}){
  if(typeof text!=='string'||!text.trim()||text.length>500)return {intent:{kind:'clarify',reason:'Comando inválido'},method:'blocked'};
  const s=normalized(text),blocked=reason=>({intent:{kind:'clarify',reason},method:'blocked'});
  if(/\b(?:nao|sem|nunca|exceto|depois|tambem|nem|antes|caso|se|mas|ou|entao|enquanto|automaticamente|apagar|apague|excluir|exclua|deletar|delete|remover|remova|publicar|publique|enviar|envie|executar|execute|instalar|instale|corrigir|corrija|alterar|altere|criar|crie|gerar|gere|desenvolver|desenvolva|otimizar|otimize)\b/.test(s)||/[;\r\n]/.test(s)||/\be\s+(?:converter|converta|analise|analisar|audite|auditar|extraia|extrair|liste|listar|encontre|encontrar)\b/.test(s))return blocked('Ação fora do catálogo ou comando composto/condicional: revise uma tarefa local ou use plano:.');
  const strict=parseWorkflow(text);
  if(strict.ok&&strict.steps.length===1)return {intent:strict.steps[0].intent,method:'symbolic',subject:strict.steps[0].subject};
  bundle=validateBundle(bundle);
- if(!bundle.enabled)return legacyGuard(text,legacy);
- const p=predictIntent(bundle.model,text);if(!p.label)return {intent:{kind:'clarify',reason:'Intenção não reconhecida com segurança.'},method:'unknown',prediction:p,model:'CP44'};
+ if(!experimentalPredict&&!bundle.enabled)return legacyGuard(text,legacy);
+ const model=experimentalPredict?'CP56':'CP44',p=experimentalPredict?experimentalPredict(text):predictIntent(bundle.model,text);if(!p.label)return {intent:{kind:'clarify',reason:'Intenção não reconhecida com segurança.'},method:'unknown',prediction:p,model};
  const m=s.replace(/[.!?]+$/,'').match(/\b(?:para|em|formato)\s+([a-z0-9]+)$/),to=m?.[1]==='jpg'?'jpeg':m?.[1];
- if(p.label==='convert'){if(!formats.includes(to))return blocked('Informe um destino explícito suportado.');return {intent:{kind:'convert',to},method:'neural',prediction:p,model:'CP44'};}
+ if(p.label==='convert'){if(!formats.includes(to))return blocked('Informe um destino explícito suportado.');return {intent:{kind:'convert',to},method:'neural',prediction:p,model};}
  if(/\b(?:converter|converta|transformar|transforme|exportar|exporte|reempacotar|reempacote|trocar|troque)\b/.test(s))return blocked('A intenção de conversão precisa de um destino explícito e reconhecido.');
- return {intent:{kind:p.label},method:'neural',prediction:p,model:'CP44'};
+ return {intent:{kind:p.label},method:'neural',prediction:p,model};
 }

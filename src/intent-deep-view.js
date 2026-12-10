@@ -1,0 +1,17 @@
+import {DEEP_KEY,PARAMETERS,emptyDeepBundle,validateDeepBundle,activationGate,predictDeep} from './intent-deep.js';
+import {readExpanded} from './intent-v2-view.js';
+let cachedRaw=null,cachedBundle=emptyDeepBundle();
+export function readDeep(){try{const raw=localStorage.getItem(DEEP_KEY);if(raw!==cachedRaw){cachedBundle=raw?validateDeepBundle(JSON.parse(raw)):emptyDeepBundle();cachedRaw=raw;}return cachedBundle;}catch{return emptyDeepBundle();}}
+export function mountDeep(){
+ const $=id=>document.getElementById(id),out=$('intent-deep-result');let worker=null,timer=null;
+ function render(){const b=readDeep();$('intent-deep-status').textContent=PARAMETERS+' parâmetros · '+b.model.examples.length+' exemplos adicionais · '+(b.enabled?'ATIVA':b.model.weights?'treinada, inativa':'não treinada');$('intent-deep-activate').disabled=!!worker||!b.model.weights||!activationGate(b.model).ok;$('intent-deep-disable').disabled=!!worker||!b.enabled;$('intent-deep-test').disabled=!!worker||!b.model.weights;}
+ function save(b){localStorage.setItem(DEEP_KEY,JSON.stringify(validateDeepBundle(b)));render();}
+ function finish(){clearTimeout(timer);worker?.terminate();worker=null;for(const id of ['intent-deep-train','intent-deep-reset'])$(id).disabled=false;$('intent-deep-stop').disabled=true;render();}
+ $('intent-deep-train').onclick=()=>{if(worker)return;try{const examples=$('intent-deep-copy').checked?readExpanded().model.examples:[];worker=new Worker(new URL('./intent-deep-worker.js',import.meta.url),{type:'module'});for(const id of ['intent-deep-train','intent-deep-reset','intent-deep-activate','intent-deep-disable','intent-deep-test'])$(id).disabled=true;$('intent-deep-stop').disabled=false;out.textContent='Treinando duas arquiteturas localmente…';worker.onmessage=e=>{try{if(!e.data.ok)throw Error(e.data.error);save({enabled:false,model:e.data.state});const {trainMs,loss,curve,trainCount,comparison}=e.data;out.textContent=JSON.stringify({trainMs,loss,curve,trainCount,comparison},null,2);}catch(err){out.textContent=err.message;}finally{finish();}};worker.onerror=()=>{out.textContent='Worker indisponível; estado anterior preservado.';finish();};timer=setTimeout(()=>{out.textContent='Tempo limite de 120 s; estado anterior preservado.';finish();},120000);worker.postMessage({examples});}catch(e){out.textContent=e.message;finish();}};
+ $('intent-deep-stop').onclick=()=>{if(worker){finish();out.textContent='Treino cancelado; estado anterior preservado.';}};
+ $('intent-deep-test').onclick=()=>{try{out.textContent=JSON.stringify(predictDeep(readDeep().model,$('intent-deep-input').value),null,2);}catch(e){out.textContent=e.message;}};
+ $('intent-deep-activate').onclick=()=>{if(worker)return;try{const b=readDeep();if(!b.model.weights||!activationGate(b.model).ok)throw Error('Critérios não atingidos');if(confirm('Ativar CP56 apenas como sugestão neural? CP44 permanece preservada.')){save({...b,enabled:true});out.textContent='CP56 ativa. Regras simbólicas e aprovação continuam obrigatórias.';}}catch(e){out.textContent=e.message;}};
+ $('intent-deep-disable').onclick=()=>{if(!worker)try{save({...readDeep(),enabled:false});out.textContent='CP56 desativada; voltou à configuração anterior.';}catch(e){out.textContent=e.message;}};
+ $('intent-deep-reset').onclick=()=>{if(!worker&&confirm('Remover somente pesos CP56?'))try{localStorage.removeItem(DEEP_KEY);render();out.textContent='CP56 reiniciada.';}catch(e){out.textContent=e.message;}};
+ render();
+}

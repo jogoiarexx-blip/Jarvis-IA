@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "deducao",
+      "title": "Dedução",
+      "definition": "Se as premissas são verdadeiras e o argumento é válido, a conclusão é verdadeira.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "inducao",
+      "title": "Indução",
+      "definition": "Observações sustentam generalizações revisáveis, não garantias universais.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "modus-ponens",
+      "title": "Modus ponens",
+      "definition": "P implica Q; P; logo Q.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "modus-tollens",
+      "title": "Modus tollens",
+      "definition": "P implica Q; não Q; logo não P.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "afirmacao-consequente",
+      "title": "Afirmação do consequente",
+      "definition": "P implica Q e Q não garantem P.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "negacao-antecedente",
+      "title": "Negação do antecedente",
+      "definition": "P implica Q e não P não garantem não Q.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "necessaria",
+      "title": "Condição necessária",
+      "definition": "Q é necessária para P quando P implica Q.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "suficiente",
+      "title": "Condição suficiente",
+      "definition": "P é suficiente para Q quando P implica Q.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "contradicao",
+      "title": "Contradição",
+      "definition": "P e não P não podem ser ambos verdadeiros na lógica clássica.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "causalidade",
+      "title": "Causalidade",
+      "definition": "Correlação isolada não demonstra causa.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "decisao",
+      "title": "Decisão sob restrições",
+      "definition": "Compare alternativas viáveis segundo critérios explícitos; não execute sem autorização.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "incerteza",
+      "title": "Informação insuficiente",
+      "definition": "Ausência de prova não é prova de falsidade.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    },
+    {
+      "id": "demorgan",
+      "title": "Leis de De Morgan",
+      "definition": "Não (P e Q) equivale a não P ou não Q; não (P ou Q) equivale a não P e não Q.",
+      "reference": "https://openstax.org/details/books/contemporary-mathematics",
+      "referenceStatus": "referência temática não consultada"
+    }
+  ]
+}

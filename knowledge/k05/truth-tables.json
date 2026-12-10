@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "tables": [
+    {
+      "operator": "AND",
+      "rows": [
+        {
+          "inputs": [
+            false,
+            false
+          ],
+          "output": false
+        },
+        {
+          "inputs": [
+            false,
+            true
+          ],
+          "output": false
+        },
+        {
+          "inputs": [
+            true,
+            false
+          ],
+          "output": false
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true
+        }
+      ]
+    },
+    {
+      "operator": "OR",
+      "rows": [
+        {
+          "inputs": [
+            false,
+            false
+          ],
+          "output": false
+        },
+        {
+          "inputs": [
+            false,
+            true
+          ],
+          "output": true
+        },
+        {
+          "inputs": [
+            true,
+            false
+          ],
+          "output": true
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true
+        }
+      ]
+    },
+    {
+      "operator": "XOR",
+      "rows": [
+        {
+          "inputs": [
+            false,
+            false
+          ],
+          "output": false
+        },
+        {
+          "inputs": [
+            false,
+            true
+          ],
+          "output": true
+        },
+        {
+          "inputs": [
+            true,
+            false
+          ],
+          "output": true
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": false
+        }
+      ]
+    },
+    {
+      "operator": "IMPLIES",
+      "rows": [
+        {
+          "inputs": [
+            false,
+            false
+          ],
+          "output": true
+        },
+        {
+          "inputs": [
+            false,
+            true
+          ],
+          "output": true
+        },
+        {
+          "inputs": [
+            true,
+            false
+          ],
+          "output": false
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true
+        }
+      ]
+    },
+    {
+      "operator": "IFF",
+      "rows": [
+        {
+          "inputs": [
+            false,
+            false
+          ],
+          "output": true
+        },
+        {
+          "inputs": [
+            false,
+            true
+          ],
+          "output": false
+        },
+        {
+          "inputs": [
+            true,
+            false
+          ],
+          "output": false
+        },
+        {
+          "inputs": [
+            true,
+            true
+          ],
+          "output": true
+        }
+      ]
+    },
+    {
+      "operator": "NOT",
+      "rows": [
+        {
+          "inputs": [
+            false
+          ],
+          "output": true
+        },
+        {
+          "inputs": [
+            true
+          ],
+          "output": false
+        }
+      ]
+    }
+  ]
+}

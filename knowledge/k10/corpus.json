@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k10-train-1",
+      "text": "Qual a função da membrana plasmática?",
+      "intent": "biology_knowledge",
+      "factId": "k10-membrana",
+      "answer": "A membrana plasmática delimita a célula e regula seletivamente a passagem de substâncias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-2",
+      "text": "O que fazem os ribossomos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-ribossomo",
+      "answer": "Ribossomos sintetizam proteínas a partir da informação do RNA mensageiro.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-3",
+      "text": "Qual a função das mitocôndrias?",
+      "intent": "biology_knowledge",
+      "factId": "k10-mitocondria",
+      "answer": "Mitocôndrias participam da respiração celular aeróbia e da produção de ATP em muitas células eucarióticas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-4",
+      "text": "O que caracteriza uma célula procariótica?",
+      "intent": "biology_knowledge",
+      "factId": "k10-procarionte",
+      "answer": "Células procarióticas não possuem núcleo delimitado por membrana.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-5",
+      "text": "O que é mitose?",
+      "intent": "biology_knowledge",
+      "factId": "k10-mitose",
+      "answer": "A mitose separa cromossomos duplicados em dois núcleos, normalmente preservando o número cromossômico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-6",
+      "text": "Qual a função do coração humano?",
+      "intent": "biology_knowledge",
+      "factId": "k10-coracao",
+      "answer": "O coração bombeia sangue pelos circuitos pulmonar e sistêmico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-7",
+      "text": "Onde ocorrem as trocas gasosas pulmonares?",
+      "intent": "biology_knowledge",
+      "factId": "k10-pulmao",
+      "answer": "Nos alvéolos pulmonares ocorre troca de gases entre ar e sangue.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-8",
+      "text": "Qual a função dos rins?",
+      "intent": "biology_knowledge",
+      "factId": "k10-rim",
+      "answer": "Os rins filtram o plasma e regulam água, eletrólitos e equilíbrio ácido-base, formando urina.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-9",
+      "text": "Onde ocorre a maior parte da absorção de nutrientes?",
+      "intent": "biology_knowledge",
+      "factId": "k10-intestino",
+      "answer": "O intestino delgado é o principal local de absorção de nutrientes da digestão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-10",
+      "text": "Para que serve o esqueleto humano?",
+      "intent": "biology_knowledge",
+      "factId": "k10-esqueleto",
+      "answer": "O esqueleto sustenta o corpo, protege órgãos e participa do movimento em conjunto com músculos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-11",
+      "text": "Como músculos esqueléticos produzem movimento?",
+      "intent": "biology_knowledge",
+      "factId": "k10-musculo",
+      "answer": "Músculos esqueléticos produzem força por contração e movimentam segmentos corporais através de articulações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-12",
+      "text": "Qual a função do DNA?",
+      "intent": "biology_knowledge",
+      "factId": "k10-dna",
+      "answer": "DNA armazena informação genética em sequências de nucleotídeos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-13",
+      "text": "Quais são os pares de bases do DNA?",
+      "intent": "biology_knowledge",
+      "factId": "k10-bases",
+      "answer": "No DNA de dupla fita, adenina pareia com timina e citosina com guanina.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-14",
+      "text": "O que é um gene?",
+      "intent": "biology_knowledge",
+      "factId": "k10-gene",
+      "answer": "Um gene é uma região de DNA cuja expressão contribui para produzir um RNA funcional ou um produto proteico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-15",
+      "text": "O que são alelos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-alelo",
+      "answer": "Alelos são versões de uma sequência genética em determinado locus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-16",
+      "text": "Qual a função da meiose?",
+      "intent": "biology_knowledge",
+      "factId": "k10-meiose",
+      "answer": "A meiose reduz o número de conjuntos cromossômicos e contribui para a diversidade genética.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-17",
+      "text": "O que é mutação genética?",
+      "intent": "biology_knowledge",
+      "factId": "k10-mutacao",
+      "answer": "Mutações são alterações na sequência do material genético; seus efeitos podem ser neutros, prejudiciais ou benéficos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-18",
+      "text": "Como funciona a seleção natural?",
+      "intent": "biology_knowledge",
+      "factId": "k10-selecao",
+      "answer": "Seleção natural ocorre quando diferenças hereditárias afetam o sucesso reprodutivo em determinado ambiente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-19",
+      "text": "O que é deriva genética?",
+      "intent": "biology_knowledge",
+      "factId": "k10-deriva",
+      "answer": "Deriva genética é a mudança aleatória de frequências alélicas, especialmente relevante em populações pequenas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-20",
+      "text": "O que é adaptação evolutiva?",
+      "intent": "biology_knowledge",
+      "factId": "k10-adaptacao",
+      "answer": "Adaptações evolutivas são características hereditárias favorecidas pela seleção em determinado contexto ambiental.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-21",
+      "text": "O que significa ancestralidade comum?",
+      "intent": "biology_knowledge",
+      "factId": "k10-ancestral",
+      "answer": "Espécies podem compartilhar ancestrais comuns; evolução não é uma escada de progresso obrigatório.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-22",
+      "text": "O que é um ecossistema?",
+      "intent": "biology_knowledge",
+      "factId": "k10-ecossistema",
+      "answer": "Um ecossistema inclui organismos, ambiente físico e suas interações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-23",
+      "text": "O que representa uma cadeia alimentar?",
+      "intent": "biology_knowledge",
+      "factId": "k10-cadeia",
+      "answer": "Uma cadeia alimentar representa transferências de matéria e energia entre organismos por alimentação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-24",
+      "text": "Qual a função dos decompositores?",
+      "intent": "biology_knowledge",
+      "factId": "k10-decompositor",
+      "answer": "Decompositores transformam matéria orgânica e contribuem para a reciclagem de nutrientes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-25",
+      "text": "O que é biodiversidade?",
+      "intent": "biology_knowledge",
+      "factId": "k10-biodiversidade",
+      "answer": "Biodiversidade abrange diversidade genética, de espécies e de ecossistemas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-26",
+      "text": "O que é capacidade de suporte ecológica?",
+      "intent": "biology_knowledge",
+      "factId": "k10-capacidade",
+      "answer": "Capacidade de suporte é o tamanho populacional que um ambiente consegue sustentar sob determinadas condições, podendo variar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-27",
+      "text": "Como funciona a fotossíntese oxigênica?",
+      "intent": "biology_knowledge",
+      "factId": "k10-fotossintese",
+      "answer": "Na fotossíntese oxigênica, energia luminosa permite formar compostos orgânicos a partir de CO₂ e água, liberando oxigênio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-28",
+      "text": "Qual a função do xilema?",
+      "intent": "biology_knowledge",
+      "factId": "k10-xilema",
+      "answer": "O xilema transporta principalmente água e sais minerais nas plantas vasculares.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-29",
+      "text": "Qual a função do floema?",
+      "intent": "biology_knowledge",
+      "factId": "k10-floema",
+      "answer": "O floema distribui compostos orgânicos entre regiões produtoras e consumidoras ou armazenadoras.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-30",
+      "text": "Todas as bactérias causam doenças?",
+      "intent": "biology_knowledge",
+      "factId": "k10-bacteria",
+      "answer": "Bactérias são organismos celulares procarióticos; muitas são inofensivas ou benéficas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-31",
+      "text": "Por que vírus dependem de hospedeiros?",
+      "intent": "biology_knowledge",
+      "factId": "k10-virus",
+      "answer": "Vírus dependem de células hospedeiras para produzir novas partículas virais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-32",
+      "text": "Como fungos obtêm nutrientes?",
+      "intent": "biology_knowledge",
+      "factId": "k10-fungos",
+      "answer": "Fungos são eucariontes heterotróficos que obtêm nutrientes por absorção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-33",
+      "text": "Qual a função de um neurônio?",
+      "intent": "biology_knowledge",
+      "factId": "k10-neuronio",
+      "answer": "Neurônios são células especializadas na recepção, integração e transmissão de sinais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-34",
+      "text": "Qual a função típica dos dendritos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-dendrito",
+      "answer": "Dendritos geralmente recebem sinais de outras células.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-35",
+      "text": "Qual a função típica do axônio?",
+      "intent": "biology_knowledge",
+      "factId": "k10-axonio",
+      "answer": "O axônio geralmente conduz potenciais de ação até regiões de comunicação com outras células.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-36",
+      "text": "O que é uma sinapse?",
+      "intent": "biology_knowledge",
+      "factId": "k10-sinapse",
+      "answer": "Sinapses são junções de comunicação entre células; podem ser químicas ou elétricas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-37",
+      "text": "O que é plasticidade neural?",
+      "intent": "biology_knowledge",
+      "factId": "k10-plasticidade",
+      "answer": "Plasticidade neural é a capacidade de circuitos nervosos mudarem suas propriedades e conexões com experiência ou outros fatores.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-38",
+      "text": "Qual a função das células gliais?",
+      "intent": "biology_knowledge",
+      "factId": "k10-glia",
+      "answer": "Células gliais exercem funções de suporte, regulação e proteção, entre outras, no sistema nervoso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-39",
+      "text": "Qual a diferença entre redes neurais biológicas e artificiais?",
+      "intent": "biology_knowledge",
+      "factId": "k10-rede",
+      "answer": "Redes neurais artificiais são abstrações matemáticas inspiradas parcialmente em sistemas nervosos, não réplicas de cérebros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-40",
+      "text": "Como anatomia auxilia a animação de personagens?",
+      "intent": "biology_knowledge",
+      "factId": "k10-articulacao",
+      "answer": "Esqueletos digitais e articulações podem aproximar movimentos anatômicos, mas não simulam toda a fisiologia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-train-41",
+      "text": "Como representar ecossistemas em jogos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-ecologia-sim",
+      "answer": "Uma simulação ecológica de jogo pode representar recursos, reprodução e competição por regras simplificadas, sem equivaler a um ecossistema real.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k10-evaluation-1",
+      "text": "Como a célula controla a passagem de substâncias pela sua fronteira?",
+      "intent": "biology_knowledge",
+      "factId": "k10-membrana",
+      "answer": "A membrana plasmática delimita a célula e regula seletivamente a passagem de substâncias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-2",
+      "text": "Qual estrutura celular traduz RNA mensageiro em proteínas?",
+      "intent": "biology_knowledge",
+      "factId": "k10-ribossomo",
+      "answer": "Ribossomos sintetizam proteínas a partir da informação do RNA mensageiro.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-3",
+      "text": "Que organela participa da produção aeróbia de ATP?",
+      "intent": "biology_knowledge",
+      "factId": "k10-mitocondria",
+      "answer": "Mitocôndrias participam da respiração celular aeróbia e da produção de ATP em muitas células eucarióticas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-4",
+      "text": "Bactérias possuem núcleo membranoso?",
+      "intent": "biology_knowledge",
+      "factId": "k10-procarionte",
+      "answer": "Células procarióticas não possuem núcleo delimitado por membrana.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-5",
+      "text": "Qual divisão nuclear normalmente conserva o número de cromossomos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-mitose",
+      "answer": "A mitose separa cromossomos duplicados em dois núcleos, normalmente preservando o número cromossômico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-6",
+      "text": "Que órgão impulsiona o sangue na circulação?",
+      "intent": "biology_knowledge",
+      "factId": "k10-coracao",
+      "answer": "O coração bombeia sangue pelos circuitos pulmonar e sistêmico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-7",
+      "text": "Qual a função dos alvéolos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-pulmao",
+      "answer": "Nos alvéolos pulmonares ocorre troca de gases entre ar e sangue.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-8",
+      "text": "Que órgãos participam da regulação de água e da formação de urina?",
+      "intent": "biology_knowledge",
+      "factId": "k10-rim",
+      "answer": "Os rins filtram o plasma e regulam água, eletrólitos e equilíbrio ácido-base, formando urina.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-9",
+      "text": "Qual segmento intestinal absorve a maior parte dos nutrientes?",
+      "intent": "biology_knowledge",
+      "factId": "k10-intestino",
+      "answer": "O intestino delgado é o principal local de absorção de nutrientes da digestão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-10",
+      "text": "Quais funções os ossos desempenham no corpo?",
+      "intent": "biology_knowledge",
+      "factId": "k10-esqueleto",
+      "answer": "O esqueleto sustenta o corpo, protege órgãos e participa do movimento em conjunto com músculos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-11",
+      "text": "Qual relação existe entre músculos e articulações?",
+      "intent": "biology_knowledge",
+      "factId": "k10-musculo",
+      "answer": "Músculos esqueléticos produzem força por contração e movimentam segmentos corporais através de articulações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-12",
+      "text": "Em que forma a informação genética está registrada no DNA?",
+      "intent": "biology_knowledge",
+      "factId": "k10-dna",
+      "answer": "DNA armazena informação genética em sequências de nucleotídeos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-13",
+      "text": "Como as bases complementares se associam no DNA?",
+      "intent": "biology_knowledge",
+      "factId": "k10-bases",
+      "answer": "No DNA de dupla fita, adenina pareia com timina e citosina com guanina.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-14",
+      "text": "Como se define um gene molecularmente?",
+      "intent": "biology_knowledge",
+      "factId": "k10-gene",
+      "answer": "Um gene é uma região de DNA cuja expressão contribui para produzir um RNA funcional ou um produto proteico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-15",
+      "text": "Como se chamam versões alternativas de um locus genético?",
+      "intent": "biology_knowledge",
+      "factId": "k10-alelo",
+      "answer": "Alelos são versões de uma sequência genética em determinado locus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-16",
+      "text": "Que processo reduz a ploidia durante a reprodução sexuada?",
+      "intent": "biology_knowledge",
+      "factId": "k10-meiose",
+      "answer": "A meiose reduz o número de conjuntos cromossômicos e contribui para a diversidade genética.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-17",
+      "text": "Toda mutação genética é prejudicial?",
+      "intent": "biology_knowledge",
+      "factId": "k10-mutacao",
+      "answer": "Mutações são alterações na sequência do material genético; seus efeitos podem ser neutros, prejudiciais ou benéficos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-18",
+      "text": "Qual relação existe entre hereditariedade e sucesso reprodutivo na seleção?",
+      "intent": "biology_knowledge",
+      "factId": "k10-selecao",
+      "answer": "Seleção natural ocorre quando diferenças hereditárias afetam o sucesso reprodutivo em determinado ambiente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-19",
+      "text": "Qual mecanismo evolutivo altera frequências alélicas por acaso?",
+      "intent": "biology_knowledge",
+      "factId": "k10-deriva",
+      "answer": "Deriva genética é a mudança aleatória de frequências alélicas, especialmente relevante em populações pequenas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-20",
+      "text": "Por que uma adaptação depende do ambiente?",
+      "intent": "biology_knowledge",
+      "factId": "k10-adaptacao",
+      "answer": "Adaptações evolutivas são características hereditárias favorecidas pela seleção em determinado contexto ambiental.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-21",
+      "text": "A evolução segue necessariamente uma escala de progresso?",
+      "intent": "biology_knowledge",
+      "factId": "k10-ancestral",
+      "answer": "Espécies podem compartilhar ancestrais comuns; evolução não é uma escada de progresso obrigatório.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-22",
+      "text": "Quais componentes formam um ecossistema?",
+      "intent": "biology_knowledge",
+      "factId": "k10-ecossistema",
+      "answer": "Um ecossistema inclui organismos, ambiente físico e suas interações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-23",
+      "text": "Como a energia passa entre níveis tróficos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-cadeia",
+      "answer": "Uma cadeia alimentar representa transferências de matéria e energia entre organismos por alimentação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-24",
+      "text": "Como fungos e bactérias decompositoras participam dos ciclos de nutrientes?",
+      "intent": "biology_knowledge",
+      "factId": "k10-decompositor",
+      "answer": "Decompositores transformam matéria orgânica e contribuem para a reciclagem de nutrientes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-25",
+      "text": "Quais níveis de diversidade biológica podem ser considerados?",
+      "intent": "biology_knowledge",
+      "factId": "k10-biodiversidade",
+      "answer": "Biodiversidade abrange diversidade genética, de espécies e de ecossistemas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-26",
+      "text": "Por que a capacidade de suporte de um ambiente pode mudar?",
+      "intent": "biology_knowledge",
+      "factId": "k10-capacidade",
+      "answer": "Capacidade de suporte é o tamanho populacional que um ambiente consegue sustentar sob determinadas condições, podendo variar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-27",
+      "text": "Qual processo usa luz para fixar carbono e liberar oxigênio?",
+      "intent": "biology_knowledge",
+      "factId": "k10-fotossintese",
+      "answer": "Na fotossíntese oxigênica, energia luminosa permite formar compostos orgânicos a partir de CO₂ e água, liberando oxigênio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-28",
+      "text": "Qual tecido vegetal conduz água e minerais?",
+      "intent": "biology_knowledge",
+      "factId": "k10-xilema",
+      "answer": "O xilema transporta principalmente água e sais minerais nas plantas vasculares.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-29",
+      "text": "Qual tecido vegetal transporta açúcares entre fontes e destinos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-floema",
+      "answer": "O floema distribui compostos orgânicos entre regiões produtoras e consumidoras ou armazenadoras.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-30",
+      "text": "Como se classificam as células bacterianas?",
+      "intent": "biology_knowledge",
+      "factId": "k10-bacteria",
+      "answer": "Bactérias são organismos celulares procarióticos; muitas são inofensivas ou benéficas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-31",
+      "text": "Vírus conseguem se replicar autonomamente fora de células?",
+      "intent": "biology_knowledge",
+      "factId": "k10-virus",
+      "answer": "Vírus dependem de células hospedeiras para produzir novas partículas virais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-32",
+      "text": "Qual modo de nutrição caracteriza os fungos?",
+      "intent": "biology_knowledge",
+      "factId": "k10-fungos",
+      "answer": "Fungos são eucariontes heterotróficos que obtêm nutrientes por absorção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-33",
+      "text": "Que célula nervosa integra e transmite sinais?",
+      "intent": "biology_knowledge",
+      "factId": "k10-neuronio",
+      "answer": "Neurônios são células especializadas na recepção, integração e transmissão de sinais.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-34",
+      "text": "Que prolongamentos neuronais geralmente recebem sinais?",
+      "intent": "biology_knowledge",
+      "factId": "k10-dendrito",
+      "answer": "Dendritos geralmente recebem sinais de outras células.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-35",
+      "text": "Por qual prolongamento neuronal normalmente se propagam potenciais de ação?",
+      "intent": "biology_knowledge",
+      "factId": "k10-axonio",
+      "answer": "O axônio geralmente conduz potenciais de ação até regiões de comunicação com outras células.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-36",
+      "text": "Quais são os dois tipos gerais de sinapse?",
+      "intent": "biology_knowledge",
+      "factId": "k10-sinapse",
+      "answer": "Sinapses são junções de comunicação entre células; podem ser químicas ou elétricas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-37",
+      "text": "Como circuitos nervosos podem mudar com a experiência?",
+      "intent": "biology_knowledge",
+      "factId": "k10-plasticidade",
+      "answer": "Plasticidade neural é a capacidade de circuitos nervosos mudarem suas propriedades e conexões com experiência ou outros fatores.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-38",
+      "text": "Além dos neurônios, quais células regulam o ambiente nervoso?",
+      "intent": "biology_knowledge",
+      "factId": "k10-glia",
+      "answer": "Células gliais exercem funções de suporte, regulação e proteção, entre outras, no sistema nervoso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-39",
+      "text": "Uma rede neural artificial reproduz integralmente um cérebro?",
+      "intent": "biology_knowledge",
+      "factId": "k10-rede",
+      "answer": "Redes neurais artificiais são abstrações matemáticas inspiradas parcialmente em sistemas nervosos, não réplicas de cérebros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-40",
+      "text": "Um rig de personagem representa toda a fisiologia humana?",
+      "intent": "biology_knowledge",
+      "factId": "k10-articulacao",
+      "answer": "Esqueletos digitais e articulações podem aproximar movimentos anatômicos, mas não simulam toda a fisiologia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k10-evaluation-41",
+      "text": "Uma simulação de população em jogo reproduz toda a ecologia real?",
+      "intent": "biology_knowledge",
+      "factId": "k10-ecologia-sim",
+      "answer": "Uma simulação ecológica de jogo pode representar recursos, reprodução e competição por regras simplificadas, sem equivaler a um ecossistema real.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

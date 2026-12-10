@@ -70,6 +70,9 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ const advancedRequest=input.match(/^\s*(?:jarvis[, ]+)?l[oó]gica( do projeto)?\s*:\s*(.+)$/i);
+ if(advancedRequest){const m=await import('./advanced-logic.js'),scope=advancedRequest[1]?'projeto':'geral',goal=advancedRequest[2].trim();out.textContent=m.formatLogic(m.reasonAdvanced(m.logicContext(localStorage,data,scope),goal));nextModule('logic-run','Abrir raciocínio lógico',()=>{$('logic-scope').value=scope;$('logic-goal').value=goal;$('logic-rules').value='';$('logic-assumptions').value='';$('logic-revision').value='';$('logic-result').textContent='';$('logic-detail').textContent='';});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?revisar conhecimentos(?: do projeto)?[.!?\s]*$/i.test(input)){
  const m=await import('./knowledge-review.js'),scope=/do projeto/i.test(input)?'projeto':'geral';out.textContent=m.formatReview(m.auditKnowledge(m.readReviewContext(localStorage),scope),m.readReviews(localStorage));nextModule('review-run','Abrir revisão de conhecimentos',()=>{$('review-scope').value=scope;});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;
  }
@@ -250,3 +253,6 @@ dashboard.onOpen('lesson-search',async()=>{const m=await modules.get('lesson-sea
 
 modules.register('review-run',()=>import('./knowledge-review-view.js').then(m=>m.mountKnowledgeReview()));
 dashboard.onOpen('review-run',async()=>{const m=await modules.get('review-run');m.refresh();});
+
+modules.register('logic-run',()=>import('./advanced-logic-view.js').then(m=>m.mountAdvancedLogic(()=>data)));
+dashboard.onOpen('logic-run',()=>modules.get('logic-run'));

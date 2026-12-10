@@ -1,0 +1,2 @@
+# K19 — Resolução de problemas
+19 conceitos, 14 famílias de problemas, 33 exemplos de treino e 33 de avaliação. 14 resultados numéricos conferidos durante geração. Protocolo educacional, não executor. Dados sintéticos; avaliação por problemas análogos, não prova de raciocínio geral. Validador acumulado ainda não executado. Executar node knowledge/k19/validate.mjs. Sem alteração de runtime ou main.

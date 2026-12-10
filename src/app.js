@@ -1,3 +1,4 @@
+import {mountWorkspace} from './workspace-view.js';
 import {dailyIntent,dailyReply,localWeather} from './daily.js';
 import {conversationalRoute,keywords,retrieveFacts} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
@@ -140,6 +141,7 @@ mountSkills(()=>data);
 mountProgram();
 
 voiceUI=mountVoice({isBusy:()=>chatBusy});
+mountWorkspace({dashboard,isBusy:()=>chatBusy});
 
 mountPerformance(()=>modules.stats());
 

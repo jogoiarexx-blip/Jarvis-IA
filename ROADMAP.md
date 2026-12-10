@@ -68,7 +68,7 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP51: Compreensão avançada do português — implementado; corpus autoral 71/71, CI 272/272 e Chromium 63 verificações aprovadas.
 - CP52: Ampliação do vocabulário e conhecimento técnico — implementado; 66 notas autorais em 8 áreas, 236 entradas de vocabulário, busca local e integração ao chat; CI 280/280, Chromium 67 verificações e Pages aprovados.
 - CP53: Interpretação de perguntas complexas — implementado; decomposição de até 4 consultas, comparação e relações autorais, hipóteses de diagnóstico e lacunas explícitas; CI 285/285, Chromium 69 verificações e Pages aprovados.
-- CP54: Composição de respostas contextualizadas — implementado; composição com proveniência, deduplicação textual, divergências explícitas e modos de continuidade; CI a verificar.
+- CP54: Composição de respostas contextualizadas — implementado; composição com proveniência, deduplicação textual, divergências explícitas e modos de continuidade; CI 291/291 e Chromium 72 verificações aprovadas.
 - CP55: Personalidade e conversação natural — planejado.
 
 ### Fase 2 — Redes neurais
@@ -121,3 +121,5 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP90: Validação e lançamento da V4.0 — planejado.
 
 - CP51-U (intermediário): interface chat-first, ferramentas recolhidas, saudação com data local, rotina manual e clima opcional Open-Meteo; CI e navegador a verificar.
+
+- CP54-UI (intermediário antes do CP55): interface chat-first inspirada na referência enviada, barra lateral, núcleo central, composer compacto, atalhos e adaptação móvel; sem avanço no total de 40 checkpoints. CI a verificar.

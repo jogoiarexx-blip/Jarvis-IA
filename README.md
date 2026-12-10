@@ -63,3 +63,5 @@ CP52: biblioteca técnica local, 66 conceitos em oito áreas. Pergunte 'O que é
 CP53: pergunte 'Qual a diferença entre CPU e GPU?', 'Como LOD afeta o FPS?' ou 'O que é LOD? O que é KTX2?'. O Jarvis separa assuntos, relaciona conceitos cadastrados e indica informações faltantes. Diagnósticos são hipóteses, nunca medição automática.
 
 CP54: respostas com fontes e tipos de evidência separados. Após uma consulta técnica, peça 'resuma', 'como aplicar isso?', 'quais são os limites?' ou 'mostre as fontes'. 'Como aplicar LOD no meu jogo?' consulta também registros do projeto ativo, se houver. Divergências explícitas permanecem a revisar; não executa mudanças.
+
+CP54-UI: nova interface escura inspirada no modelo enviado, com menu lateral recolhível em telas pequenas e atalhos para anexar, voz, projetos e arquivos. Configurações e histórico permanecem acessíveis no menu.

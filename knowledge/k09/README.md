@@ -1,0 +1,2 @@
+# K09 — Química
+118 elementos (número, símbolo e nome), 20 conceitos, 8 fórmulas, 16 exercícios numéricos e 174 exemplos no corpus (87 treino, 87 avaliação). Elementos alternados entre conjuntos; avaliação de símbolos inéditos exige recuperação da tabela, não inferência pelo nome. Conceitos avaliados por paráfrase. Referências temáticas não consultadas. Sem procedimentos experimentais perigosos. Validador: node knowledge/k09/validate.mjs. Sem alteração de runtime ou main.

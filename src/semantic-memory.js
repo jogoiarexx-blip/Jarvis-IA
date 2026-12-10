@@ -3,6 +3,8 @@ import {localEmbeddings,denseCosine} from './word-embeddings.js';
 import {validateLongMemory,recallLong,recallWorking,memoryRequest} from './long-memory.js';
 import {validateProjects,activeRecords,projectConflicts,retrieveProject} from './project-memory.js';
 const threshold=.45,coverage=.60;
+export function semanticEligibility(q){return q.known.length>=2&&q.coverage>=coverage;}
+export function semanticThreshold(){return threshold;}
 export function semanticRequest(input){
  if(typeof input!=='string'||input.length>600||/[\r\n;]/.test(input))return null;
  const m=input.trim().match(/^(?:jarvis[, ]+)?mem[oó]ria sem[aâ]ntica(?:\s+(da conversa|do projeto|persistente))?\s*:\s*(.{1,500})$/i);
@@ -11,7 +13,7 @@ export function semanticRequest(input){
 }
 function hybrid(rows,lexical,query,limit){
  if(typeof query!=='string'||!query.trim()||query.length>500||!Number.isInteger(limit)||limit<1||limit>10)throw Error('Consulta ou limite inválido');
- const model=localEmbeddings(),q=model.vectorize(query),eligible=q.known.length>=2&&q.coverage>=coverage;
+ const model=localEmbeddings(),q=model.vectorize(query),eligible=semanticEligibility(q);
  const exact=lexical.map(x=>({...x,method:'lexical'})),ids=new Set(exact.map(x=>x.key));
  const approx=eligible?rows.filter(x=>!ids.has(x.key)).map(x=>{
  const v=model.vectorize(x.indexText);

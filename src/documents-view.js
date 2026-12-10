@@ -8,5 +8,5 @@ export function mountDocuments(learn){
  $('doc-save').onclick=()=>{if(!pending||busy)return;try{const k=extract(pending);save([...docs,pending]);out.textContent='Documento indexado: '+pending.name;$('doc-candidates').value=JSON.stringify(k,null,2);$('doc-learn').disabled=!k.facts.length&&!k.rules.length;pending=null;$('doc-save').disabled=true;}catch(e){out.textContent=e.message;}};
  $('doc-learn').onclick=()=>{try{const k=JSON.parse($('doc-candidates').value);if(!confirm('Adicionar os fatos e regras revisados à memória?'))return;learn(k);out.textContent='Conhecimentos aprovados adicionados.';$('doc-learn').disabled=true;}catch(e){out.textContent=e.message;}};
  $('doc-search').onclick=()=>{out.textContent=retrieve(index,$('doc-query').value).map(r=>r.name+' #'+r.part+'\n'+r.text).join('\n\n')||'Nenhum trecho relacionado.';};
- render();return {indexText:(name,text)=>{if(busy)throw Error('Biblioteca ocupada');const d=parseDocument(name.slice(0,240)+'.txt',text);save([...docs,d]);},suggest:q=>retrieve(index,q,3).map(r=>r.name+' #'+r.part+': '+r.text.slice(0,500)).join('\n')};
+ render();return {indexText:(name,text)=>{if(busy)throw Error('Biblioteca ocupada');const d=parseDocument(name.slice(0,240)+'.txt',text);save([...docs,d]);},matches:q=>retrieve(index,q,3),suggest:q=>retrieve(index,q,3).map(r=>r.name+' #'+r.part+': '+r.text.slice(0,500)).join('\n')};
 }

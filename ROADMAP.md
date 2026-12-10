@@ -67,8 +67,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 ### Fase 1 — Inteligência conversacional
 - CP51: Compreensão avançada do português — implementado; corpus autoral 71/71, CI 272/272 e Chromium 63 verificações aprovadas.
 - CP52: Ampliação do vocabulário e conhecimento técnico — implementado; 66 notas autorais em 8 áreas, 236 entradas de vocabulário, busca local e integração ao chat; CI 280/280, Chromium 67 verificações e Pages aprovados.
-- CP53: Interpretação de perguntas complexas — implementado; decomposição de até 4 consultas, comparação e relações autorais, hipóteses de diagnóstico e lacunas explícitas; CI a verificar.
-- CP54: Composição de respostas contextualizadas — planejado.
+- CP53: Interpretação de perguntas complexas — implementado; decomposição de até 4 consultas, comparação e relações autorais, hipóteses de diagnóstico e lacunas explícitas; CI 285/285, Chromium 69 verificações e Pages aprovados.
+- CP54: Composição de respostas contextualizadas — implementado; composição com proveniência, deduplicação textual, divergências explícitas e modos de continuidade; CI a verificar.
 - CP55: Personalidade e conversação natural — planejado.
 
 ### Fase 2 — Redes neurais

@@ -1,5 +1,5 @@
 import {dailyIntent,dailyReply,localWeather} from './daily.js';
-import {conversationalRoute,keywords,retrieveFacts,composeKnowledge} from './chat-conversation.js';
+import {conversationalRoute,keywords,retrieveFacts} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
 import {neuralSuggestion} from './chat-replies.js';
 import {mountAttachments} from './chat-attachments-view.js';
@@ -77,9 +77,28 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(/^\s*projeto\s*:/i.test(input)){out.textContent=(await modules.get('project-select')).query(input.replace(/^\s*projeto\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*plano\s*:/i.test(input)||/^\s*tarefa\s*:[\s\S]*(?:;|\bdepois\b|\bem seguida\b|\bentão\b)/i.test(input)){out.textContent=(await modules.get('flow-command')).prepareFromChat(input.replace(/^\s*(?:plano|tarefa)\s*:/i,'').trim());nextModule('flow-command','Abrir plano');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*tarefa\s*:/i.test(input)){out.textContent=(await modules.get('tool-command')).prepareFromChat(input.replace(/^\s*tarefa\s*:/i,'').trim());nextModule('tool-command','Abrir ferramenta');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ // CP54: assemble evidence from bounded, typed sources. Project retrieval is opt-in by question.
+ async function contextualAnswer(query,{mode='normal',projectRequested=false}={}){
+ const {composeContextual}=await import('./response-composer.js'),{searchTechnical}=await import('./technical-library.js');
+ const q=keywords(query).join(' '),facts=retrieveFacts(data,query,5);let observations='',project=null;
+ if(q&&localStorage.getItem('jarvis-multimodal-v1'))try{observations=(await modules.get('multi-modality')).suggest(q);}catch{}
+ if(projectRequested){const {PROJECT_KEY,emptyProjects,validateProjects,retrieveProject}=await import('./project-memory.js');const s=validateProjects(JSON.parse(localStorage.getItem(PROJECT_KEY)||JSON.stringify(emptyProjects()))),p=s.projects.find(x=>x.id===s.active);if(p)project={name:p.name,rows:retrieveProject(s,p.id,query,{limit:3})};}
+ return composeContextual(query,{mode,technical:searchTechnical(query),facts,documents:q?documents.matches(q):[],multimodal:observations,reviewed:reviewedReplies.exact(input),project,projectRequested}).text;
+ }
  // Conversational layer: explicit symbolic teaching/query wins; draft actions remain review-only.
  let intent=conversation.resolve(input);
  if(['unknown','query','clarify'].includes(intent.kind)){
+ // Follow-up only when the immediately preceding turn was a knowledge interaction.
+ if(/^(?:jarvis[, ]+)?(?:resum|seja breve|mais curto|em poucas palavras|como (?:aplicar|usar|utilizar|coloco)|na pr[aá]tica|me d[eê] um exemplo|quais|e os limites|de onde|mostre as fontes)/i.test(input.trim())){
+ const {contextualRequest,isContextualFollowup}=await import('./response-composer.js'),last=conversation.turns.at(-1);
+ let wasKnowledge=false;
+ if(last&&conversation.topic){const prior=conversationalRoute(last.input,{topic:conversation.topic});wasKnowledge=prior.kind==='knowledge'||(isContextualFollowup(last.input)&&/^(?:Resposta|Resultado da análise|Vamos lá)?[^]*?(?:Resumo de |Aplicação prática: |Limites de |Fontes sobre )/.test(last.answer)&&last.answer.includes('Informações recuperadas localmente'));
+ if(!wasKnowledge){const {parseComplexQuestion}=await import('./complex-question.js');wasKnowledge=!!parseComplexQuestion(last.input);}
+ if(!wasKnowledge){const previous=contextualRequest(last.input,{topic:conversation.topic,lastInput:last.input,wasKnowledge:true});wasKnowledge=!!previous?.query&&last.answer.includes('Informações recuperadas localmente');}}
+ const request=contextualRequest(input,{topic:conversation.topic,lastInput:last?.input||'',wasKnowledge});
+ if(request){out.textContent=styleReply(request.clarify||await contextualAnswer(request.query,{mode:request.mode,projectRequested:request.project}),dashboard.getProfile());conversation.remember(input,request.clarify?{kind:'clarify'}:{kind:'knowledge',goal:request.query},out.textContent);showConversation();e.target.reset();return;}
+ }
+
  const complexCandidate=/\b(?:compare|diferen[cç]a|como|por qu[eê]|porque|causa|causas|explique|explica|o que|oq|o q|melhor|compara[cç][aã]o)\b/i.test(input);
  if(complexCandidate){const {parseComplexQuestion,answerComplexQuestion}=await import('./complex-question.js');const complex=parseComplexQuestion(input);if(complex){const result=answerComplexQuestion(complex,{localLookup:q=>retrieveFacts(data,q,2).map(x=>x.text+' ['+x.source+']').join('; ')});if(result){out.textContent=styleReply(result.text,dashboard.getProfile());conversation.remember(input,{kind:'knowledge',goal:result.topic},out.textContent);showConversation();e.target.reset();return;}}}
 
@@ -92,7 +111,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  else if(route.kind==='clarify')answer=route.answer;
  else if(route.kind==='recall'){const saved=reviewedReplies.recall(route.query);answer=saved?'Recuperei respostas revisadas por você, sem verificá-las externamente:\n'+saved:'Ainda não há correções relacionadas a esse assunto. Você pode ensinar uma resposta em Ensinar e corrigir respostas.';remember={kind:'knowledge',goal:route.query};}
  else if(route.kind==='teach')intent={kind:'fact',fact:route.fact};
- else if(route.kind==='knowledge'){const q=keywords(route.query).join(' '),facts=retrieveFacts(data,route.query);let observations='';if(q&&localStorage.getItem('jarvis-multimodal-v1'))try{observations=(await modules.get('multi-modality')).suggest(q);}catch{}const {searchTechnical,formatTechnical}=await import('./technical-library.js');const technical=formatTechnical(searchTechnical(route.query));answer=composeKnowledge(route.query,{facts,documents:q?documents.suggest(q):'',multimodal:observations,technical});const reviewed=reviewedReplies.exact(input);if(reviewed)answer='Resposta revisada por você (não verificada externamente):\n'+reviewed+'\n\n'+answer;remember={kind:'knowledge',goal:route.query};}
+ else if(route.kind==='knowledge'){answer=await contextualAnswer(route.query);remember={kind:'knowledge',goal:route.query};}
  else if(route.kind==='project'){const {PROJECT_KEY,emptyProjects,validateProjects,projectSummary,retrieveProject,formatProjectMatches}=await import('./project-memory.js');const s=validateProjects(JSON.parse(localStorage.getItem(PROJECT_KEY)||JSON.stringify(emptyProjects())));const p=s.projects.find(x=>x.id===s.active);if(!p){answer='Selecione um projeto ativo para consultar sua memória.';nextModule('project-select','Selecionar projeto');}else{const q=route.query;if(!q){const summary=projectSummary(s,p.id);answer='Projeto ativo: '+p.name+'\nRegistros ativos: '+summary.activeRecords+'\nSituações: '+Object.entries(summary.byState).map(([k,v])=>k+': '+v).join('; ')+'\nDivergências a revisar: '+summary.conflicts.length;}else{answer='Projeto ativo: '+p.name+'\n'+(formatProjectMatches(retrieveProject(s,p.id,q,{limit:4}))||'Nenhum registro correspondente.')+'\nRegistros locais; não são verificação externa.';}nextModule('project-select','Abrir memória do projeto');}}
  else if(route.kind==='reason'){answer=(await modules.get('reason-goal')).query(route.query);nextModule('reason-goal','Abrir raciocínio e evidências');}
  else if(route.kind==='draft'){const m=await modules.get(route.module);answer=m.prepareFromChat(route.command);if(route.module==='agent-mission'&&route.mission&&answer.startsWith('Objetivo preparado')){$('agent-mission').value=route.mission;answer=route.mission==='performance'?'Preparei uma investigação de desempenho. Selecione o projeto e o arquivo, revise a missão e autorize. Não alterei nenhum código.':'Preparei uma auditoria do projeto. Selecione o ZIP ou código e revise o plano. Nada foi executado.';}nextModule(route.module,'Abrir tarefa preparada');}

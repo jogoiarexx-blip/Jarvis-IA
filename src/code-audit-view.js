@@ -1,8 +1,8 @@
 import {language,auditProject,compactReport} from './code-audit.js';
-export function mountCodeAudit(indexText){
+export function mountCodeAudit(indexText,prepareProject){
  const $=id=>document.getElementById(id),out=$('code-result');let files=[],report=null,busy=false;
- function invalidate(){report=null;$('code-save').disabled=true;$('code-index').disabled=true;}
- function show(r){report=r;$('code-save').disabled=false;$('code-index').disabled=false;out.textContent=JSON.stringify(compactReport(r),null,2).slice(0,180000);}
+ function invalidate(){report=null;$('code-save').disabled=true;$('code-index').disabled=true;$('code-project-memory').disabled=true;}
+ function show(r){report=r;$('code-save').disabled=false;$('code-index').disabled=false;$('code-project-memory').disabled=false;out.textContent=JSON.stringify(compactReport(r),null,2).slice(0,180000);}
  function run(fn){return async()=>{if(busy)return;busy=true;try{await fn();}catch(e){out.textContent=e.message;}finally{busy=false;}};}
  function download(t){const u=URL.createObjectURL(new Blob([t],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='jarvis-auditoria-codigo.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
  async function importFiles(list){invalidate();const selected=Array.from(list),next=[],skipped=[];let total=0;files=[];$('code-count').textContent='0 arquivos';
@@ -17,5 +17,6 @@ export function mountCodeAudit(indexText){
  $('code-github').onclick=run(()=>{invalidate();const path=$('gh-path').value.trim(),text=$('gh-edit').value;if(!path||!text)throw Error('Leia primeiro um arquivo no painel GitHub');$('code-path').value=path;$('code-source').value=text;show(auditProject([{path,text}]));});
  $('code-clear').onclick=run(()=>{files=[];invalidate();$('code-count').textContent='0 arquivos';$('code-source').value='';out.textContent='Sessão limpa.';});
  $('code-save').onclick=run(()=>{if(report)download(JSON.stringify(report,null,2));});
+ $('code-project-memory').onclick=run(async()=>{if(!report)return;const source=report.files===1?report.reports[0].path:'Auditoria de projeto local ('+report.files+' arquivos)';await prepareProject(report,source);out.textContent='Rascunho enviado à Memória de projetos; revise e confirme antes de salvar.';});
  $('code-index').onclick=run(()=>{if(!report)return;const t=JSON.stringify(compactReport(report),null,2);if(t.length>200000)throw Error('Relatório excede limite documental');if(confirm('Indexar relatório revisado? Inclui nomes de arquivos e dependências, não o código-fonte.')){indexText('jarvis-auditoria-codigo',t);out.textContent='Relatório indexado; sugestões não são fatos comprovados.';}});
 }

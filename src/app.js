@@ -58,6 +58,7 @@ function showConversation(){
 $('chat-clear').onclick=()=>{if(chatBusy)return;conversation.clear();$('chat-result').textContent='';showConversation();};
 let chatBusy=false;
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat').querySelector('button');submit.disabled=true;$('chat-clear').disabled=true;try{
+ if(/^\s*projeto\s*:/i.test(input)){out.textContent=(await modules.get('project-select')).query(input.replace(/^\s*projeto\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*plano\s*:/i.test(input)||/^\s*tarefa\s*:[\s\S]*(?:;|\bdepois\b|\bem seguida\b|\bentão\b)/i.test(input)){out.textContent=(await modules.get('flow-command')).prepareFromChat(input.replace(/^\s*(?:plano|tarefa)\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*tarefa\s*:/i.test(input)){out.textContent=(await modules.get('tool-command')).prepareFromChat(input.replace(/^\s*tarefa\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  const intent=conversation.resolve(input);
@@ -99,7 +100,7 @@ modules.register("backup-export",()=>import('./backup-view.js').then(m=>m.mountB
 dashboard.onOpen("backup-export",()=>modules.get("backup-export"));
 modules.register("files-input",()=>import('./files-view.js').then(m=>m.mountFiles(documents.indexText)));
 dashboard.onOpen("files-input",()=>modules.get("files-input"));
-modules.register("code-path",()=>import('./code-audit-view.js').then(m=>m.mountCodeAudit(documents.indexText)));
+modules.register("code-path",()=>import('./code-audit-view.js').then(m=>m.mountCodeAudit(documents.indexText,async (report,source)=>(await modules.get('project-select')).prepareAudit(report,source))));
 dashboard.onOpen("code-path",()=>modules.get("code-path"));
 modules.register("zip-input",()=>import('./archives-view.js').then(m=>m.mountArchives(documents.indexText)));
 dashboard.onOpen("zip-input",()=>modules.get("zip-input"));
@@ -116,3 +117,6 @@ dashboard.onOpen("tool-command",()=>modules.get("tool-command"));
 
 modules.register('flow-command',()=>import('./workflow-view.js').then(m=>m.mountWorkflow()));
 dashboard.onOpen('flow-command',()=>modules.get('flow-command'));
+
+modules.register('project-select',()=>import('./project-memory-view.js').then(m=>m.mountProjectMemory()));
+dashboard.onOpen('project-select',()=>modules.get('project-select'));

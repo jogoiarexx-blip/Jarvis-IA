@@ -45,8 +45,8 @@
 - CP40: correções de integração, preservação CSV, limpeza de sessão, validação de cadeias, revisão responsiva e testes de integração implementados; release candidate 2.0.0-rc.1; CI aprovado; execução específica Chromium e validação de navegador a verificar
 
 ## V3.0 — Inteligência e autonomia (em desenvolvimento)
-- CP41: gramática composicional restrita, corpus autoral de regressão separado do treino neural, preflight por tipo, até quatro etapas autorizadas, interrupção por falha e integração com chat implementados; CI e navegador a verificar.
-- CP42: memória de projetos e recuperação contextual com proveniência e contradições.
+- CP41: gramática composicional restrita, corpus autoral de regressão separado do treino neural, preflight por tipo, até quatro etapas autorizadas, interrupção por falha e integração com chat implementados; CI aprovado; navegador a verificar.
+- CP42: memória isolada por projeto, registros revisados com fonte/versão/situação, histórico de revisões, divergências por assunto, recuperação lexical, integração com auditoria, chat e backup implementados; CI e navegador a verificar.
 - CP43: raciocínio simbólico com objetivos, dependências e explicações verificáveis.
 - CP44: classificador neural ampliado, dados revisados e testes de generalização.
 - CP45: planejamento de agentes com orçamento de ações, cancelamento e revisão.

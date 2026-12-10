@@ -1,0 +1,967 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k18-train-f1",
+      "text": "Como projetar arquitetura modular?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-modular",
+      "answer": "Módulos com interfaces explícitas e responsabilidades coesas reduzem dependências desnecessárias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f2",
+      "text": "Qual relação entre coesão e acoplamento?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-coupling",
+      "answer": "Baixo acoplamento reduz propagação de mudanças; alta coesão agrupa responsabilidades relacionadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f3",
+      "text": "Para que separar camadas arquiteturais?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-layers",
+      "answer": "Separar domínio, aplicação e infraestrutura pode proteger regras de negócio de detalhes externos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f4",
+      "text": "O que registrar em um ADR?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-adr",
+      "answer": "Um registro de decisão arquitetural documenta contexto, decisão e consequências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f5",
+      "text": "O que significa SRP em SOLID?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-srp",
+      "answer": "Responsabilidade única sugere que um módulo tenha um motivo coeso para mudar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f6",
+      "text": "O que significa OCP?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-ocp",
+      "answer": "Aberto-fechado favorece extensão de comportamento sem modificar desnecessariamente código estável.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f7",
+      "text": "O que é substituição de Liskov?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-lsp",
+      "answer": "Subtipos devem preservar contratos comportamentais esperados pelo tipo base.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f8",
+      "text": "O que significa ISP?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-isp",
+      "answer": "Segregação de interfaces evita obrigar clientes a depender de operações que não utilizam.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f9",
+      "text": "O que significa DIP?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-dip",
+      "answer": "Inversão de dependência favorece abstrações compartilhadas em vez de dependência direta de detalhes concretos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f10",
+      "text": "Quando aplicar Strategy?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-strategy",
+      "answer": "Strategy encapsula algoritmos intercambiáveis atrás de um contrato.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f11",
+      "text": "Para que serve uma fábrica de objetos?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-factory",
+      "answer": "Uma fábrica encapsula decisões de criação de objetos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f12",
+      "text": "O que faz o padrão Adapter?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-adapter",
+      "answer": "Adapter traduz uma interface existente para o contrato esperado pelo cliente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f13",
+      "text": "Como funciona Observer?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-observer",
+      "answer": "Observer notifica assinantes de eventos; inscrições precisam de gerenciamento de ciclo de vida.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f14",
+      "text": "Para que serve Facade?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-facade",
+      "answer": "Facade oferece interface simplificada para um conjunto de componentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f15",
+      "text": "O que é requisito funcional?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-functional",
+      "answer": "Requisitos funcionais descrevem comportamentos esperados do sistema.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f16",
+      "text": "O que é requisito não funcional?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-nonfunctional",
+      "answer": "Requisitos não funcionais descrevem atributos ou restrições como desempenho e segurança, preferencialmente mensuráveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f17",
+      "text": "Para que servem critérios de aceitação?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-acceptance",
+      "answer": "Critérios de aceitação definem condições observáveis para considerar uma entrega adequada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f18",
+      "text": "O que é rastreabilidade de requisitos?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-trace",
+      "answer": "Rastreabilidade liga requisitos a implementação e testes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f19",
+      "text": "Como controlar escopo de um projeto?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-scope",
+      "answer": "Escopo define entregas e exclusões; mudanças devem ser avaliadas quanto a impacto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f20",
+      "text": "Como ordenar tarefas dependentes?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-dependency",
+      "answer": "Dependências entre tarefas influenciam ordem e possibilidade de execução paralela.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f21",
+      "text": "Como organizar riscos de software?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-risk",
+      "answer": "Riscos devem ser descritos com impacto, probabilidade e mitigação, revisando hipóteses.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f22",
+      "text": "Como definir um checkpoint verificável?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-checkpoint",
+      "answer": "Checkpoints devem produzir entregas verificáveis e registrar pendências, sem confundir publicação com validação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f23",
+      "text": "Como definir um teste unitário útil?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-unit",
+      "answer": "Testes unitários verificam comportamentos de unidades sob condições controladas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f24",
+      "text": "Quando usar testes de integração?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-integration",
+      "answer": "Testes de integração verificam contratos e interações entre componentes reais ou representativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f25",
+      "text": "Para que serve teste ponta a ponta?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-e2e",
+      "answer": "Testes ponta a ponta exercitam fluxos completos em ambiente representativo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f26",
+      "text": "Cobertura de 100% garante ausência de bugs?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-coverage",
+      "answer": "Cobertura indica código exercitado, mas não garante qualidade das asserções.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f27",
+      "text": "Como proteger comportamento após uma correção?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-regression",
+      "answer": "Testes de regressão verificam comportamentos anteriormente corrigidos ou preservados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f28",
+      "text": "O que avaliar em revisão de código?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-review",
+      "answer": "Revisão de código avalia correção, segurança, manutenção e aderência aos requisitos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f29",
+      "text": "Como refatorar com menor risco?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-refactor",
+      "answer": "Refatorar em passos pequenos com testes reduz risco de alterar comportamento involuntariamente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f30",
+      "text": "O que é análise estática?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-static",
+      "answer": "Análise estática examina código sem executá-lo e pode produzir falsos positivos ou deixar falhas passar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f31",
+      "text": "Como estruturar auditoria defensiva de software?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-security",
+      "answer": "Auditoria de segurança deve examinar fronteiras de confiança, permissões, entradas e dependências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f32",
+      "text": "O que é integração contínua?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-ci",
+      "answer": "Integração contínua automatiza verificações frequentes de alterações integradas ou propostas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f33",
+      "text": "Qual diferença entre entrega e implantação contínuas?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-delivery",
+      "answer": "Entrega contínua mantém versões prontas para publicação; implantação contínua automatiza publicação quando critérios são satisfeitos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f34",
+      "text": "Por que identificar artefatos por versão ou hash?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-artifact",
+      "answer": "Artefatos versionados permitem identificar exatamente o build testado e publicado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f35",
+      "text": "O que considerar em um rollback?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-rollback",
+      "answer": "Rollback exige versão anterior compatível e plano para dados e migrações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f36",
+      "text": "Como integrar uma branch educacional sem sobrescrever desenvolvimento paralelo?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-branch",
+      "answer": "Branches isolam alterações; integração deve revisar diferenças, conflitos e testes antes de mesclar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f37",
+      "text": "O que incluir em um README técnico?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-readme",
+      "answer": "README deve explicar propósito, instalação, execução, testes e limitações relevantes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f38",
+      "text": "Como documentar uma interface de módulo?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-contract",
+      "answer": "Documentar contratos inclui entradas, saídas, erros e invariantes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f39",
+      "text": "Para que serve changelog?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-changelog",
+      "answer": "Changelog registra mudanças relevantes por versão, incluindo incompatibilidades.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-f40",
+      "text": "O que é um runbook?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-runbook",
+      "answer": "Runbook descreve procedimentos operacionais, verificações e recuperação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p1",
+      "text": "A tarefa B depende de A e C é independente. Qual ordem respeita dependências?",
+      "intent": "software_engineering_problem",
+      "caseId": "dependency",
+      "answer": "A antes de B; C pode ocorrer independentemente.",
+      "reasoning": "Ordenar por dependências, não por nome.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p2",
+      "text": "O requisito diz apenas que o jogo deve ser rápido. O que falta?",
+      "intent": "software_engineering_problem",
+      "caseId": "acceptance",
+      "answer": "Métrica, limiar e cenário de avaliação.",
+      "reasoning": "Transformar expectativa vaga em critério verificável.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p3",
+      "text": "Há três algoritmos de busca selecionáveis. Qual padrão pode isolá-los?",
+      "intent": "software_engineering_problem",
+      "caseId": "strategy",
+      "answer": "Strategy.",
+      "reasoning": "Encapsular algoritmos sob contrato comum.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p4",
+      "text": "Um leitor legado retorna formato diferente do contrato atual. Qual padrão considerar?",
+      "intent": "software_engineering_problem",
+      "caseId": "adapter",
+      "answer": "Adapter.",
+      "reasoning": "Traduzir interfaces sem alterar desnecessariamente o componente legado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p5",
+      "text": "Uma correção de streaming quebrou colisões. Qual teste adicionar?",
+      "intent": "software_engineering_problem",
+      "caseId": "regression",
+      "answer": "Teste de regressão reproduzindo o fluxo afetado.",
+      "reasoning": "Registrar cenário, resultado esperado e comportamento observado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p6",
+      "text": "Build passou, mas testes falharam. Deve declarar versão validada?",
+      "intent": "software_engineering_problem",
+      "caseId": "ci",
+      "answer": "Não.",
+      "reasoning": "Distinguir build, publicação e validação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p7",
+      "text": "Um token privado aparece no bundle público. Qual ação defensiva imediata?",
+      "intent": "software_engineering_problem",
+      "caseId": "audit",
+      "answer": "Revogar ou rotacionar a credencial e remover a exposição.",
+      "reasoning": "Remover o texto não invalida credenciais já copiadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p8",
+      "text": "Outro chat altera app.js na main. Onde preparar dados K18?",
+      "intent": "software_engineering_problem",
+      "caseId": "branch",
+      "answer": "Na branch jarvis-knowledge, sem alterar main.",
+      "reasoning": "Isolar dados e revisar integração posterior.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p9",
+      "text": "80 de 100 linhas executáveis foram cobertas. Qual cobertura de linhas em porcentagem?",
+      "intent": "software_engineering_problem",
+      "caseId": "coverage",
+      "answer": 80,
+      "reasoning": "100*linhas cobertas/linhas executáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p10",
+      "text": "90 de 100 testes executados passaram. Qual taxa de aprovação percentual?",
+      "intent": "software_engineering_problem",
+      "caseId": "passrate",
+      "answer": 90,
+      "reasoning": "100*aprovados/executados; não equivale a cobertura.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p11",
+      "text": "Uma migração incompatível foi aplicada junto com nova versão. Basta reverter o código?",
+      "intent": "software_engineering_problem",
+      "caseId": "rollback",
+      "answer": "Não; avaliar compatibilidade e recuperação dos dados.",
+      "reasoning": "Rollback precisa considerar estado persistido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-train-p12",
+      "text": "Uma função extensa será dividida em módulos. Como reduzir risco?",
+      "intent": "software_engineering_problem",
+      "caseId": "refactor",
+      "answer": "Preservar contratos, fazer mudanças pequenas e executar testes.",
+      "reasoning": "Comparar comportamento antes e depois.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k18-evaluation-f1",
+      "text": "Por que definir contratos entre módulos?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-modular",
+      "answer": "Módulos com interfaces explícitas e responsabilidades coesas reduzem dependências desnecessárias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f2",
+      "text": "Como reduzir impacto de mudanças entre componentes?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-coupling",
+      "answer": "Baixo acoplamento reduz propagação de mudanças; alta coesão agrupa responsabilidades relacionadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f3",
+      "text": "Como evitar dependência do domínio em detalhes de armazenamento?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-layers",
+      "answer": "Separar domínio, aplicação e infraestrutura pode proteger regras de negócio de detalhes externos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f4",
+      "text": "Como documentar a justificativa de uma decisão arquitetural?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-adr",
+      "answer": "Um registro de decisão arquitetural documenta contexto, decisão e consequências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f5",
+      "text": "Como aplicar responsabilidade única a um módulo?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-srp",
+      "answer": "Responsabilidade única sugere que um módulo tenha um motivo coeso para mudar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f6",
+      "text": "Como permitir novas estratégias sem reescrever lógica estável?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-ocp",
+      "answer": "Aberto-fechado favorece extensão de comportamento sem modificar desnecessariamente código estável.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f7",
+      "text": "Por que um subtipo não deve quebrar contratos do tipo base?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-lsp",
+      "answer": "Subtipos devem preservar contratos comportamentais esperados pelo tipo base.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f8",
+      "text": "Por que dividir interfaces excessivamente amplas?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-isp",
+      "answer": "Segregação de interfaces evita obrigar clientes a depender de operações que não utilizam.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f9",
+      "text": "Como desacoplar política de alto nível de implementação concreta?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-dip",
+      "answer": "Inversão de dependência favorece abstrações compartilhadas em vez de dependência direta de detalhes concretos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f10",
+      "text": "Qual padrão permite trocar algoritmos por uma interface comum?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-strategy",
+      "answer": "Strategy encapsula algoritmos intercambiáveis atrás de um contrato.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f11",
+      "text": "Como centralizar seleção de implementação durante criação?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-factory",
+      "answer": "Uma fábrica encapsula decisões de criação de objetos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f12",
+      "text": "Como integrar um componente com interface incompatível?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-adapter",
+      "answer": "Adapter traduz uma interface existente para o contrato esperado pelo cliente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f13",
+      "text": "Por que cancelar inscrições de observadores descartados?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-observer",
+      "answer": "Observer notifica assinantes de eventos; inscrições precisam de gerenciamento de ciclo de vida.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f14",
+      "text": "Como esconder complexidade de um subsistema sem eliminar suas interfaces?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-facade",
+      "answer": "Facade oferece interface simplificada para um conjunto de componentes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f15",
+      "text": "Como classificar uma exigência de comportamento do sistema?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-functional",
+      "answer": "Requisitos funcionais descrevem comportamentos esperados do sistema.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f16",
+      "text": "Como especificar uma meta de desempenho verificável?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-nonfunctional",
+      "answer": "Requisitos não funcionais descrevem atributos ou restrições como desempenho e segurança, preferencialmente mensuráveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f17",
+      "text": "Como saber objetivamente se uma funcionalidade atende ao pedido?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-acceptance",
+      "answer": "Critérios de aceitação definem condições observáveis para considerar uma entrega adequada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f18",
+      "text": "Como verificar quais testes cobrem determinada exigência?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-trace",
+      "answer": "Rastreabilidade liga requisitos a implementação e testes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f19",
+      "text": "Por que registrar itens fora do escopo?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-scope",
+      "answer": "Escopo define entregas e exclusões; mudanças devem ser avaliadas quanto a impacto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f20",
+      "text": "Por que mapear pré-requisitos antes de implementar?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-dependency",
+      "answer": "Dependências entre tarefas influenciam ordem e possibilidade de execução paralela.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f21",
+      "text": "O que registrar ao identificar um risco de projeto?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-risk",
+      "answer": "Riscos devem ser descritos com impacto, probabilidade e mitigação, revisando hipóteses.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f22",
+      "text": "Publicar código comprova que uma etapa foi validada?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-checkpoint",
+      "answer": "Checkpoints devem produzir entregas verificáveis e registrar pendências, sem confundir publicação com validação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f23",
+      "text": "O que verificar ao testar uma função isolada?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-unit",
+      "answer": "Testes unitários verificam comportamentos de unidades sob condições controladas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f24",
+      "text": "Como testar comunicação entre módulos?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-integration",
+      "answer": "Testes de integração verificam contratos e interações entre componentes reais ou representativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f25",
+      "text": "Como verificar um fluxo completo do usuário?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-e2e",
+      "answer": "Testes ponta a ponta exercitam fluxos completos em ambiente representativo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f26",
+      "text": "Por que cobertura alta não comprova correção?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-coverage",
+      "answer": "Cobertura indica código exercitado, mas não garante qualidade das asserções.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f27",
+      "text": "Qual teste ajuda a detectar retorno de um defeito conhecido?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-regression",
+      "answer": "Testes de regressão verificam comportamentos anteriormente corrigidos ou preservados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f28",
+      "text": "Quais critérios usar para revisar uma alteração?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-review",
+      "answer": "Revisão de código avalia correção, segurança, manutenção e aderência aos requisitos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f29",
+      "text": "Por que executar testes durante uma refatoração incremental?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-refactor",
+      "answer": "Refatorar em passos pequenos com testes reduz risco de alterar comportamento involuntariamente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f30",
+      "text": "Um analisador estático detecta todos os defeitos?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-static",
+      "answer": "Análise estática examina código sem executá-lo e pode produzir falsos positivos ou deixar falhas passar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f31",
+      "text": "Quais fronteiras revisar para proteger uma aplicação?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-security",
+      "answer": "Auditoria de segurança deve examinar fronteiras de confiança, permissões, entradas e dependências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f32",
+      "text": "Como automatizar verificações a cada alteração?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-ci",
+      "answer": "Integração contínua automatiza verificações frequentes de alterações integradas ou propostas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f33",
+      "text": "CD implica sempre publicar automaticamente em produção?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-delivery",
+      "answer": "Entrega contínua mantém versões prontas para publicação; implantação contínua automatiza publicação quando critérios são satisfeitos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f34",
+      "text": "Como garantir rastreabilidade entre build e publicação?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-artifact",
+      "answer": "Artefatos versionados permitem identificar exatamente o build testado e publicado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f35",
+      "text": "Por que reverter código pode não reverter mudanças de dados?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-rollback",
+      "answer": "Rollback exige versão anterior compatível e plano para dados e migrações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f36",
+      "text": "Quais verificações fazer antes de mesclar trabalho independente?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-branch",
+      "answer": "Branches isolam alterações; integração deve revisar diferenças, conflitos e testes antes de mesclar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f37",
+      "text": "Como facilitar início de uso de um repositório?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-readme",
+      "answer": "README deve explicar propósito, instalação, execução, testes e limitações relevantes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f38",
+      "text": "Quais informações registrar no contrato de uma função?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-contract",
+      "answer": "Documentar contratos inclui entradas, saídas, erros e invariantes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f39",
+      "text": "Onde registrar mudanças incompatíveis entre versões?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-changelog",
+      "answer": "Changelog registra mudanças relevantes por versão, incluindo incompatibilidades.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-f40",
+      "text": "Como documentar procedimento de recuperação de serviço?",
+      "intent": "software_engineering_knowledge",
+      "factId": "k18-runbook",
+      "answer": "Runbook descreve procedimentos operacionais, verificações e recuperação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p1",
+      "text": "Y depende de X e Z é independente. Qual ordem respeita dependências?",
+      "intent": "software_engineering_problem",
+      "caseId": "dependency",
+      "answer": "X antes de Y; Z pode ocorrer independentemente.",
+      "reasoning": "Ordenar por dependências, não por nome.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p2",
+      "text": "O requisito diz apenas que o assistente deve ser preciso. O que falta?",
+      "intent": "software_engineering_problem",
+      "caseId": "acceptance",
+      "answer": "Métrica, limiar e cenário de avaliação.",
+      "reasoning": "Transformar expectativa vaga em critério verificável.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p3",
+      "text": "Há três métodos de compressão selecionáveis. Qual padrão pode isolá-los?",
+      "intent": "software_engineering_problem",
+      "caseId": "strategy",
+      "answer": "Strategy.",
+      "reasoning": "Encapsular algoritmos sob contrato comum.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p4",
+      "text": "Um serviço antigo usa interface incompatível com cliente novo. Qual padrão considerar?",
+      "intent": "software_engineering_problem",
+      "caseId": "adapter",
+      "answer": "Adapter.",
+      "reasoning": "Traduzir interfaces sem alterar desnecessariamente o componente legado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p5",
+      "text": "Uma correção de save quebrou restauração de missões. Qual teste adicionar?",
+      "intent": "software_engineering_problem",
+      "caseId": "regression",
+      "answer": "Teste de regressão reproduzindo o fluxo afetado.",
+      "reasoning": "Registrar cenário, resultado esperado e comportamento observado.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p6",
+      "text": "Publicação terminou, mas teste ponta a ponta falhou. Deve declarar entrega validada?",
+      "intent": "software_engineering_problem",
+      "caseId": "ci",
+      "answer": "Não.",
+      "reasoning": "Distinguir build, publicação e validação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p7",
+      "text": "Uma credencial privada foi incluída em commit público. Qual ação defensiva imediata?",
+      "intent": "software_engineering_problem",
+      "caseId": "audit",
+      "answer": "Revogar ou rotacionar a credencial e remover a exposição.",
+      "reasoning": "Remover o texto não invalida credenciais já copiadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p8",
+      "text": "Outro desenvolvedor altera runtime na main. Onde preparar corpus independente?",
+      "intent": "software_engineering_problem",
+      "caseId": "branch",
+      "answer": "Na branch jarvis-knowledge, sem alterar main.",
+      "reasoning": "Isolar dados e revisar integração posterior.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p9",
+      "text": "45 de 60 linhas executáveis foram cobertas. Qual cobertura de linhas em porcentagem?",
+      "intent": "software_engineering_problem",
+      "caseId": "coverage",
+      "answer": 75,
+      "reasoning": "100*linhas cobertas/linhas executáveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p10",
+      "text": "48 de 60 testes executados passaram. Qual taxa de aprovação percentual?",
+      "intent": "software_engineering_problem",
+      "caseId": "passrate",
+      "answer": 80,
+      "reasoning": "100*aprovados/executados; não equivale a cobertura.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p11",
+      "text": "Um novo esquema de save não é legível pela versão anterior. Basta restaurar o executável antigo?",
+      "intent": "software_engineering_problem",
+      "caseId": "rollback",
+      "answer": "Não; avaliar compatibilidade e recuperação dos dados.",
+      "reasoning": "Rollback precisa considerar estado persistido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k18-evaluation-p12",
+      "text": "Um módulo de memória será reorganizado sem mudar contrato. Como reduzir risco?",
+      "intent": "software_engineering_problem",
+      "caseId": "refactor",
+      "answer": "Preservar contratos, fazer mudanças pequenas e executar testes.",
+      "reasoning": "Comparar comportamento antes e depois.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

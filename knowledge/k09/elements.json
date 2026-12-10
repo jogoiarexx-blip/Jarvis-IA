@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "reference": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+  "referenceStatus": "referência temática não consultada",
+  "elements": [
+    {
+      "atomicNumber": 1,
+      "symbol": "H",
+      "name": "Hidrogênio"
+    },
+    {
+      "atomicNumber": 2,
+      "symbol": "He",
+      "name": "Hélio"
+    },
+    {
+      "atomicNumber": 3,
+      "symbol": "Li",
+      "name": "Lítio"
+    },
+    {
+      "atomicNumber": 4,
+      "symbol": "Be",
+      "name": "Berílio"
+    },
+    {
+      "atomicNumber": 5,
+      "symbol": "B",
+      "name": "Boro"
+    },
+    {
+      "atomicNumber": 6,
+      "symbol": "C",
+      "name": "Carbono"
+    },
+    {
+      "atomicNumber": 7,
+      "symbol": "N",
+      "name": "Nitrogênio"
+    },
+    {
+      "atomicNumber": 8,
+      "symbol": "O",
+      "name": "Oxigênio"
+    },
+    {
+      "atomicNumber": 9,
+      "symbol": "F",
+      "name": "Flúor"
+    },
+    {
+      "atomicNumber": 10,
+      "symbol": "Ne",
+      "name": "Neônio"
+    },
+    {
+      "atomicNumber": 11,
+      "symbol": "Na",
+      "name": "Sódio"
+    },
+    {
+      "atomicNumber": 12,
+      "symbol": "Mg",
+      "name": "Magnésio"
+    },
+    {
+      "atomicNumber": 13,
+      "symbol": "Al",
+      "name": "Alumínio"
+    },
+    {
+      "atomicNumber": 14,
+      "symbol": "Si",
+      "name": "Silício"
+    },
+    {
+      "atomicNumber": 15,
+      "symbol": "P",
+      "name": "Fósforo"
+    },
+    {
+      "atomicNumber": 16,
+      "symbol": "S",
+      "name": "Enxofre"
+    },
+    {
+      "atomicNumber": 17,
+      "symbol": "Cl",
+      "name": "Cloro"
+    },
+    {
+      "atomicNumber": 18,
+      "symbol": "Ar",
+      "name": "Argônio"
+    },
+    {
+      "atomicNumber": 19,
+      "symbol": "K",
+      "name": "Potássio"
+    },
+    {
+      "atomicNumber": 20,
+      "symbol": "Ca",
+      "name": "Cálcio"
+    },
+    {
+      "atomicNumber": 21,
+      "symbol": "Sc",
+      "name": "Escândio"
+    },
+    {
+      "atomicNumber": 22,
+      "symbol": "Ti",
+      "name": "Titânio"
+    },
+    {
+      "atomicNumber": 23,
+      "symbol": "V",
+      "name": "Vanádio"
+    },
+    {
+      "atomicNumber": 24,
+      "symbol": "Cr",
+      "name": "Cromo"
+    },
+    {
+      "atomicNumber": 25,
+      "symbol": "Mn",
+      "name": "Manganês"
+    },
+    {
+      "atomicNumber": 26,
+      "symbol": "Fe",
+      "name": "Ferro"
+    },
+    {
+      "atomicNumber": 27,
+      "symbol": "Co",
+      "name": "Cobalto"
+    },
+    {
+      "atomicNumber": 28,
+      "symbol": "Ni",
+      "name": "Níquel"
+    },
+    {
+      "atomicNumber": 29,
+      "symbol": "Cu",
+      "name": "Cobre"
+    },
+    {
+      "atomicNumber": 30,
+      "symbol": "Zn",
+      "name": "Zinco"
+    },
+    {
+      "atomicNumber": 31,
+      "symbol": "Ga",
+      "name": "Gálio"
+    },
+    {
+      "atomicNumber": 32,
+      "symbol": "Ge",
+      "name": "Germânio"
+    },
+    {
+      "atomicNumber": 33,
+      "symbol": "As",
+      "name": "Arsênio"
+    },
+    {
+      "atomicNumber": 34,
+      "symbol": "Se",
+      "name": "Selênio"
+    },
+    {
+      "atomicNumber": 35,
+      "symbol": "Br",
+      "name": "Bromo"
+    },
+    {
+      "atomicNumber": 36,
+      "symbol": "Kr",
+      "name": "Criptônio"
+    },
+    {
+      "atomicNumber": 37,
+      "symbol": "Rb",
+      "name": "Rubídio"
+    },
+    {
+      "atomicNumber": 38,
+      "symbol": "Sr",
+      "name": "Estrôncio"
+    },
+    {
+      "atomicNumber": 39,
+      "symbol": "Y",
+      "name": "Ítrio"
+    },
+    {
+      "atomicNumber": 40,
+      "symbol": "Zr",
+      "name": "Zircônio"
+    },
+    {
+      "atomicNumber": 41,
+      "symbol": "Nb",
+      "name": "Nióbio"
+    },
+    {
+      "atomicNumber": 42,
+      "symbol": "Mo",
+      "name": "Molibdênio"
+    },
+    {
+      "atomicNumber": 43,
+      "symbol": "Tc",
+      "name": "Tecnécio"
+    },
+    {
+      "atomicNumber": 44,
+      "symbol": "Ru",
+      "name": "Rutênio"
+    },
+    {
+      "atomicNumber": 45,
+      "symbol": "Rh",
+      "name": "Ródio"
+    },
+    {
+      "atomicNumber": 46,
+      "symbol": "Pd",
+      "name": "Paládio"
+    },
+    {
+      "atomicNumber": 47,
+      "symbol": "Ag",
+      "name": "Prata"
+    },
+    {
+      "atomicNumber": 48,
+      "symbol": "Cd",
+      "name": "Cádmio"
+    },
+    {
+      "atomicNumber": 49,
+      "symbol": "In",
+      "name": "Índio"
+    },
+    {
+      "atomicNumber": 50,
+      "symbol": "Sn",
+      "name": "Estanho"
+    },
+    {
+      "atomicNumber": 51,
+      "symbol": "Sb",
+      "name": "Antimônio"
+    },
+    {
+      "atomicNumber": 52,
+      "symbol": "Te",
+      "name": "Telúrio"
+    },
+    {
+      "atomicNumber": 53,
+      "symbol": "I",
+      "name": "Iodo"
+    },
+    {
+      "atomicNumber": 54,
+      "symbol": "Xe",
+      "name": "Xenônio"
+    },
+    {
+      "atomicNumber": 55,
+      "symbol": "Cs",
+      "name": "Césio"
+    },
+    {
+      "atomicNumber": 56,
+      "symbol": "Ba",
+      "name": "Bário"
+    },
+    {
+      "atomicNumber": 57,
+      "symbol": "La",
+      "name": "Lantânio"
+    },
+    {
+      "atomicNumber": 58,
+      "symbol": "Ce",
+      "name": "Cério"
+    },
+    {
+      "atomicNumber": 59,
+      "symbol": "Pr",
+      "name": "Praseodímio"
+    },
+    {
+      "atomicNumber": 60,
+      "symbol": "Nd",
+      "name": "Neodímio"
+    },
+    {
+      "atomicNumber": 61,
+      "symbol": "Pm",
+      "name": "Promécio"
+    },
+    {
+      "atomicNumber": 62,
+      "symbol": "Sm",
+      "name": "Samário"
+    },
+    {
+      "atomicNumber": 63,
+      "symbol": "Eu",
+      "name": "Európio"
+    },
+    {
+      "atomicNumber": 64,
+      "symbol": "Gd",
+      "name": "Gadolínio"
+    },
+    {
+      "atomicNumber": 65,
+      "symbol": "Tb",
+      "name": "Térbio"
+    },
+    {
+      "atomicNumber": 66,
+      "symbol": "Dy",
+      "name": "Disprósio"
+    },
+    {
+      "atomicNumber": 67,
+      "symbol": "Ho",
+      "name": "Hólmio"
+    },
+    {
+      "atomicNumber": 68,
+      "symbol": "Er",
+      "name": "Érbio"
+    },
+    {
+      "atomicNumber": 69,
+      "symbol": "Tm",
+      "name": "Túlio"
+    },
+    {
+      "atomicNumber": 70,
+      "symbol": "Yb",
+      "name": "Itérbio"
+    },
+    {
+      "atomicNumber": 71,
+      "symbol": "Lu",
+      "name": "Lutécio"
+    },
+    {
+      "atomicNumber": 72,
+      "symbol": "Hf",
+      "name": "Háfnio"
+    },
+    {
+      "atomicNumber": 73,
+      "symbol": "Ta",
+      "name": "Tântalo"
+    },
+    {
+      "atomicNumber": 74,
+      "symbol": "W",
+      "name": "Tungstênio"
+    },
+    {
+      "atomicNumber": 75,
+      "symbol": "Re",
+      "name": "Rênio"
+    },
+    {
+      "atomicNumber": 76,
+      "symbol": "Os",
+      "name": "Ósmio"
+    },
+    {
+      "atomicNumber": 77,
+      "symbol": "Ir",
+      "name": "Irídio"
+    },
+    {
+      "atomicNumber": 78,
+      "symbol": "Pt",
+      "name": "Platina"
+    },
+    {
+      "atomicNumber": 79,
+      "symbol": "Au",
+      "name": "Ouro"
+    },
+    {
+      "atomicNumber": 80,
+      "symbol": "Hg",
+      "name": "Mercúrio"
+    },
+    {
+      "atomicNumber": 81,
+      "symbol": "Tl",
+      "name": "Tálio"
+    },
+    {
+      "atomicNumber": 82,
+      "symbol": "Pb",
+      "name": "Chumbo"
+    },
+    {
+      "atomicNumber": 83,
+      "symbol": "Bi",
+      "name": "Bismuto"
+    },
+    {
+      "atomicNumber": 84,
+      "symbol": "Po",
+      "name": "Polônio"
+    },
+    {
+      "atomicNumber": 85,
+      "symbol": "At",
+      "name": "Astato"
+    },
+    {
+      "atomicNumber": 86,
+      "symbol": "Rn",
+      "name": "Radônio"
+    },
+    {
+      "atomicNumber": 87,
+      "symbol": "Fr",
+      "name": "Frâncio"
+    },
+    {
+      "atomicNumber": 88,
+      "symbol": "Ra",
+      "name": "Rádio"
+    },
+    {
+      "atomicNumber": 89,
+      "symbol": "Ac",
+      "name": "Actínio"
+    },
+    {
+      "atomicNumber": 90,
+      "symbol": "Th",
+      "name": "Tório"
+    },
+    {
+      "atomicNumber": 91,
+      "symbol": "Pa",
+      "name": "Protactínio"
+    },
+    {
+      "atomicNumber": 92,
+      "symbol": "U",
+      "name": "Urânio"
+    },
+    {
+      "atomicNumber": 93,
+      "symbol": "Np",
+      "name": "Netúnio"
+    },
+    {
+      "atomicNumber": 94,
+      "symbol": "Pu",
+      "name": "Plutônio"
+    },
+    {
+      "atomicNumber": 95,
+      "symbol": "Am",
+      "name": "Amerício"
+    },
+    {
+      "atomicNumber": 96,
+      "symbol": "Cm",
+      "name": "Cúrio"
+    },
+    {
+      "atomicNumber": 97,
+      "symbol": "Bk",
+      "name": "Berquélio"
+    },
+    {
+      "atomicNumber": 98,
+      "symbol": "Cf",
+      "name": "Califórnio"
+    },
+    {
+      "atomicNumber": 99,
+      "symbol": "Es",
+      "name": "Einstênio"
+    },
+    {
+      "atomicNumber": 100,
+      "symbol": "Fm",
+      "name": "Férmio"
+    },
+    {
+      "atomicNumber": 101,
+      "symbol": "Md",
+      "name": "Mendelévio"
+    },
+    {
+      "atomicNumber": 102,
+      "symbol": "No",
+      "name": "Nobélio"
+    },
+    {
+      "atomicNumber": 103,
+      "symbol": "Lr",
+      "name": "Laurêncio"
+    },
+    {
+      "atomicNumber": 104,
+      "symbol": "Rf",
+      "name": "Rutherfórdio"
+    },
+    {
+      "atomicNumber": 105,
+      "symbol": "Db",
+      "name": "Dúbnio"
+    },
+    {
+      "atomicNumber": 106,
+      "symbol": "Sg",
+      "name": "Seabórgio"
+    },
+    {
+      "atomicNumber": 107,
+      "symbol": "Bh",
+      "name": "Bóhrio"
+    },
+    {
+      "atomicNumber": 108,
+      "symbol": "Hs",
+      "name": "Hássio"
+    },
+    {
+      "atomicNumber": 109,
+      "symbol": "Mt",
+      "name": "Meitnério"
+    },
+    {
+      "atomicNumber": 110,
+      "symbol": "Ds",
+      "name": "Darmstádtio"
+    },
+    {
+      "atomicNumber": 111,
+      "symbol": "Rg",
+      "name": "Roentgênio"
+    },
+    {
+      "atomicNumber": 112,
+      "symbol": "Cn",
+      "name": "Copernício"
+    },
+    {
+      "atomicNumber": 113,
+      "symbol": "Nh",
+      "name": "Nihônio"
+    },
+    {
+      "atomicNumber": 114,
+      "symbol": "Fl",
+      "name": "Fleróvio"
+    },
+    {
+      "atomicNumber": 115,
+      "symbol": "Mc",
+      "name": "Moscóvio"
+    },
+    {
+      "atomicNumber": 116,
+      "symbol": "Lv",
+      "name": "Livermório"
+    },
+    {
+      "atomicNumber": 117,
+      "symbol": "Ts",
+      "name": "Tenessino"
+    },
+    {
+      "atomicNumber": 118,
+      "symbol": "Og",
+      "name": "Oganessônio"
+    }
+  ]
+}

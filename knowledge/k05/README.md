@@ -1,0 +1,2 @@
+# K05 — Lógica
+13 conceitos, 26 exercícios (13 treino e 13 avaliação), seis tabelas-verdade com 22 linhas. Lógica clássica bivalente; exemplos de decisão e indução não são provas universais. Dados sintéticos, referência temática não consultada. Avaliação por problemas análogos, não prova de raciocínio geral. Nenhuma autorização de execução decorre de classificação. Executar node knowledge/k05/validate.mjs. Sem alteração de runtime ou main.

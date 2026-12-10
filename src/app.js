@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:analisar ast|an[aá]lise sint[aá]tica)[.!?\s]*$/i.test(input)){out.textContent='Análise sintática preparada. Abra o painel e forneça código JavaScript. Nenhum código será executado.';nextModule('ast-run','Abrir análise AST',async()=>{(await modules.get('ast-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  const autonomyRequest=input.match(/^\s*(?:jarvis[, ]+)?autonomia\s*:\s*(.{1,100})$/i);
  if(autonomyRequest){const goal=autonomyRequest[1].trim();out.textContent='Objetivo preparado: '+goal+'\nSelecione o projeto ativo, missão e arquivo quando necessário. Revise e autorize o plano de análise. Nenhuma ação executada.';nextModule('supervise-plan','Abrir autonomia supervisionada',async()=>{(await modules.get('supervise-plan')).prepare(goal);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
@@ -283,3 +285,6 @@ dashboard.onOpen('dynamic-create',async()=>{const m=await modules.get('dynamic-c
 
 modules.register('supervise-plan',()=>import('./supervised-agents-view.js').then(m=>m.mountSupervision()));
 dashboard.onOpen('supervise-plan',()=>modules.get('supervise-plan'));
+
+modules.register('ast-run',()=>import('./ast-analysis-view.js').then(m=>m.mountAstAnalysis()));
+dashboard.onOpen('ast-run',()=>modules.get('ast-run'));

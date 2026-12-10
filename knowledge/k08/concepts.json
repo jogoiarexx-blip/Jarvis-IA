@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "k08-p1",
+      "category": "movimento",
+      "title": "Velocidade média",
+      "formula": "d/t",
+      "conditions": "Deslocamento em linha reta, t>0",
+      "unit": "m/s",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p2",
+      "category": "movimento",
+      "title": "Aceleração média",
+      "formula": "(vf-vi)/t",
+      "conditions": "Tempo positivo",
+      "unit": "m/s²",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p3",
+      "category": "movimento",
+      "title": "Posição com aceleração constante",
+      "formula": "x0+v0*t+a*t²/2",
+      "conditions": "Movimento unidimensional",
+      "unit": "m",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p4",
+      "category": "mecanica",
+      "title": "Segunda lei de Newton",
+      "formula": "m*a",
+      "conditions": "Massa constante; força resultante",
+      "unit": "N",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p5",
+      "category": "gravidade",
+      "title": "Peso",
+      "formula": "m*g",
+      "conditions": "Campo gravitacional local uniforme",
+      "unit": "N",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p6",
+      "category": "gravidade",
+      "title": "Queda livre",
+      "formula": "g*t²/2",
+      "conditions": "Repouso inicial, sem resistência do ar",
+      "unit": "m",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p7",
+      "category": "energia",
+      "title": "Energia cinética",
+      "formula": "m*v²/2",
+      "conditions": "Mecânica clássica",
+      "unit": "J",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p8",
+      "category": "energia",
+      "title": "Energia potencial gravitacional",
+      "formula": "m*g*h",
+      "conditions": "Campo uniforme, referência h=0",
+      "unit": "J",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p9",
+      "category": "energia",
+      "title": "Trabalho",
+      "formula": "F*d",
+      "conditions": "Força constante paralela ao deslocamento",
+      "unit": "J",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p10",
+      "category": "energia",
+      "title": "Potência média",
+      "formula": "W/t",
+      "conditions": "Tempo positivo",
+      "unit": "W",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p11",
+      "category": "colisoes",
+      "title": "Quantidade de movimento",
+      "formula": "m*v",
+      "conditions": "Uma dimensão",
+      "unit": "kg·m/s",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p12",
+      "category": "colisoes",
+      "title": "Impulso",
+      "formula": "F*dt",
+      "conditions": "Força constante",
+      "unit": "N·s",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p13",
+      "category": "colisoes",
+      "title": "Colisão perfeitamente inelástica",
+      "formula": "(m1*v1+m2*v2)/(m1+m2)",
+      "conditions": "Corpos unidos, impulso externo desprezível",
+      "unit": "m/s",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p14",
+      "category": "veiculos",
+      "title": "Atrito cinético",
+      "formula": "mu*N",
+      "conditions": "Modelo de Coulomb, superfícies deslizando",
+      "unit": "N",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p15",
+      "category": "veiculos",
+      "title": "Distância de frenagem",
+      "formula": "v²/(2*a)",
+      "conditions": "Desaceleração constante de magnitude positiva, sem tempo de reação",
+      "unit": "m",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p16",
+      "category": "veiculos",
+      "title": "Aceleração centrípeta",
+      "formula": "v²/r",
+      "conditions": "Trajetória circular, raio positivo",
+      "unit": "m/s²",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p17",
+      "category": "veiculos",
+      "title": "Velocidade angular da roda",
+      "formula": "v/r",
+      "conditions": "Rolamento sem deslizamento",
+      "unit": "rad/s",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p18",
+      "category": "optica",
+      "title": "Reflexão especular",
+      "formula": "theta_r=theta_i",
+      "conditions": "Ângulos medidos a partir da normal",
+      "unit": "graus",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p19",
+      "category": "optica",
+      "title": "Iluminância relativa",
+      "formula": "I/r²",
+      "conditions": "Fonte pontual isotrópica, incidência normal, sem absorção; I em cd",
+      "unit": "lx",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p20",
+      "category": "acustica",
+      "title": "Comprimento de onda",
+      "formula": "v/f",
+      "conditions": "Meio uniforme, frequência positiva",
+      "unit": "m",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p21",
+      "category": "acustica",
+      "title": "Período",
+      "formula": "1/f",
+      "conditions": "Frequência positiva",
+      "unit": "s",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p22",
+      "category": "jogos",
+      "title": "Passo de física fixo",
+      "formula": "1/hz",
+      "conditions": "Taxa positiva de atualizações",
+      "unit": "s",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p23",
+      "category": "jogos",
+      "title": "Euler semi-implícito: velocidade",
+      "formula": "v+a*dt",
+      "conditions": "Aceleração constante durante o passo",
+      "unit": "m/s",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    },
+    {
+      "id": "k08-p24",
+      "category": "jogos",
+      "title": "Euler semi-implícito: posição",
+      "formula": "x+(v+a*dt)*dt",
+      "conditions": "Atualizar velocidade antes da posição",
+      "unit": "m",
+      "reference": "https://openstax.org/details/books/university-physics-volume-1",
+      "referenceStatus": "referência temática sugerida, não consultada; óptica consultar volume 3"
+    }
+  ],
+  "notes": [
+    {
+      "id": "newton-1",
+      "title": "Inércia",
+      "definition": "Sem força resultante, a velocidade permanece constante em referencial inercial."
+    },
+    {
+      "id": "newton-3",
+      "title": "Ação e reação",
+      "definition": "Forças de interação entre dois corpos têm mesma magnitude e sentidos opostos e atuam em corpos diferentes."
+    },
+    {
+      "id": "elasticidade",
+      "title": "Colisão elástica",
+      "definition": "Em sistema isolado, momento linear e energia cinética total são conservados."
+    },
+    {
+      "id": "ccd",
+      "title": "Colisão contínua",
+      "definition": "Testar o percurso entre passos reduz atravessamento de objetos rápidos; tem custo e não garante ausência de todos os erros."
+    },
+    {
+      "id": "fixed-step",
+      "title": "Simulação",
+      "definition": "Separar passo físico fixo da renderização e limitar subpassos; interpolação visual não altera o estado físico."
+    },
+    {
+      "id": "pneus",
+      "title": "Pneus",
+      "definition": "Aderência depende de carga, superfície e deslizamento; atrito de Coulomb é apenas aproximação."
+    },
+    {
+      "id": "audio",
+      "title": "Som",
+      "definition": "Som mecânico precisa de meio material; velocidade depende do meio."
+    },
+    {
+      "id": "refraction",
+      "title": "Refração",
+      "definition": "A lei de Snell relaciona índices de refração e senos dos ângulos medidos da normal."
+    },
+    {
+      "id": "gravity",
+      "title": "Gravitação",
+      "definition": "A força gravitacional newtoniana entre massas pontuais é G*m1*m2/r²."
+    },
+    {
+      "id": "aabb",
+      "title": "Colisão AABB",
+      "definition": "Sobreposição de caixas alinhadas aos eixos é teste geométrico, não resposta física completa."
+    }
+  ]
+}

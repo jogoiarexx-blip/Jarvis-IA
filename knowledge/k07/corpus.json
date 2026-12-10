@@ -1,0 +1,979 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k07-train-1",
+      "text": "Qual é a capital do país França?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g1",
+      "answer": "A capital do país França é Paris.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-2",
+      "text": "Qual é a capital do país Japão?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g2",
+      "answer": "A capital do país Japão é Tóquio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-3",
+      "text": "Qual é a capital do país Argentina?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g3",
+      "answer": "A capital do país Argentina é Buenos Aires.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-4",
+      "text": "Qual é a capital do país Canadá?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g4",
+      "answer": "A capital do país Canadá é Ottawa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-5",
+      "text": "Qual é a capital do país Austrália?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g5",
+      "answer": "A capital do país Austrália é Camberra.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-6",
+      "text": "Qual é a capital do país Portugal?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g6",
+      "answer": "A capital do país Portugal é Lisboa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-7",
+      "text": "Qual é a capital do país Chile?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g7",
+      "answer": "A capital do país Chile é Santiago.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-8",
+      "text": "Qual é a capital do país Egito?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g8",
+      "answer": "A capital do país Egito é Cairo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-9",
+      "text": "Qual é a capital do país Quênia?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g9",
+      "answer": "A capital do país Quênia é Nairóbi.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-10",
+      "text": "Qual é a capital do país Índia?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g10",
+      "answer": "A capital do país Índia é Nova Délhi.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-11",
+      "text": "Qual é a capital do país Alemanha?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g11",
+      "answer": "A capital do país Alemanha é Berlim.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-12",
+      "text": "Qual é a capital do país Itália?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g12",
+      "answer": "A capital do país Itália é Roma.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-13",
+      "text": "Qual é a capital do estado Acre?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g13",
+      "answer": "A capital do estado Acre é Rio Branco.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-14",
+      "text": "Qual é a capital do estado Alagoas?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g14",
+      "answer": "A capital do estado Alagoas é Maceió.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-15",
+      "text": "Qual é a capital do estado Amapá?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g15",
+      "answer": "A capital do estado Amapá é Macapá.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-16",
+      "text": "Qual é a capital do estado Amazonas?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g16",
+      "answer": "A capital do estado Amazonas é Manaus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-17",
+      "text": "Qual é a capital do estado Bahia?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g17",
+      "answer": "A capital do estado Bahia é Salvador.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-18",
+      "text": "Qual é a capital do estado Ceará?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g18",
+      "answer": "A capital do estado Ceará é Fortaleza.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-19",
+      "text": "Qual é a capital do estado Espírito Santo?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g19",
+      "answer": "A capital do estado Espírito Santo é Vitória.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-20",
+      "text": "Qual é a capital do estado Goiás?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g20",
+      "answer": "A capital do estado Goiás é Goiânia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-21",
+      "text": "Qual é a capital do estado Maranhão?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g21",
+      "answer": "A capital do estado Maranhão é São Luís.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-22",
+      "text": "Qual é a capital do estado Mato Grosso?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g22",
+      "answer": "A capital do estado Mato Grosso é Cuiabá.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-23",
+      "text": "Qual é a capital do estado Mato Grosso do Sul?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g23",
+      "answer": "A capital do estado Mato Grosso do Sul é Campo Grande.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-24",
+      "text": "Qual é a capital do estado Minas Gerais?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g24",
+      "answer": "A capital do estado Minas Gerais é Belo Horizonte.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-25",
+      "text": "Qual é a capital do estado Pará?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g25",
+      "answer": "A capital do estado Pará é Belém.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-26",
+      "text": "Qual é a capital do estado Paraíba?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g26",
+      "answer": "A capital do estado Paraíba é João Pessoa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-27",
+      "text": "Qual é a capital do estado Paraná?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g27",
+      "answer": "A capital do estado Paraná é Curitiba.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-28",
+      "text": "Qual é a capital do estado Pernambuco?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g28",
+      "answer": "A capital do estado Pernambuco é Recife.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-29",
+      "text": "Qual é a capital do estado Piauí?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g29",
+      "answer": "A capital do estado Piauí é Teresina.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-30",
+      "text": "Qual é a capital do estado Rio de Janeiro?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g30",
+      "answer": "A capital do estado Rio de Janeiro é Rio de Janeiro.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-31",
+      "text": "Qual é a capital do estado Rio Grande do Norte?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g31",
+      "answer": "A capital do estado Rio Grande do Norte é Natal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-32",
+      "text": "Qual é a capital do estado Rio Grande do Sul?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g32",
+      "answer": "A capital do estado Rio Grande do Sul é Porto Alegre.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-33",
+      "text": "Qual é a capital do estado Rondônia?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g33",
+      "answer": "A capital do estado Rondônia é Porto Velho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-34",
+      "text": "Qual é a capital do estado Roraima?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g34",
+      "answer": "A capital do estado Roraima é Boa Vista.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-35",
+      "text": "Qual é a capital do estado Santa Catarina?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g35",
+      "answer": "A capital do estado Santa Catarina é Florianópolis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-36",
+      "text": "Qual é a capital do estado São Paulo?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g36",
+      "answer": "A capital do estado São Paulo é São Paulo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-37",
+      "text": "Qual é a capital do estado Sergipe?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g37",
+      "answer": "A capital do estado Sergipe é Aracaju.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-38",
+      "text": "Qual é a capital do estado Tocantins?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g38",
+      "answer": "A capital do estado Tocantins é Palmas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-39",
+      "text": "Quais são os continentes no modelo de seis continentes?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g39",
+      "answer": "No modelo de seis continentes comum no Brasil, são América, África, Europa, Ásia, Oceania e Antártida; outros modelos separam as Américas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-40",
+      "text": "Quais são os cinco oceanos?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g40",
+      "answer": "O modelo de cinco oceanos distingue Pacífico, Atlântico, Índico, Ártico e Austral.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-41",
+      "text": "Qual oceano tem maior área?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g41",
+      "answer": "O Pacífico é o maior oceano em área.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-42",
+      "text": "O que é latitude?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g42",
+      "answer": "Latitude mede a posição angular ao norte ou sul do Equador, de 0 a 90 graus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-43",
+      "text": "O que é longitude?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g43",
+      "answer": "Longitude mede a posição angular a leste ou oeste do meridiano de referência, até 180 graus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-44",
+      "text": "Qual a latitude do Equador?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g44",
+      "answer": "O Equador tem latitude zero.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-45",
+      "text": "O que é UTC?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g45",
+      "answer": "UTC é uma referência temporal; horários civis dependem de regras locais e podem mudar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-46",
+      "text": "Quanto é 15h UTC em UTC menos três?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g46",
+      "answer": "Se o horário UTC é 15:00, em um local com deslocamento fixo UTC−3 são 12:00, no mesmo dia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-47",
+      "text": "Quanto representa 1 cm na escala 1:100000?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g47",
+      "answer": "Em escala 1:100000, um centímetro no mapa corresponde a um quilômetro no terreno.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-48",
+      "text": "O que são curvas de nível?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g48",
+      "answer": "Curvas de nível ligam pontos de mesma altitude em um mapa topográfico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-49",
+      "text": "Por que mapas planos apresentam distorções?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g49",
+      "answer": "Projeções cartográficas transformam a superfície curva em plano e introduzem distorções.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-50",
+      "text": "Qual a diferença entre clima e tempo meteorológico?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g50",
+      "answer": "Clima descreve padrões atmosféricos de longo prazo; tempo meteorológico descreve condições em períodos curtos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-51",
+      "text": "Quais são os seis biomas continentais brasileiros?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g51",
+      "answer": "O IBGE reconhece seis biomas continentais brasileiros: Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa e Pantanal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-52",
+      "text": "Como usar coordenadas geográficas em um mundo aberto?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g52",
+      "answer": "Um mapa de jogo pode usar coordenadas cartesianas locais; latitude e longitude precisam de transformação antes de representar distâncias métricas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-53",
+      "text": "Qual setor de 100 m contém a posição (250,350)?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g53",
+      "answer": "Em uma grade de setores quadrados de 100 m, a posição local (250,350) m pertence ao setor (2,3) usando floor e origem zero.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-train-54",
+      "text": "Qual a área de um mapa retangular de 4 por 3 km?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g54",
+      "answer": "Um mapa com 4 km por 3 km tem área de 12 km² se for retangular.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k07-evaluation-1",
+      "text": "Qual cidade é a sede da capital nacional de França?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g1",
+      "answer": "A capital do país França é Paris.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-2",
+      "text": "Qual cidade é a sede da capital nacional de Japão?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g2",
+      "answer": "A capital do país Japão é Tóquio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-3",
+      "text": "Qual cidade é a sede da capital nacional de Argentina?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g3",
+      "answer": "A capital do país Argentina é Buenos Aires.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-4",
+      "text": "Qual cidade é a sede da capital nacional de Canadá?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g4",
+      "answer": "A capital do país Canadá é Ottawa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-5",
+      "text": "Qual cidade é a sede da capital nacional de Austrália?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g5",
+      "answer": "A capital do país Austrália é Camberra.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-6",
+      "text": "Qual cidade é a sede da capital nacional de Portugal?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g6",
+      "answer": "A capital do país Portugal é Lisboa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-7",
+      "text": "Qual cidade é a sede da capital nacional de Chile?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g7",
+      "answer": "A capital do país Chile é Santiago.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-8",
+      "text": "Qual cidade é a sede da capital nacional de Egito?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g8",
+      "answer": "A capital do país Egito é Cairo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-9",
+      "text": "Qual cidade é a sede da capital nacional de Quênia?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g9",
+      "answer": "A capital do país Quênia é Nairóbi.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-10",
+      "text": "Qual cidade é a sede da capital nacional de Índia?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g10",
+      "answer": "A capital do país Índia é Nova Délhi.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-11",
+      "text": "Qual cidade é a sede da capital nacional de Alemanha?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g11",
+      "answer": "A capital do país Alemanha é Berlim.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-12",
+      "text": "Qual cidade é a sede da capital nacional de Itália?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g12",
+      "answer": "A capital do país Itália é Roma.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-13",
+      "text": "Qual cidade é a sede da capital estadual de Acre?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g13",
+      "answer": "A capital do estado Acre é Rio Branco.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-14",
+      "text": "Qual cidade é a sede da capital estadual de Alagoas?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g14",
+      "answer": "A capital do estado Alagoas é Maceió.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-15",
+      "text": "Qual cidade é a sede da capital estadual de Amapá?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g15",
+      "answer": "A capital do estado Amapá é Macapá.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-16",
+      "text": "Qual cidade é a sede da capital estadual de Amazonas?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g16",
+      "answer": "A capital do estado Amazonas é Manaus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-17",
+      "text": "Qual cidade é a sede da capital estadual de Bahia?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g17",
+      "answer": "A capital do estado Bahia é Salvador.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-18",
+      "text": "Qual cidade é a sede da capital estadual de Ceará?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g18",
+      "answer": "A capital do estado Ceará é Fortaleza.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-19",
+      "text": "Qual cidade é a sede da capital estadual de Espírito Santo?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g19",
+      "answer": "A capital do estado Espírito Santo é Vitória.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-20",
+      "text": "Qual cidade é a sede da capital estadual de Goiás?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g20",
+      "answer": "A capital do estado Goiás é Goiânia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-21",
+      "text": "Qual cidade é a sede da capital estadual de Maranhão?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g21",
+      "answer": "A capital do estado Maranhão é São Luís.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-22",
+      "text": "Qual cidade é a sede da capital estadual de Mato Grosso?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g22",
+      "answer": "A capital do estado Mato Grosso é Cuiabá.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-23",
+      "text": "Qual cidade é a sede da capital estadual de Mato Grosso do Sul?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g23",
+      "answer": "A capital do estado Mato Grosso do Sul é Campo Grande.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-24",
+      "text": "Qual cidade é a sede da capital estadual de Minas Gerais?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g24",
+      "answer": "A capital do estado Minas Gerais é Belo Horizonte.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-25",
+      "text": "Qual cidade é a sede da capital estadual de Pará?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g25",
+      "answer": "A capital do estado Pará é Belém.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-26",
+      "text": "Qual cidade é a sede da capital estadual de Paraíba?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g26",
+      "answer": "A capital do estado Paraíba é João Pessoa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-27",
+      "text": "Qual cidade é a sede da capital estadual de Paraná?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g27",
+      "answer": "A capital do estado Paraná é Curitiba.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-28",
+      "text": "Qual cidade é a sede da capital estadual de Pernambuco?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g28",
+      "answer": "A capital do estado Pernambuco é Recife.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-29",
+      "text": "Qual cidade é a sede da capital estadual de Piauí?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g29",
+      "answer": "A capital do estado Piauí é Teresina.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-30",
+      "text": "Qual cidade é a sede da capital estadual de Rio de Janeiro?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g30",
+      "answer": "A capital do estado Rio de Janeiro é Rio de Janeiro.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-31",
+      "text": "Qual cidade é a sede da capital estadual de Rio Grande do Norte?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g31",
+      "answer": "A capital do estado Rio Grande do Norte é Natal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-32",
+      "text": "Qual cidade é a sede da capital estadual de Rio Grande do Sul?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g32",
+      "answer": "A capital do estado Rio Grande do Sul é Porto Alegre.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-33",
+      "text": "Qual cidade é a sede da capital estadual de Rondônia?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g33",
+      "answer": "A capital do estado Rondônia é Porto Velho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-34",
+      "text": "Qual cidade é a sede da capital estadual de Roraima?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g34",
+      "answer": "A capital do estado Roraima é Boa Vista.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-35",
+      "text": "Qual cidade é a sede da capital estadual de Santa Catarina?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g35",
+      "answer": "A capital do estado Santa Catarina é Florianópolis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-36",
+      "text": "Qual cidade é a sede da capital estadual de São Paulo?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g36",
+      "answer": "A capital do estado São Paulo é São Paulo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-37",
+      "text": "Qual cidade é a sede da capital estadual de Sergipe?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g37",
+      "answer": "A capital do estado Sergipe é Aracaju.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-38",
+      "text": "Qual cidade é a sede da capital estadual de Tocantins?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g38",
+      "answer": "A capital do estado Tocantins é Palmas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-39",
+      "text": "Por que existem modelos com seis ou sete continentes?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g39",
+      "answer": "No modelo de seis continentes comum no Brasil, são América, África, Europa, Ásia, Oceania e Antártida; outros modelos separam as Américas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-40",
+      "text": "Quais oceanos compõem o modelo de cinco oceanos?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g40",
+      "answer": "O modelo de cinco oceanos distingue Pacífico, Atlântico, Índico, Ártico e Austral.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-41",
+      "text": "Qual é o maior oceano do planeta?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g41",
+      "answer": "O Pacífico é o maior oceano em área.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-42",
+      "text": "Qual coordenada mede a distância angular ao Equador?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g42",
+      "answer": "Latitude mede a posição angular ao norte ou sul do Equador, de 0 a 90 graus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-43",
+      "text": "Qual coordenada indica posição angular a leste ou oeste?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g43",
+      "answer": "Longitude mede a posição angular a leste ou oeste do meridiano de referência, até 180 graus.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-44",
+      "text": "Que paralelo corresponde a zero grau de latitude?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g44",
+      "answer": "O Equador tem latitude zero.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-45",
+      "text": "Por que o horário civil não depende apenas da longitude?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g45",
+      "answer": "UTC é uma referência temporal; horários civis dependem de regras locais e podem mudar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-46",
+      "text": "Que horas são em UTC−3 quando UTC marca 15:00?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g46",
+      "answer": "Se o horário UTC é 15:00, em um local com deslocamento fixo UTC−3 são 12:00, no mesmo dia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-47",
+      "text": "Na escala 1 para 100 mil, qual distância real corresponde a um centímetro?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g47",
+      "answer": "Em escala 1:100000, um centímetro no mapa corresponde a um quilômetro no terreno.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-48",
+      "text": "Para que servem as linhas de igual altitude em mapas?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g48",
+      "answer": "Curvas de nível ligam pontos de mesma altitude em um mapa topográfico.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-49",
+      "text": "O que faz uma projeção cartográfica?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g49",
+      "answer": "Projeções cartográficas transformam a superfície curva em plano e introduzem distorções.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-50",
+      "text": "Por que uma tarde fria não define o clima de uma região?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g50",
+      "answer": "Clima descreve padrões atmosféricos de longo prazo; tempo meteorológico descreve condições em períodos curtos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-51",
+      "text": "Quais biomas terrestres o IBGE identifica no Brasil?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g51",
+      "answer": "O IBGE reconhece seis biomas continentais brasileiros: Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa e Pantanal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-52",
+      "text": "Por que não tratar graus geográficos diretamente como metros no jogo?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g52",
+      "answer": "Um mapa de jogo pode usar coordenadas cartesianas locais; latitude e longitude precisam de transformação antes de representar distâncias métricas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-53",
+      "text": "Em chunks de 100 metros, qual índice contém x=250 e y=350?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g53",
+      "answer": "Em uma grade de setores quadrados de 100 m, a posição local (250,350) m pertence ao setor (2,3) usando floor e origem zero.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-evaluation-54",
+      "text": "Quantos quilômetros quadrados tem um mundo retangular de 3000 por 4000 metros?",
+      "intent": "geography_knowledge",
+      "factId": "k07-g54",
+      "answer": "Um mapa com 4 km por 3 km tem área de 12 km² se for retangular.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

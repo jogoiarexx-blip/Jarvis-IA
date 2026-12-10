@@ -1,0 +1,693 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k04-train-1",
+      "text": "Calcule 12 + 7.",
+      "intent": "math_problem",
+      "conceptId": "k04-m1",
+      "inputs": [
+        12,
+        7
+      ],
+      "answer": 19,
+      "reasoning": "12 + 7 = 19.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-2",
+      "text": "Calcule 18 - 9.",
+      "intent": "math_problem",
+      "conceptId": "k04-m2",
+      "inputs": [
+        18,
+        9
+      ],
+      "answer": 9,
+      "reasoning": "18 - 9 = 9.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-3",
+      "text": "Quanto é 7 vezes 8?",
+      "intent": "math_problem",
+      "conceptId": "k04-m3",
+      "inputs": [
+        7,
+        8
+      ],
+      "answer": 56,
+      "reasoning": "7 × 8 = 56.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-4",
+      "text": "Divida 84 por 7.",
+      "intent": "math_problem",
+      "conceptId": "k04-m4",
+      "inputs": [
+        84,
+        7
+      ],
+      "answer": 12,
+      "reasoning": "84 ÷ 7 = 12.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-5",
+      "text": "Quanto é 3/4 de 80?",
+      "intent": "math_problem",
+      "conceptId": "k04-m5",
+      "inputs": [
+        80,
+        3,
+        4
+      ],
+      "answer": 60,
+      "reasoning": "Divida 80 por 4 e multiplique por 3.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-6",
+      "text": "Calcule 15% de 200.",
+      "intent": "math_problem",
+      "conceptId": "k04-m6",
+      "inputs": [
+        200,
+        15
+      ],
+      "answer": 30,
+      "reasoning": "200 × 15/100.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-7",
+      "text": "Qual o preço de R$ 250 após desconto de 20%?",
+      "intent": "math_problem",
+      "conceptId": "k04-m7",
+      "inputs": [
+        250,
+        20
+      ],
+      "answer": 200,
+      "reasoning": "Subtraia 50 do preço inicial.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-8",
+      "text": "Calcule 3 elevado a 4.",
+      "intent": "math_problem",
+      "conceptId": "k04-m8",
+      "inputs": [
+        3,
+        4
+      ],
+      "answer": 81,
+      "reasoning": "Multiplique 3 por si mesmo 4 vezes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-9",
+      "text": "Qual a raiz quadrada de 81?",
+      "intent": "math_problem",
+      "conceptId": "k04-m9",
+      "inputs": [
+        81
+      ],
+      "answer": 9,
+      "reasoning": "Procure o número não negativo cujo quadrado é 81.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-10",
+      "text": "Resolva 3x + 5 = 20.",
+      "intent": "math_problem",
+      "conceptId": "k04-m10",
+      "inputs": [
+        3,
+        5,
+        20
+      ],
+      "answer": 5,
+      "reasoning": "Subtraia 5 dos dois lados e divida por 3.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-11",
+      "text": "Qual a área de um retângulo de 8 m por 5 m?",
+      "intent": "math_problem",
+      "conceptId": "k04-m11",
+      "inputs": [
+        8,
+        5
+      ],
+      "answer": 40,
+      "reasoning": "Multiplique base por altura.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-12",
+      "text": "Calcule a área de um triângulo de base 10 m e altura 6 m.",
+      "intent": "math_problem",
+      "conceptId": "k04-m12",
+      "inputs": [
+        10,
+        6
+      ],
+      "answer": 30,
+      "reasoning": "Multiplique base por altura e divida por dois.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-13",
+      "text": "Qual a hipotenusa de catetos 3 e 4?",
+      "intent": "math_problem",
+      "conceptId": "k04-m13",
+      "inputs": [
+        3,
+        4
+      ],
+      "answer": 5,
+      "reasoning": "Some 3² e 4² e extraia a raiz.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-14",
+      "text": "Calcule o produto escalar de (2,3) e (4,5).",
+      "intent": "math_problem",
+      "conceptId": "k04-m14",
+      "inputs": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "answer": 23,
+      "reasoning": "Multiplique componentes correspondentes e some.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-15",
+      "text": "Qual o comprimento do vetor (6,8)?",
+      "intent": "math_problem",
+      "conceptId": "k04-m15",
+      "inputs": [
+        6,
+        8
+      ],
+      "answer": 10,
+      "reasoning": "Some os quadrados das componentes e extraia a raiz.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-16",
+      "text": "Qual o seno de 30 graus?",
+      "intent": "math_problem",
+      "conceptId": "k04-m16",
+      "inputs": [
+        30
+      ],
+      "answer": 0.5,
+      "reasoning": "Converta 30 graus em radianos e calcule o seno.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-17",
+      "text": "Qual a média dos números 2, 4, 6?",
+      "intent": "math_problem",
+      "conceptId": "k04-m17",
+      "inputs": [
+        2,
+        4,
+        6
+      ],
+      "answer": 4,
+      "reasoning": "Some os valores e divida pela quantidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-18",
+      "text": "Qual a probabilidade de 2 resultados favoráveis entre 6 igualmente prováveis?",
+      "intent": "math_problem",
+      "conceptId": "k04-m18",
+      "inputs": [
+        2,
+        6
+      ],
+      "answer": 0.333333333333,
+      "reasoning": "Divida casos favoráveis pelo total.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-19",
+      "text": "Um personagem anda a 6 m/s por 0.5 s. Qual o deslocamento em metros?",
+      "intent": "math_problem",
+      "conceptId": "k04-m19",
+      "inputs": [
+        6,
+        0.5
+      ],
+      "answer": 3,
+      "reasoning": "Multiplique velocidade pelo intervalo de tempo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-20",
+      "text": "Qual o tempo médio de quadro em ms a 50 FPS?",
+      "intent": "math_problem",
+      "conceptId": "k04-m20",
+      "inputs": [
+        50
+      ],
+      "answer": 20,
+      "reasoning": "Divida 1000 milissegundos pela taxa de quadros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-21",
+      "text": "Calcule lerp(10, 30, 0.25).",
+      "intent": "math_problem",
+      "conceptId": "k04-m21",
+      "inputs": [
+        10,
+        30,
+        0.25
+      ],
+      "answer": 15,
+      "reasoning": "Multiplique a diferença pelo fator e some ao início.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-22",
+      "text": "Qual a distância entre (1,2) e (4,6)?",
+      "intent": "math_problem",
+      "conceptId": "k04-m22",
+      "inputs": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "answer": 5,
+      "reasoning": "Calcule a magnitude da diferença entre posições.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-23",
+      "text": "Qual a derivada de x^3 no ponto x=2?",
+      "intent": "math_problem",
+      "conceptId": "k04-m23",
+      "inputs": [
+        3,
+        2
+      ],
+      "answer": 12,
+      "reasoning": "Aplique a regra da potência: 3x^2.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-train-24",
+      "text": "Qual o determinante da matriz [[2,3],[1,4]]?",
+      "intent": "math_problem",
+      "conceptId": "k04-m24",
+      "inputs": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "answer": 5,
+      "reasoning": "Subtraia o produto da diagonal secundária do produto da principal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k04-evaluation-1",
+      "text": "Calcule 34 + 19.",
+      "intent": "math_problem",
+      "conceptId": "k04-m1",
+      "inputs": [
+        34,
+        19
+      ],
+      "answer": 53,
+      "reasoning": "34 + 19 = 53.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-2",
+      "text": "Calcule 52 - 17.",
+      "intent": "math_problem",
+      "conceptId": "k04-m2",
+      "inputs": [
+        52,
+        17
+      ],
+      "answer": 35,
+      "reasoning": "52 - 17 = 35.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-3",
+      "text": "Quanto é 13 vezes 9?",
+      "intent": "math_problem",
+      "conceptId": "k04-m3",
+      "inputs": [
+        13,
+        9
+      ],
+      "answer": 117,
+      "reasoning": "13 × 9 = 117.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-4",
+      "text": "Divida 144 por 12.",
+      "intent": "math_problem",
+      "conceptId": "k04-m4",
+      "inputs": [
+        144,
+        12
+      ],
+      "answer": 12,
+      "reasoning": "144 ÷ 12 = 12.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-5",
+      "text": "Quanto é 2/5 de 150?",
+      "intent": "math_problem",
+      "conceptId": "k04-m5",
+      "inputs": [
+        150,
+        2,
+        5
+      ],
+      "answer": 60,
+      "reasoning": "Divida 150 por 5 e multiplique por 2.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-6",
+      "text": "Calcule 25% de 360.",
+      "intent": "math_problem",
+      "conceptId": "k04-m6",
+      "inputs": [
+        360,
+        25
+      ],
+      "answer": 90,
+      "reasoning": "360 × 25/100.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-7",
+      "text": "Qual o preço de R$ 480 após desconto de 15%?",
+      "intent": "math_problem",
+      "conceptId": "k04-m7",
+      "inputs": [
+        480,
+        15
+      ],
+      "answer": 408,
+      "reasoning": "Subtraia 72 do preço inicial.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-8",
+      "text": "Calcule 2 elevado a 9.",
+      "intent": "math_problem",
+      "conceptId": "k04-m8",
+      "inputs": [
+        2,
+        9
+      ],
+      "answer": 512,
+      "reasoning": "Multiplique 2 por si mesmo 9 vezes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-9",
+      "text": "Qual a raiz quadrada de 196?",
+      "intent": "math_problem",
+      "conceptId": "k04-m9",
+      "inputs": [
+        196
+      ],
+      "answer": 14,
+      "reasoning": "Procure o número não negativo cujo quadrado é 196.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-10",
+      "text": "Resolva 7x + 4 = 46.",
+      "intent": "math_problem",
+      "conceptId": "k04-m10",
+      "inputs": [
+        7,
+        4,
+        46
+      ],
+      "answer": 6,
+      "reasoning": "Subtraia 4 dos dois lados e divida por 7.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-11",
+      "text": "Qual a área de um retângulo de 12 m por 7 m?",
+      "intent": "math_problem",
+      "conceptId": "k04-m11",
+      "inputs": [
+        12,
+        7
+      ],
+      "answer": 84,
+      "reasoning": "Multiplique base por altura.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-12",
+      "text": "Calcule a área de um triângulo de base 14 m e altura 9 m.",
+      "intent": "math_problem",
+      "conceptId": "k04-m12",
+      "inputs": [
+        14,
+        9
+      ],
+      "answer": 63,
+      "reasoning": "Multiplique base por altura e divida por dois.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-13",
+      "text": "Qual a hipotenusa de catetos 5 e 12?",
+      "intent": "math_problem",
+      "conceptId": "k04-m13",
+      "inputs": [
+        5,
+        12
+      ],
+      "answer": 13,
+      "reasoning": "Some 5² e 12² e extraia a raiz.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-14",
+      "text": "Calcule o produto escalar de (1,7) e (3,2).",
+      "intent": "math_problem",
+      "conceptId": "k04-m14",
+      "inputs": [
+        1,
+        7,
+        3,
+        2
+      ],
+      "answer": 17,
+      "reasoning": "Multiplique componentes correspondentes e some.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-15",
+      "text": "Qual o comprimento do vetor (8,15)?",
+      "intent": "math_problem",
+      "conceptId": "k04-m15",
+      "inputs": [
+        8,
+        15
+      ],
+      "answer": 17,
+      "reasoning": "Some os quadrados das componentes e extraia a raiz.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-16",
+      "text": "Qual o seno de 90 graus?",
+      "intent": "math_problem",
+      "conceptId": "k04-m16",
+      "inputs": [
+        90
+      ],
+      "answer": 1,
+      "reasoning": "Converta 90 graus em radianos e calcule o seno.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-17",
+      "text": "Qual a média dos números 10, 20, 30?",
+      "intent": "math_problem",
+      "conceptId": "k04-m17",
+      "inputs": [
+        10,
+        20,
+        30
+      ],
+      "answer": 20,
+      "reasoning": "Some os valores e divida pela quantidade.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-18",
+      "text": "Qual a probabilidade de 3 resultados favoráveis entre 12 igualmente prováveis?",
+      "intent": "math_problem",
+      "conceptId": "k04-m18",
+      "inputs": [
+        3,
+        12
+      ],
+      "answer": 0.25,
+      "reasoning": "Divida casos favoráveis pelo total.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-19",
+      "text": "Um personagem anda a 12 m/s por 0.25 s. Qual o deslocamento em metros?",
+      "intent": "math_problem",
+      "conceptId": "k04-m19",
+      "inputs": [
+        12,
+        0.25
+      ],
+      "answer": 3,
+      "reasoning": "Multiplique velocidade pelo intervalo de tempo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-20",
+      "text": "Qual o tempo médio de quadro em ms a 125 FPS?",
+      "intent": "math_problem",
+      "conceptId": "k04-m20",
+      "inputs": [
+        125
+      ],
+      "answer": 8,
+      "reasoning": "Divida 1000 milissegundos pela taxa de quadros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-21",
+      "text": "Calcule lerp(20, 60, 0.75).",
+      "intent": "math_problem",
+      "conceptId": "k04-m21",
+      "inputs": [
+        20,
+        60,
+        0.75
+      ],
+      "answer": 50,
+      "reasoning": "Multiplique a diferença pelo fator e some ao início.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-22",
+      "text": "Qual a distância entre (2,3) e (8,11)?",
+      "intent": "math_problem",
+      "conceptId": "k04-m22",
+      "inputs": [
+        2,
+        3,
+        8,
+        11
+      ],
+      "answer": 10,
+      "reasoning": "Calcule a magnitude da diferença entre posições.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-23",
+      "text": "Qual a derivada de x^4 no ponto x=3?",
+      "intent": "math_problem",
+      "conceptId": "k04-m23",
+      "inputs": [
+        4,
+        3
+      ],
+      "answer": 108,
+      "reasoning": "Aplique a regra da potência: 4x^3.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k04-evaluation-24",
+      "text": "Qual o determinante da matriz [[5,2],[3,7]]?",
+      "intent": "math_problem",
+      "conceptId": "k04-m24",
+      "inputs": [
+        5,
+        2,
+        3,
+        7
+      ],
+      "answer": 29,
+      "reasoning": "Subtraia o produto da diagonal secundária do produto da principal.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

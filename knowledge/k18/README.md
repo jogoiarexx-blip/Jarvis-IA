@@ -1,0 +1,2 @@
+# K18 — Engenharia de software
+40 conceitos em nove áreas, 12 famílias de exercícios, 52 exemplos de treino e 52 de avaliação. Quatro resultados numéricos conferidos. Checklist educacional, não auditoria realizada. Referências temáticas não consultadas. Dados sintéticos, avaliação por paráfrases e problemas análogos. Nenhum modelo externo, nenhuma alteração de runtime ou main. Executar node knowledge/k18/validate.mjs.

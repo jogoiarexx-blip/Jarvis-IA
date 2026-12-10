@@ -83,3 +83,5 @@ CP61: Ferramentas → Central de memória. Revise e salve uma anotação com ass
 CP62: na Central de memória selecione o método híbrido ou use `memória semântica: versões detalhadas objetos`. Variantes `memória semântica da conversa:` e `memória semântica do projeto:` consultam somente o escopo indicado. Aproximações são sugestões com fonte e score, não fatos confirmados.
 
 CP63: Ferramentas → Associações de conhecimento. Explore LOD e relações técnicas; selecione dois conhecimentos e justifique a associação para registrar ou reforçar (até 3). Use `associações: LOD` ou `associações do projeto: LOD`. Relações sugeridas não comprovam causas ou soluções.
+
+CP64: Ferramentas → Aprendizado com erros e correções. Registre problema, tentativa, evidência, revisão e resultado (funcionou, falhou ou inconclusivo). Consulte `experiências: travamento textura` ou `lições do projeto: travamento textura`. O relato não é garantia e não executa correções; repita o teste na revisão atual. Até 120 experiências, 120 mil caracteres, escopos isolados e backup geral.

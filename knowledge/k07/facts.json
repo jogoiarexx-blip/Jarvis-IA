@@ -1,0 +1,437 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "k07-g1",
+      "category": "mundial",
+      "answer": "A capital do país França é Paris.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g2",
+      "category": "mundial",
+      "answer": "A capital do país Japão é Tóquio.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g3",
+      "category": "mundial",
+      "answer": "A capital do país Argentina é Buenos Aires.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g4",
+      "category": "mundial",
+      "answer": "A capital do país Canadá é Ottawa.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g5",
+      "category": "mundial",
+      "answer": "A capital do país Austrália é Camberra.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g6",
+      "category": "mundial",
+      "answer": "A capital do país Portugal é Lisboa.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g7",
+      "category": "mundial",
+      "answer": "A capital do país Chile é Santiago.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g8",
+      "category": "mundial",
+      "answer": "A capital do país Egito é Cairo.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g9",
+      "category": "mundial",
+      "answer": "A capital do país Quênia é Nairóbi.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g10",
+      "category": "mundial",
+      "answer": "A capital do país Índia é Nova Délhi.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g11",
+      "category": "mundial",
+      "answer": "A capital do país Alemanha é Berlim.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g12",
+      "category": "mundial",
+      "answer": "A capital do país Itália é Roma.",
+      "reference": "https://www.britannica.com/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g13",
+      "category": "brasil",
+      "answer": "A capital do estado Acre é Rio Branco.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g14",
+      "category": "brasil",
+      "answer": "A capital do estado Alagoas é Maceió.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g15",
+      "category": "brasil",
+      "answer": "A capital do estado Amapá é Macapá.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g16",
+      "category": "brasil",
+      "answer": "A capital do estado Amazonas é Manaus.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g17",
+      "category": "brasil",
+      "answer": "A capital do estado Bahia é Salvador.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g18",
+      "category": "brasil",
+      "answer": "A capital do estado Ceará é Fortaleza.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g19",
+      "category": "brasil",
+      "answer": "A capital do estado Espírito Santo é Vitória.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g20",
+      "category": "brasil",
+      "answer": "A capital do estado Goiás é Goiânia.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g21",
+      "category": "brasil",
+      "answer": "A capital do estado Maranhão é São Luís.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g22",
+      "category": "brasil",
+      "answer": "A capital do estado Mato Grosso é Cuiabá.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g23",
+      "category": "brasil",
+      "answer": "A capital do estado Mato Grosso do Sul é Campo Grande.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g24",
+      "category": "brasil",
+      "answer": "A capital do estado Minas Gerais é Belo Horizonte.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g25",
+      "category": "brasil",
+      "answer": "A capital do estado Pará é Belém.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g26",
+      "category": "brasil",
+      "answer": "A capital do estado Paraíba é João Pessoa.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g27",
+      "category": "brasil",
+      "answer": "A capital do estado Paraná é Curitiba.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g28",
+      "category": "brasil",
+      "answer": "A capital do estado Pernambuco é Recife.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g29",
+      "category": "brasil",
+      "answer": "A capital do estado Piauí é Teresina.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g30",
+      "category": "brasil",
+      "answer": "A capital do estado Rio de Janeiro é Rio de Janeiro.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g31",
+      "category": "brasil",
+      "answer": "A capital do estado Rio Grande do Norte é Natal.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g32",
+      "category": "brasil",
+      "answer": "A capital do estado Rio Grande do Sul é Porto Alegre.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g33",
+      "category": "brasil",
+      "answer": "A capital do estado Rondônia é Porto Velho.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g34",
+      "category": "brasil",
+      "answer": "A capital do estado Roraima é Boa Vista.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g35",
+      "category": "brasil",
+      "answer": "A capital do estado Santa Catarina é Florianópolis.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g36",
+      "category": "brasil",
+      "answer": "A capital do estado São Paulo é São Paulo.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g37",
+      "category": "brasil",
+      "answer": "A capital do estado Sergipe é Aracaju.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g38",
+      "category": "brasil",
+      "answer": "A capital do estado Tocantins é Palmas.",
+      "reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g39",
+      "category": "continentes",
+      "answer": "No modelo de seis continentes comum no Brasil, são América, África, Europa, Ásia, Oceania e Antártida; outros modelos separam as Américas.",
+      "reference": "https://educa.ibge.gov.br/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g40",
+      "category": "oceanos",
+      "answer": "O modelo de cinco oceanos distingue Pacífico, Atlântico, Índico, Ártico e Austral.",
+      "reference": "https://oceanservice.noaa.gov/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g41",
+      "category": "oceanos",
+      "answer": "O Pacífico é o maior oceano em área.",
+      "reference": "https://oceanservice.noaa.gov/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g42",
+      "category": "coordenadas",
+      "answer": "Latitude mede a posição angular ao norte ou sul do Equador, de 0 a 90 graus.",
+      "reference": "https://www.usgs.gov/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g43",
+      "category": "coordenadas",
+      "answer": "Longitude mede a posição angular a leste ou oeste do meridiano de referência, até 180 graus.",
+      "reference": "https://www.usgs.gov/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g44",
+      "category": "coordenadas",
+      "answer": "O Equador tem latitude zero.",
+      "reference": "https://www.usgs.gov/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g45",
+      "category": "fusos",
+      "answer": "UTC é uma referência temporal; horários civis dependem de regras locais e podem mudar.",
+      "reference": "https://www.iana.org/time-zones",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g46",
+      "category": "fusos",
+      "answer": "Se o horário UTC é 15:00, em um local com deslocamento fixo UTC−3 são 12:00, no mesmo dia.",
+      "reference": "https://www.iana.org/time-zones",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g47",
+      "category": "cartografia",
+      "answer": "Em escala 1:100000, um centímetro no mapa corresponde a um quilômetro no terreno.",
+      "reference": "https://educa.ibge.gov.br/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g48",
+      "category": "cartografia",
+      "answer": "Curvas de nível ligam pontos de mesma altitude em um mapa topográfico.",
+      "reference": "https://www.usgs.gov/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g49",
+      "category": "cartografia",
+      "answer": "Projeções cartográficas transformam a superfície curva em plano e introduzem distorções.",
+      "reference": "https://www.usgs.gov/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g50",
+      "category": "natureza",
+      "answer": "Clima descreve padrões atmosféricos de longo prazo; tempo meteorológico descreve condições em períodos curtos.",
+      "reference": "https://www.noaa.gov/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g51",
+      "category": "natureza",
+      "answer": "O IBGE reconhece seis biomas continentais brasileiros: Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa e Pantanal.",
+      "reference": "https://www.ibge.gov.br/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g52",
+      "category": "jogos",
+      "answer": "Um mapa de jogo pode usar coordenadas cartesianas locais; latitude e longitude precisam de transformação antes de representar distâncias métricas.",
+      "reference": "https://proj.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g53",
+      "category": "jogos",
+      "answer": "Em uma grade de setores quadrados de 100 m, a posição local (250,350) m pertence ao setor (2,3) usando floor e origem zero.",
+      "reference": "https://developer.mozilla.org/",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k07-g54",
+      "category": "jogos",
+      "answer": "Um mapa com 4 km por 3 km tem área de 12 km² se for retangular.",
+      "reference": "https://www.khanacademy.org/math",
+      "referenceStatus": "referência temática sugerida, não consultada nesta execução",
+      "language": "pt-BR"
+    }
+  ]
+}

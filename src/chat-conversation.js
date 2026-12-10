@@ -6,12 +6,13 @@ const cleanTopic=s=>plain(s).slice(0,500);
 export function conversationalRoute(input,{topic=null,parseWorkflow}={}){
  if(typeof input!=='string'||!input.trim()||input.length>2000)return {kind:'none'};
  const raw=plain(input),s=normalize(raw);
+ const recall=raw.match(/^(?:o que eu te ensinei sobre|o que voc[eê] lembra sobre|recupere minhas corre[cç][oõ]es sobre|o que corrigimos sobre)\s+(.+)$/i);if(recall)return {kind:'recall',query:cleanTopic(recall[1])};
  if(/^(?:plano|tarefa|projeto|raciocinio|agentes?|gameforge|fato|aprenda|registre|skill)\s*:/.test(s)||/^(?:aprenda que|registre que|se )/.test(s))return {kind:'none'};
  if(/^(?:quem (?:e|voce e) voce|quem e voce|qual (?:e )?seu nome|voce e (?:o )?jarvis|quem e jarvis|se apresente)$/.test(s))return {kind:'identity'};
  if(/^(?:como posso usar voce|como usar o jarvis|como voce funciona|o que podemos fazer|no que voce pode me ajudar|ajude me|me ajude)$/.test(s))return {kind:'help'};
- if(/^(?:e sobre isso|fale mais sobre isso|explique melhor|mais detalhes|continue explicando)$/.test(s))return topic?{kind:'knowledge',query:cleanTopic(topic),contextual:true}:{kind:'clarify',answer:'Qual assunto você quer aprofundar?'};
+ if(/^(?:e sobre isso|fale mais sobre isso|explique melhor|mais detalhes|continue explicando|pode detalhar|me explique melhor)$/.test(s))return topic?{kind:'knowledge',query:cleanTopic(topic),contextual:true}:{kind:'clarify',answer:'Qual assunto você quer aprofundar?'};
  // Explicit search phrases are read-only, including when the topic contains negative words.
- let m=raw.match(/^(?:o que voc[eê] sabe sobre|o que sabemos sobre|o que temos sobre|me fale sobre|fale sobre|explique(?: o que [eé])?|o que [eé]|pesquise na (?:sua )?mem[oó]ria sobre|busque na (?:sua )?mem[oó]ria sobre)\s+(.+)$/i);
+ let m=raw.match(/^(?:o que voc[eê] sabe sobre|o que sabemos sobre|o que temos sobre|me fale sobre|fale sobre|me explique|explique(?: o que [eé])?|o que [eé]|qual [eé] o significado de|o que significa|pesquise na (?:sua )?mem[oó]ria sobre|busque na (?:sua )?mem[oó]ria sobre)\s+(.+)$/i);
  if(m)return {kind:'knowledge',query:cleanTopic(m[1])};
  m=raw.match(/^(?:o que sabemos|o que est[aá] registrado|quais informa[cç][oõ]es temos)\s+(?:no|sobre o)\s+projeto(?:\s+ativo)?(?:\s+sobre\s+(.+))?$/i);
  if(m)return {kind:'project',query:cleanTopic(m[1]||'')};

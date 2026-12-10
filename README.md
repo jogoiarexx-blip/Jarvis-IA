@@ -43,3 +43,5 @@ CP46: importação somente leitura de backup .gameforge.json do [GameForge Studi
 CP46-C: chat com mensagens separadas, novas conversas, histórico local opcional, exportação, atalhos e modo de voz. Abra Conversar com JARVIS e toque em Modo de voz. Reconhecimento depende do navegador; não é ChatGPT/Claude generativo. O histórico não integra o backup geral.
 
 CP46-D: peça 'analise meu jogo', 'quero melhorar o FPS do jogo', 'o que você sabe sobre LOD?' ou 'lembre que ...'. O chat recupera conhecimentos locais, prepara tarefas revisáveis e abre módulos pelo botão. Não gera respostas livres nem executa alterações automaticamente.
+
+CP46-E: corrija uma resposta em Ensinar e corrigir respostas e consulte depois com 'o que eu te ensinei sobre LOD?'. Sugestões neurais usam pesos locais treinados e exigem revisão. Leitura de voz segmentada, sem microfone contínuo.

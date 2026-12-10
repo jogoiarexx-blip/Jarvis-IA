@@ -1,12 +1,14 @@
-import {transcript,voiceOptions,spokenText} from './voice.js';
+import {transcript,voiceOptions,speechChunks} from './voice.js';
 export function mountVoice({isBusy=()=>false}={}){
  const $=id=>document.getElementById(id),status=s=>$('voice-status').textContent=s,Recognition=window.SpeechRecognition||window.webkitSpeechRecognition,synth=window.speechSynthesis;
- let active=null,utterance=null,voices=[],consent=false,mode=false;
+ let active=null,utterance=null,voices=[],consent=false,mode=false,speechGeneration=0;
  const supported=!!synth&&!!window.SpeechSynthesisUtterance;
  function controls(){const busy=isBusy();$('voice-listen').disabled=!Recognition||!!active||busy;$('voice-stop').disabled=!active&&!utterance;$('voice-speak').disabled=!supported||!!active||busy;}
  function refresh(){voices=voiceOptions(synth?.getVoices()||[]);const select=$('voice-select'),old=select.value;select.replaceChildren(new Option('Padrão em português',''));voices.forEach((v,i)=>select.add(new Option(v.name+' ('+v.lang+')',String(i))));if([...select.options].some(o=>o.value===old))select.value=old;}
- function stop(){const r=active;active=null;if(r)try{r.abort();}catch{}utterance=null;synth?.cancel();status('Microfone desligado.');controls();}
- function speak(text){if(!supported||active)return;const t=spokenText(text);if(!t){status('Nenhuma resposta para ler.');return;}utterance=null;synth.cancel();const u=new SpeechSynthesisUtterance(t);utterance=u;u.lang='pt-BR';const v=$('voice-select').value;if(v!==''&&voices[Number(v)])u.voice=voices[Number(v)];u.rate=Number($('voice-rate').value);u.onstart=()=>{if(utterance===u){status('Falando...');controls();}};const done=()=>{if(utterance===u){utterance=null;status('Pronto. Toque no microfone para falar novamente.');controls();}};u.onend=done;u.onerror=done;try{synth.speak(u);controls();}catch(e){utterance=null;status(e.message);controls();}}
+ function stop(){speechGeneration++;const r=active;active=null;if(r)try{r.abort();}catch{}utterance=null;synth?.cancel();status('Microfone desligado.');controls();}
+ function speak(text){if(!supported||active)return;const parts=speechChunks(text);if(!parts.length){status('Nenhuma resposta para ler.');return;}speechGeneration++;const gen=speechGeneration;utterance=null;synth.cancel();
+ const next=i=>{if(gen!==speechGeneration||active)return;if(i>=parts.length){utterance=null;status('Pronto. Toque no microfone para continuar.');controls();return;}const u=new SpeechSynthesisUtterance(parts[i]);utterance=u;u.lang='pt-BR';const v=$('voice-select').value;if(v!==''&&voices[Number(v)])u.voice=voices[Number(v)];u.rate=Number($('voice-rate').value);u.onstart=()=>{if(gen===speechGeneration&&utterance===u){status('Falando...');controls();}};u.onend=()=>{if(gen===speechGeneration&&utterance===u){utterance=null;next(i+1);}};u.onerror=()=>{if(gen===speechGeneration&&utterance===u){utterance=null;status('Leitura interrompida.');controls();}};try{synth.speak(u);controls();}catch(e){utterance=null;status(e.message);controls();}};next(0);}
+
  function setMode(v){mode=v;$('voice-panel').hidden=!mode;$('chat-voice-mode').setAttribute('aria-pressed',String(mode));$('voice-auto-reply').checked=mode&&supported;if(!mode){$('voice-auto-send').checked=false;stop();}}
  $('chat-voice-mode').onclick=()=>setMode(!mode);
  $('voice-close').onclick=()=>setMode(false);

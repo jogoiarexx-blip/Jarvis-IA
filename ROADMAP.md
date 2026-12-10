@@ -52,7 +52,8 @@
 - CP45: coordenador de missões locais, seis papéis executores/validadores, dependências, orçamento, supervisão, cancelamento cooperativo, relatórios e memória revisada implementados; CI aprovado; navegador a verificar.
 - CP46: leitura de backup GameForge v1, GAME_SPEC, GDD, CAPACIDADES e GF14, fingerprint, auditoria parcial, checkpoints revisáveis e memória implementados; CI e navegador a verificar.
 - CP46-C (intermediário): interface conversacional, histórico local opcional, modo de voz com transcrição revisável e leitura automática, atalhos e testes implementados; CI aprovado; navegador a verificar.
-- CP46-D (intermediário): linguagem conversacional restrita, recuperação de conhecimentos com fontes, consultas ao projeto ativo, preparação de missões e navegação por botões, personalidade JARVIS e correções de voz/histórico implementados; CI e navegador a verificar.
+- CP46-D (intermediário): linguagem conversacional restrita, recuperação de conhecimentos com fontes, consultas ao projeto ativo, preparação de missões e navegação por botões, personalidade JARVIS e correções de voz/histórico implementados; CI aprovado; navegador a verificar.
+- CP46-E (intermediário): respostas revisadas persistentes com recuperação explícita, sugestões neurais restritas e revisáveis, expansão de perguntas naturais e leitura de voz segmentada; CI e navegador a verificar.
 - CP47: propostas de patches reversíveis com diff e aprovação; sem execução de código arbitrário.
 - CP48: testes de patches em ambiente isolado, comparação de resultados e rollback.
 - CP49: criação de protótipos de jogos a partir de templates e requisitos verificáveis.

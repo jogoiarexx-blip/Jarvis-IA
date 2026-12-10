@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {auditKnowledge,emptyReviews,validateReviews,recordReview,reviewStatus,formatReview} from '../src/knowledge-review.js';
+const at='2026-01-01T00:00:00Z',now=Date.parse('2026-12-10T00:00:00Z');
+const note=(id,text,topic='LOD')=>({id,topic,text,source:'fonte '+id,at});
+const ctx={notes:{version:1,notes:[note('a','usar LOD'),note('b','não usar LOD')]},projects:{version:1,active:null,projects:[]},lessons:{version:1,entries:[]}};
+const audit=c=>auditKnowledge(c,'geral',{now});
+const decision={status:'retestar',reason:'comparar testes',at};
+test('CP65 divergências são candidatos, não contradições provadas',()=>{const a=audit(ctx);assert.equal(a.count,2);assert.equal(a.findings.filter(x=>x.kind==='divergência').length,1);assert.equal(a.findings.filter(x=>x.kind==='antigo').length,2);assert.match(a.findings[0].reason,/Não prova/);});
+test('CP65 decisões explícitas não alteram originais',()=>{const a=audit(ctx),f=a.findings[0],s=emptyReviews();assert.throws(()=>recordReview(s,a,f,decision,false));const n=recordReview(s,a,f,decision,true);assert.equal(s.entries.length,0);assert.equal(reviewStatus(n,f).status,'retestar');assert.equal(ctx.notes.notes.length,2);assert.match(formatReview(a,n),/2 sem decisão/);});
+test('CP65 alteração do conteúdo invalida revisão anterior',()=>{const a=audit(ctx),f=a.findings[0],s=recordReview(emptyReviews(),a,f,decision,true),b=audit({...ctx,notes:{version:1,notes:[note('a','novo texto'),ctx.notes.notes[1]]}});assert.equal(reviewStatus(s,b.findings[0]),null);assert.throws(()=>recordReview(s,b,f,decision,true));});
+test('CP65 isola projeto e geral',()=>{assert.throws(()=>auditKnowledge(ctx,'projeto',{now}));const p={id:'p1',name:'Jogo',description:'',repository:'',records:[]},c={...ctx,projects:{version:1,active:'p1',projects:[p]}};assert.equal(auditKnowledge(c,'projeto',{now}).count,0);assert.equal(audit(c).count,2);});
+test('CP65 distingue experiências divergentes de revisões distintas',()=>{const lesson={id:'l1',project:null,problem:'textura',attempt:'cache',evidence:'teste',revision:'r1',outcome:'falhou',at};const c={...ctx,notes:{version:1,notes:[]},lessons:{version:1,entries:[lesson,{...lesson,id:'l2',outcome:'funcionou'},{...lesson,id:'l3',revision:'r2'}]}};const a=audit(c);assert.equal(a.findings.filter(x=>x.kind==='divergência').length,1);assert.equal(a.findings[0].refs.length,2);});
+test('CP65 valida limite, justificativa e formato',()=>{const a=audit(ctx);assert.throws(()=>recordReview(emptyReviews(),a,a.findings[0],{...decision,reason:''},true));assert.throws(()=>validateReviews({version:2,entries:[]}));assert.throws(()=>auditKnowledge(ctx,'geral',{now,days:0}));});

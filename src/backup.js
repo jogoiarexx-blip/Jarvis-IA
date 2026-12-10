@@ -1,3 +1,4 @@
+import {LESSON_KEY,validateLessons} from './lessons.js';
 import {LINKS_KEY,validateLinks} from './knowledge-links.js';
 import {MEMORY_KEY,validateLongMemory} from './long-memory.js';
 import {DEEP_KEY,validateDeepBundle} from './intent-deep.js';
@@ -18,6 +19,7 @@ import {Agent} from './reinforcement.js';
 import {profile} from './personality.js';
 const history=(v,n)=>{if(!Array.isArray(v)||v.length>n||v.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Histórico inválido');return v;};
 const validators=new Map([
+ [LESSON_KEY,validateLessons],
  [LINKS_KEY,validateLinks],
  [MEMORY_KEY,validateLongMemory],
  [DEEP_KEY,validateDeepBundle],

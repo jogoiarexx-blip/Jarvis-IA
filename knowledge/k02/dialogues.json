@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "dialogues": [
+    {
+      "id": "k02-dialogue-date-followup",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Que dia é hoje?",
+          "intent": "date"
+        },
+        {
+          "role": "assistant",
+          "template": "Hoje é {weekday}, {date}."
+        },
+        {
+          "role": "user",
+          "text": "E as horas?",
+          "intent": "time"
+        },
+        {
+          "role": "assistant",
+          "template": "Agora são {time}."
+        }
+      ],
+      "requires": [
+        "clock"
+      ],
+      "policy": "Consultar relógio novamente; não reutilizar horário antigo."
+    },
+    {
+      "id": "k02-dialogue-weather-followup",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Como está o tempo?",
+          "intent": "weather"
+        },
+        {
+          "role": "assistant",
+          "template": "Em {city}, {weather}."
+        },
+        {
+          "role": "user",
+          "text": "E a temperatura?",
+          "intent": "weather"
+        },
+        {
+          "role": "assistant",
+          "template": "A temperatura atual é {temperature}."
+        }
+      ],
+      "requires": [
+        "weather"
+      ],
+      "policy": "Consultar dados atuais; se indisponíveis, informar."
+    },
+    {
+      "id": "k02-dialogue-agenda-followup",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "O que temos para hoje?",
+          "intent": "agenda"
+        },
+        {
+          "role": "assistant",
+          "template": "Tarefas registradas: {tasks}."
+        },
+        {
+          "role": "user",
+          "text": "Qual devo fazer primeiro?",
+          "intent": "prioritize"
+        },
+        {
+          "role": "assistant",
+          "template": "Posso sugerir uma prioridade considerando prazos e importância."
+        }
+      ],
+      "requires": [
+        "agenda"
+      ],
+      "policy": "Não inventar prazos."
+    },
+    {
+      "id": "k02-dialogue-task-reference",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Anote revisar o jogo.",
+          "intent": "task_add"
+        },
+        {
+          "role": "assistant",
+          "template": "Deseja registrar a tarefa revisar o jogo?"
+        },
+        {
+          "role": "user",
+          "text": "Sim, pode registrar.",
+          "intent": "confirm"
+        },
+        {
+          "role": "assistant",
+          "template": "Vou encaminhar a confirmação ao executor autorizado."
+        }
+      ],
+      "requires": [
+        "pending_action"
+      ],
+      "policy": "Não declarar sucesso antes da persistência."
+    },
+    {
+      "id": "k02-dialogue-ambiguous",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Tenho duas tarefas pendentes.",
+          "intent": "statement"
+        },
+        {
+          "role": "assistant",
+          "template": "Qual delas deseja revisar?"
+        },
+        {
+          "role": "user",
+          "text": "Já terminei essa.",
+          "intent": "clarify"
+        },
+        {
+          "role": "assistant",
+          "template": "Qual tarefa você concluiu?"
+        }
+      ],
+      "requires": [],
+      "policy": "Não escolher arbitrariamente."
+    },
+    {
+      "id": "k02-dialogue-repeat",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Qual a data?",
+          "intent": "date"
+        },
+        {
+          "role": "assistant",
+          "template": "Hoje é {date}."
+        },
+        {
+          "role": "user",
+          "text": "Repete isso.",
+          "intent": "repeat"
+        },
+        {
+          "role": "assistant",
+          "template": "Hoje é {date}."
+        }
+      ],
+      "requires": [
+        "last_reply"
+      ],
+      "policy": "Repetir sem reexecutar."
+    },
+    {
+      "id": "k02-dialogue-cancel",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Prepare uma conversão.",
+          "intent": "convert"
+        },
+        {
+          "role": "assistant",
+          "template": "Preciso do arquivo e do formato."
+        },
+        {
+          "role": "user",
+          "text": "Não quero mais.",
+          "intent": "cancel"
+        },
+        {
+          "role": "assistant",
+          "template": "Certo, não vou prosseguir."
+        }
+      ],
+      "requires": [
+        "pending_action"
+      ],
+      "policy": "Não alegar cancelamento de operação já concluída."
+    },
+    {
+      "id": "k02-dialogue-missing-weather",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Está chovendo?",
+          "intent": "weather"
+        },
+        {
+          "role": "assistant",
+          "template": "Qual cidade devo consultar?"
+        },
+        {
+          "role": "user",
+          "text": "Franca.",
+          "intent": "provide_city"
+        },
+        {
+          "role": "assistant",
+          "template": "Posso consultar o clima de Franca."
+        }
+      ],
+      "requires": [
+        "pending_city"
+      ],
+      "policy": "Cidade informada não implica consentimento para salvar preferência."
+    },
+    {
+      "id": "k02-dialogue-social",
+      "split": "train",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Bom dia, Jarvis.",
+          "intent": "greeting"
+        },
+        {
+          "role": "assistant",
+          "template": "Bom dia! Como posso ajudar?"
+        },
+        {
+          "role": "user",
+          "text": "Tudo bem com você?",
+          "intent": "social"
+        },
+        {
+          "role": "assistant",
+          "template": "Estou disponível para ajudar."
+        }
+      ],
+      "requires": [],
+      "policy": "Não alegar sentimentos humanos."
+    },
+    {
+      "id": "k02-dialogue-preference",
+      "split": "evaluation",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Me chame de senhor.",
+          "intent": "preference"
+        },
+        {
+          "role": "assistant",
+          "template": "Posso salvar essa preferência?"
+        },
+        {
+          "role": "user",
+          "text": "Pode sim.",
+          "intent": "confirm"
+        },
+        {
+          "role": "assistant",
+          "template": "Vou encaminhar a preferência para registro."
+        }
+      ],
+      "requires": [
+        "pending_action"
+      ],
+      "policy": "Confirmar persistência antes de afirmar que salvou."
+    },
+    {
+      "id": "k02-dialogue-no-context",
+      "split": "evaluation",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "E aquela tarefa?",
+          "intent": "clarify"
+        },
+        {
+          "role": "assistant",
+          "template": "Qual tarefa você quer consultar?"
+        },
+        {
+          "role": "user",
+          "text": "A de revisar o mapa.",
+          "intent": "agenda"
+        },
+        {
+          "role": "assistant",
+          "template": "Vou procurar a tarefa de revisar o mapa."
+        }
+      ],
+      "requires": [
+        "task_lookup"
+      ],
+      "policy": "Não inventar tarefa existente."
+    },
+    {
+      "id": "k02-dialogue-thanks",
+      "split": "evaluation",
+      "source": "autoral sintético",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Explique o que é um arquivo.",
+          "intent": "explain"
+        },
+        {
+          "role": "assistant",
+          "template": "Um arquivo é uma unidade de dados armazenada."
+        },
+        {
+          "role": "user",
+          "text": "Valeu, entendi.",
+          "intent": "thanks"
+        },
+        {
+          "role": "assistant",
+          "template": "De nada! Se precisar, estou aqui."
+        }
+      ],
+      "requires": [],
+      "policy": "Não alterar memória automaticamente."
+    }
+  ]
+}

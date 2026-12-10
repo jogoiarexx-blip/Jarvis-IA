@@ -1,0 +1,2 @@
+# K13 — Desenvolvimento web
+42 conceitos em 11 áreas, 10 famílias de exercícios, 52 exemplos de treino e 52 de avaliação. Código inerte, sem execução automática. Exemplos de fragmentos exigem contexto. Referências temáticas não consultadas. Dois cálculos de memória conferidos. Validador estrutural não executa código nem testa navegador. Avaliação por paráfrases e problemas análogos. Executar node knowledge/k13/validate.mjs. Sem alteração de runtime ou main.

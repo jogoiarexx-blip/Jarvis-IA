@@ -70,6 +70,10 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:experi[eê]ncias|li[cç][oõ]es)(?:\s|:)/i.test(input)){
+ const m=await import('./lessons.js'),req=m.lessonRequest(input);
+ if(req){const v=await import('./lessons-view.js'),project=v.lessonProject(localStorage,req.project);out.textContent=m.formatLessons(m.recallLessons(m.readLessons(localStorage),project,req.query));conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ }
  if(/^\s*(?:jarvis[, ]+)?associa[cç][oõ]es(?:\s|:)/i.test(input)){
  const m=await import('./knowledge-links.js'),req=m.associationRequest(input);
  if(req){const answer=m.formatAssociations(m.exploreAssociations(m.readAssociationContext(localStorage,req.scope),req.query));out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();e.target.reset();return;}
@@ -237,3 +241,6 @@ dashboard.onOpen('long-save',async()=>{const m=await modules.get('long-save');m.
 
 modules.register('links-search',()=>import('./knowledge-links-view.js').then(m=>m.mountKnowledgeLinks()));
 dashboard.onOpen('links-search',async()=>{const m=await modules.get('links-search');m.refresh();});
+
+modules.register('lesson-search',()=>import('./lessons-view.js').then(m=>m.mountLessons()));
+dashboard.onOpen('lesson-search',async()=>{const m=await modules.get('lesson-search');m.refresh();});

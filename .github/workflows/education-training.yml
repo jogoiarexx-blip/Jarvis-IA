@@ -1,0 +1,22 @@
+name: Education neural training
+on:
+  push:
+    branches: [jarvis-integration]
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/education-neural.test.js
+      - run: node knowledge/integration/train-neural.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: education-neural-i05
+          path: |
+            knowledge/integration/education-weights.json
+            knowledge/integration/education-metrics.json

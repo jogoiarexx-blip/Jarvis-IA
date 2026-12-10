@@ -1,0 +1,849 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k15-train-f1",
+      "text": "O que é rasterização gráfica?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-raster",
+      "answer": "Rasterização converte primitivas projetadas em fragmentos candidatos a pixels.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f2",
+      "text": "Para que serve o depth buffer?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-depth",
+      "answer": "O depth buffer armazena profundidade para testar visibilidade de fragmentos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f3",
+      "text": "Qual a diferença entre projeção ortográfica e perspectiva?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-projection",
+      "answer": "Projeção perspectiva reduz o tamanho aparente de objetos distantes; projeção ortográfica não tem esse efeito.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f4",
+      "text": "Por que ordenar objetos transparentes?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-alpha",
+      "answer": "Mistura alfa convencional depende da ordem de desenho; transparências frequentemente exigem ordenação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f5",
+      "text": "O que é uma malha tridimensional?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-mesh",
+      "answer": "Uma malha representa geometria por vértices e primitivas, frequentemente triângulos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f6",
+      "text": "Para que servem normais de vértices?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-normal",
+      "answer": "Normais descrevem orientação local da superfície e participam do cálculo de iluminação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f7",
+      "text": "Qual vantagem de uma malha indexada?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-index",
+      "answer": "Geometria indexada reutiliza vértices quando seus atributos são compatíveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f8",
+      "text": "Para que serve a tangente de uma malha?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-tangent",
+      "answer": "Tangentes e normais ajudam a construir a base usada por normal maps em espaço tangente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f9",
+      "text": "O que são coordenadas UV?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-uv",
+      "answer": "Coordenadas UV associam pontos da superfície a posições em uma textura.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f10",
+      "text": "Por que usar mipmaps em texturas distantes?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-mipmap",
+      "answer": "Mipmaps são versões reduzidas de uma textura que ajudam a reduzir aliasing na minificação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f11",
+      "text": "Como distinguir espaço de cor de textura e mapa de dados?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-srgb",
+      "answer": "Texturas de cor normalmente usam codificação sRGB; mapas de dados como rugosidade normalmente não.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f12",
+      "text": "O que é atlas de textura?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-atlas",
+      "answer": "Atlas reúne imagens em uma textura; margens adequadas ajudam a evitar vazamento entre regiões.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f13",
+      "text": "O que significa metalness em PBR?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-metal",
+      "answer": "No fluxo metallic-roughness, metalicidade controla a transição entre resposta dielétrica e metálica.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f14",
+      "text": "Como roughness altera reflexos?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-rough",
+      "answer": "Rugosidade controla a distribuição angular da reflexão especular; valores altos tendem a produzir reflexos mais espalhados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f15",
+      "text": "Normal map modifica a silhueta do objeto?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-normalmap",
+      "answer": "Normal maps alteram a normal usada no sombreamento sem modificar a silhueta geométrica.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f16",
+      "text": "O que ambient occlusion aproxima?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-ao",
+      "answer": "Ambient occlusion aproxima redução de iluminação ambiente em regiões ocluídas; não substitui sombras diretas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f17",
+      "text": "Qual função do vertex shader?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-vertex",
+      "answer": "Vertex shaders processam atributos de vértices e calculam posições de saída.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f18",
+      "text": "Qual função do fragment shader?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-fragment",
+      "answer": "Fragment shaders calculam saídas para fragmentos, sujeitos aos testes e operações do pipeline.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f19",
+      "text": "O que é uniform em GLSL?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-uniform",
+      "answer": "Uniforms fornecem valores que permanecem constantes durante uma chamada de desenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f20",
+      "text": "Como passar atributos interpolados entre shaders?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-varying",
+      "answer": "Saídas do vertex shader podem ser interpoladas para entradas do fragment shader.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f21",
+      "text": "Como calcular o fator difuso de Lambert?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-lambert",
+      "answer": "O termo difuso de Lambert depende de max(0, N·L), com vetores unitários.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f22",
+      "text": "Como funciona shadow mapping?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-shadowmap",
+      "answer": "Shadow mapping compara profundidade da cena com profundidade vista pela luz.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f23",
+      "text": "Por que ajustar shadow bias?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-bias",
+      "answer": "Bias de sombra pode reduzir acne, mas excesso pode separar visualmente sombra do objeto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f24",
+      "text": "O que é IBL em renderização?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-ibl",
+      "answer": "Image-based lighting usa informação de iluminação de ambiente para aproximar luz incidente e reflexos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f25",
+      "text": "Como funciona skinning esquelético?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-skin",
+      "answer": "Skinning deforma vértices por transformações de ossos ponderadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f26",
+      "text": "O que são keyframes de animação?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-keyframe",
+      "answer": "Keyframes definem valores em instantes; interpolação calcula valores intermediários.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f27",
+      "text": "Por que usar slerp para rotações?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-quat",
+      "answer": "Quaternions unitários representam rotações 3D; slerp interpola rotações sobre a esfera.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f28",
+      "text": "Como reduzir alocações de partículas?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-pool",
+      "answer": "Object pooling reutiliza objetos e pode reduzir alocações durante emissão de partículas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f29",
+      "text": "O que é billboard gráfico?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-billboard",
+      "answer": "Billboards são superfícies orientadas para a câmera, úteis para sprites e partículas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f30",
+      "text": "Por que muitas partículas transparentes pesam na GPU?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-overdraw",
+      "answer": "Overdraw ocorre quando múltiplos fragmentos cobrem a mesma região; partículas transparentes podem aumentar esse custo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f31",
+      "text": "O que um arquivo OBJ representa?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-obj",
+      "answer": "OBJ representa principalmente geometria e atributos de malha; materiais podem ser referenciados via MTL.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f32",
+      "text": "Para que serve glTF?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-gltf",
+      "answer": "glTF é formato de transmissão de cenas 3D com suporte a malhas, materiais e animações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f33",
+      "text": "Qual a diferença entre GLB e glTF textual?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-glb",
+      "answer": "GLB é a representação binária de glTF, capaz de reunir JSON e dados binários em um arquivo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f34",
+      "text": "Qual compromisso existe no batching gráfico?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-batch",
+      "answer": "Batching reduz chamadas de desenho agrupando objetos compatíveis, mas pode reduzir granularidade de culling.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f35",
+      "text": "Quando reduzir resolução ajuda desempenho?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-resolution",
+      "answer": "Reduzir resolução interna diminui quantidade de pixels processados, mas não resolve necessariamente gargalos de CPU.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f36",
+      "text": "Qual custo de efeitos de pós-processamento?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-post",
+      "answer": "Pós-processamento aplica operações sobre imagens renderizadas; passes adicionais consomem banda e processamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-f37",
+      "text": "Como avaliar otimização gráfica na GTX 1050?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-profile",
+      "answer": "Otimização deve comparar tempos de quadro, memória e qualidade em cenas representativas no hardware alvo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-p1",
+      "text": "Quantos pixels tem um framebuffer de 800 por 600?",
+      "intent": "graphics_problem",
+      "caseId": "pixels",
+      "answer": 480000,
+      "reasoning": "Multiplicar largura e altura.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-p2",
+      "text": "Quantos índices são necessários para 120 triângulos independentes?",
+      "intent": "graphics_problem",
+      "caseId": "triangles",
+      "answer": 360,
+      "reasoning": "Três índices por triângulo.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-p3",
+      "text": "Quantos bytes ocupa uma textura RGBA8 de 128 por 128 sem mipmaps?",
+      "intent": "graphics_problem",
+      "caseId": "texture",
+      "answer": 65536,
+      "reasoning": "Quatro bytes por pixel, sem overhead.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-p4",
+      "text": "Qual fração de pixels resta ao reduzir ambas as dimensões a 50%?",
+      "intent": "graphics_problem",
+      "caseId": "scale",
+      "answer": 0.25,
+      "reasoning": "Elevar a escala linear ao quadrado.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-p5",
+      "text": "Qual fator Lambert para produto escalar N·L igual a -0,3?",
+      "intent": "graphics_problem",
+      "caseId": "lambert",
+      "answer": 0,
+      "reasoning": "Aplicar max(0, N·L).",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-p6",
+      "text": "Com emissão de 100 partículas/s e vida de 2 s, quantas ficam ativas em regime ideal?",
+      "intent": "graphics_problem",
+      "caseId": "particles",
+      "answer": 200,
+      "reasoning": "Multiplicar taxa por vida, emissão uniforme sem limite.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-p7",
+      "text": "Escreva expressão GLSL para limitar iluminação difusa negativa a zero.",
+      "intent": "graphics_problem",
+      "caseId": "shader",
+      "answer": "max(0.0, dot(normalize(N), normalize(L)))",
+      "reasoning": "Fragmentos ilustrativos; entradas devem ter tipos compatíveis e vetores não nulos quando normalizados.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-train-p8",
+      "text": "Sombras apresentam acne. Qual parâmetro investigar antes de aumentar resolução?",
+      "intent": "graphics_problem",
+      "caseId": "diagnostic",
+      "answer": "Bias de sombra.",
+      "reasoning": "Ajustar com testes de cena; evitar valores universais.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k15-evaluation-f1",
+      "text": "Como triângulos projetados se tornam fragmentos?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-raster",
+      "answer": "Rasterização converte primitivas projetadas em fragmentos candidatos a pixels.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f2",
+      "text": "Como testar se um fragmento está atrás de outro?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-depth",
+      "answer": "O depth buffer armazena profundidade para testar visibilidade de fragmentos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f3",
+      "text": "Qual projeção mantém escala aparente independente da distância?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-projection",
+      "answer": "Projeção perspectiva reduz o tamanho aparente de objetos distantes; projeção ortográfica não tem esse efeito.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f4",
+      "text": "Qual problema surge ao misturar fragmentos transparentes fora de ordem?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-alpha",
+      "answer": "Mistura alfa convencional depende da ordem de desenho; transparências frequentemente exigem ordenação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f5",
+      "text": "Quais elementos representam a superfície de um mesh?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-mesh",
+      "answer": "Uma malha representa geometria por vértices e primitivas, frequentemente triângulos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f6",
+      "text": "Como representar a orientação de uma superfície para iluminação?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-normal",
+      "answer": "Normais descrevem orientação local da superfície e participam do cálculo de iluminação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f7",
+      "text": "Como evitar repetir vértices com atributos idênticos?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-index",
+      "answer": "Geometria indexada reutiliza vértices quando seus atributos são compatíveis.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f8",
+      "text": "Qual base permite interpretar normal maps tangentes?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-tangent",
+      "answer": "Tangentes e normais ajudam a construir a base usada por normal maps em espaço tangente.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f9",
+      "text": "Como mapear uma imagem sobre uma malha?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-uv",
+      "answer": "Coordenadas UV associam pontos da superfície a posições em uma textura.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f10",
+      "text": "Como reduzir cintilação de texturas minificadas?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-mipmap",
+      "answer": "Mipmaps são versões reduzidas de uma textura que ajudam a reduzir aliasing na minificação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f11",
+      "text": "Um mapa de rugosidade deve ser interpretado como cor sRGB?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-srgb",
+      "answer": "Texturas de cor normalmente usam codificação sRGB; mapas de dados como rugosidade normalmente não.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f12",
+      "text": "Por que adicionar margens entre imagens de um atlas?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-atlas",
+      "answer": "Atlas reúne imagens em uma textura; margens adequadas ajudam a evitar vazamento entre regiões.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f13",
+      "text": "Qual parâmetro diferencia resposta metálica e dielétrica?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-metal",
+      "answer": "No fluxo metallic-roughness, metalicidade controla a transição entre resposta dielétrica e metálica.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f14",
+      "text": "Por que superfícies rugosas têm reflexos menos definidos?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-rough",
+      "answer": "Rugosidade controla a distribuição angular da reflexão especular; valores altos tendem a produzir reflexos mais espalhados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f15",
+      "text": "Como simular detalhes de iluminação sem adicionar polígonos?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-normalmap",
+      "answer": "Normal maps alteram a normal usada no sombreamento sem modificar a silhueta geométrica.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f16",
+      "text": "AO substitui sombras de luz direta?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-ao",
+      "answer": "Ambient occlusion aproxima redução de iluminação ambiente em regiões ocluídas; não substitui sombras diretas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f17",
+      "text": "Em qual estágio se transforma a posição de um vértice?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-vertex",
+      "answer": "Vertex shaders processam atributos de vértices e calculam posições de saída.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f18",
+      "text": "Em qual estágio se calcula a cor de um fragmento?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-fragment",
+      "answer": "Fragment shaders calculam saídas para fragmentos, sujeitos aos testes e operações do pipeline.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f19",
+      "text": "Como fornecer um parâmetro constante a um shader durante um draw?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-uniform",
+      "answer": "Uniforms fornecem valores que permanecem constantes durante uma chamada de desenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f20",
+      "text": "Como a cor por vértice chega interpolada ao fragmento?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-varying",
+      "answer": "Saídas do vertex shader podem ser interpoladas para entradas do fragment shader.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f21",
+      "text": "Por que limitar produto escalar de iluminação a zero?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-lambert",
+      "answer": "O termo difuso de Lambert depende de max(0, N·L), com vetores unitários.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f22",
+      "text": "Qual comparação determina sombra em um shadow map?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-shadowmap",
+      "answer": "Shadow mapping compara profundidade da cena com profundidade vista pela luz.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f23",
+      "text": "Qual efeito indesejado de bias de sombra excessivo?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-bias",
+      "answer": "Bias de sombra pode reduzir acne, mas excesso pode separar visualmente sombra do objeto.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f24",
+      "text": "Como usar um ambiente para iluminar materiais PBR?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-ibl",
+      "answer": "Image-based lighting usa informação de iluminação de ambiente para aproximar luz incidente e reflexos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f25",
+      "text": "Como ossos influenciam vértices de um personagem?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-skin",
+      "answer": "Skinning deforma vértices por transformações de ossos ponderadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f26",
+      "text": "Como obter poses entre quadros-chave?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-keyframe",
+      "answer": "Keyframes definem valores em instantes; interpolação calcula valores intermediários.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f27",
+      "text": "Qual interpolação é adequada para quaternions unitários?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-quat",
+      "answer": "Quaternions unitários representam rotações 3D; slerp interpola rotações sobre a esfera.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f28",
+      "text": "Por que reutilizar partículas expiradas?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-pool",
+      "answer": "Object pooling reutiliza objetos e pode reduzir alocações durante emissão de partículas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f29",
+      "text": "Como representar fumaça com planos voltados para a câmera?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-billboard",
+      "answer": "Billboards são superfícies orientadas para a câmera, úteis para sprites e partículas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f30",
+      "text": "O que significa overdraw?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-overdraw",
+      "answer": "Overdraw ocorre quando múltiplos fragmentos cobrem a mesma região; partículas transparentes podem aumentar esse custo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f31",
+      "text": "Como OBJ referencia materiais?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-obj",
+      "answer": "OBJ representa principalmente geometria e atributos de malha; materiais podem ser referenciados via MTL.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f32",
+      "text": "Qual formato transporta cenas 3D com materiais e animações?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-gltf",
+      "answer": "glTF é formato de transmissão de cenas 3D com suporte a malhas, materiais e animações.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f33",
+      "text": "Como empacotar JSON e buffers glTF em um contêiner binário?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-glb",
+      "answer": "GLB é a representação binária de glTF, capaz de reunir JSON e dados binários em um arquivo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f34",
+      "text": "Por que agrupar geometria pode dificultar culling individual?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-batch",
+      "answer": "Batching reduz chamadas de desenho agrupando objetos compatíveis, mas pode reduzir granularidade de culling.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f35",
+      "text": "Reduzir resolução sempre resolve gargalo de CPU?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-resolution",
+      "answer": "Reduzir resolução interna diminui quantidade de pixels processados, mas não resolve necessariamente gargalos de CPU.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f36",
+      "text": "Por que limitar passes de pós-processamento em GPU modesta?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-post",
+      "answer": "Pós-processamento aplica operações sobre imagens renderizadas; passes adicionais consomem banda e processamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-f37",
+      "text": "Quais métricas comparar antes e depois de alterar gráficos?",
+      "intent": "graphics_knowledge",
+      "factId": "k15-profile",
+      "answer": "Otimização deve comparar tempos de quadro, memória e qualidade em cenas representativas no hardware alvo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-p1",
+      "text": "Quantos pixels tem um framebuffer de 1280 por 720?",
+      "intent": "graphics_problem",
+      "caseId": "pixels",
+      "answer": 921600,
+      "reasoning": "Multiplicar largura e altura.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-p2",
+      "text": "Quantos índices são necessários para 350 triângulos independentes?",
+      "intent": "graphics_problem",
+      "caseId": "triangles",
+      "answer": 1050,
+      "reasoning": "Três índices por triângulo.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-p3",
+      "text": "Quantos bytes ocupa uma textura RGBA8 de 64 por 256 sem mipmaps?",
+      "intent": "graphics_problem",
+      "caseId": "texture",
+      "answer": 65536,
+      "reasoning": "Quatro bytes por pixel, sem overhead.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-p4",
+      "text": "Qual fração de pixels resta ao reduzir ambas as dimensões a 75%?",
+      "intent": "graphics_problem",
+      "caseId": "scale",
+      "answer": 0.5625,
+      "reasoning": "Elevar a escala linear ao quadrado.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-p5",
+      "text": "Qual fator Lambert para produto escalar N·L igual a 0,6?",
+      "intent": "graphics_problem",
+      "caseId": "lambert",
+      "answer": 0.6,
+      "reasoning": "Aplicar max(0, N·L).",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-p6",
+      "text": "Com emissão de 150 partículas/s e vida de 3 s, quantas ficam ativas em regime ideal?",
+      "intent": "graphics_problem",
+      "caseId": "particles",
+      "answer": 450,
+      "reasoning": "Multiplicar taxa por vida, emissão uniforme sem limite.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-p7",
+      "text": "Escreva expressão GLSL para interpolar cores a e b pelo fator t.",
+      "intent": "graphics_problem",
+      "caseId": "shader",
+      "answer": "mix(a, b, t)",
+      "reasoning": "Fragmentos ilustrativos; entradas devem ter tipos compatíveis e vetores não nulos quando normalizados.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k15-evaluation-p8",
+      "text": "Sombras parecem flutuar após aumentar bias. Qual parâmetro revisar?",
+      "intent": "graphics_problem",
+      "caseId": "diagnostic",
+      "answer": "Bias de sombra.",
+      "reasoning": "Ajustar com testes de cena; evitar valores universais.",
+      "executionPolicy": "dados inertes; não executar automaticamente",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

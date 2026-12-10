@@ -1,0 +1,2 @@
+# K10 — Biologia
+41 fatos em 9 áreas, 41 perguntas de treino e 41 de avaliação por paráfrase. Conteúdo educacional sintético, não diagnóstico médico. Redes artificiais são abstrações, não réplicas biológicas. Referências temáticas não consultadas; revisão científica antes de integração. Avaliação de paráfrases não mede descoberta de fatos inéditos. Executar node knowledge/k10/validate.mjs. Sem alteração de runtime ou main.

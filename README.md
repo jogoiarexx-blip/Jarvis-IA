@@ -65,3 +65,5 @@ CP53: pergunte 'Qual a diferença entre CPU e GPU?', 'Como LOD afeta o FPS?' ou 
 CP54: respostas com fontes e tipos de evidência separados. Após uma consulta técnica, peça 'resuma', 'como aplicar isso?', 'quais são os limites?' ou 'mostre as fontes'. 'Como aplicar LOD no meu jogo?' consulta também registros do projeto ativo, se houver. Divergências explícitas permanecem a revisar; não executa mudanças.
 
 CP54-UI: nova interface escura inspirada no modelo enviado, com menu lateral recolhível em telas pequenas e atalhos para anexar, voz, projetos e arquivos. Configurações e histórico permanecem acessíveis no menu.
+
+CP55: converse com frases como 'valeu', 'tudo bem?', 'não entendi' ou 'repita a última resposta'. Após uma consulta, 'obrigado' e 'resuma' preservam a continuidade. Configure o modo conciso ou outros estilos em Configurações. 'Ok' e 'pode continuar' não autorizam ações; use controles de revisão existentes.

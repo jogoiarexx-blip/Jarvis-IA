@@ -69,7 +69,7 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP52: Ampliação do vocabulário e conhecimento técnico — implementado; 66 notas autorais em 8 áreas, 236 entradas de vocabulário, busca local e integração ao chat; CI 280/280, Chromium 67 verificações e Pages aprovados.
 - CP53: Interpretação de perguntas complexas — implementado; decomposição de até 4 consultas, comparação e relações autorais, hipóteses de diagnóstico e lacunas explícitas; CI 285/285, Chromium 69 verificações e Pages aprovados.
 - CP54: Composição de respostas contextualizadas — implementado; composição com proveniência, deduplicação textual, divergências explícitas e modos de continuidade; CI 291/291 e Chromium 72 verificações aprovadas.
-- CP55: Personalidade e conversação natural — planejado.
+- CP55: Personalidade e conversação natural — implementado; diálogo social restrito, cinco estilos, retomada após agradecimento, repetição sem reexecução e pausas de voz por pontuação; CI a verificar.
 
 ### Fase 2 — Redes neurais
 - CP56: Ampliação da arquitetura neural — planejado.

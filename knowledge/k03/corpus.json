@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k03-train-1",
+      "text": "O que é um ano bissexto?",
+      "intent": "general_knowledge",
+      "factId": "k03-ano-bissexto",
+      "answer": "No calendário gregoriano, um ano é bissexto se divisível por 4, exceto os divisíveis por 100 que não sejam divisíveis por 400.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-2",
+      "text": "Quantos dias tem uma semana?",
+      "intent": "general_knowledge",
+      "factId": "k03-semana",
+      "answer": "Uma semana tem sete dias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-3",
+      "text": "Quantos dias tem um ano comum?",
+      "intent": "general_knowledge",
+      "factId": "k03-ano",
+      "answer": "Um ano comum do calendário gregoriano tem 365 dias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-4",
+      "text": "Qual é a unidade SI de comprimento?",
+      "intent": "general_knowledge",
+      "factId": "k03-metro",
+      "answer": "O metro é a unidade de comprimento do Sistema Internacional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-5",
+      "text": "Qual é a unidade SI de tempo?",
+      "intent": "general_knowledge",
+      "factId": "k03-segundo",
+      "answer": "O segundo é a unidade de tempo do Sistema Internacional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-6",
+      "text": "Qual é a unidade SI de massa?",
+      "intent": "general_knowledge",
+      "factId": "k03-quilograma",
+      "answer": "O quilograma é a unidade de massa do Sistema Internacional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-7",
+      "text": "Quantos metros tem um quilômetro?",
+      "intent": "general_knowledge",
+      "factId": "k03-quilometro",
+      "answer": "Um quilômetro equivale a mil metros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-8",
+      "text": "Quantos mililitros tem um litro?",
+      "intent": "general_knowledge",
+      "factId": "k03-litro",
+      "answer": "Um litro equivale a mil mililitros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-9",
+      "text": "O que é o Sol?",
+      "intent": "general_knowledge",
+      "factId": "k03-sol",
+      "answer": "O Sol é a estrela central do Sistema Solar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-10",
+      "text": "O que é a Lua?",
+      "intent": "general_knowledge",
+      "factId": "k03-lua",
+      "answer": "A Lua é o satélite natural da Terra.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-11",
+      "text": "Quantos planetas tem o Sistema Solar?",
+      "intent": "general_knowledge",
+      "factId": "k03-planetas",
+      "answer": "O Sistema Solar possui oito planetas reconhecidos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-12",
+      "text": "Por que existe dia e noite?",
+      "intent": "general_knowledge",
+      "factId": "k03-rotacao",
+      "answer": "A rotação da Terra em torno de seu eixo explica a alternância entre dia e noite.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-13",
+      "text": "O que é evaporação?",
+      "intent": "general_knowledge",
+      "factId": "k03-evaporacao",
+      "answer": "Evaporação é a passagem de uma substância do estado líquido para o gasoso pela superfície.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-14",
+      "text": "O que é condensação?",
+      "intent": "general_knowledge",
+      "factId": "k03-condensacao",
+      "answer": "Condensação é a passagem do estado gasoso para o líquido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-15",
+      "text": "O que é o ciclo da água?",
+      "intent": "general_knowledge",
+      "factId": "k03-ciclo-agua",
+      "answer": "O ciclo da água envolve processos como evaporação, condensação, precipitação e circulação da água.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-16",
+      "text": "O que é água subterrânea?",
+      "intent": "general_knowledge",
+      "factId": "k03-agua-subterranea",
+      "answer": "Água subterrânea é a água que ocupa poros e fraturas abaixo da superfície terrestre.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-17",
+      "text": "Quando foi fundada a ONU?",
+      "intent": "general_knowledge",
+      "factId": "k03-onu",
+      "answer": "A Organização das Nações Unidas foi fundada em 1945.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-18",
+      "text": "O que faz a UNESCO?",
+      "intent": "general_knowledge",
+      "factId": "k03-unesco",
+      "answer": "A UNESCO atua na cooperação internacional em educação, ciência e cultura, entre outras áreas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-19",
+      "text": "Qual é a capital do Brasil?",
+      "intent": "general_knowledge",
+      "factId": "k03-capital",
+      "answer": "Brasília é a capital federal do Brasil.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-20",
+      "text": "Quais são as regiões do Brasil?",
+      "intent": "general_knowledge",
+      "factId": "k03-regioes",
+      "answer": "O IBGE divide o Brasil em cinco grandes regiões: Norte, Nordeste, Centro-Oeste, Sudeste e Sul.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-21",
+      "text": "O que é HTML?",
+      "intent": "general_knowledge",
+      "factId": "k03-html",
+      "answer": "HTML é uma linguagem de marcação usada para estruturar conteúdo na web.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-22",
+      "text": "O que é CSS?",
+      "intent": "general_knowledge",
+      "factId": "k03-css",
+      "answer": "CSS é uma linguagem de folhas de estilo usada para definir a apresentação de documentos web.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-23",
+      "text": "O que é JavaScript?",
+      "intent": "general_knowledge",
+      "factId": "k03-javascript",
+      "answer": "JavaScript é uma linguagem de programação usada, entre outras aplicações, para adicionar comportamento interativo a páginas web.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-24",
+      "text": "O que é uma URL?",
+      "intent": "general_knowledge",
+      "factId": "k03-url",
+      "answer": "Uma URL identifica a localização de um recurso e o modo de acessá-lo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-25",
+      "text": "O que é energia renovável?",
+      "intent": "general_knowledge",
+      "factId": "k03-renovavel",
+      "answer": "Fontes renováveis são repostas por processos naturais em escalas de tempo humanas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-26",
+      "text": "De onde vem a energia solar?",
+      "intent": "general_knowledge",
+      "factId": "k03-solar",
+      "answer": "A energia solar aproveita a radiação proveniente do Sol.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-27",
+      "text": "O que é energia eólica?",
+      "intent": "general_knowledge",
+      "factId": "k03-eolica",
+      "answer": "A energia eólica aproveita a energia cinética do vento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-28",
+      "text": "O que é um número par?",
+      "intent": "general_knowledge",
+      "factId": "k03-par",
+      "answer": "Um número inteiro é par quando é divisível por dois.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-29",
+      "text": "O que é um triângulo?",
+      "intent": "general_knowledge",
+      "factId": "k03-triangulo",
+      "answer": "Um triângulo é um polígono de três lados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-train-30",
+      "text": "O que significa porcentagem?",
+      "intent": "general_knowledge",
+      "factId": "k03-porcentagem",
+      "answer": "Uma porcentagem representa uma razão em relação a cem.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k03-evaluation-1",
+      "text": "Como saber se um ano tem 366 dias?",
+      "intent": "general_knowledge",
+      "factId": "k03-ano-bissexto",
+      "answer": "No calendário gregoriano, um ano é bissexto se divisível por 4, exceto os divisíveis por 100 que não sejam divisíveis por 400.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-2",
+      "text": "Qual a duração de uma semana em dias?",
+      "intent": "general_knowledge",
+      "factId": "k03-semana",
+      "answer": "Uma semana tem sete dias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-3",
+      "text": "Qual a duração de um ano não bissexto?",
+      "intent": "general_knowledge",
+      "factId": "k03-ano",
+      "answer": "Um ano comum do calendário gregoriano tem 365 dias.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-4",
+      "text": "Para que serve o metro como unidade?",
+      "intent": "general_knowledge",
+      "factId": "k03-metro",
+      "answer": "O metro é a unidade de comprimento do Sistema Internacional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-5",
+      "text": "Em qual unidade básica o SI mede o tempo?",
+      "intent": "general_knowledge",
+      "factId": "k03-segundo",
+      "answer": "O segundo é a unidade de tempo do Sistema Internacional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-6",
+      "text": "Em que unidade básica se mede massa no SI?",
+      "intent": "general_knowledge",
+      "factId": "k03-quilograma",
+      "answer": "O quilograma é a unidade de massa do Sistema Internacional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-7",
+      "text": "Quanto vale 1 km em metros?",
+      "intent": "general_knowledge",
+      "factId": "k03-quilometro",
+      "answer": "Um quilômetro equivale a mil metros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-8",
+      "text": "Quanto vale 1 L em mL?",
+      "intent": "general_knowledge",
+      "factId": "k03-litro",
+      "answer": "Um litro equivale a mil mililitros.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-9",
+      "text": "Qual estrela ocupa o centro do Sistema Solar?",
+      "intent": "general_knowledge",
+      "factId": "k03-sol",
+      "answer": "O Sol é a estrela central do Sistema Solar.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-10",
+      "text": "Qual é o satélite natural terrestre?",
+      "intent": "general_knowledge",
+      "factId": "k03-lua",
+      "answer": "A Lua é o satélite natural da Terra.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-11",
+      "text": "Qual o número de planetas do nosso sistema planetário?",
+      "intent": "general_knowledge",
+      "factId": "k03-planetas",
+      "answer": "O Sistema Solar possui oito planetas reconhecidos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-12",
+      "text": "Qual movimento terrestre causa a alternância diária de iluminação?",
+      "intent": "general_knowledge",
+      "factId": "k03-rotacao",
+      "answer": "A rotação da Terra em torno de seu eixo explica a alternância entre dia e noite.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-13",
+      "text": "Como se chama a passagem de líquido para vapor pela superfície?",
+      "intent": "general_knowledge",
+      "factId": "k03-evaporacao",
+      "answer": "Evaporação é a passagem de uma substância do estado líquido para o gasoso pela superfície.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-14",
+      "text": "Como se chama a transformação de vapor em líquido?",
+      "intent": "general_knowledge",
+      "factId": "k03-condensacao",
+      "answer": "Condensação é a passagem do estado gasoso para o líquido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-15",
+      "text": "Quais processos fazem parte da circulação natural da água?",
+      "intent": "general_knowledge",
+      "factId": "k03-ciclo-agua",
+      "answer": "O ciclo da água envolve processos como evaporação, condensação, precipitação e circulação da água.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-16",
+      "text": "Onde se encontra a água subterrânea?",
+      "intent": "general_knowledge",
+      "factId": "k03-agua-subterranea",
+      "answer": "Água subterrânea é a água que ocupa poros e fraturas abaixo da superfície terrestre.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-17",
+      "text": "Em que ano surgiu a Organização das Nações Unidas?",
+      "intent": "general_knowledge",
+      "factId": "k03-onu",
+      "answer": "A Organização das Nações Unidas foi fundada em 1945.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-18",
+      "text": "Quais são algumas áreas de atuação da UNESCO?",
+      "intent": "general_knowledge",
+      "factId": "k03-unesco",
+      "answer": "A UNESCO atua na cooperação internacional em educação, ciência e cultura, entre outras áreas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-19",
+      "text": "Qual cidade é a capital federal brasileira?",
+      "intent": "general_knowledge",
+      "factId": "k03-capital",
+      "answer": "Brasília é a capital federal do Brasil.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-20",
+      "text": "Como se chamam as cinco grandes regiões brasileiras?",
+      "intent": "general_knowledge",
+      "factId": "k03-regioes",
+      "answer": "O IBGE divide o Brasil em cinco grandes regiões: Norte, Nordeste, Centro-Oeste, Sudeste e Sul.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-21",
+      "text": "Qual a função da linguagem HTML?",
+      "intent": "general_knowledge",
+      "factId": "k03-html",
+      "answer": "HTML é uma linguagem de marcação usada para estruturar conteúdo na web.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-22",
+      "text": "Para que servem folhas de estilo na web?",
+      "intent": "general_knowledge",
+      "factId": "k03-css",
+      "answer": "CSS é uma linguagem de folhas de estilo usada para definir a apresentação de documentos web.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-23",
+      "text": "Qual linguagem permite programar interações em páginas web?",
+      "intent": "general_knowledge",
+      "factId": "k03-javascript",
+      "answer": "JavaScript é uma linguagem de programação usada, entre outras aplicações, para adicionar comportamento interativo a páginas web.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-24",
+      "text": "Para que serve um endereço URL?",
+      "intent": "general_knowledge",
+      "factId": "k03-url",
+      "answer": "Uma URL identifica a localização de um recurso e o modo de acessá-lo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-25",
+      "text": "O que caracteriza uma fonte energética renovável?",
+      "intent": "general_knowledge",
+      "factId": "k03-renovavel",
+      "answer": "Fontes renováveis são repostas por processos naturais em escalas de tempo humanas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-26",
+      "text": "Qual é a fonte da energia solar?",
+      "intent": "general_knowledge",
+      "factId": "k03-solar",
+      "answer": "A energia solar aproveita a radiação proveniente do Sol.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-27",
+      "text": "Qual recurso movimenta turbinas eólicas?",
+      "intent": "general_knowledge",
+      "factId": "k03-eolica",
+      "answer": "A energia eólica aproveita a energia cinética do vento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-28",
+      "text": "Como identificar um inteiro par?",
+      "intent": "general_knowledge",
+      "factId": "k03-par",
+      "answer": "Um número inteiro é par quando é divisível por dois.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-29",
+      "text": "Quantos lados possui um triângulo?",
+      "intent": "general_knowledge",
+      "factId": "k03-triangulo",
+      "answer": "Um triângulo é um polígono de três lados.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k03-evaluation-30",
+      "text": "Qual é a base de uma razão percentual?",
+      "intent": "general_knowledge",
+      "factId": "k03-porcentagem",
+      "answer": "Uma porcentagem representa uma razão em relação a cem.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

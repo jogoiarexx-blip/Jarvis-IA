@@ -10,7 +10,7 @@ export class Conversation{
  return interpret(input);
  }
  remember(input,intent,answer,accepted=true){
- if(accepted){if(intent.kind==='query')this.topic=intent.goal;else if(intent.kind==='fact')this.topic=intent.fact;else if(intent.kind==='rule')this.topic=intent.conclusion;else if(intent.kind==='unknown'||intent.kind==='clarify')this.topic=null;}
+ if(accepted){if(intent.kind==='knowledge')this.topic=intent.goal;else if(intent.kind==='query')this.topic=intent.goal;else if(intent.kind==='fact')this.topic=intent.fact;else if(intent.kind==='rule')this.topic=intent.conclusion;else if(intent.kind==='unknown'||intent.kind==='clarify')this.topic=null;}
  this.turns.push({input:String(input).slice(0,2000),answer:String(answer).slice(0,4000)});
  if(this.turns.length>30)this.turns.shift();
  }

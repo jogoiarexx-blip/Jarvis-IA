@@ -7,7 +7,7 @@ export function mountVoice({isBusy=()=>false}={}){
  function refresh(){voices=voiceOptions(synth?.getVoices()||[]);const select=$('voice-select'),old=select.value;select.replaceChildren(new Option('Padrão em português',''));voices.forEach((v,i)=>select.add(new Option(v.name+' ('+v.lang+')',String(i))));if([...select.options].some(o=>o.value===old))select.value=old;}
  function stop(){const r=active;active=null;if(r)try{r.abort();}catch{}utterance=null;synth?.cancel();status('Microfone desligado.');controls();}
  function speak(text){if(!supported||active)return;const t=spokenText(text);if(!t){status('Nenhuma resposta para ler.');return;}utterance=null;synth.cancel();const u=new SpeechSynthesisUtterance(t);utterance=u;u.lang='pt-BR';const v=$('voice-select').value;if(v!==''&&voices[Number(v)])u.voice=voices[Number(v)];u.rate=Number($('voice-rate').value);u.onstart=()=>{if(utterance===u){status('Falando...');controls();}};const done=()=>{if(utterance===u){utterance=null;status('Pronto. Toque no microfone para falar novamente.');controls();}};u.onend=done;u.onerror=done;try{synth.speak(u);controls();}catch(e){utterance=null;status(e.message);controls();}}
- function setMode(v){mode=v;$('voice-panel').hidden=!mode;$('chat-voice-mode').setAttribute('aria-pressed',String(mode));$('voice-auto-reply').checked=mode&&supported;if(!mode)stop();}
+ function setMode(v){mode=v;$('voice-panel').hidden=!mode;$('chat-voice-mode').setAttribute('aria-pressed',String(mode));$('voice-auto-reply').checked=mode&&supported;if(!mode){$('voice-auto-send').checked=false;stop();}}
  $('chat-voice-mode').onclick=()=>setMode(!mode);
  $('voice-close').onclick=()=>setMode(false);
  refresh();synth?.addEventListener('voiceschanged',refresh);controls();
@@ -24,5 +24,5 @@ export function mountVoice({isBusy=()=>false}={}){
  $('voice-speak').onclick=()=>speak($('chat-result').textContent);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});window.addEventListener('pagehide',stop);
  const section=$('chat').closest('section');new MutationObserver(()=>{if(section.hidden)stop();}).observe(section,{attributes:true,attributeFilter:['hidden']});
- return {onReply(text){if(mode&&$('voice-auto-reply').checked&&!section.hidden&&!document.hidden)speak(text);},beforeSend(){stop();},refresh:controls};
+ return {onReply(text){if(mode&&$('voice-auto-reply').checked&&!section.hidden&&!document.hidden)speak(text);},beforeSend(){stop();},stop,refresh:controls};
 }

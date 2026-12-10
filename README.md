@@ -41,3 +41,5 @@ CP45: equipe de agentes locais com missões de auditoria, desempenho e raciocín
 CP46: importação somente leitura de backup .gameforge.json do [GameForge Studio](https://github.com/jogoiarexx-blip/gameforge-ia), arquitetura, GDD, contratos GF14 e checkpoints. Veja [guia](GAMEFORGE-INTEGRACAO.md).
 
 CP46-C: chat com mensagens separadas, novas conversas, histórico local opcional, exportação, atalhos e modo de voz. Abra Conversar com JARVIS e toque em Modo de voz. Reconhecimento depende do navegador; não é ChatGPT/Claude generativo. O histórico não integra o backup geral.
+
+CP46-D: peça 'analise meu jogo', 'quero melhorar o FPS do jogo', 'o que você sabe sobre LOD?' ou 'lembre que ...'. O chat recupera conhecimentos locais, prepara tarefas revisáveis e abre módulos pelo botão. Não gera respostas livres nem executa alterações automaticamente.

@@ -37,3 +37,5 @@ CP43: raciocínio simbólico por objetivos com evidências explícitas do projet
 CP44: rede ampliada 16680 parâmetros, 192 exemplos-base, avaliação técnica de 48 frases e regressão CP37. Treine e compare no painel neural, ative opcionalmente ou volte à original. Sem modelos externos.
 
 CP45: equipe de agentes locais com missões de auditoria, desempenho e raciocínio, plano revisável, orçamento, dependências, supervisão, cancelamento e relatório. Use `agentes: desempenho` no chat; selecione missão e arquivo. Nenhum código executado ou alterado.
+
+CP46: importação somente leitura de backup .gameforge.json do [GameForge Studio](https://github.com/jogoiarexx-blip/gameforge-ia), arquitetura, GDD, contratos GF14 e checkpoints. Veja [guia](GAMEFORGE-INTEGRACAO.md).

@@ -58,6 +58,7 @@ function showConversation(){
 $('chat-clear').onclick=()=>{if(chatBusy)return;conversation.clear();$('chat-result').textContent='';showConversation();};
 let chatBusy=false;
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat').querySelector('button');submit.disabled=true;$('chat-clear').disabled=true;try{
+ if(/^\s*gameforge\s*:/i.test(input)){out.textContent=(await modules.get('forge-file')).prepareFromChat();conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*agentes?\s*:/i.test(input)){out.textContent=(await modules.get('agent-mission')).prepareFromChat(input.replace(/^\s*agentes?\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*racioc[ií]nio\s*:/i.test(input)){out.textContent=(await modules.get('reason-goal')).query(input.replace(/^\s*racioc[ií]nio\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*projeto\s*:/i.test(input)){out.textContent=(await modules.get('project-select')).query(input.replace(/^\s*projeto\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -128,3 +129,6 @@ dashboard.onOpen('reason-goal',()=>modules.get('reason-goal'));
 
 modules.register('agent-mission',()=>import('./agents-view.js').then(m=>m.mountAgents()));
 dashboard.onOpen('agent-mission',async()=>{const m=await modules.get('agent-mission');m.refresh();});
+
+modules.register('forge-file',()=>import('./gameforge-bridge-view.js').then(m=>m.mountGameForgeBridge()));
+dashboard.onOpen('forge-file',()=>modules.get('forge-file'));

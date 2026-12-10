@@ -49,8 +49,8 @@
 - CP42: memória isolada por projeto, registros revisados com fonte/versão/situação, histórico de revisões, divergências por assunto, recuperação lexical, integração com auditoria, chat e backup implementados; CI aprovado; navegador a verificar.
 - CP43: raciocínio por objetivos com evidências explícitas do projeto, regras condicionais, provas com fontes, alternativas e lacunas, bloqueio de contradições, detecção de ciclos, chat e relatório implementados; CI aprovado; navegador a verificar.
 - CP44: MLP ampliada treinada do zero, corpus técnico autoral, comparação com baseline CP37 e regressão antiga, correções locais, ativação reversível e precedência simbólica implementadas; CI aprovado; navegador a verificar.
-- CP45: coordenador de missões locais, seis papéis executores/validadores, dependências, orçamento, supervisão, cancelamento cooperativo, relatórios e memória revisada implementados; CI e navegador a verificar.
-- CP46: análise de projetos GameForge, GDD e arquitetura por contratos de arquivos.
+- CP45: coordenador de missões locais, seis papéis executores/validadores, dependências, orçamento, supervisão, cancelamento cooperativo, relatórios e memória revisada implementados; CI aprovado; navegador a verificar.
+- CP46: leitura de backup GameForge v1, GAME_SPEC, GDD, CAPACIDADES e GF14, fingerprint, auditoria parcial, checkpoints revisáveis e memória implementados; CI e navegador a verificar.
 - CP47: propostas de patches reversíveis com diff e aprovação; sem execução de código arbitrário.
 - CP48: testes de patches em ambiente isolado, comparação de resultados e rollback.
 - CP49: criação de protótipos de jogos a partir de templates e requisitos verificáveis.

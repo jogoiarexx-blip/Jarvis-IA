@@ -1,0 +1,977 @@
+{
+  "version": 1,
+  "train": [
+    {
+      "id": "k11-train-f1",
+      "text": "Qual a função da CPU?",
+      "intent": "computing_knowledge",
+      "factId": "k11-cpu",
+      "answer": "A CPU executa instruções de programas; frequência isolada não determina desempenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f2",
+      "text": "Para que serve uma GPU?",
+      "intent": "computing_knowledge",
+      "factId": "k11-gpu",
+      "answer": "A GPU executa operações paralelas adequadas a gráficos e determinados cálculos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f3",
+      "text": "Qual a função da RAM?",
+      "intent": "computing_knowledge",
+      "factId": "k11-ram",
+      "answer": "RAM guarda dados de trabalho temporários e normalmente perde conteúdo sem energia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f4",
+      "text": "O que diferencia SSD de disco rígido mecânico?",
+      "intent": "computing_knowledge",
+      "factId": "k11-ssd",
+      "answer": "SSDs armazenam dados em memória não volátil e não usam pratos mecânicos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f5",
+      "text": "Para que serve o cache da CPU?",
+      "intent": "computing_knowledge",
+      "factId": "k11-cache",
+      "answer": "Cache guarda dados próximos ao processamento para reduzir latência média de acesso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f6",
+      "text": "O que é VRAM?",
+      "intent": "computing_knowledge",
+      "factId": "k11-vram",
+      "answer": "VRAM armazena recursos gráficos, como texturas e buffers; capacidade não determina sozinha desempenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f7",
+      "text": "O que é um processo no sistema operacional?",
+      "intent": "computing_knowledge",
+      "factId": "k11-processo",
+      "answer": "Um processo é uma instância de programa em execução com recursos e espaço de endereçamento próprios.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f8",
+      "text": "O que é uma thread?",
+      "intent": "computing_knowledge",
+      "factId": "k11-thread",
+      "answer": "Threads de um processo normalmente compartilham seu espaço de endereçamento, mas têm estado de execução próprio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f9",
+      "text": "O que é memória virtual?",
+      "intent": "computing_knowledge",
+      "factId": "k11-virtual",
+      "answer": "Memória virtual abstrai endereços e permite isolamento e mapeamento de memória.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f10",
+      "text": "Para que serve um sistema de arquivos?",
+      "intent": "computing_knowledge",
+      "factId": "k11-filesystem",
+      "answer": "Um sistema de arquivos organiza nomes, diretórios, metadados e conteúdo em armazenamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f11",
+      "text": "Para que servem permissões de arquivos?",
+      "intent": "computing_knowledge",
+      "factId": "k11-permissao",
+      "answer": "Permissões de arquivos limitam operações conforme identidade e política do sistema.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f12",
+      "text": "Qual a função do protocolo IP?",
+      "intent": "computing_knowledge",
+      "factId": "k11-ip",
+      "answer": "IP fornece endereçamento e encaminhamento de pacotes entre redes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f13",
+      "text": "O que faz o DNS?",
+      "intent": "computing_knowledge",
+      "factId": "k11-dns",
+      "answer": "DNS resolve nomes em registros, incluindo endereços IP; não se limita a endereços.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f14",
+      "text": "O que caracteriza TCP?",
+      "intent": "computing_knowledge",
+      "factId": "k11-tcp",
+      "answer": "TCP fornece fluxo de bytes confiável e ordenado entre aplicações conectadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f15",
+      "text": "O que caracteriza UDP?",
+      "intent": "computing_knowledge",
+      "factId": "k11-udp",
+      "answer": "UDP envia datagramas sem garantir entrega ou ordenação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f16",
+      "text": "O que HTTPS protege?",
+      "intent": "computing_knowledge",
+      "factId": "k11-https",
+      "answer": "HTTPS usa TLS para proteger HTTP em trânsito e autenticar o servidor quando a validação é correta.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f17",
+      "text": "Qual a diferença entre latência e largura de banda?",
+      "intent": "computing_knowledge",
+      "factId": "k11-latencia",
+      "answer": "Latência mede atraso; largura de banda mede capacidade de transferência por tempo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f18",
+      "text": "O que é autenticação multifator?",
+      "intent": "computing_knowledge",
+      "factId": "k11-mfa",
+      "answer": "Autenticação multifator combina fatores de categorias distintas para reduzir risco de acesso indevido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f19",
+      "text": "Como verificar se um backup é útil?",
+      "intent": "computing_knowledge",
+      "factId": "k11-backup",
+      "answer": "Backups devem ser separados dos dados originais e ter restauração testada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f20",
+      "text": "O que significa privilégio mínimo?",
+      "intent": "computing_knowledge",
+      "factId": "k11-privilegio",
+      "answer": "Privilégio mínimo concede somente permissões necessárias para uma tarefa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f21",
+      "text": "O que é phishing?",
+      "intent": "computing_knowledge",
+      "factId": "k11-phishing",
+      "answer": "Phishing tenta induzir pessoas a revelar dados ou executar ações por mensagens enganosas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f22",
+      "text": "Qual a diferença entre hash e criptografia reversível?",
+      "intent": "computing_knowledge",
+      "factId": "k11-hash",
+      "answer": "Hash criptográfico produz um resumo de tamanho fixo; não é criptografia reversível.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f23",
+      "text": "O que fazer se um token for publicado por engano?",
+      "intent": "computing_knowledge",
+      "factId": "k11-segredos",
+      "answer": "Credenciais não devem ser incluídas em repositórios; se expostas, devem ser revogadas ou rotacionadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f24",
+      "text": "O que é um banco relacional?",
+      "intent": "computing_knowledge",
+      "factId": "k11-relacional",
+      "answer": "Bancos relacionais organizam dados em relações, frequentemente representadas por tabelas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f25",
+      "text": "Qual a função da chave primária?",
+      "intent": "computing_knowledge",
+      "factId": "k11-pk",
+      "answer": "Chave primária identifica unicamente cada linha de uma tabela.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f26",
+      "text": "O que é chave estrangeira?",
+      "intent": "computing_knowledge",
+      "factId": "k11-fk",
+      "answer": "Chave estrangeira referencia uma chave válida de outra relação ou da mesma relação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f27",
+      "text": "Para que serve um índice de banco de dados?",
+      "intent": "computing_knowledge",
+      "factId": "k11-indice",
+      "answer": "Índices podem acelerar consultas, com custo de armazenamento e manutenção em escritas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f28",
+      "text": "O que é atomicidade de uma transação?",
+      "intent": "computing_knowledge",
+      "factId": "k11-transacao",
+      "answer": "Uma transação agrupa operações em uma unidade lógica; atomicidade exige tudo ou nada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f29",
+      "text": "Por que usar parâmetros em consultas SQL?",
+      "intent": "computing_knowledge",
+      "factId": "k11-sql",
+      "answer": "Consultas parametrizadas separam valores de entrada da estrutura SQL, reduzindo risco de injeção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f30",
+      "text": "O que é um commit Git?",
+      "intent": "computing_knowledge",
+      "factId": "k11-commit",
+      "answer": "Um commit registra um snapshot do projeto e metadados, com referência aos pais quando existem.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f31",
+      "text": "O que é uma branch Git?",
+      "intent": "computing_knowledge",
+      "factId": "k11-branch",
+      "answer": "Uma branch Git é uma referência móvel a um commit.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f32",
+      "text": "O que faz git merge?",
+      "intent": "computing_knowledge",
+      "factId": "k11-merge",
+      "answer": "Merge integra históricos; conflitos exigem resolução e testes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f33",
+      "text": "O que faz git fetch?",
+      "intent": "computing_knowledge",
+      "factId": "k11-fetch",
+      "answer": "Git fetch obtém objetos e atualiza referências remotas locais sem integrar automaticamente à branch atual.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f34",
+      "text": "O que é pull request?",
+      "intent": "computing_knowledge",
+      "factId": "k11-pr",
+      "answer": "Pull request é uma proposta de integração de alterações com revisão, não um commit por si só.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f35",
+      "text": "Qual a complexidade de busca linear?",
+      "intent": "computing_knowledge",
+      "factId": "k11-linear",
+      "answer": "Busca linear examina elementos sequencialmente e tem custo de pior caso O(n).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f36",
+      "text": "Quando usar busca binária?",
+      "intent": "computing_knowledge",
+      "factId": "k11-binaria",
+      "answer": "Busca binária divide o intervalo de busca em dados ordenados e tem O(log n) comparações no pior caso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f37",
+      "text": "O que é uma pilha LIFO?",
+      "intent": "computing_knowledge",
+      "factId": "k11-pilha",
+      "answer": "Pilha segue LIFO: último elemento inserido é o primeiro removido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f38",
+      "text": "O que é uma fila FIFO?",
+      "intent": "computing_knowledge",
+      "factId": "k11-fila",
+      "answer": "Fila convencional segue FIFO: primeiro elemento inserido é o primeiro removido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f39",
+      "text": "Como funciona uma tabela hash?",
+      "intent": "computing_knowledge",
+      "factId": "k11-hashmap",
+      "answer": "Tabela hash associa chaves a valores; acesso médio pode ser constante sob hipóteses adequadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f40",
+      "text": "O que significa Big O?",
+      "intent": "computing_knowledge",
+      "factId": "k11-complexidade",
+      "answer": "Notação O descreve limite assintótico de crescimento, não tempo exato em segundos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f41",
+      "text": "Qual o primeiro passo para investigar um bug reproduzível?",
+      "intent": "computing_knowledge",
+      "factId": "k11-repro",
+      "answer": "Reproduzir um defeito com passos mínimos e registrar ambiente ajuda a investigar causas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f42",
+      "text": "Por que medir desempenho antes de otimizar?",
+      "intent": "computing_knowledge",
+      "factId": "k11-perfil",
+      "answer": "Perfilamento mede gargalos antes de otimizar; métricas devem corresponder ao objetivo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f43",
+      "text": "Como investigar possível vazamento de memória?",
+      "intent": "computing_knowledge",
+      "factId": "k11-memoria",
+      "answer": "Crescimento persistente de memória pode indicar retenção indevida; confirme com medições e análise de referências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f44",
+      "text": "Como separar causas de falha de acesso a um site?",
+      "intent": "computing_knowledge",
+      "factId": "k11-rede",
+      "answer": "Para diagnosticar falha de acesso, diferencie resolução DNS, conectividade, TLS e resposta HTTP.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-f45",
+      "text": "Para que serve um teste de regressão?",
+      "intent": "computing_knowledge",
+      "factId": "k11-regressao",
+      "answer": "Um teste de regressão reproduz um defeito corrigido para detectar seu retorno.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-p1",
+      "text": "Converta 1011 da base 2 para decimal.",
+      "intent": "computing_problem",
+      "caseId": "binario",
+      "answer": 11,
+      "reasoning": "Somar potências de dois correspondentes aos bits ativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-p2",
+      "text": "Converta 2A hexadecimal para decimal.",
+      "intent": "computing_problem",
+      "caseId": "hex",
+      "answer": 42,
+      "reasoning": "Multiplicar o primeiro dígito por 16 e somar o segundo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-p3",
+      "text": "Quantos bytes há em 4 KiB?",
+      "intent": "computing_problem",
+      "caseId": "bytes",
+      "answer": 4096,
+      "reasoning": "Multiplicar KiB por 1024.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-p4",
+      "text": "Quanto tempo ideal leva transferir 80 megabits a 20 megabits/s?",
+      "intent": "computing_problem",
+      "caseId": "transferencia",
+      "answer": 4,
+      "reasoning": "Dividir quantidade pela taxa, sem overhead; resultado em segundos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-p5",
+      "text": "Quantos bytes ocupa um buffer RGBA8 de 100 por 200 pixels?",
+      "intent": "computing_problem",
+      "caseId": "pixels",
+      "answer": 80000,
+      "reasoning": "Multiplicar largura, altura e quatro bytes por pixel, sem alinhamento adicional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-p6",
+      "text": "Qual orçamento de quadro em ms para 40 FPS?",
+      "intent": "computing_problem",
+      "caseId": "frame",
+      "answer": 25,
+      "reasoning": "Dividir 1000 ms por FPS.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-p7",
+      "text": "CPU leva 5 ms e GPU 25 ms por quadro; qual estágio isolado é mais lento?",
+      "intent": "computing_problem",
+      "caseId": "diagnostico",
+      "answer": "GPU",
+      "reasoning": "Comparar tempos medidos; sobreposição e sincronização afetam o tempo total.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-train-p8",
+      "text": "Duas pessoas editam o mesmo arquivo em branches distintas. O que fazer antes de integrar?",
+      "intent": "computing_problem",
+      "caseId": "git-seguro",
+      "answer": "Revisar diferenças, resolver conflitos e testar em branch de integração.",
+      "reasoning": "Não sobrescrever histórico nem publicar na main sem revisão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "k11-evaluation-f1",
+      "text": "Por que GHz sozinho não mede desempenho de um processador?",
+      "intent": "computing_knowledge",
+      "factId": "k11-cpu",
+      "answer": "A CPU executa instruções de programas; frequência isolada não determina desempenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f2",
+      "text": "Que componente acelera renderização paralela?",
+      "intent": "computing_knowledge",
+      "factId": "k11-gpu",
+      "answer": "A GPU executa operações paralelas adequadas a gráficos e determinados cálculos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f3",
+      "text": "A memória RAM comum mantém dados após desligar?",
+      "intent": "computing_knowledge",
+      "factId": "k11-ram",
+      "answer": "RAM guarda dados de trabalho temporários e normalmente perde conteúdo sem energia.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f4",
+      "text": "Como um SSD armazena dados sem pratos giratórios?",
+      "intent": "computing_knowledge",
+      "factId": "k11-ssd",
+      "answer": "SSDs armazenam dados em memória não volátil e não usam pratos mecânicos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f5",
+      "text": "Como memória cache reduz latência?",
+      "intent": "computing_knowledge",
+      "factId": "k11-cache",
+      "answer": "Cache guarda dados próximos ao processamento para reduzir latência média de acesso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f6",
+      "text": "Onde ficam texturas e buffers de uma GPU dedicada?",
+      "intent": "computing_knowledge",
+      "factId": "k11-vram",
+      "answer": "VRAM armazena recursos gráficos, como texturas e buffers; capacidade não determina sozinha desempenho.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f7",
+      "text": "Como se chama uma instância de programa em execução?",
+      "intent": "computing_knowledge",
+      "factId": "k11-processo",
+      "answer": "Um processo é uma instância de programa em execução com recursos e espaço de endereçamento próprios.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f8",
+      "text": "Threads do mesmo processo compartilham memória?",
+      "intent": "computing_knowledge",
+      "factId": "k11-thread",
+      "answer": "Threads de um processo normalmente compartilham seu espaço de endereçamento, mas têm estado de execução próprio.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f9",
+      "text": "Como o sistema operacional abstrai endereços de memória?",
+      "intent": "computing_knowledge",
+      "factId": "k11-virtual",
+      "answer": "Memória virtual abstrai endereços e permite isolamento e mapeamento de memória.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f10",
+      "text": "Como o sistema organiza arquivos em diretórios?",
+      "intent": "computing_knowledge",
+      "factId": "k11-filesystem",
+      "answer": "Um sistema de arquivos organiza nomes, diretórios, metadados e conteúdo em armazenamento.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f11",
+      "text": "Como restringir acesso a arquivos pelo sistema operacional?",
+      "intent": "computing_knowledge",
+      "factId": "k11-permissao",
+      "answer": "Permissões de arquivos limitam operações conforme identidade e política do sistema.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f12",
+      "text": "Que protocolo permite encaminhar pacotes entre redes?",
+      "intent": "computing_knowledge",
+      "factId": "k11-ip",
+      "answer": "IP fornece endereçamento e encaminhamento de pacotes entre redes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f13",
+      "text": "Como nomes de domínio são associados a registros de rede?",
+      "intent": "computing_knowledge",
+      "factId": "k11-dns",
+      "answer": "DNS resolve nomes em registros, incluindo endereços IP; não se limita a endereços.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f14",
+      "text": "Qual protocolo oferece fluxo confiável e ordenado de bytes?",
+      "intent": "computing_knowledge",
+      "factId": "k11-tcp",
+      "answer": "TCP fornece fluxo de bytes confiável e ordenado entre aplicações conectadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f15",
+      "text": "UDP garante que todos os datagramas cheguem em ordem?",
+      "intent": "computing_knowledge",
+      "factId": "k11-udp",
+      "answer": "UDP envia datagramas sem garantir entrega ou ordenação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f16",
+      "text": "Qual protocolo protege HTTP usando TLS?",
+      "intent": "computing_knowledge",
+      "factId": "k11-https",
+      "answer": "HTTPS usa TLS para proteger HTTP em trânsito e autenticar o servidor quando a validação é correta.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f17",
+      "text": "Uma conexão de alta capacidade necessariamente tem baixo atraso?",
+      "intent": "computing_knowledge",
+      "factId": "k11-latencia",
+      "answer": "Latência mede atraso; largura de banda mede capacidade de transferência por tempo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f18",
+      "text": "Por que usar fatores distintos na autenticação?",
+      "intent": "computing_knowledge",
+      "factId": "k11-mfa",
+      "answer": "Autenticação multifator combina fatores de categorias distintas para reduzir risco de acesso indevido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f19",
+      "text": "Por que testar a restauração de uma cópia de segurança?",
+      "intent": "computing_knowledge",
+      "factId": "k11-backup",
+      "answer": "Backups devem ser separados dos dados originais e ter restauração testada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f20",
+      "text": "Como limitar permissões de um token de acesso?",
+      "intent": "computing_knowledge",
+      "factId": "k11-privilegio",
+      "answer": "Privilégio mínimo concede somente permissões necessárias para uma tarefa.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f21",
+      "text": "Como se chama a fraude por mensagens que imitam serviços confiáveis?",
+      "intent": "computing_knowledge",
+      "factId": "k11-phishing",
+      "answer": "Phishing tenta induzir pessoas a revelar dados ou executar ações por mensagens enganosas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f22",
+      "text": "É possível decodificar um hash como se fosse texto cifrado?",
+      "intent": "computing_knowledge",
+      "factId": "k11-hash",
+      "answer": "Hash criptográfico produz um resumo de tamanho fixo; não é criptografia reversível.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f23",
+      "text": "Por que não guardar senhas no código-fonte?",
+      "intent": "computing_knowledge",
+      "factId": "k11-segredos",
+      "answer": "Credenciais não devem ser incluídas em repositórios; se expostas, devem ser revogadas ou rotacionadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f24",
+      "text": "Como dados são representados em bancos relacionais?",
+      "intent": "computing_knowledge",
+      "factId": "k11-relacional",
+      "answer": "Bancos relacionais organizam dados em relações, frequentemente representadas por tabelas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f25",
+      "text": "Que restrição identifica uma linha de forma única?",
+      "intent": "computing_knowledge",
+      "factId": "k11-pk",
+      "answer": "Chave primária identifica unicamente cada linha de uma tabela.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f26",
+      "text": "Como preservar referências entre tabelas?",
+      "intent": "computing_knowledge",
+      "factId": "k11-fk",
+      "answer": "Chave estrangeira referencia uma chave válida de outra relação ou da mesma relação.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f27",
+      "text": "Qual o custo de manter índices em tabelas?",
+      "intent": "computing_knowledge",
+      "factId": "k11-indice",
+      "answer": "Índices podem acelerar consultas, com custo de armazenamento e manutenção em escritas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f28",
+      "text": "Como evitar aplicação parcial de operações transacionais?",
+      "intent": "computing_knowledge",
+      "factId": "k11-transacao",
+      "answer": "Uma transação agrupa operações em uma unidade lógica; atomicidade exige tudo ou nada.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f29",
+      "text": "Como evitar concatenar entradas do usuário em SQL?",
+      "intent": "computing_knowledge",
+      "factId": "k11-sql",
+      "answer": "Consultas parametrizadas separam valores de entrada da estrutura SQL, reduzindo risco de injeção.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f30",
+      "text": "O que um commit registra no histórico?",
+      "intent": "computing_knowledge",
+      "factId": "k11-commit",
+      "answer": "Um commit registra um snapshot do projeto e metadados, com referência aos pais quando existem.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f31",
+      "text": "Como o Git representa uma linha de desenvolvimento?",
+      "intent": "computing_knowledge",
+      "factId": "k11-branch",
+      "answer": "Uma branch Git é uma referência móvel a um commit.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f32",
+      "text": "O que verificar ao integrar duas branches?",
+      "intent": "computing_knowledge",
+      "factId": "k11-merge",
+      "answer": "Merge integra históricos; conflitos exigem resolução e testes.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f33",
+      "text": "Qual comando busca mudanças remotas sem mesclar automaticamente?",
+      "intent": "computing_knowledge",
+      "factId": "k11-fetch",
+      "answer": "Git fetch obtém objetos e atualiza referências remotas locais sem integrar automaticamente à branch atual.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f34",
+      "text": "Como propor revisão antes de integrar alterações no GitHub?",
+      "intent": "computing_knowledge",
+      "factId": "k11-pr",
+      "answer": "Pull request é uma proposta de integração de alterações com revisão, não um commit por si só.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f35",
+      "text": "Como cresce o custo de examinar uma lista inteira?",
+      "intent": "computing_knowledge",
+      "factId": "k11-linear",
+      "answer": "Busca linear examina elementos sequencialmente e tem custo de pior caso O(n).",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f36",
+      "text": "Qual requisito de ordenação permite busca binária?",
+      "intent": "computing_knowledge",
+      "factId": "k11-binaria",
+      "answer": "Busca binária divide o intervalo de busca em dados ordenados e tem O(log n) comparações no pior caso.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f37",
+      "text": "Qual elemento sai primeiro de uma pilha?",
+      "intent": "computing_knowledge",
+      "factId": "k11-pilha",
+      "answer": "Pilha segue LIFO: último elemento inserido é o primeiro removido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f38",
+      "text": "Qual elemento sai primeiro de uma fila convencional?",
+      "intent": "computing_knowledge",
+      "factId": "k11-fila",
+      "answer": "Fila convencional segue FIFO: primeiro elemento inserido é o primeiro removido.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f39",
+      "text": "Qual estrutura associa chaves a valores usando hash?",
+      "intent": "computing_knowledge",
+      "factId": "k11-hashmap",
+      "answer": "Tabela hash associa chaves a valores; acesso médio pode ser constante sob hipóteses adequadas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f40",
+      "text": "Por que O(n) não informa duração exata?",
+      "intent": "computing_knowledge",
+      "factId": "k11-complexidade",
+      "answer": "Notação O descreve limite assintótico de crescimento, não tempo exato em segundos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f41",
+      "text": "Por que registrar passos mínimos de reprodução?",
+      "intent": "computing_knowledge",
+      "factId": "k11-repro",
+      "answer": "Reproduzir um defeito com passos mínimos e registrar ambiente ajuda a investigar causas.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f42",
+      "text": "Como identificar gargalos sem adivinhar?",
+      "intent": "computing_knowledge",
+      "factId": "k11-perfil",
+      "answer": "Perfilamento mede gargalos antes de otimizar; métricas devem corresponder ao objetivo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f43",
+      "text": "Uso crescente de RAM prova sozinho um vazamento?",
+      "intent": "computing_knowledge",
+      "factId": "k11-memoria",
+      "answer": "Crescimento persistente de memória pode indicar retenção indevida; confirme com medições e análise de referências.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f44",
+      "text": "Quais camadas verificar quando uma página não abre?",
+      "intent": "computing_knowledge",
+      "factId": "k11-rede",
+      "answer": "Para diagnosticar falha de acesso, diferencie resolução DNS, conectividade, TLS e resposta HTTP.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-f45",
+      "text": "Como detectar se um bug corrigido voltou?",
+      "intent": "computing_knowledge",
+      "factId": "k11-regressao",
+      "answer": "Um teste de regressão reproduz um defeito corrigido para detectar seu retorno.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-p1",
+      "text": "Converta 1101 da base 2 para decimal.",
+      "intent": "computing_problem",
+      "caseId": "binario",
+      "answer": 13,
+      "reasoning": "Somar potências de dois correspondentes aos bits ativos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-p2",
+      "text": "Converta 3F hexadecimal para decimal.",
+      "intent": "computing_problem",
+      "caseId": "hex",
+      "answer": 63,
+      "reasoning": "Multiplicar o primeiro dígito por 16 e somar o segundo.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-p3",
+      "text": "Quantos bytes há em 8 KiB?",
+      "intent": "computing_problem",
+      "caseId": "bytes",
+      "answer": 8192,
+      "reasoning": "Multiplicar KiB por 1024.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-p4",
+      "text": "Quanto tempo ideal leva transferir 120 megabits a 30 megabits/s?",
+      "intent": "computing_problem",
+      "caseId": "transferencia",
+      "answer": 4,
+      "reasoning": "Dividir quantidade pela taxa, sem overhead; resultado em segundos.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-p5",
+      "text": "Quantos bytes ocupa um buffer RGBA8 de 300 por 200 pixels?",
+      "intent": "computing_problem",
+      "caseId": "pixels",
+      "answer": 240000,
+      "reasoning": "Multiplicar largura, altura e quatro bytes por pixel, sem alinhamento adicional.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-p6",
+      "text": "Qual orçamento de quadro em ms para 80 FPS?",
+      "intent": "computing_problem",
+      "caseId": "frame",
+      "answer": 12.5,
+      "reasoning": "Dividir 1000 ms por FPS.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-p7",
+      "text": "CPU leva 22 ms e GPU 8 ms por quadro; qual estágio isolado é mais lento?",
+      "intent": "computing_problem",
+      "caseId": "diagnostico",
+      "answer": "CPU",
+      "reasoning": "Comparar tempos medidos; sobreposição e sincronização afetam o tempo total.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    },
+    {
+      "id": "k11-evaluation-p8",
+      "text": "Uma branch educacional está atrasada em relação à main. Como preparar integração sem sobrescrever trabalho?",
+      "intent": "computing_problem",
+      "caseId": "git-seguro",
+      "answer": "Revisar diferenças, resolver conflitos e testar em branch de integração.",
+      "reasoning": "Não sobrescrever histórico nem publicar na main sem revisão.",
+      "source": "autoral sintético",
+      "language": "pt-BR"
+    }
+  ]
+}

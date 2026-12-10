@@ -108,6 +108,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  // Conversational layer: explicit symbolic teaching/query wins; draft actions remain review-only.
  let intent=conversation.resolve(input);
  if(['unknown','query','clarify'].includes(intent.kind)){
+ // I02: read-only educational lookup after explicit tool routes; never intercept teaching.
+ const education=await import('./education-library.js');
+ const educational=await education.educationReply(input,{previous:conversation.turns.at(-1)});
+ if(educational){out.textContent=educational.text;conversation.remember(input,{kind:'knowledge',goal:educational.goal},out.textContent);showConversation();e.target.reset();return;}
+
  // Follow-up only when the immediately preceding turn was a knowledge interaction.
  if(/^(?:jarvis[, ]+)?(?:resum|seja breve|mais curto|em poucas palavras|como (?:aplicar|usar|utilizar|coloco)|na pr[aá]tica|me d[eê] um exemplo|quais|e os limites|de onde|mostre as fontes)/i.test(input.trim())){
  const {contextualRequest,isContextualFollowup}=await import('./response-composer.js'),last=lastMeaningfulTurn(conversation.turns);

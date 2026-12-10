@@ -47,3 +47,5 @@ CP46-D: peça 'analise meu jogo', 'quero melhorar o FPS do jogo', 'o que você s
 CP46-E: corrija uma resposta em Ensinar e corrigir respostas e consulte depois com 'o que eu te ensinei sobre LOD?'. Sugestões neurais usam pesos locais treinados e exigem revisão. Leitura de voz segmentada, sem microfone contínuo.
 
 CP46-F: anexe um arquivo no chat e peça 'converter para WebP', 'extrair texto', 'auditar código', 'analise meu jogo' ou 'analise o backup do GameForge'. Revise o plano, execute e baixe os resultados antes de trocar de conversa. Não executa código do anexo.
+
+CP47: anexe JS/JSON no chat e peça `proponha correções no código`. Revise diff e alertas, aprove e baixe a cópia candidata, patch, pacote de reversão, original e relatório. Não substitui nem executa o arquivo; JS exige testes reais.

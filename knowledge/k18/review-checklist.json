@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "status": "procedimento educacional proposto; não constitui auditoria executada",
+  "steps": [
+    "Ler regras e requisitos do projeto",
+    "Definir escopo, critérios de aceitação e branch autorizada",
+    "Inspecionar dependências e contratos",
+    "Implementar alterações pequenas e revisáveis",
+    "Executar testes relevantes e regressões",
+    "Revisar segurança e dados persistidos",
+    "Documentar resultados reais e limitações",
+    "Publicar somente no destino autorizado",
+    "Verificar CI e implantação separadamente"
+  ]
+}

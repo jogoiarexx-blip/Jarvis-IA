@@ -10,8 +10,10 @@ function source(path,text){
 export async function sha256(text){const data=new TextEncoder().encode(text),hash=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');}
 const lineAt=(t,i)=>t.slice(0,i).split('\n').length;
 const rules=Object.freeze([
+ {id:'math-pi-mixed',from:'Math.Pi',to:'Math.PI',note:'Constante padrão Math.PI; confirme o objeto Math.'},
  {id:'math-pi',from:'Math.pi',to:'Math.PI',note:'Constante padrão Math.PI; confirme que Math não foi redefinido.'},
  {id:'math-e',from:'Math.e',to:'Math.E',note:'Constante padrão Math.E; confirme que Math não foi redefinido.'},
+ {id:'number-infinity',from:'Number.positiveInfinity',to:'Number.POSITIVE_INFINITY',note:'Constante padrão Number.POSITIVE_INFINITY; confirme o objeto Number.'},
  {id:'number-nan',from:'Number.Nan',to:'Number.NaN',note:'Constante padrão Number.NaN; confirme o objeto Number.'},
  {id:'console-warn',from:'console.warning',to:'console.warn',note:'Método padrão console.warn; confirme que console não é um objeto personalizado.'}
 ]);

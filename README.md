@@ -49,3 +49,5 @@ CP46-E: corrija uma resposta em Ensinar e corrigir respostas e consulte depois c
 CP46-F: anexe um arquivo no chat e peça 'converter para WebP', 'extrair texto', 'auditar código', 'analise meu jogo' ou 'analise o backup do GameForge'. Revise o plano, execute e baixe os resultados antes de trocar de conversa. Não executa código do anexo.
 
 CP47: anexe JS/JSON no chat e peça `proponha correções no código`. Revise diff e alertas, aprove e baixe a cópia candidata, patch, pacote de reversão, original e relatório. Não substitui nem executa o arquivo; JS exige testes reais.
+
+CP48: ao aprovar um patch no chat, o Jarvis valida sintaxe sem executar código, compara alertas/dependências e verifica reversão. Falhas liberam somente original e relatório. Parser JS no navegador depende de Acorn fixado via CDN; offline falha fechado. Após testar no jogo, registre sucesso/falha declarados; isso não retreina automaticamente a rede.

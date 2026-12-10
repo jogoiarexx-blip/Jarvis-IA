@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {prepareAttachment,executeAttachment} from '../src/chat-attachments.js';
+test('chat bloqueia download de candidata inválida e disponibiliza original',async()=>{const t='const pi = Math.pi;\nconst broken = ;',f=new File([t],'game.js'),q='proponha correções no código',p=await prepareAttachment(f,q),r=await executeAttachment(f,q,p,{approved:true});assert.equal(r.ok,false);assert.equal(r.outputs.length,2);assert.equal(r.outputs[0].name,'game.js.original.txt');assert.equal(await r.outputs[0].blob.text(),t);assert.equal(r.patchFeedback,undefined);});

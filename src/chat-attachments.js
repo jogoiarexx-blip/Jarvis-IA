@@ -4,7 +4,8 @@ import {conversationalRoute} from './chat-conversation.js';
 import {inspectInput,validateToolHistory} from './tool-router.js';
 import {planMission,runMission} from './agents.js';
 import {decodeForge,inspectForge} from './gameforge-bridge.js';
-import {proposePatch,applyPatch,rollbackPatch} from './code-patch.js';
+import {proposePatch} from './code-patch.js';
+import {validatePatch} from './patch-validation.js';
 import {validateProjects} from './project-memory.js';
 export const CHAT_FILE_LIMIT=32*1024*1024;
 function requireFile(file){if(!file||typeof file.name!=='string'||!file.name||file.name.length>240||!Number.isSafeInteger(file.size)||file.size<1||file.size>CHAT_FILE_LIMIT)throw Error('Anexe um arquivo de até 32 MiB, não vazio.');}
@@ -26,7 +27,7 @@ export async function prepareAttachment(file,input,{history=[],projectState=null
  requireFile(file);if(![';',','].includes(delimiter))throw Error('Separador inválido');
  const request=attachmentRequest(input),meta={name:file.name,bytes:file.size,lastModified:file.lastModified};
  if(request.kind==='patch'){
- if(file.size>800000)throw Error('Arquivo acima do limite de patch');const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());const p=await proposePatch(file.name,raw);return {request,meta,delimiter,plan:{title:'Propostas de correção estática',bundle:p.bundle,diff:p.rows.length?p.diff:'Nenhuma correção candidata',manualFindings:p.manualFindings,validation:p.validation,warning:'Aprovar gera apenas cópia local e patch reversível; original intacto.'}};
+ if(file.size>800000)throw Error('Arquivo acima do limite de patch');const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());const p=await proposePatch(file.name,raw);return {request,meta,delimiter,plan:{title:'Propostas de correção estática',bundle:p.bundle,diff:p.rows.length?p.diff:'Nenhuma correção candidata',manualFindings:p.manualFindings,validation:p.validation,warning:'Aprovar valida a sintaxe e regressões estáticas antes de liberar cópia local e patch reversível; original intacto.'}};
  }
  if(request.kind==='forge'){
  if(!/\.gameforge\.json$/i.test(file.name)||file.size>20000000)throw Error('Escolha backup .gameforge.json de até 20 MB.');
@@ -49,9 +50,11 @@ export async function executeAttachment(file,input,expected,{approved=false,sign
  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
  if(check.request.kind==='patch'){
  const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());const plan=check.plan;if(!plan.bundle.edits.length)return {ok:true,outputs:[{kind:'report',name:'jarvis-revisao-codigo.json',report:plan}],summary:'Nenhuma correção automática segura no catálogo. Revise os alertas manuais; nenhum arquivo alterado.'};
- onProgress('Verificando base e gerando cópia candidata');const p=await applyPatch(file.name,raw,plan.bundle,{approved:true});const restored=await rollbackPatch(file.name,p.candidate,p.bundle,{approved:true});if(restored!==raw)throw Error('Reversão divergente');if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
- const out=(name,text,type)=>({kind:'file',name,blob:new Blob([text],{type}),integrity:{status:'base e reversão verificadas',warnings:[p.validation.warning]}});
- return {ok:true,outputs:[out(file.name,p.candidate,'text/plain;charset=utf-8'),out(file.name+'.patch',p.diff,'text/plain;charset=utf-8'),{kind:'report',name:file.name+'.jarvis-patch.json',report:p.bundle},out(file.name+'.original.txt',raw,'text/plain;charset=utf-8'),{kind:'report',name:'jarvis-revisao-codigo.json',report:{validation:p.validation,manualFindings:p.manualFindings}}],summary:p.bundle.edits.length+' correção(ões) candidata(s). Base SHA-256 e reversão exata verificadas. Baixe a cópia, diff, pacote e original. Nenhum código executado; revise e teste antes de substituir.'};
+ onProgress('Verificando base e gerando cópia candidata');const checked=await validatePatch(file.name,raw,plan.bundle,{approved:true,signal,onProgress});if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+ const out=(name,text,status,warnings=[])=>({kind:'file',name,blob:new Blob([text],{type:'text/plain;charset=utf-8'}),integrity:{status,warnings}});
+ if(!checked.ok)return {ok:false,outputs:[out(file.name+'.original.txt',checked.original,'original preservado'),{kind:'report',name:'jarvis-revisao-codigo.json',report:checked.report}],summary:'Validação reprovada; candidata descartada. Original preservado. Confira o relatório: '+checked.report.checks.filter(x=>!x.ok).map(x=>x.name).join(', ')};
+ const p=checked.patch,warning=[checked.report.scope];
+ return {ok:true,patchFeedback:{hash:p.bundle.candidateSha256,rules:checked.report.rules},outputs:[out(file.name,p.candidate,'validação estática aprovada',warning),out(file.name+'.patch',p.diff,'base e reversão verificadas'),{kind:'report',name:file.name+'.jarvis-patch.json',report:p.bundle},out(file.name+'.original.txt',raw,'original preservado'),{kind:'report',name:'jarvis-revisao-codigo.json',report:{...checked.report,manualFindings:p.manualFindings}}],summary:p.bundle.edits.length+' correção(ões) candidata(s). Sintaxe e regressões estáticas aprovadas; SHA-256 e reversão exata verificadas. Baixe a cópia, diff, pacote e original. Nenhum código executado; teste o jogo antes de substituir.'};
  }
  if(check.request.kind==='forge'){
  onProgress('Validando backup GameForge');const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};

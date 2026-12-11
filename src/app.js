@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:criar mundo 3d|gerar mundo 3d|criar prot[oó]tipo 3d)[.!?\s]*$/i.test(input)){out.textContent='Protótipo 3D preparado. Configure mapa, cristais, qualidade e semente; revise antes de gerar.';nextModule('world3d-plan','Abrir criador de mundos 3D',async()=>{(await modules.get('world3d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?(?:criar arena 2d|gerar arena 2d)[.!?\s]*$/i.test(input)){out.textContent='Arena 2D preparada. Configure ondas, inimigos, dificuldade, vida e semente; revise o plano antes de gerar.';nextModule('arena2d-plan','Abrir criador de arenas 2D',async()=>{(await modules.get('arena2d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
  if(/^\s*(?:jarvis[, ]+)?(?:interpretar gdd|analisar gdd)[.!?\s]*$/i.test(input)){out.textContent='Análise de GDD preparada. Cole ou carregue o documento, revise os trechos e selecione os requisitos para um rascunho de desenvolvimento.';nextModule('gdd-deep-run','Abrir interpretação de GDDs',async()=>{(await modules.get('gdd-deep-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -317,3 +319,6 @@ modules.register('gdd-deep-run',()=>import('./gdd-understanding-view.js').then(m
 
 modules.register('arena2d-plan',()=>import('./arena2d-view.js').then(m=>m.mountArena2d()));
 dashboard.onOpen('arena2d-plan',()=>modules.get('arena2d-plan'));
+
+modules.register('world3d-plan',()=>import('./world3d-view.js').then(m=>m.mountWorld3d()));
+dashboard.onOpen('world3d-plan',()=>modules.get('world3d-plan'));

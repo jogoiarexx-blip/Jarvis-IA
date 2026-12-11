@@ -41,3 +41,6 @@ Base d0ff9ed: correções de conversa, memória, contexto e busca no histórico 
 
 ## Protocolo de avaliação separada 0.8.3
 Acrescentada ferramenta de avaliação com corpus fornecido pelo usuário, 100–300 comandos, pelo menos 20 desconhecidos e cinco de cada intenção. Exige origem e declaração de separação, rejeita duplicatas normalizadas e exemplos dos corpora conhecidos. Compara CP44, CP56 e CP56 calibrada, sem ajuste no corpus fornecido; exige gate histórico, ausência de regressões internas, pelo menos 85% de acertos, superar CP44 e reduzir aceitações erradas da CP56. Não certifica independência sem revisão humana e não testa conversação geral. Fixture sintética de teste não conta como evidência externa. CI e corpus real pendentes; versão preservada.
+
+## 0.8.3 — comitê neural
+PR #33 aprovado e integrado à main 1a8732d (545 testes, 249 verificações Chromium). Calibração: técnico 45/48, legado 32/32, desafio 11/16 → 12/16 (erros aceitos 5 → 4), avaliação autoral 24/33 → 26/33 (erros aceitos 7 → 4). Gate experimental ainda reprovado; não ativar. Novo experimento compara CP44 seed 37 e CP56 seeds 37/73 treinadas no mesmo corpus fixo, seleciona referência/maioria/unanimidade somente na calibração, mede regressões, rejeições, 33 novos casos autorais e custo de inferência. Sem promoção de versão; avaliação independente e hardware real pendentes. CI a verificar.

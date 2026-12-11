@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?corrigir m[uú]ltiplos arquivos[.!?\s]*$/i.test(input)){out.textContent='Correção coordenada preparada. Carregue a amostra JavaScript e informe as operações exatas no painel; nenhuma alteração será aplicada automaticamente.';nextModule('correction-run','Abrir correções de múltiplos arquivos',async()=>{(await modules.get('correction-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?(?:gerar componente|criar componente)[.!?\s]*$/i.test(input)){out.textContent='Geração preparada. Escolha um modelo, nome, caminho e parâmetro. O código será validado sintaticamente; nenhuma alteração será aplicada ao projeto.';nextModule('component-run','Abrir geração de componentes',async()=>{(await modules.get('component-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
  if(/^\s*(?:jarvis[, ]+)?(?:analisar arquitetura|mapear arquitetura)[.!?\s]*$/i.test(input)){out.textContent='Mapeamento preparado. Selecione arquivos ou pasta JavaScript no painel; nenhum código será executado.';nextModule('architecture-run','Abrir mapa de arquitetura',async()=>{(await modules.get('architecture-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -298,3 +300,6 @@ dashboard.onOpen('architecture-run',()=>modules.get('architecture-run'));
 
 modules.register('component-run',()=>import('./component-generation-view.js').then(m=>m.mountComponentGeneration()));
 dashboard.onOpen('component-run',()=>modules.get('component-run'));
+
+modules.register('correction-run',()=>import('./multifile-corrections-view.js').then(m=>m.mountMultifileCorrections()));
+dashboard.onOpen('correction-run',()=>modules.get('correction-run'));

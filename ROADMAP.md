@@ -95,8 +95,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 ### Fase 5 — Programação inteligente
 - CP71: Análise sintática profunda de códigos (AST) — integrado à main 2ff0c87 para JavaScript; parser Acorn local, inventário estrutural, erros sintáticos, chamadas e alertas de laços; CI do PR aprovado após correção MIME do servidor Chromium, deploy a verificar.
 - CP72: Compreensão de arquiteturas de software — integrado à main 1606690; mapa AST de imports relativos, módulos, dependentes, ciclos e alcance transitivo de revisão, cobertura parcial explícita; CI do PR aprovado, deploy a verificar.
-- CP73: Geração de código por componentes — implementado na branch de revisão; seis modelos parametrizados, contrato de API, validação AST, caminhos e colisões declaradas, exportação JS; CI a verificar.
-- CP74: Correções envolvendo múltiplos arquivos — planejado.
+- CP73: Geração de código por componentes — integrado à main 57567d8; seis modelos parametrizados, contrato de API, validação AST, caminhos e colisões declaradas, exportação JS; CI do PR aprovado, deploy a verificar.
+- CP74: Correções envolvendo múltiplos arquivos — implementado na branch de revisão; operações exatas, nova candidata, comparação AST/arquitetura, bloqueios e pacote revisado; CI a verificar.
 - CP75: Ambiente isolado de execução e testes — planejado.
 
 ### Fase 6 — Desenvolvimento de jogos

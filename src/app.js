@@ -235,3 +235,5 @@ dashboard.onOpen('generalization-run',()=>modules.get('generalization-run'));
 
 modules.register('long-save',()=>import('./long-memory-view.js').then(m=>m.mountLongMemory(()=>conversation)));
 dashboard.onOpen('long-save',async()=>{const m=await modules.get('long-save');m.refresh();});
+
+import('./education-install-view.js').then(m=>m.mountEducationInstall());

@@ -1,0 +1,41 @@
+// CP83: bounded diagnostic log classification, not an emulator or a causal inference engine.
+const catalog=[
+ {id:'ppu',label:'PPU / tradução PowerPC',aliases:['ppu','powerpc','ppc64','toc','opd','fallback','unimplemented opcode'],pattern:/\b(?:ppu|powerpc|ppc64|toc|opd|fallback|unimplemented opcode)\b/i,meaning:'Código de controle, ABI, registradores, chamadas e instruções traduzidas.',test:'Compare registradores, PC/LR/CTR, TOC e retorno de uma função em execução de referência; isole a primeira divergência.',limit:'Fallback não significa automaticamente erro ou gargalo.'},
+ {id:'spu',label:'SPU / DMA e sincronização',aliases:['spu','spurs','mfc','getllar','putllc','dma','mailbox','semaphore','jobqueue'],pattern:/\b(?:spu|spurs|mfc|getllar|putllc|dma|mailbox|semaphore|jobqueue)\b/i,meaning:'Local store, transferências DMA, reservas, filas e eventos do Cell.',test:'Registre produtor/consumidor, tags DMA, endereço, estado de reserva e sequência de eventos; compare em janela curta.',limit:'Fila sem avanço pode ser espera legítima; não force semáforos sem validar protocolo.'},
+ {id:'rsx',label:'RSX / renderização e shaders',aliases:['rsx','d3d12','vulkan','shader','mrt','gbuffer','g-buffer','remap','swizzle','render target','readback'],pattern:/\b(?:rsx|d3d12|vulkan|shader|mrt|g-?buffer|remap|swizzle|render target|readback)\b/i,meaning:'Tradução de estados gráficos, formatos, máscaras, alvos e composição.',test:'Capture alvos intermediários equivalentes, compare formato, canais, pitch, máscara MRT, sRGB e profundidade; localize a primeira divergência.',limit:'Cor incorreta não prova que o shader final seja a causa.'},
+ {id:'audio',label:'Áudio / buffers e callbacks',aliases:['audio','cellaudio','brb','underrun','x audio','xaudio2','soundbank'],pattern:/\b(?:audio|áudio|cellaudio|brb|underrun|xaudio2|soundbank)\b/i,meaning:'Produção de amostras, filas, formato, relógio e dispositivo de saída.',test:'Compare contadores de amostras produzidas/consumidas, callbacks, taxa, canais e buffers; teste saída audível.',limit:'Inicialização do subsistema não demonstra reprodução audível.'},
+ {id:'input',label:'Entrada / controle e estado',aliases:['cellpad','xinput','pad','autopress','input','controller'],pattern:/\b(?:cellpad|xinput|pad|autopress|input|controller)\b/i,meaning:'Mapeamento, polling e consumo de eventos pelo estado do jogo.',test:'Compare entrada física, retorno cellPad, evento consumido e mudança de estado; testar movimento contínuo sem autopress.',limit:'Evento capturado não comprova controle efetivo do personagem.'},
+ {id:'boot',label:'Boot / transições e HLE',aliases:['uiattract','timeout','deadlock','waiting','hle','syscall','boot','assert'],pattern:/\b(?:uiattract|timeout|deadlock|waiting|hle|syscall|boot|assert)\b/i,meaning:'Serviços do sistema, transições, condições de espera e progresso.',test:'Registre primeira falha, estado anterior, thread e condição esperada; compare com referência sem pular etapas.',limit:'Timeout não identifica a causa nem comprova deadlock.'},
+ {id:'perf',label:'Desempenho / CPU, GPU e instrumentação',aliases:['fps','frametime','frame time','flip','draw calls','profile','pgo','avx2'],pattern:/\b(?:fps|frametime|frame time|flip|draw calls|profile|pgo|avx2)\b/i,meaning:'Tempos de CPU/GPU, envio de comandos, flips e custo de rastreamento.',test:'Execute baseline sem sonda e A/B pareados; separe render FPS, flips, simulação, frame time P95 e áudio.',limit:'FPS de renderização não é necessariamente FPS de gameplay; instrumentação pode alterar resultado.'},
+ {id:'arm',label:'Port ARM / dispositivos de baixo consumo',aliases:['arm','aarch64','arm64','armv8','rk3326','r36s','neon','ppsspp','gles'],pattern:/\b(?:arm|aarch64|arm64|armv8|rk3326|r36s|neon|ppsspp|gles)\b/i,meaning:'ABI, SIMD, precisão, gráficos e orçamento de CPU/memória em ARM.',test:'Confirme arquitetura do sistema, ABI, driver e recursos; compile um teste mínimo e compare frame time, temperatura e memória no dispositivo.',limit:'Port nativo não garante 30 FPS nem vantagem sobre o emulador.'},
+ {id:'numeric',label:'Equivalência numérica e endianness',aliases:['endianness','big endian','little endian','round to zero','round-to-zero','nan','fma','simd'],pattern:/\b(?:endianness|big.endian|little.endian|round.to.zero|nan|fma|simd)\b/i,meaning:'Ordem de bytes, arredondamento, precisão e diferenças de instruções.',test:'Compare vetores incluindo extremos, NaN, zeros com sinal e casos de borda; quando exigido, compare bit a bit.',limit:'Coincidência de amostras não demonstra equivalência universal.'}
+];
+export const EMULATION_TOPICS=Object.freeze(catalog.map(({pattern,...x})=>Object.freeze({...x,aliases:Object.freeze(x.aliases)})));
+export const PROJECT_REFERENCES=Object.freeze([
+ Object.freeze({name:'Twisted Metal PS3 recomp',revision:'89ee2600a259b6d79c3b0c1286741c973c240aea',source:'https://github.com/jogoiarexx-blip/Twisted-Metal-ps3-recomp/blob/89ee2600a259b6d79c3b0c1286741c973c240aea/README.md',note:'README declara inicialização nativa, renderização D3D12 e subsistemas de entrada/áudio. Declaração documental, não comprovação independente de gameplay completo.'}),
+ Object.freeze({name:'inFAMOUS Festival of Blood recomp',revision:'5f9faaf2a1ca94a7c1e9d22e627aa490cb6b5438',source:'https://github.com/jogoiarexx-blip/Infamous-Festival-blood-recomp/blob/5f9faaf2a1ca94a7c1e9d22e627aa490cb6b5438/README.md',note:'README distingue render FPS de flips e gameplay; relata medições históricas sem A/B completo e pendências de controle, materiais e salvamento. Não representa medição atual.'})
+]);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+export function emulationTopic(query){
+ if(typeof query!=='string'||query.length>500)return [];
+ const s=' '+norm(query).replace(/[^a-z0-9]+/g,' ')+' ';
+ return EMULATION_TOPICS.filter(t=>t.aliases.some(a=>s.includes(' '+norm(a).replace(/[^a-z0-9]+/g,' ')+' ')));
+}
+const scalar=(s,max,label)=>{if(typeof s!=='string'||!s.trim()||s.length>max||s.includes('\0'))throw Error(label+' inválido');return s.trim();};
+export function analyzeEmulationLog(source,{revision,platform,scenario}){
+ revision=scalar(revision,120,'Revisão');scenario=scalar(scenario,300,'Cenário');
+ if(!['PS3','PSP','ARM','PC','outra'].includes(platform))throw Error('Plataforma inválida');
+ scalar(source,160000,'Log');
+ // Preserve original line offsets: trim only for validation, not for indexing.
+ const lines=source.split(/\r?\n/),counts=Object.fromEntries(catalog.map(t=>[t.id,0])),evidence=[],metrics=[];let totalMatches=0,totalMetrics=0;
+ for(let i=0;i<lines.length;i++){
+ const line=lines[i],ids=catalog.filter(t=>t.pattern.test(line)).map(t=>t.id);
+ if(ids.length){totalMatches++;for(const id of ids)counts[id]++;if(evidence.length<120)evidence.push({line:i+1,text:line.slice(0,600),topics:ids,truncated:line.length>600});}
+ // Only explicit labels; never equate flips with FPS or infer a sample duration.
+ const m=line.match(/\b(render fps|gameplay fps|fps|flip(?:s)?\/s|frame time|frametime)\s*[:=]\s*(\d+(?:\.\d+)?)(?:\s*(ms|fps|hz))?/i);
+ if(m){totalMetrics++;if(metrics.length<80)metrics.push({line:i+1,label:m[1].toLowerCase(),value:Number(m[2]),unit:m[3]?.toLowerCase()||null,kind:/^fps$/i.test(m[1])?'contador não especificado':'rótulo declarado'});}
+ }
+ const hypotheses=EMULATION_TOPICS.filter(t=>counts[t.id]).map(t=>({id:t.id,label:t.label,mentions:counts[t.id],status:'hipótese a investigar',test:t.test,limit:t.limit}));
+ return {version:1,revision,platform,scenario,lines:lines.length,totalMatches,totalMetrics,evidence,metrics,hypotheses,partial:totalMatches>evidence.length||totalMetrics>metrics.length||evidence.some(x=>x.truncated),warning:'Classificação lexical do log, não diagnóstico causal. Menções podem ser benignas; métricas são rótulos do log, sem benchmark validado. Não executa, modifica nem recompila código.'};
+}
+export function formatEmulation(r){return ['Plataforma: '+r.platform+' | Revisão: '+r.revision,'Linhas: '+r.lines+' | Menções: '+r.totalMatches+' | Métricas declaradas: '+r.totalMetrics,...r.hypotheses.map(h=>h.label+' ('+h.mentions+') — '+h.status+'\nTeste: '+h.test+'\nLimite: '+h.limit),r.partial?'Cobertura parcial: detalhes limitados.':'',r.warning].filter(Boolean).join('\n');}

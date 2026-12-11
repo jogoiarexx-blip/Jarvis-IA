@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ {const emu=input.match(/^\s*(?:jarvis[, ]+)?(?:diagnosticar recomp|emula[cç][aã]o)(?:\s*:\s*(.{1,500}))?\s*$/i);if(emu){out.textContent='Diagnóstico de emulação preparado. Consulte os tópicos técnicos ou informe revisão, cenário e log para classificar evidências; nenhuma causa é confirmada automaticamente.';nextModule('emu-diagnostic-run','Abrir diagnóstico de emulação',async()=>{(await modules.get('emu-diagnostic-run')).prepare(emu[1]||'');});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
+
  if(/^\s*(?:jarvis[, ]+)?(?:preparar tarefa open\s*bot|integrar open\s*bot|enviar tarefa ao bot)[.!?\s]*$/i.test(input)){out.textContent='Prepare uma tarefa para o agente externo. Informe revisão, arquivos e critérios. O Jarvis exporta o prompt/JSON e revisa o retorno, sem executar ou enviar automaticamente.';nextModule('openbot-plan','Abrir integração Open Bot',async()=>{(await modules.get('openbot-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
  if(/^\s*(?:jarvis[, ]+)?(?:otimizar jogo existente|auditar desempenho do jogo)[.!?\s]*$/i.test(input)){out.textContent='Auditoria de otimização preparada. Selecione a pasta ou arquivos do jogo, revise os achados e compare medições A/B. Nenhuma alteração será aplicada automaticamente.';nextModule('gameopt-run','Abrir otimização de jogos',async()=>{(await modules.get('gameopt-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -337,3 +339,6 @@ dashboard.onOpen('gameopt-run',()=>modules.get('gameopt-run'));
 
 modules.register('openbot-plan',()=>import('./openbot-handoff-view.js').then(m=>m.mountOpenBot()));
 dashboard.onOpen('openbot-plan',()=>modules.get('openbot-plan'));
+
+modules.register('emu-diagnostic-run',()=>import('./emulation-diagnostics-view.js').then(m=>m.mountEmulationDiagnostics()));
+dashboard.onOpen('emu-diagnostic-run',()=>modules.get('emu-diagnostic-run'));

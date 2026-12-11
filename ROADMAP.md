@@ -114,8 +114,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP85: Compreensão multimodal de arquivos — integrado à main e455727; análise conjunta de até 8 arquivos com ferramentas existentes, evidências rastreáveis, associações lexicais e cobertura parcial explícita; CI do PR aprovado, deploy a verificar.
 
 ### Fase 8 — Desempenho e validação
-- CP86: Otimização do processamento neural — implementado na branch de revisão; reutilização de buffers no treino de intenções e rede supervisionada, preditor por snapshot, benchmark A/B pareado com verificação de equivalência; CI a verificar.
-- CP87: Redução do consumo de memória — planejado.
+- CP86: Otimização do processamento neural — integrado à main e8d7539; reutilização de buffers no treino de intenções e rede supervisionada, preditor por snapshot, benchmark A/B pareado com verificação de equivalência; CI do PR aprovado, ganho de treino não demonstrado.
+- CP87: Redução do consumo de memória — implementado na branch de revisão; armazenamento híbrido esparso/denso Float32 sem quantização, contagem de buffers, liberação explícita do índice derivado e testes de equivalência; CI a verificar.
 - CP88: Aprendizado adaptativo supervisionado — planejado.
 - CP89: Auditoria geral e correção de regressões — planejado.
 - CP90: Validação e lançamento da V4.0 — planejado.

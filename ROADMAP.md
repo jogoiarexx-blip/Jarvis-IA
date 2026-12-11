@@ -104,10 +104,10 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP77: Criação de jogos 2D mais completos — integrado à main 7d61f27; arena Canvas 2D parametrizada, ondas, combate, obstáculos, economia e melhorias, componentes CP73, prévia e exportação; CI do PR aprovado, deploy a verificar.
 - CP78: Criação de protótipos 3D — integrado à main 8fc1830; labirinto conectado por semente, primeira pessoa, colisões e coleta, WebGL agrupado, qualidade leve e prévia isolada; CI do PR aprovado após correção de inicialização WebGL, deploy a verificar.
 - CP79: Geração de mapas, fases e missões — integrado à main 8fc26fb; campanha determinística de 2–6 fases, objetivos acessíveis, missões opcionais, recompensas, desbloqueio, prévia tática e manifesto JSON; CI do PR aprovado, deploy a verificar.
-- CP80: Evolução e otimização de jogos existentes — implementado na branch de revisão; inventário local, duplicatas SHA-256, auditoria, modelos, hipóteses de otimização e comparação A/B declarada com critérios visuais e gameplay; CI a verificar.
+- CP80: Evolução e otimização de jogos existentes — integrado à main b619d63; inventário local, duplicatas SHA-256, auditoria, modelos, hipóteses de otimização e comparação A/B declarada com critérios visuais e gameplay; CI do PR aprovado, deploy a verificar.
 
 ### Fase 7 — Integração e comunicação
-- CP81: Integração bidirecional com GameForge — planejado.
+- CP81: Integração bidirecional com GameForge — implementado nas branches de revisão dos dois repositórios; backup v1 de entrada e revisão JSON de retorno vinculada por SHA-256; CI a verificar.
 - CP82: Integração com Open Bot — planejado.
 - CP83: Conhecimentos de emulação, recomp e decomp — planejado.
 - CP84: Comunicação por voz mais natural — planejado.

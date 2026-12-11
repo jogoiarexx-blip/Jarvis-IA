@@ -117,8 +117,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP86: Otimização do processamento neural — integrado à main e8d7539; reutilização de buffers no treino de intenções e rede supervisionada, preditor por snapshot, benchmark A/B pareado com verificação de equivalência; CI do PR aprovado, ganho de treino não demonstrado.
 - CP87: Redução do consumo de memória — integrado à main 6b35f34; armazenamento híbrido esparso/denso Float32 sem quantização, contagem de buffers, liberação explícita do índice derivado e testes de equivalência; CI aprovado, buffers 249480 → 14985 bytes.
 - CP88: Aprendizado adaptativo supervisionado — integrado à main 7b7dec2; treino de candidata CP56 com correções revisadas, validação separada, regressão por exemplo, aprovação e reversão na sessão; CI aprovado (515 testes, 196 verificações Chromium).
-- CP89: Auditoria geral e correção de regressões — implementado na branch de revisão; relatório de evidências, backup V2 compatível com V1, mediana corrigida, encerramento do envio automático de voz e novos testes; CI a verificar.
-- CP90: Validação e lançamento da V4.0 — planejado.
+- CP89: Auditoria geral e correção de regressões — integrado à main c2eebb2; relatório de evidências, backup V2 compatível com V1, mediana corrigida, encerramento do envio automático de voz e novos testes; CI aprovado (519 testes e 196 verificações Chromium).
+- CP90: Validação e lançamento da V4.0 — implementação final de versão 4.0.0, notas de lançamento, compatibilidade de backup, gate de Chromium obrigatório no CI; aprovação final e deploy a verificar no PR e na main.
 
 - CP51-U (intermediário): interface chat-first, ferramentas recolhidas, saudação com data local, rotina manual e clima opcional Open-Meteo; CI e navegador a verificar.
 

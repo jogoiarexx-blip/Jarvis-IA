@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createArena} from '../src/arena2d-engine.js';import {planArena,generateArena} from '../src/arena2d-generator.js';
+import {generateComponent} from '../src/component-generation.js';
+const spec={title:'Arena',waves:2,enemies:2,difficulty:1,seed:42,health:100};
+const load=async(kind,name,parameter)=>(await import('data:text/javascript;base64,'+Buffer.from(generateComponent({kind,name,path:name+'.js',parameter}).code).toString('base64')))[name];
+const Health=await load('health','Health',100),Cooldown=await load('cooldown','Cooldown',240);
+const fresh=()=>createArena(spec,Health,Cooldown);
+test('CP77 plano e HTML validado com componentes CP73',()=>{const r=generateArena(spec,planArena(spec),true);assert.match(r.html,/canvas/);assert.match(r.script,/class ArenaHealth/);assert.match(r.script,/class FireTimer/);assert.equal(r.manifest.entry,'index.html');});
+test('CP77 exige aprovação e configuração exata',()=>{assert.throws(()=>generateArena(spec,planArena(spec),false));assert.throws(()=>generateArena({...spec,waves:3},planArena(spec),true));assert.throws(()=>planArena({...spec,enemies:999}));});
+test('CP77 escapa título e não injeta script',()=>{const x={...spec,title:'</script><script>alert(1)</script>'},r=generateArena(x,planArena(x),true);assert.equal((r.html.match(/<script>/g)||[]).length,1);assert.ok(r.html.includes('&lt;/script&gt;'));});
+test('CP77 movimentação respeita limites e obstáculos',()=>{const g=fresh();for(let i=0;i<150;i++)g.step(1/60,{left:true});assert.ok(g.state.player.x>=10);g.state.player.x=160;g.state.player.y=100;g.step(.1,{right:true});g.step(.1,{right:true});assert.ok(g.state.player.x<=170);});
+test('CP77 combate, moedas e transição de ondas',()=>{const g=fresh(),s=g.state;s.remaining=0;s.enemies=[{x:90,y:180,r:10,hp:1}];g.step(.05,{fire:true});g.step(.05);assert.equal(s.kills,1);assert.equal(s.coins,2);assert.equal(s.status,'upgrade');assert.equal(g.advance(),true);assert.equal(s.wave,2);assert.equal(s.status,'playing');});
+test('CP77 melhorias limitadas à loja e saldo',()=>{const g=fresh(),s=g.state;s.coins=10;assert.equal(g.upgrade('damage'),false);s.status='upgrade';assert.equal(g.upgrade('damage'),true);assert.equal(s.damage,2);assert.equal(s.coins,5);assert.equal(g.upgrade('invalid'),false);});
+test('CP77 derrota e congelamento do estado',()=>{const g=fresh(),s=g.state;s.remaining=0;s.enemies=[{...s.player,hp:99}];for(let i=0;i<100&&s.status==='playing';i++)g.step(.1);assert.equal(s.status,'lost');assert.equal(s.life,0);const x=s.player.x;g.step(.1,{right:true});assert.equal(s.player.x,x);});
+test('CP77 determinismo e limites de entidades',()=>{const a=fresh(),b=fresh();for(let i=0;i<600;i++){a.step(1/60,{fire:true});b.step(1/60,{fire:true});}assert.deepEqual(a.state,b.state);assert.ok(a.state.enemies.length<=18&&a.state.shots.length<=40);});

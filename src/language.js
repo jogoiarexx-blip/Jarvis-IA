@@ -26,6 +26,6 @@ export function respond(data,intent){
  case 'checkin':return 'Estou disponível para conversar e trabalhar com as ferramentas locais. O que vamos fazer?';
  case 'list':return data.facts.length||data.rules.length?[...data.facts.map(f=>'Fato: '+f),...data.rules.map(r=>'Se '+r.premises.join(' e ')+', então '+r.conclusion)].slice(0,100).join('\n'):'Ainda não recebi conhecimentos.';
  case 'query':{const k=infer(data.facts,data.rules),d=diagnose(data,intent.goal);return explain(k,intent.goal)+(d.known?'':d.alternatives.length?'\nCondições diretas faltantes:\n'+d.alternatives.map(a=>a.missing.join(' + ')).join('\nOU\n'):'');}
- default:return 'Não compreendi com segurança. Use “Aprenda que ...”, “Se ... então ...” ou “É verdade que ...?”.';
+ default:return 'Ainda não entendi o que você precisa. Pode explicar de outra forma ou dizer o assunto? Posso conversar, consultar conhecimentos locais, calcular contas simples e preparar análises de arquivos ou projetos.';
  }
 }

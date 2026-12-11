@@ -3,7 +3,7 @@ import {readExpanded} from './intent-v2-view.js';
 let cachedRaw=null,cachedBundle=emptyDeepBundle();
 export function readDeep(){try{const raw=localStorage.getItem(DEEP_KEY);if(raw!==cachedRaw){cachedBundle=raw?validateDeepBundle(JSON.parse(raw)):emptyDeepBundle();cachedRaw=raw;}return cachedBundle;}catch{return emptyDeepBundle();}}
 export function mountDeep(){
- const $=id=>document.getElementById(id),out=$('intent-deep-result');let worker=null,timer=null;
+ const $=id=>document.getElementById(id),out=$('intent-deep-result');let worker=null,timer=null,experiment=null,experimentTimer=null;
  function render(){const b=readDeep();$('intent-deep-status').textContent=PARAMETERS+' parâmetros · '+b.model.examples.length+' exemplos adicionais · '+(b.enabled?'ATIVA':b.model.weights?'treinada, inativa':'não treinada');$('intent-deep-activate').disabled=!!worker||!b.model.weights||!activationGate(b.model).ok;$('intent-deep-disable').disabled=!!worker||!b.enabled;$('intent-deep-test').disabled=!!worker||!b.model.weights;}
  function save(b){localStorage.setItem(DEEP_KEY,JSON.stringify(validateDeepBundle(b)));render();}
  function finish(){clearTimeout(timer);worker?.terminate();worker=null;for(const id of ['intent-deep-train','intent-deep-reset'])$(id).disabled=false;$('intent-deep-stop').disabled=true;render();}
@@ -13,6 +13,9 @@ export function mountDeep(){
  $('intent-deep-activate').onclick=()=>{if(worker)return;try{const b=readDeep();if(!b.model.weights||!activationGate(b.model).ok)throw Error('Critérios não atingidos');if(confirm('Ativar CP56 apenas como sugestão neural? CP44 permanece preservada.')){save({...b,enabled:true});out.textContent='CP56 ativa. Regras simbólicas e aprovação continuam obrigatórias.';}}catch(e){out.textContent=e.message;}};
  $('intent-deep-disable').onclick=()=>{if(!worker)try{save({...readDeep(),enabled:false});out.textContent='CP56 desativada; voltou à configuração anterior.';}catch(e){out.textContent=e.message;}};
  $('intent-deep-reset').onclick=()=>{if(!worker&&confirm('Remover somente pesos CP56?'))try{localStorage.removeItem(DEEP_KEY);render();out.textContent='CP56 reiniciada.';}catch(e){out.textContent=e.message;}};
+ function stopExperiment(message){clearTimeout(experimentTimer);experiment?.terminate();experiment=null;$('neural-083-run').disabled=false;$('neural-083-stop').disabled=true;if(message)$('neural-083-result').textContent=message;}
+ $('neural-083-run').onclick=()=>{if(experiment)return;try{const examples=readDeep().model.examples;experiment=new Worker(new URL('./neural-083-worker.js',import.meta.url),{type:'module'});$('neural-083-run').disabled=true;$('neural-083-stop').disabled=false;$('neural-083-result').textContent='Comparando duas redes, sem salvar pesos…';experiment.onmessage=e=>{try{if(!e.data.ok)throw Error(e.data.error);$('neural-083-result').textContent=JSON.stringify(e.data.report,null,2);}catch(err){$('neural-083-result').textContent=err.message;}finally{stopExperiment();}};experiment.onerror=()=>stopExperiment('Falha do Worker; modelo ativo preservado.');experimentTimer=setTimeout(()=>stopExperiment('Limite de 120 s; modelo ativo preservado.'),120000);experiment.postMessage({examples});}catch(e){stopExperiment(e.message);}};
+ $('neural-083-stop').onclick=()=>stopExperiment('Experimento cancelado; modelo ativo preservado.');
  window.addEventListener('jarvis-deep-updated',render);
  render();
 }

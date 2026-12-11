@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?testar c[oó]digo isolado[.!?\s]*$/i.test(input)){out.textContent='Ambiente de testes preparado. Abra o painel, informe uma função numérica ou booleana e os casos esperados. Nenhuma execução foi autorizada.';nextModule('isolated-run','Abrir ambiente de testes',async()=>{(await modules.get('isolated-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?corrigir m[uú]ltiplos arquivos[.!?\s]*$/i.test(input)){out.textContent='Correção coordenada preparada. Carregue a amostra JavaScript e informe as operações exatas no painel; nenhuma alteração será aplicada automaticamente.';nextModule('correction-run','Abrir correções de múltiplos arquivos',async()=>{(await modules.get('correction-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
  if(/^\s*(?:jarvis[, ]+)?(?:gerar componente|criar componente)[.!?\s]*$/i.test(input)){out.textContent='Geração preparada. Escolha um modelo, nome, caminho e parâmetro. O código será validado sintaticamente; nenhuma alteração será aplicada ao projeto.';nextModule('component-run','Abrir geração de componentes',async()=>{(await modules.get('component-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -303,3 +305,6 @@ dashboard.onOpen('component-run',()=>modules.get('component-run'));
 
 modules.register('correction-run',()=>import('./multifile-corrections-view.js').then(m=>m.mountMultifileCorrections()));
 dashboard.onOpen('correction-run',()=>modules.get('correction-run'));
+
+modules.register('isolated-run',()=>import('./isolated-testing-view.js').then(m=>m.mountIsolatedTesting()));
+dashboard.onOpen('isolated-run',()=>modules.get('isolated-run'));

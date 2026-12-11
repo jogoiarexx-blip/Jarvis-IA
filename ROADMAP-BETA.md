@@ -1,13 +1,13 @@
 # Roadmap de maturidade — JARVIS IA
 ## Política de versões
-Versão integrada: **0.8.1-beta.1** (main a704bb0; CI 521 testes e 206 verificações Chromium). Candidata **0.8.2-beta.1** em desenvolvimento. Android físico continua pendente. Os CP01–90 registram o desenvolvimento anterior; não representam releases estáveis nem porcentagem de inteligência. Preservar ferramentas, dados, pesos e histórico. A antiga proposta V4.0 foi suspensa antes de integrar à main. As versões seguintes são metas condicionais, não funcionalidades entregues.
+Versão integrada: **0.8.2-beta.1** (main a73bffa3; CI 524 testes e 208 verificações Chromium). Experimento da 0.8.3 em desenvolvimento. Android físico continua pendente. Os CP01–90 registram o desenvolvimento anterior; não representam releases estáveis nem porcentagem de inteligência. Preservar ferramentas, dados, pesos e histórico. A antiga proposta V4.0 foi suspensa antes de integrar à main. As versões seguintes são metas condicionais, não funcionalidades entregues.
 
 | Versão alvo | Prioridade | Critério mínimo de aceite proposto |
 |---|---|---|
 | 0.8.0-beta.1 | Consolidar base | CI integral, Chromium obrigatório, backup V1/V2 e identificação coerente; publicação conferida separadamente. |
 | 0.8.1 | Estabilidade e usabilidade (CI aprovado; Android físico pendente) | Resolver falhas reproduzíveis de maior impacto, verificar fluxos de chat, memória e arquivos em desktop e Android; sem regressões nos testes atuais. |
-| 0.8.2 | Compreensão de comandos (candidata; validação real pendente) | Corpus novo de pelo menos 100 comandos reais revisados, incluindo ambiguidade, negações e desconhecidos; pelo menos 85% de decisões corretas e zero autorizações indevidas. Comparar com baseline congelada. |
-| 0.8.3 | Redes neurais | Aprovar gates atuais sem reduzir exigências; superar baseline em conjunto independente, registrar erros aceitos, rejeições e latência; manter fallback conservador. |
+| 0.8.2 | Compreensão de comandos (CI aprovado; validação real pendente) | Corpus novo de pelo menos 100 comandos reais revisados, incluindo ambiguidade, negações e desconhecidos; pelo menos 85% de decisões corretas e zero autorizações indevidas. Comparar com baseline congelada. |
+| 0.8.3 | Redes neurais (experimento, sem mudança de versão) | Aprovar gates atuais sem reduzir exigências; superar baseline em conjunto independente, registrar erros aceitos, rejeições e latência; manter fallback conservador. |
 | 0.8.4 | Aprendizado e memória | Demonstrar ganho em correções reais não usadas no treino de validação, sem regressão por exemplo nos conjuntos protegidos; desfazer alteração e restaurar backup. |
 | 0.8.5 | Programação | Resolver pelo menos 7 de 10 tarefas JavaScript reais em repositórios de teste, com testes automatizados independentes, escopo explícito e revisão; não contar apenas propostas. |
 | 0.9.0 | Modelo de linguagem local | Demonstrar geração de texto e interpretação além de templates, com modelo local identificado e licença verificável; medir memória/latência no hardware-alvo. Não exigir treinar do zero se inviável. |
@@ -32,3 +32,6 @@ Corrigidos fluxos de perda de rascunho e saída após falha de salvamento, detec
 
 ## Registro 0.8.2-beta.1
 Nova camada composicional de paráfrases, rascunhos de análise e conversão, esclarecimentos e rejeições conservadoras. Baseline anterior preservada para comparação em 100 exemplos autorais. O conjunto é de desenvolvimento, não satisfaz a exigência de 100 comandos reais revisados; não declarar 0.8.2 plenamente validada até cumprir o critério. Testes de anexo verificam escopo e aprovação. CI a verificar.
+
+## Registro do experimento 0.8.3
+CI 0.8.2: 20/100 → 100/100 no corpus autoral, zero rascunhos indevidos; avaliação real ainda pendente. Experimento neural: 32 negativos difíceis de treino, 44 exemplos novos de avaliação autoral, comparação CP56 com mesma semente/épocas e três conjuntos anteriores, sem mudar gate. Exige ausência de regressão agregada de acertos/aceitações incorretas e melhora nas aceitações incorretas do corpus novo para avançar a avaliação externa. Não promove versão nem modelo sem evidência. CI a verificar.

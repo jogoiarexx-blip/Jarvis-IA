@@ -49,5 +49,5 @@ export function mountVoice({isBusy=()=>false}={}){
  $('chat-file').addEventListener('change',()=>{if(session)endSession('Anexo selecionado; sessão de voz encerrada.');});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});window.addEventListener('pagehide',stop);
  new MutationObserver(()=>{if(section.hidden)stop();}).observe(section,{attributes:true,attributeFilter:['hidden']});
- return {onReply(text){if(suppressReply){suppressReply=false;return;}if(visible()&&$('voice-auto-reply').checked)speak(text,!!session);else if(session)endSession();},beforeSend(){const keep=voiceSubmitting&&!!session;if(keep)cancelMedia();else endSession('Processando mensagem. Microfone desligado.');suppressReply=false;controls();},stop,refresh:controls};
+ return {onReply(text){if(suppressReply){suppressReply=false;return;}if(visible()&&$('voice-auto-reply').checked)speak(text,!!session);else if(session)endSession();},beforeSend(){const keep=voiceSubmitting&&!!session;if(keep)cancelMedia();else endSession('Processando mensagem. Microfone desligado.');suppressReply=false;controls();},stop,refresh:controls,mute(){ $('voice-auto-reply').checked=false;stop();},repeat(text){if(!supported)return false;if(!mode){setMode(true);$('voice-auto-reply').checked=false;}if(!visible())return false;endSession();speak(text);return true;}};
 }

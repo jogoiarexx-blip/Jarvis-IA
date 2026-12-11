@@ -50,3 +50,16 @@ export function formatWorking(rows){
 export function memoryStats(state,turns){
  state=validateLongMemory(state);return {notes:state.notes.length,chars:state.notes.reduce((n,x)=>n+x.topic.length+x.text.length+x.source.length,0),turns:Math.min(30,turns.length),maxNotes:MAX_NOTES,maxChars:MAX_CHARS};
 }
+
+const preferenceId='chat-response-length';
+export function responsePreference(storage){
+ const preference=readLongMemory(storage).notes.find(note=>note.id===preferenceId)?.text;
+ return preference==='curtas'||preference==='detalhadas'?preference:null;
+}
+export function setResponsePreference(storage,value){
+ if(value!==null&&value!=='curtas'&&value!=='detalhadas')throw Error('Preferência de tamanho inválida');
+ const state=readLongMemory(storage),next=value===null
+  ?removeLongNote(state,preferenceId,true)
+  :saveLongNote(state,{id:preferenceId,topic:'Preferência de respostas',text:value,source:'Pedido explícito no chat',at:new Date().toISOString()},true);
+ storage.setItem(MEMORY_KEY,JSON.stringify(next));
+}

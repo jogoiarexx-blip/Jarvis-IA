@@ -1,7 +1,7 @@
 import {normalize} from './core.js';
 import {interpret,respond} from './language.js';
 export class Conversation{
- constructor(){this.turns=[];this.topic=null;}
+ constructor(){this.clear();}
  resolve(input){
  const t=normalize(input).replace(/[.!?]+$/u,'').trim();
  if(/^(qual (é|e) o assunto|sobre o que estamos falando)$/u.test(t))return {kind:'topic'};
@@ -11,7 +11,10 @@ export class Conversation{
  }
  remember(input,intent,answer,accepted=true){
  if(accepted){if(intent.kind==='knowledge')this.topic=intent.goal;else if(intent.kind==='query')this.topic=intent.goal;else if(intent.kind==='fact')this.topic=intent.fact;else if(intent.kind==='rule')this.topic=intent.conclusion;else if(intent.kind==='unknown'||intent.kind==='clarify')this.topic=null;}
- this.turns.push({input:String(input).slice(0,2000),answer:String(answer).slice(0,4000)});
+ const turn={input:String(input).slice(0,2000),answer:String(answer).slice(0,4000)};
+ if(accepted&&intent.kind==='knowledge')turn.topic=intent.goal;
+ this.transcript.push(turn);
+ this.turns.push(turn);
  if(this.turns.length>30)this.turns.shift();
  }
  answer(data,intent){
@@ -19,5 +22,6 @@ export class Conversation{
  if(intent.kind==='clarify')return 'A qual conceito você se refere? Informe o assunto explicitamente.';
  return (intent.contextual?'Sobre '+intent.goal+':\n':'')+respond(data,intent);
  }
- clear(){this.turns=[];this.topic=null;}
+ restore({turns,topic}){this.transcript=turns.slice();this.turns=turns.slice(-30);this.topic=topic;}
+ clear(){this.restore({turns:[],topic:null});}
 }

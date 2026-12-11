@@ -14,7 +14,7 @@ export function greetingPrefix(input){
 export function basicCalculation(input){
  if(typeof input!=='string'||input.length>120||/[\r\n;:]/.test(input))return null;
  const s=normalize(input).replace(/^(?:jarvis|jarves)[, ]+/,'').replace(/[?!]+$/,'').trim();
- const m=/^(?:(?:quanto (?:e|da)|calcule|calcular|qual (?:e )?o resultado de)\s+)?(-?\d{1,9}(?:[.,]\d{1,6})?)\s*(\+|-|\*|x|×|\/|÷|mais|menos|vezes|dividido por|multiplicado por)\s*(-?\d{1,9}(?:[.,]\d{1,6})?)\s*(?:=)?$/.exec(s);
+ const m=/^(?:(?:(?:(?:voce|vc) sabe )?(?:quanto|qnt|qto) (?:e|da)|calcule|calcular|qual (?:e )?o resultado de)\s+)?(-?\d{1,9}(?:[.,]\d{1,6})?)\s*(\+|-|\*|x|×|\/|÷|mais|menos|vezes|dividido por|multiplicado por)\s*(-?\d{1,9}(?:[.,]\d{1,6})?)\s*(?:=)?$/.exec(s);
  if(!m)return null;
  const a=Number(m[1].replace(',','.')),b=Number(m[3].replace(',','.')),op=m[2];
  const div=['/','÷','dividido por'].includes(op);

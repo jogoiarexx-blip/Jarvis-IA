@@ -1,4 +1,5 @@
-import {basicCalculation} from './basic-conversation.js';
+import {unsafeAction} from './portuguese.js';
+import {basicDialogue,dialogueFollowup,dialogueCorrection,voiceCommand,preferenceRequest} from './local-dialogue.js';
 import {socialIntent,socialReply,lastMeaningfulTurn} from './social-dialogue.js';
 import {mountWorkspace} from './workspace-view.js';
 import {dailyPlan,dailyCombined,localWeather} from './daily.js';
@@ -142,9 +143,42 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  else{const p=await import('./project-memory.js'),state=p.validateProjects(JSON.parse(localStorage.getItem(p.PROJECT_KEY)||JSON.stringify(p.emptyProjects()))),active=state.projects.find(x=>x.id===state.active);answer=active?'Memória do projeto ativo: '+active.name+'\n\n'+(p.formatProjectMatches(p.retrieveProject(state,active.id,request.query,{limit:4}))||'Nenhum registro relacionado.'):'Nenhum projeto ativo selecionado.';}
  out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();e.target.reset();return;}
  }
- const calculation=basicCalculation(input);if(calculation!==null){out.textContent=calculation;conversation.remember(input,{kind:'tool'},calculation);showConversation();e.target.reset();return;}
+ function reply(text,topic=null){
+ out.textContent=text;
+ conversation.remember(input,topic?{kind:'knowledge',goal:topic}:{kind:'tool'},text);
+ showConversation();e.target.reset();
+ }
+ const voice=voiceCommand(input);
+ if(voice==='mute'){voiceUI?.mute();reply('A leitura em voz alta foi desativada. Podemos continuar por texto.');return;}
+ if(voice==='repeat'){
+ const last=conversation.turns.at(-1)?.answer;
+ if(!last)reply('Ainda não há uma resposta para ler.');
+ else if(voiceUI?.repeat(last))reply(last);
+ else reply('A leitura em voz alta está indisponível. Última resposta:\n'+last);
+ return;
+ }
+ const preference=preferenceRequest(input);
+ if(preference){
+ const {responsePreference,setResponsePreference}=await import('./long-memory.js');
+ const current=responsePreference(localStorage);
+ if(preference.kind==='recall'){reply(current?'Você prefere respostas '+current+'.':'Você ainda não salvou uma preferência de tamanho para as respostas.');return;}
+ if(preference.kind==='remove'){
+ if(!current){reply('Não há preferência de tamanho salva.');return;}
+ setResponsePreference(localStorage,null);reply('Apaguei sua preferência de tamanho das respostas.');return;
+ }
+ if(!confirm('Salvar a preferência por respostas '+preference.value+' neste navegador?')){reply('A preferência anterior foi mantida.');return;}
+ setResponsePreference(localStorage,preference.value);reply('Salvei sua preferência por respostas '+preference.value+'.');return;
+ }
  const social=socialIntent(input);
  if(social){const reply=socialReply(social,dashboard.getProfile(),conversation.turns);if(reply){out.textContent=reply.text;conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
+ const simple=basicDialogue(input);
+ if(simple?.kind==='calculation'){reply(simple.text);return;}
+ const previousTurn=lastMeaningfulTurn(conversation.turns);
+ const previousTopic=previousTurn?.topic;
+ const followup=previousTopic&&previousTopic===conversation.topic&&await dialogueFollowup(input,previousTopic);
+ if(followup){reply(followup.text,followup.topic);return;}
+ const correction=previousTopic&&await dialogueCorrection(input);
+ if(correction){reply(correction.text,correction.topic);return;}
  const previous=conversation.turns.at(-1)?.input||'';const daily=dailyPlan(input,dailyPlan(previous));if(daily.length){let weather='';if(daily.some(k=>['greeting','weather'].includes(k))&&routine.city)try{weather=await localWeather(routine.city);}catch{weather='Clima indisponível no momento.';}out.textContent=dailyCombined(daily,{name:dashboard.getProfile().name,tasks:routine.tasks,weather});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*(?:jarvis[, ]+)?(?:criar prot[oó]tipo|crie um prot[oó]tipo|gerar prot[oó]tipo|criar jogo a partir do gdd)[.!?\s]*$/i.test(input)){out.textContent=(await modules.get('prototype-gdd')).prepareFromChat();nextModule('prototype-gdd','Abrir criador de protótipos');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Não sou um modelo generativo e não invento respostas quando não tenho conhecimento.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -157,6 +191,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  // CP54: assemble evidence from bounded, typed sources. Project retrieval is opt-in by question.
  async function contextualAnswer(query,{mode='normal',projectRequested=false}={}){
  const {composeContextual}=await import('./response-composer.js'),{searchTechnical}=await import('./technical-library.js');
+ if(mode==='normal'){try{const {responsePreference}=await import('./long-memory.js');if(responsePreference(localStorage)==='curtas')mode='brief';}catch{}}
  const q=keywords(query).join(' '),facts=retrieveFacts(data,query,5);let observations='',project=null;
  if(q&&localStorage.getItem('jarvis-multimodal-v1'))try{observations=(await modules.get('multi-modality')).suggest(q);}catch{}
  if(projectRequested){const {PROJECT_KEY,emptyProjects,validateProjects,retrieveProject}=await import('./project-memory.js');const s=validateProjects(JSON.parse(localStorage.getItem(PROJECT_KEY)||JSON.stringify(emptyProjects()))),p=s.projects.find(x=>x.id===s.active);if(p)project={name:p.name,rows:retrieveProject(s,p.id,query,{limit:3})};}
@@ -178,10 +213,20 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(request){out.textContent=styleReply(request.clarify||await contextualAnswer(request.query,{mode:request.mode,projectRequested:request.project}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,request.clarify?{kind:'clarify'}:{kind:'knowledge',goal:request.query},out.textContent);showConversation();e.target.reset();return;}
  }
 
+ const first=conversationalRoute(input,{topic:conversation.topic});
+ const eligibleReview=['knowledge','none'].includes(first.kind)&&intent.kind!=='clarify'&&!unsafeAction(input)&&!/[;:\r\n]/.test(input)
+  &&(input.trim().endsWith('?')||/^\s*(?:oq|o que|qual|quem|como|quanto)\b/i.test(input));
+ const reviewed=eligibleReview&&reviewedReplies.exact(input);
+ if(reviewed){
+ const topic=simple?.topic||first.query||input.trim();
+ reply(styleReply('Sobre '+topic+'\n\n'+reviewed,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),topic);
+ return;
+ }
+ if(simple){reply(simple.text,simple.topic);return;}
+
  const complexCandidate=/\b(?:compare|diferen[cç]a|como|por qu[eê]|porque|causa|causas|explique|explica|o que|oq|o q|melhor|compara[cç][aã]o)\b/i.test(input);
  if(complexCandidate){const {parseComplexQuestion,answerComplexQuestion}=await import('./complex-question.js');const complex=parseComplexQuestion(input);if(complex){const result=answerComplexQuestion(complex,{localLookup:q=>retrieveFacts(data,q,2).map(x=>x.text+' ['+x.source+']').join('; ')});if(result){out.textContent=styleReply(result.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:result.topic},out.textContent);showConversation();e.target.reset();return;}}}
 
- const first=conversationalRoute(input,{topic:conversation.topic});
  let route=first;
  if(first.kind==='none'&&(intent.kind==='unknown'||(intent.kind==='query'&&/\?\s*$/.test(input)&&! /^(?:é verdade que|e verdade que|consulte|verifique se|por que|porque|como sabe que|voc[eê] sabe se)\s/i.test(input.trim())))){const {parseWorkflow}=await import('./workflow.js');route=conversationalRoute(input,{topic:conversation.topic,parseWorkflow});}
  let answer=null,remember={kind:'tool'};

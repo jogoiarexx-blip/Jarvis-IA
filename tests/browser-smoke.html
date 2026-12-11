@@ -89,7 +89,7 @@ const results=restoredDoc.getElementById('chat-sessions');
 verify(results.querySelectorAll('.chat-session').length===1&&results.querySelector('.chat-session').textContent==='Planejamento do jogo','busca na barra lateral encontra assunto fora do título');
 results.querySelector('[aria-label="Excluir Planejamento do jogo"]').click();
 verify(/Não encontrei/.test(await restoredAsk('Busque no histórico por iluminação volumétrica')),'exclusão retira a conversa da busca');
-verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
+verify(!!restoredDoc.getElementById('confidence-run')&&restoredDoc.getElementById('confidence-stop').disabled,'083 calibração não inicia automaticamente');verify(!!restoredDoc.getElementById('external-run')&&restoredDoc.getElementById('external-stop').disabled,'083 avaliação externa exige início explícito');verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});
 </script>

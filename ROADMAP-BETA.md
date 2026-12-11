@@ -1,12 +1,12 @@
 # Roadmap de maturidade — JARVIS IA
 ## Política de versões
-Versão integrada: **0.8.1-beta.1** (main a704bb0; CI 521 testes e 206 verificações Chromium). Candidata **0.8.2-beta.1** em desenvolvimento. Android físico continua pendente. Os CP01–90 registram o desenvolvimento anterior; não representam releases estáveis nem porcentagem de inteligência. Preservar ferramentas, dados, pesos e histórico. A antiga proposta V4.0 foi suspensa antes de integrar à main. As versões seguintes são metas condicionais, não funcionalidades entregues.
+Versão integrada: **0.8.2-beta.1** (main d0ff9ed; CI 538 testes e 247 verificações Chromium). A etapa 0.8.3 está em pesquisa; nenhuma promoção de versão. Android físico continua pendente. Os CP01–90 registram o desenvolvimento anterior; não representam releases estáveis nem porcentagem de inteligência. Preservar ferramentas, dados, pesos e histórico. A antiga proposta V4.0 foi suspensa antes de integrar à main. As versões seguintes são metas condicionais, não funcionalidades entregues.
 
 | Versão alvo | Prioridade | Critério mínimo de aceite proposto |
 |---|---|---|
 | 0.8.0-beta.1 | Consolidar base | CI integral, Chromium obrigatório, backup V1/V2 e identificação coerente; publicação conferida separadamente. |
 | 0.8.1 | Estabilidade e usabilidade (CI aprovado; Android físico pendente) | Resolver falhas reproduzíveis de maior impacto, verificar fluxos de chat, memória e arquivos em desktop e Android; sem regressões nos testes atuais. |
-| 0.8.2 | Compreensão de comandos (candidata; validação real pendente) | Corpus novo de pelo menos 100 comandos reais revisados, incluindo ambiguidade, negações e desconhecidos; pelo menos 85% de decisões corretas e zero autorizações indevidas. Comparar com baseline congelada. |
+| 0.8.2 | Compreensão de comandos (CI aprovado; validação real pendente) | Corpus novo de pelo menos 100 comandos reais revisados, incluindo ambiguidade, negações e desconhecidos; pelo menos 85% de decisões corretas e zero autorizações indevidas. Comparar com baseline congelada. |
 | 0.8.3 | Redes neurais | Aprovar gates atuais sem reduzir exigências; superar baseline em conjunto independente, registrar erros aceitos, rejeições e latência; manter fallback conservador. |
 | 0.8.4 | Aprendizado e memória | Demonstrar ganho em correções reais não usadas no treino de validação, sem regressão por exemplo nos conjuntos protegidos; desfazer alteração e restaurar backup. |
 | 0.8.5 | Programação | Resolver pelo menos 7 de 10 tarefas JavaScript reais em repositórios de teste, com testes automatizados independentes, escopo explícito e revisão; não contar apenas propostas. |
@@ -35,3 +35,9 @@ Nova camada composicional de paráfrases, rascunhos de análise e conversão, es
 
 ## Bloqueio de maturidade: conversa cotidiana
 Relato real do usuário: `ola bom dia` retornava erro genérico. Corrigir a conversa básica antes de promover nova versão. A correção reconhece saudações compostas e perguntas de rotina, respostas sociais e aritmética simples, sem abrir tarefas. Smoke do chat real obrigatório. A avaliação de linguagem com usuários reais segue pendente; experimento neural 0.8.3 permanece separado até demonstrar utilidade. Manter 0.8.2-beta.1 durante esta correção.
+
+## Retomada 0.8.3 — confiança neural
+Base d0ff9ed: correções de conversa, memória, contexto e busca no histórico aprovadas no CI (538 testes, 247 verificações). Experimento anterior PR #31 reprovado no gate CP56: técnico 45/48 → 42/48, legado 32/32 → 31/32, desafio 11/16 → 10/16; erros aceitos no corpus autoral novo 8 → 6. Não integrar o treinamento reprovado. Nova abordagem: mesmos pesos CP56, grade de limiares apenas sobre o conjunto autoral de 44 exemplos já inspecionado, 33 casos novos autorais e três conjuntos de regressão. Limiar nunca promove rejeição a aceitação. Gate original e versão 0.8.2 intactos; resultados ainda dependem de CI, avaliação independente e hardware real. O experimento é somente leitura, não utiliza conversas pessoais nem grava modelos.
+
+## Protocolo de avaliação separada 0.8.3
+Acrescentada ferramenta de avaliação com corpus fornecido pelo usuário, 100–300 comandos, pelo menos 20 desconhecidos e cinco de cada intenção. Exige origem e declaração de separação, rejeita duplicatas normalizadas e exemplos dos corpora conhecidos. Compara CP44, CP56 e CP56 calibrada, sem ajuste no corpus fornecido; exige gate histórico, ausência de regressões internas, pelo menos 85% de acertos, superar CP44 e reduzir aceitações erradas da CP56. Não certifica independência sem revisão humana e não testa conversação geral. Fixture sintética de teste não conta como evidência externa. CI e corpus real pendentes; versão preservada.

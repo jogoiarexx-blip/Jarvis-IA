@@ -1,4 +1,8 @@
-# JARVIS IA 1.0
+# JARVIS IA V0.8.0 Beta
+
+**Versão 0.8.0-beta.1 — CP90.** Assistente técnico local, com regras, memória, classificadores neurais treináveis e ferramentas supervisionadas. [Notas da Beta](VALIDACAO-V4.md) · [Roadmap de maturidade](ROADMAP-BETA.md) · [Auditoria CP89](AUDITORIA-V4.md) · [Roadmap](ROADMAP.md). A aprovação do CI desta revisão e a publicação no Pages devem ser verificadas separadamente.
+
+## Histórico da V1.0
 Protótipo independente de IA simbólica e laboratórios neurais próprios. Abra o GitHub Pages ou sirva a raiz por HTTP local. Execute `npm test` com Node 22. Ensine fatos e regras, consulte a memória, importe TXT/MD/JSON e combine ações autorizadas. Exporte backup antes de restaurar. Dados locais não sincronizam entre dispositivos. Voz pode usar serviços do navegador; GitHub usa token temporário. Não é um modelo de linguagem geral, não gera código autonomamente. OCR experimental para imagens disponível no CP25; PDF digitalizado pendente. Veja ARCHITECTURE.md e ROADMAP.md.
 
 ## V2.0 em desenvolvimento
@@ -135,3 +139,5 @@ CP87: os vetores PPMI do corpus técnico mantêm Float32 e armazenam somente com
 CP88: Ferramentas → Aprendizado adaptativo supervisionado. Com CP56 treinada, informe 1–12 exemplos corrigidos e 4–24 exemplos separados de validação. A candidata é treinada do zero com corpus anterior e correções, em Worker cancelável. Rejeita sobreposição com corpus fixo ou treino, exige gate CP56, preservação de acertos e ausência de novos erros aceitos nos conjuntos avaliados, aprendizado das correções e ganho na validação. Aplicação explícita preserva ativação; reversão só nesta sessão e se o modelo não mudou. Não é treinamento contínuo autônomo nem aprendizado de linguagem livre. Chat: `aprendizado adaptativo`.
 
 CP89: [Auditoria da V4.0](./AUDITORIA-V4.md). Backup geral V2 inclui respostas revisadas e resultados declarados de patches; restaura V1 sem apagar esses dois módulos quando ausentes. Histórico de conversa continua separado. Mediana de benchmarks corrigida para amostras pares; sessão de voz encerra envio automático ao terminar. CI a verificar.
+
+CP90: versão 0.8.0-beta.1 (reclassificação de maturidade), identificação consistente na interface, verificação obrigatória do Chromium no CI e validação de compatibilidade do backup V2. Documentação final em [VALIDACAO-V4.md](VALIDACAO-V4.md). Não é um LLM, e a rede profunda CP56 permanece condicionada ao gate existente. Os 90 checkpoints são histórico de desenvolvimento, não uma medida de inteligência ou maturidade. O lançamento 4.0.0 foi cancelado antes da integração à main.

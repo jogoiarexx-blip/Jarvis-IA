@@ -41,3 +41,9 @@ Base auditada: `7b7dec285f7696d03705238276e5bfe5c6786c57` (CP88 integrado). Evid
 ## Critérios CP90
 
 CI integral sem falha ou skip de smoke no ambiente oficial; verificar artefatos e versão publicados, notas de lançamento, compatibilidade dos backups, limitações explícitas e acesso à aplicação. Não declarar CP56 aprovado nem autonomia irrestrita. O CP89 corrige achados selecionados, não é pentest, auditoria independente ou garantia de ausência de defeitos.
+
+## Resultado da revisão CP89
+CI [48792001924](https://github.com/jogoiarexx-blip/Jarvis-IA/actions/runs/48792001924): 519 testes aprovados, 0 falhas e 0 skips, 196 verificações Chromium. Integrado à main `c2eebb2e6ea98db261300f8ea6da6426573a2248`. A01/A02 têm testes automatizados aprovados; A03 alteração aprovada pelo CI, microfone real pendente. A04–A07 continuam limitações abertas.
+
+## Reclassificação de maturidade
+O PR #27 da proposta 4.0.0 teve 520/521 testes aprovados; a falha foi uma asserção legada da versão 3.0.0-rc.1. A proposta não foi integrada. Por decisão de produto, a mesma revisão passa a preparar 0.8.0-beta.1, preservando os módulos e os gates neurais. Ver ROADMAP-BETA.md. A aprovação da nova revisão e publicação são verificações separadas.

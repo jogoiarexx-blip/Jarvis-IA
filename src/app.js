@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:gerar componente|criar componente)[.!?\s]*$/i.test(input)){out.textContent='Geração preparada. Escolha um modelo, nome, caminho e parâmetro. O código será validado sintaticamente; nenhuma alteração será aplicada ao projeto.';nextModule('component-run','Abrir geração de componentes',async()=>{(await modules.get('component-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?(?:analisar arquitetura|mapear arquitetura)[.!?\s]*$/i.test(input)){out.textContent='Mapeamento preparado. Selecione arquivos ou pasta JavaScript no painel; nenhum código será executado.';nextModule('architecture-run','Abrir mapa de arquitetura',async()=>{(await modules.get('architecture-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
  if(/^\s*(?:jarvis[, ]+)?(?:analisar ast|an[aá]lise sint[aá]tica)[.!?\s]*$/i.test(input)){out.textContent='Análise sintática preparada. Abra o painel e forneça código JavaScript. Nenhum código será executado.';nextModule('ast-run','Abrir análise AST',async()=>{(await modules.get('ast-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -293,3 +295,6 @@ dashboard.onOpen('ast-run',()=>modules.get('ast-run'));
 
 modules.register('architecture-run',()=>import('./software-architecture-view.js').then(m=>m.mountSoftwareArchitecture()));
 dashboard.onOpen('architecture-run',()=>modules.get('architecture-run'));
+
+modules.register('component-run',()=>import('./component-generation-view.js').then(m=>m.mountComponentGeneration()));
+dashboard.onOpen('component-run',()=>modules.get('component-run'));

@@ -1,11 +1,11 @@
 # Roadmap de maturidade — JARVIS IA
 ## Política de versões
-Versão de referência: **0.8.0-beta.1**. Os CP01–90 registram o desenvolvimento anterior; não representam releases estáveis nem porcentagem de inteligência. Preservar ferramentas, dados, pesos e histórico. A antiga proposta V4.0 foi suspensa antes de integrar à main. As versões seguintes são metas condicionais, não funcionalidades entregues.
+Versão de referência integrada: **0.8.0-beta.1** (main 201d791; 521 testes e 199 verificações Chromium). Candidata **0.8.1-beta.1** em validação. Os CP01–90 registram o desenvolvimento anterior; não representam releases estáveis nem porcentagem de inteligência. Preservar ferramentas, dados, pesos e histórico. A antiga proposta V4.0 foi suspensa antes de integrar à main. As versões seguintes são metas condicionais, não funcionalidades entregues.
 
 | Versão alvo | Prioridade | Critério mínimo de aceite proposto |
 |---|---|---|
 | 0.8.0-beta.1 | Consolidar base | CI integral, Chromium obrigatório, backup V1/V2 e identificação coerente; publicação conferida separadamente. |
-| 0.8.1 | Estabilidade e usabilidade | Resolver falhas reproduzíveis de maior impacto, verificar fluxos de chat, memória e arquivos em desktop e Android; sem regressões nos testes atuais. |
+| 0.8.1 | Estabilidade e usabilidade (candidata em validação; Android físico pendente) | Resolver falhas reproduzíveis de maior impacto, verificar fluxos de chat, memória e arquivos em desktop e Android; sem regressões nos testes atuais. |
 | 0.8.2 | Compreensão de comandos | Corpus novo de pelo menos 100 comandos reais revisados, incluindo ambiguidade, negações e desconhecidos; pelo menos 85% de decisões corretas e zero autorizações indevidas. Comparar com baseline congelada. |
 | 0.8.3 | Redes neurais | Aprovar gates atuais sem reduzir exigências; superar baseline em conjunto independente, registrar erros aceitos, rejeições e latência; manter fallback conservador. |
 | 0.8.4 | Aprendizado e memória | Demonstrar ganho em correções reais não usadas no treino de validação, sem regressão por exemplo nos conjuntos protegidos; desfazer alteração e restaurar backup. |
@@ -26,3 +26,6 @@ Congelar os conjuntos finais antes de desenvolver; separar treino, calibração 
 
 ## Limitações atuais
 Não há LLM próprio de linguagem livre. Redes profundas e atenção têm limitações comprovadas; manter experimental e gates conservadores. Geração de jogos usa modelos parametrizados, análise multimodal usa leitores especializados e agentes externos ainda dependem de revisão e intercâmbio manual. Ver AUDITORIA-V4.md e VALIDACAO-V4.md para evidências. Nenhuma capacidade futura deve ser anunciada como entregue sem teste.
+
+## Registro 0.8.1-beta.1
+Corrigidos fluxos de perda de rascunho e saída após falha de salvamento, detecção de alteração do histórico em outra aba, limpeza do rascunho ao excluir conversa ativa e busca textual de módulos. Smoke verifica navegação, proteção de histórico e versão. Não avançar para 0.8.2 como versão validada enquanto a 0.8.1 não tiver evidência suficiente em desktop e Android real.

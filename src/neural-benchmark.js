@@ -2,7 +2,8 @@
 import {trainIntent,predictIntent,createIntentPredictor,evaluateIntent,HIDDEN,OUTPUT} from './intent-neural.js';
 import {TRAIN,HOLDOUT} from './intent-data.js';
 import {clock} from './runtime-cache.js';
-const median=a=>[...a].sort((x,y)=>x-y)[Math.floor(a.length/2)];
+export function sampleMedian(a){if(!Array.isArray(a)||!a.length||a.some(x=>!Number.isFinite(x)||x<0))throw Error('Amostras inválidas');const s=[...a].sort((x,y)=>x-y),i=Math.floor(s.length/2);return s.length%2?s[i]:s[i-1]+(s[i]-s[i-1])/2;}
+const median=sampleMedian;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function benchmarkNeural({epochs=20,queries=120,pairs=3}={}){
  if(!Number.isInteger(epochs)||epochs<1||epochs>40||!Number.isInteger(queries)||queries<16||queries>300||!Number.isInteger(pairs)||pairs<1||pairs>5)throw Error('Limites de benchmark inválidos');

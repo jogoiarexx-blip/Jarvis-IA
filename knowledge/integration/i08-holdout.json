@@ -1,0 +1,82 @@
+[
+  {
+    "id": "i08-h0",
+    "text": "Valeu pela força, companheiro",
+    "intent": "thanks"
+  },
+  {
+    "id": "i08-h1",
+    "text": "Até outra hora, meu amigo",
+    "intent": "farewell"
+  },
+  {
+    "id": "i08-h2",
+    "text": "Que horas o relógio marca agora?",
+    "intent": "time"
+  },
+  {
+    "id": "i08-h3",
+    "text": "Está garoando neste instante na minha cidade?",
+    "intent": "weather"
+  },
+  {
+    "id": "i08-h4",
+    "text": "Anote comprar pilhas amanhã",
+    "intent": "task_add"
+  },
+  {
+    "id": "i08-h5",
+    "text": "Marque como terminada a tarefa de revisar o mapa",
+    "intent": "task_complete"
+  },
+  {
+    "id": "i08-h6",
+    "text": "Qual a finalidade de um ribossomo celular?",
+    "intent": "biology_knowledge"
+  },
+  {
+    "id": "i08-h7",
+    "text": "Explique a diferença entre memória volátil e persistente",
+    "intent": "computing_knowledge"
+  },
+  {
+    "id": "i08-h8",
+    "text": "Determine a área de um retângulo de 17 por 23 metros",
+    "intent": "math_problem"
+  },
+  {
+    "id": "i08-h9",
+    "text": "Calcule a energia cinética de um corpo de 7 kg a 4 m/s",
+    "intent": "physics_problem"
+  },
+  {
+    "id": "i08-h10",
+    "text": "Escreva uma função Python que devolva o cubo de um número",
+    "intent": "programming_generation"
+  },
+  {
+    "id": "i08-h11",
+    "text": "Conserte o índice fora dos limites deste vetor C",
+    "intent": "programming_bug"
+  },
+  {
+    "id": "i08-h12",
+    "text": "Não entendi, pode esclarecer o pedido?",
+    "intent": "clarify"
+  },
+  {
+    "id": "i08-h13",
+    "text": "Desconsidere minha solicitação anterior",
+    "intent": "cancel"
+  },
+  {
+    "id": "i08-h14",
+    "text": "Transforme este arquivo de áudio em outro formato",
+    "intent": "convert"
+  },
+  {
+    "id": "i08-h15",
+    "text": "zqxv blorp sem significado",
+    "intent": "unknown"
+  }
+]

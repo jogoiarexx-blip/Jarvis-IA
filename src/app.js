@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:analisar arquivos em conjunto|an[aá]lise multimodal)[.!?\s]*$/i.test(input)){out.textContent='Análise conjunta preparada. Abra o painel, selecione os arquivos e informe projeto, revisão e pergunta. Revise o plano antes de executar.';nextModule('multifile-plan','Abrir análise multimodal',async()=>{(await modules.get('multifile-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  {const emu=input.match(/^\s*(?:jarvis[, ]+)?(?:diagnosticar recomp|emula[cç][aã]o)(?:\s*:\s*(.{1,500}))?\s*$/i);if(emu){out.textContent='Diagnóstico de emulação preparado. Consulte os tópicos técnicos ou informe revisão, cenário e log para classificar evidências; nenhuma causa é confirmada automaticamente.';nextModule('emu-diagnostic-run','Abrir diagnóstico de emulação',async()=>{(await modules.get('emu-diagnostic-run')).prepare(emu[1]||'');});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
 
  if(/^\s*(?:jarvis[, ]+)?(?:preparar tarefa open\s*bot|integrar open\s*bot|enviar tarefa ao bot)[.!?\s]*$/i.test(input)){out.textContent='Prepare uma tarefa para o agente externo. Informe revisão, arquivos e critérios. O Jarvis exporta o prompt/JSON e revisa o retorno, sem executar ou enviar automaticamente.';nextModule('openbot-plan','Abrir integração Open Bot',async()=>{(await modules.get('openbot-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -342,3 +344,6 @@ dashboard.onOpen('openbot-plan',()=>modules.get('openbot-plan'));
 
 modules.register('emu-diagnostic-run',()=>import('./emulation-diagnostics-view.js').then(m=>m.mountEmulationDiagnostics()));
 dashboard.onOpen('emu-diagnostic-run',()=>modules.get('emu-diagnostic-run'));
+
+modules.register('multifile-plan',()=>import('./multifile-analysis-view.js').then(m=>m.mountMultifile()));
+dashboard.onOpen('multifile-plan',()=>modules.get('multifile-plan'));

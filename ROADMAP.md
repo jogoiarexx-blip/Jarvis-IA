@@ -110,8 +110,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP81: Integração bidirecional com GameForge — lado Jarvis integrado à main cc1525c; lado GameForge integrado à main 9959bf2; backup v1 de entrada e revisão JSON de retorno vinculada por SHA-256; CI dos dois projetos aprovado, deploy e teste ponta a ponta a verificar.
 - CP82: Integração com Open Bot — integrado à main d26e726 como intercâmbio manual de tarefas/retornos, escopo e revisão base, SHA-256, aprovação de exportação e conferência de evidências declaradas; adaptador API do Open Bot não confirmado; CI do PR aprovado, deploy a verificar.
 - CP83: Conhecimentos de emulação, recomp e decomp — integrado à main b4800b8; nove áreas técnicas, classificação lexical de logs com evidência por linha, distinção de métricas, protocolos de diagnóstico e referências versionadas de dois projetos; CI do PR aprovado, deploy a verificar.
-- CP84: Comunicação por voz mais natural — implementado na branch de revisão; sessão opcional alternada de 5 turnos/90 s, transcrição incremental, interrupção, limites e cancelamento por contexto; CI a verificar.
-- CP85: Compreensão multimodal de arquivos — planejado.
+- CP84: Comunicação por voz mais natural — integrado à main 47fb366; sessão opcional alternada de 5 turnos/90 s, transcrição incremental, interrupção, limites e cancelamento por contexto; CI do PR aprovado, teste com microfone real a verificar.
+- CP85: Compreensão multimodal de arquivos — implementado na branch de revisão; análise conjunta de até 8 arquivos com ferramentas existentes, evidências rastreáveis, associações lexicais e cobertura parcial explícita; CI a verificar.
 
 ### Fase 8 — Desempenho e validação
 - CP86: Otimização do processamento neural — planejado.

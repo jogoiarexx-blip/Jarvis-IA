@@ -1,3 +1,4 @@
+import {languageFallback} from './language-understanding.js';
 import {portugueseQuery,portugueseDraft,informalNegation} from './portuguese.js';
 // CP46-D: bounded conversational routing. Drafts are not authorizations.
 const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -36,7 +37,7 @@ export function legacyConversationalRoute(input,{topic=null,parseWorkflow}={}){
  }
  return {kind:'none'};
 }
-export function conversationalRoute(input,{topic=null,parseWorkflow}={}){
+export function baselineConversationalRoute(input,{topic=null,parseWorkflow}={}){
  if(typeof input!=='string'||!input.trim()||input.length>2000)return {kind:'none'};
  const s=normalize(input);
  if(/^(?:plano|tarefa|projeto|raciocinio|agentes?|gameforge|fato|aprenda|registre|skill)\s*:/.test(s)||/^(?:aprenda que|registre que|se |lembre que|lembre-se de que|guarde na memoria que)/.test(s))return legacyConversationalRoute(input,{topic,parseWorkflow});
@@ -46,6 +47,7 @@ export function conversationalRoute(input,{topic=null,parseWorkflow}={}){
  if(informalNegation(input))return {kind:'none'};
  return portugueseDraft(input,parseWorkflow)||{kind:'none'};
 }
+export function conversationalRoute(input,options={}){const prior=baselineConversationalRoute(input,options);return prior.kind==='none'?(languageFallback(input,options)||prior):prior;}
 const stop=new Set('a o as os de do da das dos e em um uma para por com que se no na nos nas ao sobre qual quais me mostre como voce sabe temos isso mais'.split(' '));
 export function keywords(query){return [...new Set(normalize(query).match(/[a-z0-9]+/g)||[])].filter(x=>x.length>1&&!stop.has(x)).slice(0,30);}
 export function retrieveFacts(data,query,limit=5){

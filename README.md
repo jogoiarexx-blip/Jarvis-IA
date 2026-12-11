@@ -1,6 +1,6 @@
-# JARVIS IA V0.8.1 Beta
+# JARVIS IA V0.8.2 Beta
 
-**Versão candidata 0.8.1-beta.1 — estabilidade.** Assistente técnico local, com regras, memória, classificadores neurais treináveis e ferramentas supervisionadas. [Notas da Beta](VALIDACAO-V4.md) · [Roadmap de maturidade](ROADMAP-BETA.md) · [Auditoria CP89](AUDITORIA-V4.md) · [Roadmap](ROADMAP.md). A aprovação do CI desta revisão e a publicação no Pages devem ser verificadas separadamente.
+**Versão candidata 0.8.2-beta.1 — linguagem.** Assistente técnico local, com regras, memória, classificadores neurais treináveis e ferramentas supervisionadas. [Notas da Beta](VALIDACAO-V4.md) · [Roadmap de maturidade](ROADMAP-BETA.md) · [Auditoria CP89](AUDITORIA-V4.md) · [Roadmap](ROADMAP.md). A aprovação do CI desta revisão e a publicação no Pages devem ser verificadas separadamente.
 
 ## Histórico da V1.0
 Protótipo independente de IA simbólica e laboratórios neurais próprios. Abra o GitHub Pages ou sirva a raiz por HTTP local. Execute `npm test` com Node 22. Ensine fatos e regras, consulte a memória, importe TXT/MD/JSON e combine ações autorizadas. Exporte backup antes de restaurar. Dados locais não sincronizam entre dispositivos. Voz pode usar serviços do navegador; GitHub usa token temporário. Não é um modelo de linguagem geral, não gera código autonomamente. OCR experimental para imagens disponível no CP25; PDF digitalizado pendente. Veja ARCHITECTURE.md e ROADMAP.md.
@@ -143,3 +143,5 @@ CP89: [Auditoria da V4.0](./AUDITORIA-V4.md). Backup geral V2 inclui respostas r
 CP90: versão 0.8.0-beta.1 (reclassificação de maturidade), identificação consistente na interface, verificação obrigatória do Chromium no CI e validação de compatibilidade do backup V2. Documentação final em [VALIDACAO-V4.md](VALIDACAO-V4.md). Não é um LLM, e a rede profunda CP56 permanece condicionada ao gate existente. Os 90 checkpoints são histórico de desenvolvimento, não uma medida de inteligência ou maturidade. O lançamento 4.0.0 foi cancelado antes da integração à main.
 
 0.8.1-beta.1: busca por nome de ferramenta sem acentos, confirmação antes de descartar rascunho ou conversa cujo salvamento falhou e detecção de snapshot local divergente. Não garante atomicidade entre abas; exporte a conversa e recarregue se houver conflito. A Beta 0.8.0 teve 521 testes e 199 verificações Chromium aprovados; Android físico ainda não validado. A versão 0.8.1 está em validação.
+
+0.8.2-beta.1: camada conservadora de paráfrases sobre CP51, com pedidos educados, objetos e formatos explícitos, esclarecimento quando faltam argumentos e gramática estrita de execução preservada. Corpus autoral de 100 casos compara baseline e candidata; não é avaliação independente nem de linguagem livre. Aprovação com comandos reais e Android físico continuam pendentes. Nenhum modelo neural novo ou autorização de execução automática.

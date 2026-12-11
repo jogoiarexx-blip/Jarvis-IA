@@ -1,6 +1,6 @@
 # JARVIS IA
 
-**Versão de produto: 0.8.0-beta.1 (proposta em validação).** O histórico de CP01–90 permanece intacto; os títulos V1–V4 abaixo são nomes de ciclos de desenvolvimento, não releases estáveis. A proposta 4.0.0 foi suspensa. O [roadmap de maturidade](ROADMAP-BETA.md) passa a orientar as próximas versões.
+**Versão integrada: 0.8.0-beta.1; candidata: 0.8.1-beta.1.** O histórico de CP01–90 permanece intacto; os títulos V1–V4 abaixo são nomes de ciclos de desenvolvimento, não releases estáveis. A proposta 4.0.0 foi suspensa. O [roadmap de maturidade](ROADMAP-BETA.md) passa a orientar as próximas versões.
 - CP00: implementado.
 - CP01: edição, exclusão, importação validada e testes automatizados implementados; CI aprovado.
 - CP02: grafo de conceitos, visualização filtrável e diagnóstico implementados; CI aprovado.

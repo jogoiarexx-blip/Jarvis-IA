@@ -25,7 +25,7 @@ export function languageFallback(input,{parseWorkflow}={}){
  if(!t||/^(?:como|por que|porque|qual|quais|quando|onde|oq|o que)\b/.test(t))return null;
  for(const [re,mission] of rules)if(re.test(t))return {kind:'draft',module:'agent-mission',mission,command:mission==='audit'?'Auditoria do projeto':'Investigar desempenho'};
  if(missing.test(t)||/^(?:converter|converta|transformar|transforme)$/.test(t))return {kind:'clarify',answer:'Para qual formato você quer converter? Informe também o arquivo que deseja utilizar.'};
- if(/^(?:analisar|analise|examinar|examine|verificar|verifique|inspecionar|inspecione) (?:(?:isso|esse|este|o) )?(?:arquivo|anexo)?$/.test(t)||/^(?:analisar|analise|examinar|examine|verificar|verifique)$/.test(t))return {kind:'clarify',answer:'Qual arquivo ou projeto você quer analisar, e o que deseja descobrir?'};
+ if(/^(?:analisar|analise|examinar|examine|verificar|verifique|inspecionar|inspecione)(?: (?:isso|aquilo|esse|este|essa|esta))?$/.test(t))return {kind:'clarify',answer:'Qual arquivo ou projeto você quer analisar, e o que deseja descobrir?'};
  if(typeof parseWorkflow!=='function')return null;
  let cmd=null;const m=convert.exec(t);
  if(m){const subject=m[1]==='foto'?'imagem':m[1];cmd='converter '+(subject?subject+' ':'')+'para '+m[2];}

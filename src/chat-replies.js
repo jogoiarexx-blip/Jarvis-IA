@@ -13,6 +13,29 @@ export function validateReplies(a){
 export function saveReply(a,x,approved=false){if(approved!==true)throw Error('Aprovação necessária');a=validateReplies(a);const q=bounded(x.question,500);return validateReplies([...a.filter(r=>norm(r.question)!==norm(q)),x]);}
 export function removeReply(a,id,approved=false){if(approved!==true)throw Error('Aprovação necessária');return validateReplies(a).filter(r=>r.id!==id);}
 export function exactReply(a,q){return validateReplies(a).find(x=>norm(x.question)===norm(q))??null;}
+// 0.8.4: bounded transfer of reviewed definitions across equivalent question frames.
+// No similarity-only answer substitution; preserve accents, digits and subject boundaries.
+export function definitionKey(q){
+ if(typeof q!=='string'||q.length>500||/[\r\n;:]/.test(q)||unsafeAction(q))return null;
+ const s=norm(q).replace(/^(?:jarvis|jarves)[, ]+/,'');
+ const m=/^(?:o que [eé]|oq [eé]|o q [eé]|o que significa|oq significa|qual (?:[eé] )?o significado de)\s+(.+)$/u.exec(s);
+ if(!m)return null;
+ const subject=m[1].trim();
+ if(subject.length>100||subject.split(/\s+/).length>10||!/^[\p{L}\p{N}][\p{L}\p{N} -]*$/u.test(subject)||/\b(?:isso|aquilo|isto|ele|ela|eles|elas|e|depois|tamb[eé]m|porqu[eê]|por que|como|quando|onde|qual|quais|quanto|quem|fa[çc]a|fazer|mande|mandar|mude|mudar|salve|salvar|converta|converter|analise|analisar|audite|auditar|liste|listar|extraia|extrair|encontre|encontrar)\b/u.test(subject))return null;
+ return 'definition:'+subject;
+}
+export function matchReviewedReply(a,q){
+ const rows=validateReplies(a),exact=exactReply(rows,q);
+ if(exact)return {kind:'exact',record:exact};
+ const key=definitionKey(q);if(!key)return null;
+ const matches=rows.filter(x=>definitionKey(x.question)===key);
+ // Conflicting or duplicated interpretations require exact wording or human review.
+ return matches.length===1?{kind:'equivalent-definition',record:matches[0]}:null;
+}
+export function formatReviewedMatch(match){
+ if(!match)return '';
+ return (match.kind==='equivalent-definition'?'Pergunta equivalente reconhecida (definição):\n':'')+formatReplies([match.record]);
+}
 export function searchReplies(a,q){const terms=keywords(q);if(!terms.length)return [];return validateReplies(a).map(r=>{const k=new Set(keywords(r.question+' '+r.answer));return {r,score:terms.filter(t=>k.has(t)).length/terms.length};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.r.at.localeCompare(a.r.at)).slice(0,3).map(x=>x.r);}
 export function formatReplies(rows){return rows.map(r=>'Pergunta registrada: '+r.question+'\nResposta revisada: '+r.answer+'\nFonte declarada: '+r.source+' | '+r.at.slice(0,10)).join('\n\n');}
 export function neuralSuggestion(input,result){

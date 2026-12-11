@@ -32,3 +32,6 @@ Corrigidos fluxos de perda de rascunho e saída após falha de salvamento, detec
 
 ## Registro 0.8.2-beta.1
 Nova camada composicional de paráfrases, rascunhos de análise e conversão, esclarecimentos e rejeições conservadoras. Baseline anterior preservada para comparação em 100 exemplos autorais. O conjunto é de desenvolvimento, não satisfaz a exigência de 100 comandos reais revisados; não declarar 0.8.2 plenamente validada até cumprir o critério. Testes de anexo verificam escopo e aprovação. CI a verificar.
+
+## Bloqueio de maturidade: conversa cotidiana
+Relato real do usuário: `ola bom dia` retornava erro genérico. Corrigir a conversa básica antes de promover nova versão. A correção reconhece saudações compostas e perguntas de rotina, respostas sociais e aritmética simples, sem abrir tarefas. Smoke do chat real obrigatório. A avaliação de linguagem com usuários reais segue pendente; experimento neural 0.8.3 permanece separado até demonstrar utilidade. Manter 0.8.2-beta.1 durante esta correção.

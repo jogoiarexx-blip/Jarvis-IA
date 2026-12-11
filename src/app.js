@@ -70,6 +70,63 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:aprendizado adaptativo|treinar com corre[cç][oõ]es)[.!?\s]*$/i.test(input)){out.textContent='Aprendizado adaptativo preparado. Informe correções e exemplos separados de validação; treine uma candidata sem substituir a rede atual.';nextModule('adaptive-plan','Abrir aprendizado adaptativo',async()=>{(await modules.get('adaptive-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:analisar arquivos em conjunto|an[aá]lise multimodal)[.!?\s]*$/i.test(input)){out.textContent='Análise conjunta preparada. Abra o painel, selecione os arquivos e informe projeto, revisão e pergunta. Revise o plano antes de executar.';nextModule('multifile-plan','Abrir análise multimodal',async()=>{(await modules.get('multifile-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ {const emu=input.match(/^\s*(?:jarvis[, ]+)?(?:diagnosticar recomp|emula[cç][aã]o)(?:\s*:\s*(.{1,500}))?\s*$/i);if(emu){out.textContent='Diagnóstico de emulação preparado. Consulte os tópicos técnicos ou informe revisão, cenário e log para classificar evidências; nenhuma causa é confirmada automaticamente.';nextModule('emu-diagnostic-run','Abrir diagnóstico de emulação',async()=>{(await modules.get('emu-diagnostic-run')).prepare(emu[1]||'');});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:preparar tarefa open\s*bot|integrar open\s*bot|enviar tarefa ao bot)[.!?\s]*$/i.test(input)){out.textContent='Prepare uma tarefa para o agente externo. Informe revisão, arquivos e critérios. O Jarvis exporta o prompt/JSON e revisa o retorno, sem executar ou enviar automaticamente.';nextModule('openbot-plan','Abrir integração Open Bot',async()=>{(await modules.get('openbot-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:otimizar jogo existente|auditar desempenho do jogo)[.!?\s]*$/i.test(input)){out.textContent='Auditoria de otimização preparada. Selecione a pasta ou arquivos do jogo, revise os achados e compare medições A/B. Nenhuma alteração será aplicada automaticamente.';nextModule('gameopt-run','Abrir otimização de jogos',async()=>{(await modules.get('gameopt-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:criar campanha|gerar campanha|gerar mapas e miss[oõ]es)[.!?\s]*$/i.test(input)){out.textContent='Campanha preparada. Configure fases, dificuldade e semente, revise e gere mapas e missões com conectividade validada.';nextModule('campaign-plan','Abrir gerador de campanhas',async()=>{(await modules.get('campaign-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:criar mundo 3d|gerar mundo 3d|criar prot[oó]tipo 3d)[.!?\s]*$/i.test(input)){out.textContent='Protótipo 3D preparado. Configure mapa, cristais, qualidade e semente; revise antes de gerar.';nextModule('world3d-plan','Abrir criador de mundos 3D',async()=>{(await modules.get('world3d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:criar arena 2d|gerar arena 2d)[.!?\s]*$/i.test(input)){out.textContent='Arena 2D preparada. Configure ondas, inimigos, dificuldade, vida e semente; revise o plano antes de gerar.';nextModule('arena2d-plan','Abrir criador de arenas 2D',async()=>{(await modules.get('arena2d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:interpretar gdd|analisar gdd)[.!?\s]*$/i.test(input)){out.textContent='Análise de GDD preparada. Cole ou carregue o documento, revise os trechos e selecione os requisitos para um rascunho de desenvolvimento.';nextModule('gdd-deep-run','Abrir interpretação de GDDs',async()=>{(await modules.get('gdd-deep-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?testar c[oó]digo isolado[.!?\s]*$/i.test(input)){out.textContent='Ambiente de testes preparado. Abra o painel, informe uma função numérica ou booleana e os casos esperados. Nenhuma execução foi autorizada.';nextModule('isolated-run','Abrir ambiente de testes',async()=>{(await modules.get('isolated-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?corrigir m[uú]ltiplos arquivos[.!?\s]*$/i.test(input)){out.textContent='Correção coordenada preparada. Carregue a amostra JavaScript e informe as operações exatas no painel; nenhuma alteração será aplicada automaticamente.';nextModule('correction-run','Abrir correções de múltiplos arquivos',async()=>{(await modules.get('correction-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:gerar componente|criar componente)[.!?\s]*$/i.test(input)){out.textContent='Geração preparada. Escolha um modelo, nome, caminho e parâmetro. O código será validado sintaticamente; nenhuma alteração será aplicada ao projeto.';nextModule('component-run','Abrir geração de componentes',async()=>{(await modules.get('component-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:analisar arquitetura|mapear arquitetura)[.!?\s]*$/i.test(input)){out.textContent='Mapeamento preparado. Selecione arquivos ou pasta JavaScript no painel; nenhum código será executado.';nextModule('architecture-run','Abrir mapa de arquitetura',async()=>{(await modules.get('architecture-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?(?:analisar ast|an[aá]lise sint[aá]tica)[.!?\s]*$/i.test(input)){out.textContent='Análise sintática preparada. Abra o painel e forneça código JavaScript. Nenhum código será executado.';nextModule('ast-run','Abrir análise AST',async()=>{(await modules.get('ast-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ const autonomyRequest=input.match(/^\s*(?:jarvis[, ]+)?autonomia\s*:\s*(.{1,100})$/i);
+ if(autonomyRequest){const goal=autonomyRequest[1].trim();out.textContent='Objetivo preparado: '+goal+'\nSelecione o projeto ativo, missão e arquivo quando necessário. Revise e autorize o plano de análise. Nenhuma ação executada.';nextModule('supervise-plan','Abrir autonomia supervisionada',async()=>{(await modules.get('supervise-plan')).prepare(goal);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ const dynamicRequest=input.match(/^\s*(?:jarvis[, ]+)?planejamento din[aâ]mico\s*:\s*(.{1,500})$/i);
+ if(dynamicRequest){const goal=dynamicRequest[1].trim();out.textContent='Objetivo preparado: '+goal+'\nAbra o planejamento dinâmico para revisar tarefas, dependências e prioridades. Nenhuma execução foi autorizada.';nextModule('dynamic-create','Abrir planejamento dinâmico',async()=>{(await modules.get('dynamic-create')).prepare(goal);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(/^\s*(?:jarvis[, ]+)?andamento do plano(?: do projeto)?[.!?\s]*$/i.test(input)){const m=await import('./dynamic-plan.js'),p=m.readPlan(localStorage);let project=null;const scoped=/do projeto/i.test(input);if(scoped){const v=await import('./project-memory.js');project=v.validateProjects(JSON.parse(localStorage.getItem(v.PROJECT_KEY)||JSON.stringify(v.emptyProjects()))).active;if(!project)throw Error('Selecione um projeto ativo');}out.textContent=m.formatPlan(p?.project===project?p:null);nextModule('dynamic-create','Abrir planejamento',async()=>{$('dynamic-scope').value=scoped?'projeto':'geral';(await modules.get('dynamic-create')).refresh();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?comparar solu[cç][oõ]es\s*:/i.test(input)){
+ const m=await import('./solution-comparison.js'),req=m.comparisonRequest(input);if(req){out.textContent='Comparação preparada para: '+req.problem+'\nInforme de duas a seis alternativas, compatibilidade, evidências, notas e pesos no painel. Não inventarei medições.';nextModule('compare-run','Abrir comparação de soluções',async()=>{(await modules.get('compare-run')).prepare(req.problem);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ }
+
+ if(/^\s*(?:jarvis[, ]+)?investigar(?: do projeto)?\s*:/i.test(input)){
+ const m=await import('./investigation.js'),req=m.investigationRequest(input);if(req){const r=m.investigate(req),prior=m.priorExperiences(localStorage,req.scope,req.problem);out.textContent=m.formatInvestigation(r,prior);nextModule('investigate-run','Abrir investigação',async()=>{$('investigate-scope').value=req.scope;$('investigate-category').value=req.symptom;$('investigate-problem').value=req.problem;$('investigate-revision').value='';(await modules.get('investigate-run')).refresh();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ }
+
+ const advancedRequest=input.match(/^\s*(?:jarvis[, ]+)?l[oó]gica( do projeto)?\s*:\s*(.+)$/i);
+ if(advancedRequest){const m=await import('./advanced-logic.js'),scope=advancedRequest[1]?'projeto':'geral',goal=advancedRequest[2].trim();out.textContent=m.formatLogic(m.reasonAdvanced(m.logicContext(localStorage,data,scope),goal));nextModule('logic-run','Abrir raciocínio lógico',()=>{$('logic-scope').value=scope;$('logic-goal').value=goal;$('logic-rules').value='';$('logic-assumptions').value='';$('logic-revision').value='';$('logic-result').textContent='';$('logic-detail').textContent='';});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
+ if(/^\s*(?:jarvis[, ]+)?revisar conhecimentos(?: do projeto)?[.!?\s]*$/i.test(input)){
+ const m=await import('./knowledge-review.js'),scope=/do projeto/i.test(input)?'projeto':'geral';out.textContent=m.formatReview(m.auditKnowledge(m.readReviewContext(localStorage),scope),m.readReviews(localStorage));nextModule('review-run','Abrir revisão de conhecimentos',()=>{$('review-scope').value=scope;});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;
+ }
+ if(/^\s*(?:jarvis[, ]+)?(?:experi[eê]ncias|li[cç][oõ]es)(?:\s|:)/i.test(input)){
+ const m=await import('./lessons.js'),req=m.lessonRequest(input);
+ if(req){const v=await import('./lessons-view.js'),project=v.lessonProject(localStorage,req.project);out.textContent=m.formatLessons(m.recallLessons(m.readLessons(localStorage),project,req.query));conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ }
+ if(/^\s*(?:jarvis[, ]+)?associa[cç][oõ]es(?:\s|:)/i.test(input)){
+ const m=await import('./knowledge-links.js'),req=m.associationRequest(input);
+ if(req){const answer=m.formatAssociations(m.exploreAssociations(m.readAssociationContext(localStorage,req.scope),req.query));out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();e.target.reset();return;}
+ }
  if(/^\s*(?:jarvis[, ]+)?mem[oó]ria(?:\s|:)/i.test(input)){
  const m=await import('./long-memory.js');
  if(/^\s*(?:jarvis[, ]+)?mem[oó]ria sem[aâ]ntica\b/i.test(input)){
@@ -235,5 +292,70 @@ dashboard.onOpen('generalization-run',()=>modules.get('generalization-run'));
 
 modules.register('long-save',()=>import('./long-memory-view.js').then(m=>m.mountLongMemory(()=>conversation)));
 dashboard.onOpen('long-save',async()=>{const m=await modules.get('long-save');m.refresh();});
+
+modules.register('links-search',()=>import('./knowledge-links-view.js').then(m=>m.mountKnowledgeLinks()));
+dashboard.onOpen('links-search',async()=>{const m=await modules.get('links-search');m.refresh();});
+
+modules.register('lesson-search',()=>import('./lessons-view.js').then(m=>m.mountLessons()));
+dashboard.onOpen('lesson-search',async()=>{const m=await modules.get('lesson-search');m.refresh();});
+
+modules.register('review-run',()=>import('./knowledge-review-view.js').then(m=>m.mountKnowledgeReview()));
+dashboard.onOpen('review-run',async()=>{const m=await modules.get('review-run');m.refresh();});
+
+modules.register('logic-run',()=>import('./advanced-logic-view.js').then(m=>m.mountAdvancedLogic(()=>data)));
+dashboard.onOpen('logic-run',()=>modules.get('logic-run'));
+
+modules.register('investigate-run',()=>import('./investigation-view.js').then(m=>m.mountInvestigation()));
+dashboard.onOpen('investigate-run',()=>modules.get('investigate-run'));
+
+modules.register('compare-run',()=>import('./solution-comparison-view.js').then(m=>m.mountSolutionComparison()));
+dashboard.onOpen('compare-run',()=>modules.get('compare-run'));
+
+modules.register('dynamic-create',()=>import('./dynamic-plan-view.js').then(m=>m.mountDynamicPlan()));
+dashboard.onOpen('dynamic-create',async()=>{const m=await modules.get('dynamic-create');m.refresh();});
+
+modules.register('supervise-plan',()=>import('./supervised-agents-view.js').then(m=>m.mountSupervision()));
+dashboard.onOpen('supervise-plan',()=>modules.get('supervise-plan'));
+
+modules.register('ast-run',()=>import('./ast-analysis-view.js').then(m=>m.mountAstAnalysis()));
+dashboard.onOpen('ast-run',()=>modules.get('ast-run'));
+
+modules.register('architecture-run',()=>import('./software-architecture-view.js').then(m=>m.mountSoftwareArchitecture()));
+dashboard.onOpen('architecture-run',()=>modules.get('architecture-run'));
+
+modules.register('component-run',()=>import('./component-generation-view.js').then(m=>m.mountComponentGeneration()));
+dashboard.onOpen('component-run',()=>modules.get('component-run'));
+
+modules.register('correction-run',()=>import('./multifile-corrections-view.js').then(m=>m.mountMultifileCorrections()));
+dashboard.onOpen('correction-run',()=>modules.get('correction-run'));
+
+modules.register('isolated-run',()=>import('./isolated-testing-view.js').then(m=>m.mountIsolatedTesting()));
+dashboard.onOpen('isolated-run',()=>modules.get('isolated-run'));
+
+modules.register('gdd-deep-run',()=>import('./gdd-understanding-view.js').then(m=>m.mountGddUnderstanding(async draft=>{await modules.get('dynamic-create');$('dynamic-goal').value=draft.goal;$('dynamic-revision').value=draft.revision;$('dynamic-tasks').value=draft.draft;await dashboard.open('dynamic-create');})));dashboard.onOpen('gdd-deep-run',()=>modules.get('gdd-deep-run'));
+
+modules.register('arena2d-plan',()=>import('./arena2d-view.js').then(m=>m.mountArena2d()));
+dashboard.onOpen('arena2d-plan',()=>modules.get('arena2d-plan'));
+
+modules.register('world3d-plan',()=>import('./world3d-view.js').then(m=>m.mountWorld3d()));
+dashboard.onOpen('world3d-plan',()=>modules.get('world3d-plan'));
+
+modules.register('campaign-plan',()=>import('./campaign-generation-view.js').then(m=>m.mountCampaign()));
+dashboard.onOpen('campaign-plan',()=>modules.get('campaign-plan'));
+
+modules.register('gameopt-run',()=>import('./game-optimization-view.js').then(m=>m.mountGameOptimization()));
+dashboard.onOpen('gameopt-run',()=>modules.get('gameopt-run'));
+
+modules.register('openbot-plan',()=>import('./openbot-handoff-view.js').then(m=>m.mountOpenBot()));
+dashboard.onOpen('openbot-plan',()=>modules.get('openbot-plan'));
+
+modules.register('emu-diagnostic-run',()=>import('./emulation-diagnostics-view.js').then(m=>m.mountEmulationDiagnostics()));
+dashboard.onOpen('emu-diagnostic-run',()=>modules.get('emu-diagnostic-run'));
+
+modules.register('multifile-plan',()=>import('./multifile-analysis-view.js').then(m=>m.mountMultifile()));
+dashboard.onOpen('multifile-plan',()=>modules.get('multifile-plan'));
+
+modules.register('adaptive-plan',()=>import('./adaptive-learning-view.js').then(m=>m.mountAdaptive()));
+dashboard.onOpen('adaptive-plan',()=>modules.get('adaptive-plan'));
 
 import('./education-install-view.js').then(m=>m.mountEducationInstall());

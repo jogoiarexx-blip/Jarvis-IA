@@ -94,7 +94,7 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 
 ### Fase 5 — Programação inteligente
 - CP71: Análise sintática profunda de códigos (AST) — implementado na branch de revisão para JavaScript; parser Acorn local, inventário estrutural, erros sintáticos, chamadas e alertas de laços; CI a verificar.
-- CP72: Compreensão de arquiteturas de software — planejado.
+- CP72: Compreensão de arquiteturas de software — implementado na branch de revisão; mapa AST de imports relativos, módulos, dependentes, ciclos e alcance transitivo de revisão, cobertura parcial explícita; CI a verificar.
 - CP73: Geração de código por componentes — planejado.
 - CP74: Correções envolvendo múltiplos arquivos — planejado.
 - CP75: Ambiente isolado de execução e testes — planejado.

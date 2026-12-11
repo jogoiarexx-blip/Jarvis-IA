@@ -1,8 +1,8 @@
 // CP77: bounded deterministic arena; injected trusted CP73 health and cooldown classes.
-export function createArena(spec,Health,Cooldown){
+export function createArena(spec,Health,Cooldown,HurtCooldown=Cooldown){
  const W=640,H=360,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
  let seed=spec.seed>>>0;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
- const health=new Health(),fire=new Cooldown(),hurt=new Cooldown();
+ const health=new Health(),fire=new Cooldown(),hurt=new HurtCooldown();
  const obstacles=[{x:180,y:70,w:60,h:92},{x:398,y:198,w:62,h:92},{x:300,y:150,w:40,h:60}];
  const p={x:65,y:180,r:10},s={player:p,obstacles,enemies:[],shots:[],coins:0,score:0,wave:1,kills:0,remaining:0,status:'playing',damage:1,speed:160,life:health.value,maxLife:health.max};
  const overlaps=(a,b)=>dist(a,b)<(a.r+b.r)**2;
@@ -28,9 +28,7 @@ export function createArena(spec,Health,Cooldown){
  return {state:s,step,upgrade,advance};
 }
 export function bootArena(spec,create,Health,Cooldown,HurtCooldown){
- // The arena accepts distinct fire/hurt cooldown constructors through a two-use factory.
- function Timer(){return Timer.count++===0?new Cooldown():new HurtCooldown();}
- function fresh(){Timer.count=0;return create(spec,Health,Timer);}
+ function fresh(){return create(spec,Health,Cooldown,HurtCooldown);}
  const $=id=>document.getElementById(id),canvas=$('screen'),ctx=canvas.getContext('2d'),keys=Object.create(null);let game=fresh(),paused=false,last=0,acc=0;
  const map={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'fire'};
  const clear=()=>{for(const k of Object.keys(keys))keys[k]=false;};

@@ -1,5 +1,7 @@
-# JARVIS IA 4.0.0 — CP90
-## Notas de lançamento e validação
+# JARVIS IA 0.8.0-beta.1 — CP90
+## Notas da versão Beta e validação
+
+A versão 4.0.0 foi proposta, mas não integrada à main. A reclassificação para Beta reflete a maturidade real do assistente. O nome deste arquivo é mantido por compatibilidade de links históricos.
 Esta versão consolida os 40 checkpoints CP51–90. Assistente técnico local baseado em regras, memória, recuperação de conhecimento, pequenos modelos treináveis e ferramentas supervisionadas. Não é um LLM, não é equivalente ao ChatGPT e não cria jogos arbitrários autonomamente.
 
 ### Capacidades entregues
@@ -18,7 +20,7 @@ Esta versão consolida os 40 checkpoints CP51–90. Assistente técnico local ba
 Abra a raiz por HTTP local (por exemplo, `python -m http.server 8080`) ou o GitHub Pages quando publicado. Use navegador atualizado. Para testes, Node 22 e `npm test`; no CI Chromium é obrigatório. Antes de atualizar ou restaurar, exporte backup. V2 inclui respostas revisadas e feedback de patches; histórico de conversas segue separado. Não compartilhe backups contendo dados privados. Algumas ferramentas e voz podem depender de serviços do navegador ou bibliotecas externas; não há promessa de funcionamento totalmente offline.
 
 ### Critérios de liberação
-1. Identidade 4.0.0 consistente no pacote e interface.
+1. Identidade 0.8.0-beta.1 consistente no pacote e interface.
 2. Todos os testes do PR aprovados, Chromium obrigatório no CI, pelo menos 199 verificações de smoke.
 3. Compatibilidade de backup V1/V2 demonstrada em testes.
 4. Integrar à main somente após CI aprovado.

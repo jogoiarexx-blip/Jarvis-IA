@@ -1,0 +1,4 @@
+import {createEducationSearch} from './education-search.js';
+import {createEducationInference} from './education-neural.js';
+let search,inference;
+self.onmessage=({data:m})=>{try{let result;switch(m.type){case 'init':if(!Array.isArray(m.rows)||m.rows.length>2000)throw Error('Corpus inválido');search=createEducationSearch(m.rows);inference=m.model?createEducationInference(m.model):null;result=true;break;case 'index':result=search.indexStep(32);break;case 'query':result=search.search(m.text);break;case 'predict':result=inference?.predict(m.text)??null;break;case 'clear':search?.clear();inference?.clear();result=true;break;default:throw Error('Operação inválida');}self.postMessage({id:m.id,ok:true,result});}catch(e){self.postMessage({id:m.id,ok:false,error:e.message});}};

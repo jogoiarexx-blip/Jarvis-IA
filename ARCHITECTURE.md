@@ -187,4 +187,6 @@ CP88: planAdaptive captura snapshot CP56 validado, substitui exemplos corrigidos
 
 CP89: backup geral V2 inclui REPLY_KEY e PATCH_FEEDBACK_KEY com validadores existentes; leitura V1 preserva esses módulos quando ausentes, histórico de conversa separado. Mediana de pares corrigida; fim de sessão automática revoga autoenvio e prazo verificado no callback final. Evidências e limitações em AUDITORIA-V4.md. CI a verificar.
 
-CP90: identificação 4.0.0 em package.json e meta jarvis-version da interface. CI oficial não pode ignorar smoke Chromium; contagem mínima de verificações impede redução silenciosa da cobertura acumulada. Testes verificam identidade de versão e compatibilidade do backup V1/V2. Documentação de release separa capacidades, evidências anteriores e limitações abertas. Nenhum gate neural afrouxado.
+CP90: identificação 0.8.0-beta.1 em package.json e meta jarvis-version da interface. CI oficial não pode ignorar smoke Chromium; contagem mínima de verificações impede redução silenciosa da cobertura acumulada. Testes verificam identidade de versão e compatibilidade do backup V1/V2. Documentação de release separa capacidades, evidências anteriores e limitações abertas. Nenhum gate neural afrouxado.
+
+Reclassificação de produto: a numeração antiga permanece apenas como histórico; nenhum modelo, peso, esquema de armazenamento ou funcionalidade foi removido. Novas releases dependem de critérios de maturidade em ROADMAP-BETA.md.

@@ -93,8 +93,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP70: Autonomia supervisionada dos agentes — integrado à main 3c4591b; orquestração local CP45/CP64/CP67/CP68/CP69, aprovação explícita, limite de ações e relatórios, cancelamento e bloqueio de falhas; CI do PR aprovado após correção do aviso, deploy a verificar.
 
 ### Fase 5 — Programação inteligente
-- CP71: Análise sintática profunda de códigos (AST) — implementado na branch de revisão para JavaScript; parser Acorn local, inventário estrutural, erros sintáticos, chamadas e alertas de laços; CI a verificar.
-- CP72: Compreensão de arquiteturas de software — planejado.
+- CP71: Análise sintática profunda de códigos (AST) — integrado à main 2ff0c87 para JavaScript; parser Acorn local, inventário estrutural, erros sintáticos, chamadas e alertas de laços; CI do PR aprovado após correção MIME do servidor Chromium, deploy a verificar.
+- CP72: Compreensão de arquiteturas de software — implementado na branch de revisão; mapa AST de imports relativos, módulos, dependentes, ciclos e alcance transitivo de revisão, cobertura parcial explícita; CI a verificar.
 - CP73: Geração de código por componentes — planejado.
 - CP74: Correções envolvendo múltiplos arquivos — planejado.
 - CP75: Ambiente isolado de execução e testes — planejado.

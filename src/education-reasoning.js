@@ -12,4 +12,16 @@ export function solveProblem(p){
  }if(!check||typeof value==='number'&&!Number.isFinite(value))throw Error('Autocrítica: resultado inválido');return {value,unit,steps,verified:true,assumptions:'Modelo simplificado; sem medições reais.'};
 }
 export function planTasks(tasks){if(!Array.isArray(tasks)||tasks.length>100)throw Error('Plano inválido');const map=new Map();for(const t of tasks){if(typeof t.id!=='string'||!t.id||map.has(t.id)||!Array.isArray(t.depends))throw Error('Tarefa inválida');map.set(t.id,t);}const done=new Set(),active=new Set(),order=[];function visit(id){if(done.has(id))return;if(active.has(id)||!map.has(id))throw Error('Ciclo ou dependência ausente');active.add(id);for(const d of map.get(id).depends)visit(d);active.delete(id);done.add(id);order.push(id);}for(const id of map.keys())visit(id);return {order,authorized:false};}
-export function reasoningReply(input){if(typeof input!=='string'||input.length>500)return null;const m=input.trim().match(/^(?:jarvis,?\s+)?calcular pré-carregamento: (\d+(?:[.,]\d+)?) km\/h, (\d+(?:[.,]\d+)?) s, (\d+(?:[.,]\d+)?) m$/i);if(!m)return null;const [kmh,seconds,margin]=m.slice(1).map(x=>Number(x.replace(',','.')));const r=solveProblem({kind:'preload',kmh,seconds,margin});return {text:'Raciocínio simbólico I07: '+r.value.toFixed(2)+' m. '+r.steps.join('; ')+'. '+r.assumptions,goal:input};}
+function legacyReply(input){if(typeof input!=='string'||input.length>500)return null;const m=input.trim().match(/^(?:jarvis,?\s+)?calcular pré-carregamento: (\d+(?:[.,]\d+)?) km\/h, (\d+(?:[.,]\d+)?) s, (\d+(?:[.,]\d+)?) m$/i);if(!m)return null;const [kmh,seconds,margin]=m.slice(1).map(x=>Number(x.replace(',','.')));const r=solveProblem({kind:'preload',kmh,seconds,margin});return {text:'Raciocínio simbólico I07: '+r.value.toFixed(2)+' m. '+r.steps.join('; ')+'. '+r.assumptions,goal:input};}
+
+export function reasoningReply(input){
+ const old=legacyReply(input);if(old)return old;
+ if(typeof input!=='string'||input.length>500)return null;
+ const q=input.trim().normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/^jarvis,?\s+/,'');
+ const num=s=>Number(s.replace(',','.'));let m,p;
+ if(m=q.match(/^qual (?:a|o) (?:distancia de )?pre-carregamento (?:para|a) (\d+(?:[.,]\d+)?) km\/h,? (?:com )?(\d+(?:[.,]\d+)?) s (?:de latencia )?e (\d+(?:[.,]\d+)?) m de margem\??$/))p={kind:'preload',kmh:num(m[1]),seconds:num(m[2]),margin:num(m[3])};
+ else if(m=q.match(/^quanto (?:de )?memoria (?:ocupam|ocupa) (\d+) texturas? rgba8 de (\d+)\s*[x×]\s*(\d+) sem mipmaps\??$/))p={kind:'texture',count:num(m[1]),width:num(m[2]),height:num(m[3])};
+ else if(m=q.match(/^qual (?:a )?margem (?:de quadro )?para (\d+(?:[.,]\d+)?) fps com (\d+(?:[.,]\d+)?) ms (?:de custo serial|usados)\??$/))p={kind:'frame',fps:num(m[1]),used:num(m[2])};
+ else return null;
+ const r=solveProblem(p);return {text:'Raciocínio simbólico I08: '+r.value.toFixed(2)+' '+r.unit+'. '+r.steps.join('; ')+'. '+r.assumptions,goal:input};
+}

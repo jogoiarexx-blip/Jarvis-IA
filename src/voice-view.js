@@ -10,7 +10,7 @@ export function mountVoice({isBusy=()=>false}={}){
  function controls(){const busy=isBusy();$('voice-listen').disabled=!Recognition||!!active||busy;$('voice-listen').textContent=utterance?'Interromper e falar':'🎙 Falar com JARVIS';$('voice-stop').disabled=!active&&!utterance&&!session&&!busy;$('voice-speak').disabled=!supported||!!active||busy;$('voice-session-start').disabled=!Recognition||!supported||busy||!!session||!!active||!!utterance;$('voice-session-count').textContent=session?'Sessão: '+session.turns+'/'+session.maxTurns+' turnos enviados (até 90 s).':'Sessão automática desligada.';}
  function refreshVoices(){voices=voiceOptions(synth?.getVoices()||[]);const select=$('voice-select'),old=select.value;select.replaceChildren(new Option('Padrão em português',''));voices.forEach(v=>select.add(new Option(v.name+' ('+v.lang+')',v.voiceURI)));if([...select.options].some(o=>o.value===old))select.value=old;}
  function cancelMedia(){generation++;clearTimeout(listenTimer);clearTimeout(reopenTimer);listenTimer=reopenTimer=null;const r=active;active=null;if(r)try{r.abort();}catch{}utterance=null;synth?.cancel();$('voice-interim').textContent='';}
- function endSession(message='Sessão encerrada. Microfone desligado.'){session=null;clearTimeout(sessionTimer);sessionTimer=null;cancelMedia();if(isBusy())suppressReply=true;status(message);controls();}
+ function endSession(message='Sessão encerrada. Microfone desligado.'){const wasSession=!!session;session=null;if(wasSession)$('voice-auto-send').checked=false;clearTimeout(sessionTimer);sessionTimer=null;cancelMedia();if(isBusy())suppressReply=true;status(message);controls();}
  function stop(){endSession('Microfone desligado.');}
  function scheduleListen(){if(!eligible()){if(session)endSession('Sessão encerrada. Toque no microfone para continuar.');return;}const gen=generation;reopenTimer=setTimeout(()=>{if(gen===generation&&eligible())listen(true);else if(session)endSession();},350);}
  function speak(text,continuation=false){if(!supported||active||!visible())return;const parts=speechChunks(text);if(!parts.length){if(session)endSession('Sem resposta falada.');else status('Nenhuma resposta para ler.');return;}cancelMedia();const gen=generation;
@@ -27,7 +27,7 @@ export function mountVoice({isBusy=()=>false}={}){
  r.onresult=e=>{if(active!==r||failed)return;const t=collectRecognition(e,segments);segments=t.segments;captured=t.final;$('voice-interim').textContent=[t.final,t.interim].filter(Boolean).join(' ');};
  r.onerror=e=>{if(active===r){failed=true;captured='';endSession('Reconhecimento: '+e.error+'. Microfone desligado.');}};
  r.onend=()=>{if(active!==r)return;active=null;clearTimeout(listenTimer);listenTimer=null;$('voice-interim').textContent='';controls();
- if(!failed&&captured&&$('message').value===initial&&!isBusy()&&visible()&&!attachment()){
+ if(!failed&&captured&&$('message').value===initial&&!isBusy()&&visible()&&!attachment()&&(!session||Date.now()<session.deadline)){
  $('message').value=captured;status('Fala transcrita. Revise e pressione Enviar.');
  if($('voice-auto-send').checked){if(session)session=countVoiceTurn(session);voiceSubmitting=true;status('Enviando transcrição...');try{$('chat').requestSubmit();}finally{voiceSubmitting=false;}controls();}
  else if(session)endSession('Transcrição no rascunho; sessão encerrada.');

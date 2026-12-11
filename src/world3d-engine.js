@@ -21,7 +21,7 @@ export function createWorld3d(spec){
 export function bootWorld3d(spec,create){
  const $=id=>document.getElementById(id),canvas=$('screen'),status=$('status'),hud=$('hud');
  const notify=state=>{if(parent!==window)parent.postMessage({type:'jarvis-cp78-preview',state},'*');};
- const gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
+ let gl;try{gl=canvas.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});}catch{status.textContent='WebGL indisponível neste navegador.';notify('unavailable');return;}
  if(!gl){status.textContent='WebGL indisponível neste navegador.';notify('unavailable');return;}
  const vertex='attribute vec3 aPos;attribute vec3 aNormal;attribute vec3 aColor;uniform vec3 uEye;uniform vec2 uYaw;uniform float uAspect;uniform vec3 uOffset;uniform float uScale;uniform vec3 uTint;varying vec3 vColor;varying float vDepth;void main(){vec3 world=aPos*uScale+uOffset;vec3 d=world-uEye;float x=d.x*uYaw.y-d.z*uYaw.x;float z=d.x*uYaw.x+d.z*uYaw.y;gl_Position=vec4(x*1.6/uAspect,d.y*1.6,z*1.0025-0.100125,z);vDepth=z;float light=0.50+0.50*max(dot(aNormal,normalize(vec3(0.4,0.8,-0.5))),0.0);vColor=aColor*uTint*light;}';
  const fragment='precision mediump float;varying vec3 vColor;varying float vDepth;void main(){float fog=smoothstep(10.0,38.0,vDepth);gl_FragColor=vec4(mix(vColor,vec3(0.10,0.15,0.20),fog),1.0);}';
@@ -49,5 +49,6 @@ export function bootWorld3d(spec,create){
  draw(cubeMesh,s.exit.x,.65,s.exit.z,1.05,s.collected===s.crystals.length?.25:.85,s.collected===s.crystals.length?1:.25,.2);
  const text='Cristais '+s.collected+'/'+s.crystals.length+' | '+Math.floor(s.time)+' s';if(hud.textContent!==text)hud.textContent=text;const msg=s.status==='won'?'Vitória!':paused?'Pausado':s.collected===s.crystals.length?'Saída liberada: encontre o portal verde.':'Explore e encontre os cristais.';if(status.textContent!==msg)status.textContent=msg;
  if(!announced){if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL no primeiro quadro');announced=true;notify('ready');}requestAnimationFrame(frame);}catch(e){stopped=true;status.textContent='Falha de renderização: '+e.message;notify('error');}}
- requestAnimationFrame(frame);
+ // Render the first frame synchronously: hidden or offscreen iframes may throttle RAF.
+ frame(performance.now());
 }

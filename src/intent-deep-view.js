@@ -3,7 +3,7 @@ import {readExpanded} from './intent-v2-view.js';
 let cachedRaw=null,cachedBundle=emptyDeepBundle();
 export function readDeep(){try{const raw=localStorage.getItem(DEEP_KEY);if(raw!==cachedRaw){cachedBundle=raw?validateDeepBundle(JSON.parse(raw)):emptyDeepBundle();cachedRaw=raw;}return cachedBundle;}catch{return emptyDeepBundle();}}
 export function mountDeep(){
- const $=id=>document.getElementById(id),out=$('intent-deep-result');let worker=null,timer=null,calibration=null,calibrationTimer=null,external=null,externalTimer=null,ensemble=null,ensembleTimer=null;
+ const $=id=>document.getElementById(id),out=$('intent-deep-result');let worker=null,timer=null,calibration=null,calibrationTimer=null,external=null,externalTimer=null,ensemble=null,ensembleTimer=null,sparse=null,sparseTimer=null;
  function render(){const b=readDeep();$('intent-deep-status').textContent=PARAMETERS+' parâmetros · '+b.model.examples.length+' exemplos adicionais · '+(b.enabled?'ATIVA':b.model.weights?'treinada, inativa':'não treinada');$('intent-deep-activate').disabled=!!worker||!b.model.weights||!activationGate(b.model).ok;$('intent-deep-disable').disabled=!!worker||!b.enabled;$('intent-deep-test').disabled=!!worker||!b.model.weights;}
  function save(b){localStorage.setItem(DEEP_KEY,JSON.stringify(validateDeepBundle(b)));render();}
  function finish(){clearTimeout(timer);worker?.terminate();worker=null;for(const id of ['intent-deep-train','intent-deep-reset'])$(id).disabled=false;$('intent-deep-stop').disabled=true;render();}
@@ -22,6 +22,9 @@ export function mountDeep(){
  function finishEnsemble(message){clearTimeout(ensembleTimer);ensemble?.terminate();ensemble=null;$('ensemble-run').disabled=false;$('ensemble-stop').disabled=true;if(message)$('ensemble-result').textContent=message;}
  $('ensemble-run').onclick=()=>{if(ensemble)return;try{ensemble=new Worker(new URL('./neural-ensemble-worker.js',import.meta.url),{type:'module'});$('ensemble-run').disabled=true;$('ensemble-stop').disabled=false;$('ensemble-result').textContent='Treinando três redes e comparando decisões…';ensemble.onmessage=e=>{try{if(!e.data.ok)throw Error(e.data.error);$('ensemble-result').textContent=JSON.stringify(e.data.report,null,2);}catch(err){$('ensemble-result').textContent=err.message;}finally{finishEnsemble();}};ensemble.onerror=()=>finishEnsemble('Falha no Worker; modelo ativo preservado.');ensembleTimer=setTimeout(()=>finishEnsemble('Tempo limite; modelo ativo preservado.'),120000);ensemble.postMessage({});}catch(e){finishEnsemble(e.message);}};
  $('ensemble-stop').onclick=()=>finishEnsemble('Experimento cancelado; modelo ativo preservado.');
+ function finishSparse(message){clearTimeout(sparseTimer);sparse?.terminate();sparse=null;$('sparse-run').disabled=false;$('sparse-stop').disabled=true;if(message)$('sparse-result').textContent=message;}
+ $('sparse-run').onclick=()=>{if(sparse)return;try{sparse=new Worker(new URL('./sparse-intent-worker.js',import.meta.url),{type:'module'});$('sparse-run').disabled=true;$('sparse-stop').disabled=false;$('sparse-result').textContent='Treinando classificador esparso de referência…';sparse.onmessage=e=>{try{if(!e.data.ok)throw Error(e.data.error);$('sparse-result').textContent=JSON.stringify(e.data.report,null,2);}catch(err){$('sparse-result').textContent=err.message;}finally{finishSparse();}};sparse.onerror=()=>finishSparse('Falha no Worker; modelo ativo preservado.');sparseTimer=setTimeout(()=>finishSparse('Tempo limite; modelo ativo preservado.'),120000);sparse.postMessage({});}catch(e){finishSparse(e.message);}};
+ $('sparse-stop').onclick=()=>finishSparse('Experimento cancelado; modelo ativo preservado.');
  window.addEventListener('jarvis-deep-updated',render);
  render();
 }

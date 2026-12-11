@@ -19,6 +19,7 @@ const relations=[
  ['backprop','loss','A perda define o objetivo; retropropagação calcula seus gradientes.','Acompanhe perda de treino e validação e verifique gradientes numericamente.'],
  ['mipmap','atlas','Mipmaps de um atlas podem misturar regiões vizinhas durante amostragem.','Reserve bordas adequadas e compare texturas a várias distâncias.']
 ];
+export function technicalRelations(){return relations.map(r=>r.slice());}
 const diagnostics=[
  {id:'fps',match:/\b(?:fps (?:baixo|caiu|instavel)|queda de fps|baixo fps|jogo (?:esta )?(?:lento|travando)|gargalo de desempenho|travamentos no jogo)\b/,hypotheses:['CPU: lógica, física, IA ou submissão gráfica','GPU: shaders, resolução, sombras ou passes','Carregamento: streaming, alocação ou coleta de lixo'],evidence:['Dispositivo, resolução e cena reproduzível','Tempo de quadro CPU/GPU, percentis e draw calls','Comparação com resolução menor e recursos gráficos controlados'],topics:['fps','cpu','gpu','profiling']},
  {id:'loading',match:/\b(?:carregamento (?:lento|demorado)|demora para carregar|jogo demora (?:a|para) carregar|tempo de carregamento alto)\b/,hypotheses:['Transferência de assets','Decodificação ou descompressão','Criação de recursos e compilação de shaders'],evidence:['Tamanho transferido e tempo de rede','Tempos de decodificação e criação de recursos','Pico de memória e comparação de carregamento frio/quente'],topics:['streaming','cache','profiling']},

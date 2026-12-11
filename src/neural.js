@@ -8,8 +8,9 @@ export class NeuralNetwork{
  predict(x){return this.forward(x).y;}
  train(rows,epochs=100,rate=0.8){
  if(!Array.isArray(rows)||!rows.length||rows.length>1000||!Number.isInteger(epochs)||epochs<1||epochs>10000||!Number.isFinite(rate)||rate<=0||rate>1)throw Error('Parâmetros inválidos.');
- for(const r of rows){this.forward(r.x);if(!Number.isFinite(r.y)||r.y<0||r.y>1)throw Error('Alvo inválido.');}
- for(let e=0;e<epochs;e++)for(const {x,y} of rows){const f=this.forward(x),d=(f.y-y)*f.y*(1-f.y);const dh=f.h.map((h,i)=>d*this.v[i]*h*(1-h));for(let i=0;i<4;i++){this.v[i]-=rate*d*f.h[i];this.b[i]-=rate*dh[i];for(let j=0;j<2;j++)this.w[i][j]-=rate*dh[i]*x[j];}this.c-=rate*d;}
+ for(const r of rows){if(!Array.isArray(r?.x)||r.x.length!==2||r.x.some(v=>!Number.isFinite(v)||v<0||v>1))throw Error('Use duas entradas entre 0 e 1.');if(!Number.isFinite(r.y)||r.y<0||r.y>1)throw Error('Alvo inválido.');}
+ const h=new Float64Array(4),dh=new Float64Array(4);
+ for(let e=0;e<epochs;e++)for(const {x,y} of rows){let sum=this.c;for(let i=0;i<4;i++){h[i]=sigmoid(this.w[i][0]*x[0]+this.w[i][1]*x[1]+this.b[i]);sum+=h[i]*this.v[i];}const prediction=sigmoid(sum),d=(prediction-y)*prediction*(1-prediction);for(let i=0;i<4;i++)dh[i]=d*this.v[i]*h[i]*(1-h[i]);for(let i=0;i<4;i++){this.v[i]-=rate*d*h[i];this.b[i]-=rate*dh[i];for(let j=0;j<2;j++)this.w[i][j]-=rate*dh[i]*x[j];}this.c-=rate*d;}
  return this.loss(rows);
  }
  loss(rows){return rows.reduce((s,r)=>s+(this.predict(r.x)-r.y)**2,0)/rows.length;}

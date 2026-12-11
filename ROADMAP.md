@@ -1,4 +1,6 @@
 # JARVIS IA
+
+**Versão integrada: 0.8.0-beta.1; candidata: 0.8.1-beta.1.** O histórico de CP01–90 permanece intacto; os títulos V1–V4 abaixo são nomes de ciclos de desenvolvimento, não releases estáveis. A proposta 4.0.0 foi suspensa. O [roadmap de maturidade](ROADMAP-BETA.md) passa a orientar as próximas versões.
 - CP00: implementado.
 - CP01: edição, exclusão, importação validada e testes automatizados implementados; CI aprovado.
 - CP02: grafo de conceitos, visualização filtrável e diagnóstico implementados; CI aprovado.
@@ -80,45 +82,45 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 
 ### Fase 3 — Memória e aprendizado
 - CP61: Memória de curto e longo prazo — implementado; central de memória, anotações revisadas persistentes, recuperação da conversa atual e do projeto ativo, backup validado; CI 324/324, Chromium 114 verificações e Pages aprovados.
-- CP62: Memória semântica avançada — implementado; recuperação híbrida CP57/CP61, escopos isolados, avaliação sintética; CI a verificar.
-- CP63: Associação entre conhecimentos — planejado.
-- CP64: Aprendizado com erros e correções — planejado.
-- CP65: Consolidação e revisão de conhecimentos — planejado.
+- CP62: Memória semântica avançada — implementado; recuperação híbrida CP57/CP61, escopos isolados, avaliação sintética; CI 329/329, Chromium 117 verificações; CP62 publicado.
+- CP63: Associação entre conhecimentos — implementado; grafo associativo delimitado, relações técnicas, vínculos revisados, sugestões de problemas/soluções e exploração com proveniência; CI a verificar.
+- CP64: Aprendizado com erros e correções — integrado à main ef00c65; registro explícito de tentativas, evidências, revisão e resultado, recuperação conservadora por escopo, backup validado; CI do PR aprovado, deploy a verificar.
+- CP65: Consolidação e revisão de conhecimentos — integrado à main c712cdf; auditoria não destrutiva de duplicidades, divergências e idade, decisões justificadas com referência à versão analisada, escopos isolados, backup validado; CI do PR aprovado, deploy a verificar.
 
 ### Fase 4 — Raciocínio e autonomia
-- CP66: Raciocínio lógico avançado — planejado.
-- CP67: Investigação de causas de problemas — planejado.
-- CP68: Comparação de soluções alternativas — planejado.
-- CP69: Planejamento dinâmico — planejado.
-- CP70: Autonomia supervisionada dos agentes — planejado.
+- CP66: Raciocínio lógico avançado — integrado à main f22a8e0; encadeamento de regras, negação explícita, suspensão por conflito, provas e comparação de hipóteses temporárias; CI do PR aprovado, deploy a verificar.
+- CP67: Investigação de causas de problemas — integrado à main 363d4b9; catálogo de hipóteses e testes controlados em cinco categorias, evidências declaradas, experiências anteriores isoladas por escopo, relatório exportável; CI do PR aprovado, deploy a verificar.
+- CP68: Comparação de soluções alternativas — integrado à main c509ef0; matriz ponderada com cinco critérios, filtro de compatibilidade, notas desconhecidas, empates, dominância e exportação; CI do PR aprovado, deploy a verificar.
+- CP69: Planejamento dinâmico — integrado à main 011e50d; grafo de tarefas, dependências, prioridades, registro de falhas e novas tentativas, revisão supervisionada, backup e exportação; CI do PR aprovado, deploy a verificar.
+- CP70: Autonomia supervisionada dos agentes — integrado à main 3c4591b; orquestração local CP45/CP64/CP67/CP68/CP69, aprovação explícita, limite de ações e relatórios, cancelamento e bloqueio de falhas; CI do PR aprovado após correção do aviso, deploy a verificar.
 
 ### Fase 5 — Programação inteligente
-- CP71: Análise sintática profunda de códigos (AST) — planejado.
-- CP72: Compreensão de arquiteturas de software — planejado.
-- CP73: Geração de código por componentes — planejado.
-- CP74: Correções envolvendo múltiplos arquivos — planejado.
-- CP75: Ambiente isolado de execução e testes — planejado.
+- CP71: Análise sintática profunda de códigos (AST) — integrado à main 2ff0c87 para JavaScript; parser Acorn local, inventário estrutural, erros sintáticos, chamadas e alertas de laços; CI do PR aprovado após correção MIME do servidor Chromium, deploy a verificar.
+- CP72: Compreensão de arquiteturas de software — integrado à main 1606690; mapa AST de imports relativos, módulos, dependentes, ciclos e alcance transitivo de revisão, cobertura parcial explícita; CI do PR aprovado, deploy a verificar.
+- CP73: Geração de código por componentes — integrado à main 57567d8; seis modelos parametrizados, contrato de API, validação AST, caminhos e colisões declaradas, exportação JS; CI do PR aprovado, deploy a verificar.
+- CP74: Correções envolvendo múltiplos arquivos — integrado à main e568b0e; operações exatas, nova candidata, comparação AST/arquitetura, bloqueios e pacote revisado; CI do PR aprovado, deploy a verificar.
+- CP75: Ambiente isolado de execução e testes — integrado à main e961ea7; interpretador AST restrito a funções numéricas/booleanas, casos esperados, orçamento, Worker cancelável e relatório; CI do PR aprovado, deploy a verificar.
 
 ### Fase 6 — Desenvolvimento de jogos
-- CP76: Interpretação aprofundada de GDDs — planejado.
-- CP77: Criação de jogos 2D mais completos — planejado.
-- CP78: Criação de protótipos 3D — planejado.
-- CP79: Geração de mapas, fases e missões — planejado.
-- CP80: Evolução e otimização de jogos existentes — planejado.
+- CP76: Interpretação aprofundada de GDDs — integrado à main 8fd5d91; extração rastreável, 11 categorias temáticas, sinalizações de restrições e ambiguidades, cobertura, rascunho CP69 e exportação; CI do PR aprovado, deploy a verificar.
+- CP77: Criação de jogos 2D mais completos — integrado à main 7d61f27; arena Canvas 2D parametrizada, ondas, combate, obstáculos, economia e melhorias, componentes CP73, prévia e exportação; CI do PR aprovado, deploy a verificar.
+- CP78: Criação de protótipos 3D — integrado à main 8fc1830; labirinto conectado por semente, primeira pessoa, colisões e coleta, WebGL agrupado, qualidade leve e prévia isolada; CI do PR aprovado após correção de inicialização WebGL, deploy a verificar.
+- CP79: Geração de mapas, fases e missões — integrado à main 8fc26fb; campanha determinística de 2–6 fases, objetivos acessíveis, missões opcionais, recompensas, desbloqueio, prévia tática e manifesto JSON; CI do PR aprovado, deploy a verificar.
+- CP80: Evolução e otimização de jogos existentes — integrado à main b619d63; inventário local, duplicatas SHA-256, auditoria, modelos, hipóteses de otimização e comparação A/B declarada com critérios visuais e gameplay; CI do PR aprovado, deploy a verificar.
 
 ### Fase 7 — Integração e comunicação
-- CP81: Integração bidirecional com GameForge — planejado.
-- CP82: Integração com Open Bot — planejado.
-- CP83: Conhecimentos de emulação, recomp e decomp — planejado.
-- CP84: Comunicação por voz mais natural — planejado.
-- CP85: Compreensão multimodal de arquivos — planejado.
+- CP81: Integração bidirecional com GameForge — lado Jarvis integrado à main cc1525c; lado GameForge integrado à main 9959bf2; backup v1 de entrada e revisão JSON de retorno vinculada por SHA-256; CI dos dois projetos aprovado, deploy e teste ponta a ponta a verificar.
+- CP82: Integração com Open Bot — integrado à main d26e726 como intercâmbio manual de tarefas/retornos, escopo e revisão base, SHA-256, aprovação de exportação e conferência de evidências declaradas; adaptador API do Open Bot não confirmado; CI do PR aprovado, deploy a verificar.
+- CP83: Conhecimentos de emulação, recomp e decomp — integrado à main b4800b8; nove áreas técnicas, classificação lexical de logs com evidência por linha, distinção de métricas, protocolos de diagnóstico e referências versionadas de dois projetos; CI do PR aprovado, deploy a verificar.
+- CP84: Comunicação por voz mais natural — integrado à main 47fb366; sessão opcional alternada de 5 turnos/90 s, transcrição incremental, interrupção, limites e cancelamento por contexto; CI do PR aprovado, teste com microfone real a verificar.
+- CP85: Compreensão multimodal de arquivos — integrado à main e455727; análise conjunta de até 8 arquivos com ferramentas existentes, evidências rastreáveis, associações lexicais e cobertura parcial explícita; CI do PR aprovado, deploy a verificar.
 
 ### Fase 8 — Desempenho e validação
-- CP86: Otimização do processamento neural — planejado.
-- CP87: Redução do consumo de memória — planejado.
-- CP88: Aprendizado adaptativo supervisionado — planejado.
-- CP89: Auditoria geral e correção de regressões — planejado.
-- CP90: Validação e lançamento da V4.0 — planejado.
+- CP86: Otimização do processamento neural — integrado à main e8d7539; reutilização de buffers no treino de intenções e rede supervisionada, preditor por snapshot, benchmark A/B pareado com verificação de equivalência; CI do PR aprovado, ganho de treino não demonstrado.
+- CP87: Redução do consumo de memória — integrado à main 6b35f34; armazenamento híbrido esparso/denso Float32 sem quantização, contagem de buffers, liberação explícita do índice derivado e testes de equivalência; CI aprovado, buffers 249480 → 14985 bytes.
+- CP88: Aprendizado adaptativo supervisionado — integrado à main 7b7dec2; treino de candidata CP56 com correções revisadas, validação separada, regressão por exemplo, aprovação e reversão na sessão; CI aprovado (515 testes, 196 verificações Chromium).
+- CP89: Auditoria geral e correção de regressões — integrado à main c2eebb2; relatório de evidências, backup V2 compatível com V1, mediana corrigida, encerramento do envio automático de voz e novos testes; CI aprovado (519 testes e 196 verificações Chromium).
+- CP90: Validação e reclassificação para 0.8.0-beta.1 — proposta V4.0 suspensa por decisão de maturidade; identificação da Beta, notas, compatibilidade de backup e Chromium obrigatório no CI. Aprovação final e deploy a verificar.
 
 - CP51-U (intermediário): interface chat-first, ferramentas recolhidas, saudação com data local, rotina manual e clima opcional Open-Meteo; CI e navegador a verificar.
 

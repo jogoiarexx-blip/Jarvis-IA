@@ -1,0 +1,31 @@
+# Roadmap de maturidade — JARVIS IA
+## Política de versões
+Versão de referência integrada: **0.8.0-beta.1** (main 201d791; 521 testes e 199 verificações Chromium). Candidata **0.8.1-beta.1** em validação. Os CP01–90 registram o desenvolvimento anterior; não representam releases estáveis nem porcentagem de inteligência. Preservar ferramentas, dados, pesos e histórico. A antiga proposta V4.0 foi suspensa antes de integrar à main. As versões seguintes são metas condicionais, não funcionalidades entregues.
+
+| Versão alvo | Prioridade | Critério mínimo de aceite proposto |
+|---|---|---|
+| 0.8.0-beta.1 | Consolidar base | CI integral, Chromium obrigatório, backup V1/V2 e identificação coerente; publicação conferida separadamente. |
+| 0.8.1 | Estabilidade e usabilidade (candidata em validação; Android físico pendente) | Resolver falhas reproduzíveis de maior impacto, verificar fluxos de chat, memória e arquivos em desktop e Android; sem regressões nos testes atuais. |
+| 0.8.2 | Compreensão de comandos | Corpus novo de pelo menos 100 comandos reais revisados, incluindo ambiguidade, negações e desconhecidos; pelo menos 85% de decisões corretas e zero autorizações indevidas. Comparar com baseline congelada. |
+| 0.8.3 | Redes neurais | Aprovar gates atuais sem reduzir exigências; superar baseline em conjunto independente, registrar erros aceitos, rejeições e latência; manter fallback conservador. |
+| 0.8.4 | Aprendizado e memória | Demonstrar ganho em correções reais não usadas no treino de validação, sem regressão por exemplo nos conjuntos protegidos; desfazer alteração e restaurar backup. |
+| 0.8.5 | Programação | Resolver pelo menos 7 de 10 tarefas JavaScript reais em repositórios de teste, com testes automatizados independentes, escopo explícito e revisão; não contar apenas propostas. |
+| 0.9.0 | Modelo de linguagem local | Demonstrar geração de texto e interpretação além de templates, com modelo local identificado e licença verificável; medir memória/latência no hardware-alvo. Não exigir treinar do zero se inviável. |
+| 0.9.5 | Agentes supervisionados | Executar fluxos completos de diagnóstico, proposta, teste e revisão em pelo menos três projetos reais; confirmar integrações, impedir publicação sem autorização e permitir cancelamento. |
+| 1.0.0 | Assistente funcional validado | Critérios anteriores satisfeitos, testes externos de utilidade, estabilidade em desktop/Android, privacidade e backup verificados, limites documentados. |
+
+## Distribuição inicial de esforço
+- 40% inteligência central e compreensão.
+- 25% programação e uso efetivo de ferramentas.
+- 20% aprendizado, memória e raciocínio.
+- 10% agentes supervisionados.
+- 5% interface e novas ferramentas.
+
+## Método de avaliação
+Congelar os conjuntos finais antes de desenvolver; separar treino, calibração e teste. Registrar revisão Git, hardware, entradas, resultados completos e falhas. Não ajustar critérios após consultar o teste final; se usado para desenvolvimento, preparar nova avaliação independente. Nunca usar número de checkpoints como nota de qualidade. As metas numéricas são critérios iniciais propostos, não medições. Priorizar computadores modestos e funcionamento local quando possível; não prometer offline para recursos que dependem do navegador ou CDN.
+
+## Limitações atuais
+Não há LLM próprio de linguagem livre. Redes profundas e atenção têm limitações comprovadas; manter experimental e gates conservadores. Geração de jogos usa modelos parametrizados, análise multimodal usa leitores especializados e agentes externos ainda dependem de revisão e intercâmbio manual. Ver AUDITORIA-V4.md e VALIDACAO-V4.md para evidências. Nenhuma capacidade futura deve ser anunciada como entregue sem teste.
+
+## Registro 0.8.1-beta.1
+Corrigidos fluxos de perda de rascunho e saída após falha de salvamento, detecção de alteração do histórico em outra aba, limpeza do rascunho ao excluir conversa ativa e busca textual de módulos. Smoke verifica navegação, proteção de histórico e versão. Não avançar para 0.8.2 como versão validada enquanto a 0.8.1 não tiver evidência suficiente em desktop e Android real.

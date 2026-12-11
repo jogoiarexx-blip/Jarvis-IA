@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {trainIntent,predictIntent,createIntentPredictor,emptyState,evaluateIntent} from '../src/intent-neural.js';
+import {NeuralNetwork,xor} from '../src/neural.js';
+import {benchmarkNeural} from '../src/neural-benchmark.js';
+function referenceTrain(net,rows,epochs,rate){for(let e=0;e<epochs;e++)for(const {x,y} of rows){const f=net.forward(x),d=(f.y-y)*f.y*(1-f.y),dh=f.h.map((h,i)=>d*net.v[i]*h*(1-h));for(let i=0;i<4;i++){net.v[i]-=rate*d*f.h[i];net.b[i]-=rate*dh[i];for(let j=0;j<2;j++)net.w[i][j]-=rate*dh[i]*x[j];}net.c-=rate*d;}return net.loss(rows);}
+test('CP86 treinamento de intenções idêntico com buffers reutilizados',()=>{for(const seed of [1,37,99]){const a=trainIntent([],{epochs:8,seed,reuseBuffers:false}),b=trainIntent([],{epochs:8,seed});assert.deepEqual(a,b);assert.deepEqual(evaluateIntent(a.state),evaluateIntent(b.state));}});
+test('CP86 rede supervisionada preserva pesos e perda bit a bit',()=>{for(const seed of [1,42,99]){const a=new NeuralNetwork(seed),b=new NeuralNetwork(seed),rows=[...xor,{x:[.4,.7],y:.3}];assert.equal(referenceTrain(a,rows,200,.8),b.train(rows,200,.8));assert.deepEqual(a.snapshot(),b.snapshot());}});
+test('CP86 dados inválidos não alteram pesos',()=>{const a=new NeuralNetwork(),p=a.snapshot();assert.throws(()=>a.train([...xor,{x:[0,1],y:NaN}]));assert.deepEqual(a.snapshot(),p);});
+test('CP86 inferência preparada equivalente e isolada de mutação',()=>{const {state}=trainIntent([],{epochs:5}),p=createIntentPredictor(state),text='converter para png',expected=predictIntent(state,text);assert.deepEqual(p(text),expected);state.weights.fill(0);assert.deepEqual(p(text),expected);assert.throws(()=>p('x'.repeat(501)));assert.deepEqual(createIntentPredictor(emptyState())(text),predictIntent(emptyState(),text));});
+test('CP86 benchmark pareado registra tempos e igualdade sem exigir velocidade',()=>{const r=benchmarkNeural({epochs:3,queries:16,pairs:2});assert.equal(r.identical,true);assert.equal(r.training.baselineMs.length,2);assert.ok(r.training.optimizedMs.every(x=>x>=0));assert.equal(r.workspace.optimizedActivationArraysPerTraining,2);assert.ok(r.workspace.baselineActivationArraysPerTraining>2);assert.equal(r.inference.optimizedMs.length,2);assert.throws(()=>benchmarkNeural({epochs:41}));console.log('CP86 benchmark',JSON.stringify(r));});
+
+import {sampleMedian} from '../src/neural-benchmark.js';
+test('CP89 mediana de amostras pares e ímpares correta',()=>{assert.equal(sampleMedian([2,8]),5);assert.equal(sampleMedian([9,1,5]),5);assert.equal(sampleMedian([1,2,3,4]),2.5);assert.throws(()=>sampleMedian([]));assert.throws(()=>sampleMedian([NaN]));});

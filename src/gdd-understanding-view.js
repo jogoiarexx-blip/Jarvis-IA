@@ -1,0 +1,13 @@
+import {analyzeGdd,draftGddPlan,formatGdd} from './gdd-understanding.js';
+export function mountGddUnderstanding(openPlan){
+ const $=id=>document.getElementById(id),out=$('gdd-deep-result'),list=$('gdd-deep-items');let report=null,draft=null,busy=false;
+ function clearDraft(){draft=null;$('gdd-deep-draft').value='';$('gdd-deep-transfer').disabled=true;$('gdd-deep-export').disabled=!report;}
+ function clear(){report=null;list.replaceChildren();out.textContent='';$('gdd-deep-detail').textContent='';clearDraft();}
+ for(const id of ['gdd-deep-source','gdd-deep-name','gdd-deep-revision'])$(id).oninput=clear;
+ $('gdd-deep-file').onchange=async()=>{if(busy)return;busy=true;clear();try{const f=$('gdd-deep-file').files[0];if(!f)return;if(!/\.(md|txt)$/i.test(f.name)||f.size>100000)throw Error('Use Markdown ou TXT de até 100 mil bytes');const t=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());$('gdd-deep-name').value=f.name;$('gdd-deep-source').value=t;}catch(e){out.textContent=e.message;}finally{busy=false;$('gdd-deep-file').value='';}};
+ $('gdd-deep-run').onclick=()=>{if(busy)return;clear();try{report=analyzeGdd($('gdd-deep-source').value,{name:$('gdd-deep-name').value,revision:$('gdd-deep-revision').value});out.textContent=formatGdd(report);$('gdd-deep-detail').textContent=JSON.stringify(report,null,2);for(const r of report.rows){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=r.id;check.onchange=clearDraft;label.append(check,document.createTextNode(' '+r.id+' | '+r.text+(r.flags.length?' ['+r.flags.join('; ')+']':'')));list.append(label);}$('gdd-deep-export').disabled=false;}catch(e){out.textContent=e.message;}};
+ $('gdd-deep-plan').onclick=()=>{if(!report)return;clearDraft();try{draft=draftGddPlan(report,[...list.querySelectorAll('input:checked')].map(x=>x.value));$('gdd-deep-draft').value=draft.draft;$('gdd-deep-transfer').disabled=false;out.textContent=formatGdd(report)+'\n\n'+draft.warning;}catch(e){out.textContent=e.message;}};
+ $('gdd-deep-transfer').onclick=async()=>{if(!draft||!confirm('Enviar rascunho ao planejamento? O plano ativo não será alterado.'))return;try{await openPlan(draft);}catch(e){out.textContent=e.message;}};
+ $('gdd-deep-export').onclick=()=>{if(!report)return;const u=URL.createObjectURL(new Blob([JSON.stringify({report,draft},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='jarvis-gdd.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+ return {prepare(){out.textContent='Cole ou carregue o GDD em Markdown/TXT. Selecione requisitos após revisão.';}};
+}

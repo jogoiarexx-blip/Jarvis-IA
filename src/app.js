@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:otimizar jogo existente|auditar desempenho do jogo)[.!?\s]*$/i.test(input)){out.textContent='Auditoria de otimização preparada. Selecione a pasta ou arquivos do jogo, revise os achados e compare medições A/B. Nenhuma alteração será aplicada automaticamente.';nextModule('gameopt-run','Abrir otimização de jogos',async()=>{(await modules.get('gameopt-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?(?:criar campanha|gerar campanha|gerar mapas e miss[oõ]es)[.!?\s]*$/i.test(input)){out.textContent='Campanha preparada. Configure fases, dificuldade e semente, revise e gere mapas e missões com conectividade validada.';nextModule('campaign-plan','Abrir gerador de campanhas',async()=>{(await modules.get('campaign-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
  if(/^\s*(?:jarvis[, ]+)?(?:criar mundo 3d|gerar mundo 3d|criar prot[oó]tipo 3d)[.!?\s]*$/i.test(input)){out.textContent='Protótipo 3D preparado. Configure mapa, cristais, qualidade e semente; revise antes de gerar.';nextModule('world3d-plan','Abrir criador de mundos 3D',async()=>{(await modules.get('world3d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -327,3 +329,6 @@ dashboard.onOpen('world3d-plan',()=>modules.get('world3d-plan'));
 
 modules.register('campaign-plan',()=>import('./campaign-generation-view.js').then(m=>m.mountCampaign()));
 dashboard.onOpen('campaign-plan',()=>modules.get('campaign-plan'));
+
+modules.register('gameopt-run',()=>import('./game-optimization-view.js').then(m=>m.mountGameOptimization()));
+dashboard.onOpen('gameopt-run',()=>modules.get('gameopt-run'));

@@ -14,9 +14,12 @@ jobs:
           node-version: '22'
       - run: node --test tests/education-neural.test.js
       - run: node knowledge/integration/train-neural.mjs
+      - run: node --test tests/education-i09.test.js
+      - run: node knowledge/integration/benchmark-i09.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: education-neural-i05
           path: |
             knowledge/integration/education-weights.json
             knowledge/integration/education-metrics.json
+            knowledge/integration/i09-benchmark.json

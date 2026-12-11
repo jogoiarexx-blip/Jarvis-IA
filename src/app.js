@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:aprendizado adaptativo|treinar com corre[cç][oõ]es)[.!?\s]*$/i.test(input)){out.textContent='Aprendizado adaptativo preparado. Informe correções e exemplos separados de validação; treine uma candidata sem substituir a rede atual.';nextModule('adaptive-plan','Abrir aprendizado adaptativo',async()=>{(await modules.get('adaptive-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?(?:analisar arquivos em conjunto|an[aá]lise multimodal)[.!?\s]*$/i.test(input)){out.textContent='Análise conjunta preparada. Abra o painel, selecione os arquivos e informe projeto, revisão e pergunta. Revise o plano antes de executar.';nextModule('multifile-plan','Abrir análise multimodal',async()=>{(await modules.get('multifile-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
  {const emu=input.match(/^\s*(?:jarvis[, ]+)?(?:diagnosticar recomp|emula[cç][aã]o)(?:\s*:\s*(.{1,500}))?\s*$/i);if(emu){out.textContent='Diagnóstico de emulação preparado. Consulte os tópicos técnicos ou informe revisão, cenário e log para classificar evidências; nenhuma causa é confirmada automaticamente.';nextModule('emu-diagnostic-run','Abrir diagnóstico de emulação',async()=>{(await modules.get('emu-diagnostic-run')).prepare(emu[1]||'');});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
@@ -347,3 +349,6 @@ dashboard.onOpen('emu-diagnostic-run',()=>modules.get('emu-diagnostic-run'));
 
 modules.register('multifile-plan',()=>import('./multifile-analysis-view.js').then(m=>m.mountMultifile()));
 dashboard.onOpen('multifile-plan',()=>modules.get('multifile-plan'));
+
+modules.register('adaptive-plan',()=>import('./adaptive-learning-view.js').then(m=>m.mountAdaptive()));
+dashboard.onOpen('adaptive-plan',()=>modules.get('adaptive-plan'));

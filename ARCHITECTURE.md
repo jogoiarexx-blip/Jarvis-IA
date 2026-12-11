@@ -192,3 +192,5 @@ CP90: identificação 0.8.0-beta.1 em package.json e meta jarvis-version da inte
 Reclassificação de produto: a numeração antiga permanece apenas como histórico; nenhum modelo, peso, esquema de armazenamento ou funcionalidade foi removido. Novas releases dependem de critérios de maturidade em ROADMAP-BETA.md.
 
 0.8.1-beta.1: chat compara snapshot bruto de CHAT_KEY antes de gravação ou remoção; não sobrescreve arquivo local inválido ou alterado, protege rascunhos e exige confirmação após falha de save. Não é transação atômica multitab. Busca de ferramentas filtra nomes de botões sem acentos; não carrega módulos adicionais. Teste Chromium em viewport móvel e desktop, não substitui Android físico.
+
+0.8.2-beta.1: baselineConversationalRoute conserva a lógica CP51/0.8.1; languageFallback é chamado somente após resultado none. Frames de paráfrase completos, sem descarte de condições ou argumentos; conversões revalidadas por parseWorkflow, sujeito e formato explícitos; esclarecimento sem execução. Teste autoral de 100 casos e integração com anexo; não constitui entendimento semântico geral ou autorização. CI e avaliação independente pendentes.

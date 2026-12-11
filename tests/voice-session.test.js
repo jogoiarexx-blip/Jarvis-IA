@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {voiceSession,canListen,countVoiceTurn,collectRecognition} from '../src/voice-session.js';
+const row=(text,isFinal)=>Object.assign([{transcript:text}],{isFinal});
+test('CP84 sessão limitada por tempo e cinco turnos',()=>{let s=voiceSession(100);assert.ok(canListen(s,{now:101}));for(let i=0;i<5;i++)s=countVoiceTurn(s);assert.equal(canListen(s,{now:101}),false);assert.equal(canListen(voiceSession(100),{now:90100}),false);});
+test('CP84 não reabre com rascunho, anexo, tela oculta, busy ou opt-out',()=>{const s=voiceSession(0);for(const x of [{draft:'texto'},{attachment:true},{visible:false},{busy:true},{enabled:false}])assert.equal(canListen(s,{now:1,...x}),false);assert.equal(canListen(null),false);});
+test('CP84 acumula finais com resultIndex sem duplicar segmentos',()=>{let a=collectRecognition({results:[row('olá',true),row('como',false)]});assert.equal(a.final,'olá');assert.equal(a.interim,'como');a=collectRecognition({resultIndex:1,results:[row('olá',true),row('como vai',true)]},a.segments);assert.equal(a.final,'olá como vai');assert.equal(a.interim,'');});
+test('CP84 remove interim obsoleto e limita transcrição',()=>{let a=collectRecognition({results:[row('a',true),row('b',false)]});a=collectRecognition({resultIndex:1,results:[row('a',true)]},a.segments);assert.equal(a.interim,'');assert.equal(collectRecognition({results:[row('x'.repeat(3000),true)]}).final.length,2000);});

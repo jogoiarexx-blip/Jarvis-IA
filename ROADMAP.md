@@ -107,10 +107,10 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP80: Evolução e otimização de jogos existentes — integrado à main b619d63; inventário local, duplicatas SHA-256, auditoria, modelos, hipóteses de otimização e comparação A/B declarada com critérios visuais e gameplay; CI do PR aprovado, deploy a verificar.
 
 ### Fase 7 — Integração e comunicação
-- CP81: Integração bidirecional com GameForge — lado Jarvis integrado à main cc1525c; lado GameForge PR #119 em validação; backup v1 de entrada e revisão JSON de retorno vinculada por SHA-256; CI Jarvis aprovado, deploy e integração completa a verificar.
+- CP81: Integração bidirecional com GameForge — lado Jarvis integrado à main cc1525c; lado GameForge integrado à main 9959bf2; backup v1 de entrada e revisão JSON de retorno vinculada por SHA-256; CI dos dois projetos aprovado, deploy e teste ponta a ponta a verificar.
 - CP82: Integração com Open Bot — integrado à main d26e726 como intercâmbio manual de tarefas/retornos, escopo e revisão base, SHA-256, aprovação de exportação e conferência de evidências declaradas; adaptador API do Open Bot não confirmado; CI do PR aprovado, deploy a verificar.
-- CP83: Conhecimentos de emulação, recomp e decomp — implementado na branch de revisão; nove áreas técnicas, classificação lexical de logs com evidência por linha, distinção de métricas, protocolos de diagnóstico e referências versionadas de dois projetos; CI a verificar.
-- CP84: Comunicação por voz mais natural — planejado.
+- CP83: Conhecimentos de emulação, recomp e decomp — integrado à main b4800b8; nove áreas técnicas, classificação lexical de logs com evidência por linha, distinção de métricas, protocolos de diagnóstico e referências versionadas de dois projetos; CI do PR aprovado, deploy a verificar.
+- CP84: Comunicação por voz mais natural — implementado na branch de revisão; sessão opcional alternada de 5 turnos/90 s, transcrição incremental, interrupção, limites e cancelamento por contexto; CI a verificar.
 - CP85: Compreensão multimodal de arquivos — planejado.
 
 ### Fase 8 — Desempenho e validação

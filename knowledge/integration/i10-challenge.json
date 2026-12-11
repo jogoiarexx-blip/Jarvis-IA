@@ -1,0 +1,1 @@
+[{"kind":"preload","kmh":162,"seconds":1.4,"margin":9,"expected":72},{"kind":"texture","width":128,"height":512,"count":7,"expected":1.75},{"kind":"frame","fps":25,"used":17,"expected":23},{"kind":"logic","a":false,"b":false,"op":"implies","expected":true}]

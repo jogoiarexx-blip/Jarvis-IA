@@ -1,0 +1,142 @@
+[
+  {
+    "id": "i09-clarify-0",
+    "text": "Pode detalhar melhor essa solicitação?",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-1",
+    "text": "Não compreendi o que você deseja dizer",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-2",
+    "text": "Explique novamente qual é o objetivo",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-3",
+    "text": "Preciso de mais detalhes sobre seu pedido",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-4",
+    "text": "Qual das alternativas você pretende escolher?",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-5",
+    "text": "Poderia especificar o assunto da pergunta?",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-6",
+    "text": "Fiquei em dúvida sobre sua instrução",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-7",
+    "text": "Você pode esclarecer esse ponto?",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-8",
+    "text": "O que exatamente você quis solicitar?",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-clarify-9",
+    "text": "Não ficou claro qual opção você quer",
+    "intent": "clarify"
+  },
+  {
+    "id": "i09-cancel-0",
+    "text": "Pare com a solicitação anterior",
+    "intent": "cancel"
+  },
+  {
+    "id": "i09-cancel-1",
+    "text": "Cancele o pedido que acabei de fazer",
+    "intent": "cancel"
+  },
+  {
+    "id": "i09-cancel-2",
+    "text": "Não prossiga com essa tarefa",
+    "intent": "cancel"
+  },
+  {
+    "id": "i09-cancel-3",
+    "text": "Interrompa essa operação planejada",
+    "intent": "cancel"
+  },
+  {
+    "id": "i09-cancel-4",
+    "text": "Retire o pedido anterior",
+    "intent": "cancel"
+  },
+  {
+    "id": "i09-unknown-0",
+    "text": "flurbi zantor plim",
+    "intent": "unknown"
+  },
+  {
+    "id": "i09-unknown-1",
+    "text": "xqtr nvmz blak",
+    "intent": "unknown"
+  },
+  {
+    "id": "i09-unknown-2",
+    "text": "zzpl fronk vext",
+    "intent": "unknown"
+  },
+  {
+    "id": "i09-unknown-3",
+    "text": "narp glix trobu",
+    "intent": "unknown"
+  },
+  {
+    "id": "i09-unknown-4",
+    "text": "qzzm pfrt lxx",
+    "intent": "unknown"
+  },
+  {
+    "id": "i09-convert-0",
+    "text": "Converta um documento para outro formato",
+    "intent": "convert"
+  },
+  {
+    "id": "i09-convert-1",
+    "text": "Transforme uma fotografia PNG em JPEG",
+    "intent": "convert"
+  },
+  {
+    "id": "i09-convert-2",
+    "text": "Passe o vídeo para outro formato de arquivo",
+    "intent": "convert"
+  },
+  {
+    "id": "i09-convert-3",
+    "text": "Converta uma planilha em CSV",
+    "intent": "convert"
+  },
+  {
+    "id": "i09-convert-4",
+    "text": "Mude o formato de um arquivo sonoro",
+    "intent": "convert"
+  },
+  {
+    "id": "i09-convert-5",
+    "text": "Transforme um documento de texto em PDF",
+    "intent": "convert"
+  },
+  {
+    "id": "i09-convert-6",
+    "text": "Converta a imagem para WebP",
+    "intent": "convert"
+  },
+  {
+    "id": "i09-convert-7",
+    "text": "Exporte este arquivo em formato diferente",
+    "intent": "convert"
+  }
+]

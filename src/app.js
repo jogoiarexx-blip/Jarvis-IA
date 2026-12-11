@@ -176,6 +176,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(request){out.textContent=styleReply(request.clarify||await contextualAnswer(request.query,{mode:request.mode,projectRequested:request.project}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,request.clarify?{kind:'clarify'}:{kind:'knowledge',goal:request.query},out.textContent);showConversation();e.target.reset();return;}
  }
 
+ // I02: read-only educational lookup after explicit tool routes; never intercept teaching.
+ const education=await import('./education-hybrid.js');
+ const educational=await education.hybridEducationReply(input,{previous:conversation.turns.at(-1),storage:localStorage});
+ if(educational){out.textContent=educational.text;conversation.remember(input,{kind:'knowledge',goal:educational.goal},out.textContent);showConversation();e.target.reset();return;}
+
  const complexCandidate=/\b(?:compare|diferen[cç]a|como|por qu[eê]|porque|causa|causas|explique|explica|o que|oq|o q|melhor|compara[cç][aã]o)\b/i.test(input);
  if(complexCandidate){const {parseComplexQuestion,answerComplexQuestion}=await import('./complex-question.js');const complex=parseComplexQuestion(input);if(complex){const result=answerComplexQuestion(complex,{localLookup:q=>retrieveFacts(data,q,2).map(x=>x.text+' ['+x.source+']').join('; ')});if(result){out.textContent=styleReply(result.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:result.topic},out.textContent);showConversation();e.target.reset();return;}}}
 
@@ -352,3 +357,5 @@ dashboard.onOpen('multifile-plan',()=>modules.get('multifile-plan'));
 
 modules.register('adaptive-plan',()=>import('./adaptive-learning-view.js').then(m=>m.mountAdaptive()));
 dashboard.onOpen('adaptive-plan',()=>modules.get('adaptive-plan'));
+
+import('./education-install-view.js').then(m=>m.mountEducationInstall());

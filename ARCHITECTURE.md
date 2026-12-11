@@ -190,3 +190,5 @@ CP89: backup geral V2 inclui REPLY_KEY e PATCH_FEEDBACK_KEY com validadores exis
 CP90: identificação 0.8.0-beta.1 em package.json e meta jarvis-version da interface. CI oficial não pode ignorar smoke Chromium; contagem mínima de verificações impede redução silenciosa da cobertura acumulada. Testes verificam identidade de versão e compatibilidade do backup V1/V2. Documentação de release separa capacidades, evidências anteriores e limitações abertas. Nenhum gate neural afrouxado.
 
 Reclassificação de produto: a numeração antiga permanece apenas como histórico; nenhum modelo, peso, esquema de armazenamento ou funcionalidade foi removido. Novas releases dependem de critérios de maturidade em ROADMAP-BETA.md.
+
+0.8.1-beta.1: chat compara snapshot bruto de CHAT_KEY antes de gravação ou remoção; não sobrescreve arquivo local inválido ou alterado, protege rascunhos e exige confirmação após falha de save. Não é transação atômica multitab. Busca de ferramentas filtra nomes de botões sem acentos; não carrega módulos adicionais. Teste Chromium em viewport móvel e desktop, não substitui Android físico.

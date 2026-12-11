@@ -10,7 +10,7 @@ export function mountWorkspace({dashboard,isBusy=()=>false}){
  $('sidebar-files').onclick=()=>open('files-input');
  $('home-chat').addEventListener('click',()=>drawer(false));
  $('chat-clear').addEventListener('click',()=>{if(!isBusy())open('message').then(()=>$('message').focus());});
- $('chat-sessions').addEventListener('click',e=>{if(!isBusy()&&e.target.closest('.chat-session'))open('message');});
+ $('chat-sessions').addEventListener('click',e=>{if(!isBusy()&&e.target.closest('.chat-session'))drawer(false);});
  $('module-nav').addEventListener('click',e=>{if(e.target.closest('button'))drawer(false);});
  $('routine-today').onclick=async()=>{if(isBusy())return;await open('message');$('message').value='O que temos que fazer hoje?';$('message').focus();};
  $('chat-attach').onclick=()=>{if(!isBusy()&&!$('chat-file').disabled)$('chat-file').click();};

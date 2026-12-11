@@ -1,18 +1,88 @@
+import {searchConversations} from './chat-history-search.js';
 import {CHAT_KEY,emptyArchive,validateArchive,saveConversation,removeConversation,formatConversation,exportConversation,importConversation} from './chat-archive.js';
-export function mountChat(conversation,{onChange,onSwitch=()=>{},isBusy=()=>false}={}){
+export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>{},isBusy=()=>false}={}){
  const $=id=>document.getElementById(id),status=s=>$('chat-save-status').textContent=s;
- let archive=emptyArchive(),id=crypto.randomUUID(),enabled=false,expectedRaw=null,storageValid=true,visibleTurns=30;
+ let archive=emptyArchive(),id=crypto.randomUUID(),enabled=false,expectedRaw=null,storageValid=true,visibleTurns=30,filter='';
  try{const raw=localStorage.getItem(CHAT_KEY);expectedRaw=raw;if(raw!==null){archive=validateArchive(JSON.parse(raw));enabled=true;const c=archive.chats.find(x=>x.id===archive.active);if(c){id=c.id;conversation.restore(c);$('chat-result').textContent=c.turns.at(-1)?.answer||'';}}}catch(e){storageValid=false;status('Histórico local indisponível; não sobrescrito automaticamente. Exporte a conversa atual e recarregue antes de tentar salvar.');}
  $('chat-save-local').checked=enabled;
  function assertCurrent(){if(!storageValid||localStorage.getItem(CHAT_KEY)!==expectedRaw)throw Error('Histórico alterado em outra aba ou indisponível. Exporte sua conversa e recarregue a página.');}
  function persist(s){assertCurrent();const raw=JSON.stringify(validateArchive(s));localStorage.setItem(CHAT_KEY,raw);expectedRaw=raw;archive=s;}
  function mayLeave(){if($('message').value.trim()&&!confirm('Descartar o rascunho não enviado?'))return false;if(enabled&&!save()&&!confirm('A conversa não foi salva. Exporte-a antes de sair. Continuar e descartar alterações não salvas?'))return false;return true;}
  window.addEventListener('storage',e=>{if(e.key===CHAT_KEY||e.key===null)status('Histórico pode ter mudado em outra aba. Exporte sua conversa e recarregue antes de salvar.');});
- function history(){const root=$('chat-sessions');root.replaceChildren();for(const c of archive.chats){const row=document.createElement('div'),b=document.createElement('button'),del=document.createElement('button');b.type=del.type='button';b.textContent=c.title;b.className='chat-session';b.setAttribute('aria-pressed',String(id===c.id));b.onclick=()=>{if(isBusy()||id===c.id||!mayLeave())return;try{const target=archive.chats.find(x=>x.id===c.id);if(!target)throw Error('Conversa não encontrada');persist({...archive,active:c.id});visibleTurns=30;onSwitch();id=target.id;conversation.restore(target);$('chat-result').textContent=target.turns.at(-1)?.answer||'';$('message').value='';onChange();}catch(e){status(e.message);}};del.textContent='Excluir';del.setAttribute('aria-label','Excluir '+c.title);del.onclick=()=>{if(isBusy()||!confirm('Excluir conversa salva?'))return;try{persist(removeConversation(archive,c.id));if(id===c.id){visibleTurns=30;onSwitch();conversation.clear();id=crypto.randomUUID();$('chat-result').textContent='';$('message').value='';onChange();}history();}catch(e){status(e.message);}};row.append(b,del);root.append(row);}}
+ function focusTurn(index){
+ if(!Number.isInteger(index)||!conversation.transcript[index])return;
+ const needed=conversation.transcript.length-index;
+ if(needed>visibleTurns){visibleTurns=needed;render();}
+ const message=$('chat-history').querySelector('[data-turn="'+index+'"]');
+ if(message){message.scrollIntoView({block:'center'});message.focus({preventScroll:true});}
+ }
+ async function openChat(targetId,index){
+ if(isBusy())return;
+ try{
+ if(targetId!==id){
+ if(!mayLeave())return;
+ const target=archive.chats.find(chat=>chat.id===targetId);
+ if(!target)throw Error('Conversa não encontrada');
+ persist({...archive,active:target.id});visibleTurns=30;onSwitch();id=target.id;
+ conversation.restore(target);$('chat-result').textContent=target.turns.at(-1)?.answer||'';
+ $('message').value='';onChange();
+ }
+ await onNavigate();
+ if(targetId===id)focusTurn(index);
+ }catch(e){status(e.message);}
+ }
+ function history(){
+ const root=$('chat-sessions'),feedback=$('chat-filter-status');
+ root.replaceChildren();feedback.textContent='';
+ let rows=archive.chats;
+ if(filter){
+  try{if(enabled)assertCurrent();rows=searchConversations(archive.chats,filter);}
+  catch(e){feedback.textContent=e.message;return;}
+  feedback.textContent=rows.length?(rows.length===1?'1 conversa encontrada.':rows.length+' conversas encontradas.'):'Nenhuma conversa salva encontrada.';
+ }
+ for(const c of rows){
+  const row=document.createElement('div'),b=document.createElement('button'),del=document.createElement('button');
+  b.type=del.type='button';b.textContent=c.title;b.className='chat-session';
+  b.setAttribute('aria-pressed',String(id===c.id));b.onclick=()=>openChat(c.id,c.index);
+  del.textContent='Excluir';del.setAttribute('aria-label','Excluir '+c.title);
+  del.onclick=()=>{
+   if(isBusy()||!confirm('Excluir conversa salva?'))return;
+   try{
+    persist(removeConversation(archive,c.id));
+    if(id===c.id){visibleTurns=30;onSwitch();conversation.clear();id=crypto.randomUUID();$('chat-result').textContent='';$('message').value='';onChange();}
+    history();
+   }catch(e){status(e.message);}
+  };
+  row.append(b,del);root.append(row);
+ }
+ }
+ $('chat-filter-form').onsubmit=e=>{e.preventDefault();filter=$('chat-filter').value.trim();history();};
+ $('chat-filter-clear').onclick=()=>{filter='';$('chat-filter').value='';history();$('chat-filter').focus();};
+ function recall(query){
+ if(enabled)assertCurrent();
+ const current={id,title:archive.chats.find(chat=>chat.id===id)?.title||'Conversa atual',turns:conversation.transcript};
+ return searchConversations([current,...archive.chats.filter(chat=>chat.id!==id)],query,4);
+ }
+ function showRecall(hits){
+ if(!hits.length)return;
+ const target=$('chat-next'),list=document.createElement('div');
+ list.className='chat-history-matches';
+ for(const hit of hits){
+  const entry=document.createElement('article'),user=document.createElement('p'),assistant=document.createElement('p'),button=document.createElement('button');
+  user.textContent='Você: '+hit.input;
+  assistant.textContent='Jarvis na conversa: '+hit.answer;
+  button.type='button';button.textContent='Abrir trecho de '+hit.title;
+  button.onclick=()=>openChat(hit.id,hit.index);
+  entry.append(user,assistant,button);list.append(entry);
+ }
+ target.append(list);target.hidden=false;
+ $('chat-scroll').scrollTop=$('chat-scroll').scrollHeight;
+ }
  function render({keepScroll=false}={}){const root=$('chat-history');root.replaceChildren();$('chat-welcome').hidden=conversation.turns.length>0;
  const scroll=$('chat-scroll'),height=scroll.scrollHeight,top=scroll.scrollTop;
+ const firstVisible=Math.max(0,conversation.transcript.length-visibleTurns);
  $('chat-older').hidden=conversation.transcript.length<=visibleTurns;
- for(const t of conversation.transcript.slice(-visibleTurns)){for(const [role,content] of [['Você',t.input],['JARVIS',t.answer]]){const row=document.createElement('article'),name=document.createElement('strong'),p=document.createElement('div');row.className=role==='Você'?'chat-message user-message':'chat-message assistant-message';name.textContent=role;p.textContent=content;row.append(name,p);if(role==='JARVIS'){const b=document.createElement('button');b.type='button';b.className='chat-copy';b.textContent='Copiar';b.onclick=async()=>{try{await navigator.clipboard.writeText(content);b.textContent='Copiado';}catch{status('Não foi possível copiar; selecione o texto.');}};row.append(b);}root.append(row);}}
+ for(const [offset,t] of conversation.transcript.slice(-visibleTurns).entries()){for(const [role,content] of [['Você',t.input],['JARVIS',t.answer]]){const row=document.createElement('article'),name=document.createElement('strong'),p=document.createElement('div');row.className=role==='Você'?'chat-message user-message':'chat-message assistant-message';if(role==='Você'){row.dataset.turn=String(firstVisible+offset);row.tabIndex=-1;}name.textContent=role;p.textContent=content;row.append(name,p);if(role==='JARVIS'){const b=document.createElement('button');b.type='button';b.className='chat-copy';b.textContent='Copiar';b.onclick=async()=>{try{await navigator.clipboard.writeText(content);b.textContent='Copiado';}catch{status('Não foi possível copiar; selecione o texto.');}};row.append(b);}root.append(row);}}
  scroll.scrollTop=keepScroll?top+scroll.scrollHeight-height:scroll.scrollHeight;history();}
  $('chat-older').onclick=()=>{visibleTurns+=30;render({keepScroll:true});};
  function save(){if(!enabled||!conversation.turns.length)return true;try{persist(saveConversation(archive,{id,turns:conversation.transcript,topic:conversation.topic,at:new Date().toISOString()}));status('Conversa salva somente neste navegador.');history();return true;}catch(e){status('Não salva: '+e.message+'. Exclua conversas antigas ou exporte.');return false;}}
@@ -43,5 +113,5 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},isBusy=()=>fals
  $('chat-clear').onclick=()=>{if(isBusy()||!mayLeave())return;visibleTurns=30;onSwitch();conversation.clear();id=crypto.randomUUID();$('chat-result').textContent='';$('message').value='';if(enabled)try{persist({...archive,active:null});}catch(e){status(e.message);}onChange();};
  $('message').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!isBusy()){e.preventDefault();$('chat').requestSubmit();}};
  for(const b of document.querySelectorAll('[data-chat-prompt]'))b.onclick=()=>{if(!isBusy()){$('message').value=b.dataset.chatPrompt;$('message').focus();}};
- render();return {render,save,setBusy(v){$('chat-send').disabled=v;$('chat-clear').disabled=v;$('chat-save-local').disabled=v;$('chat-working').hidden=!v;}};
+ render();return {render,save,recall,showRecall,setBusy(v){$('chat-send').disabled=v;$('chat-clear').disabled=v;$('chat-save-local').disabled=v;$('chat-working').hidden=!v;}};
 }

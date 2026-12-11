@@ -106,3 +106,8 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
 }
 @media(max-height:480px){.chat-welcome{min-height:148px;padding:8px}.chat-welcome h3{margin:5px 0 0;font-size:1.3rem}.chat-welcome p{margin:5px 0}#core{width:88px;height:88px;margin:0}#core:after{inset:16px}#core .core-ring{inset:23px}#core .core-ring:after{inset:4px}#core .core-letter{font-size:22px}}
 @media(prefers-reduced-motion:reduce){#core:before,#core:after{animation:none!important}}
+
+.chat-history-matches { display: grid; gap: 10px; width: 100%; }
+.chat-history-matches article { background: #142331; border: 1px solid #284253; border-radius: 12px; padding: 10px 14px; overflow-wrap: anywhere; }
+.chat-history-matches p { margin: 0 0 8px; }
+.chat-message[data-turn]:focus { outline: 2px solid #67e8f9; outline-offset: 2px; }

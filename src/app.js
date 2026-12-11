@@ -1,3 +1,4 @@
+import {historySearchRequest,summarizeHistoryMatches} from './chat-history-search.js';
 import {dialogueSequence} from './dialogue-sequence.js';
 import {unsafeAction} from './portuguese.js';
 import {basicDialogue,dialogueFollowup,dialogueCorrection,voiceCommand,preferenceRequest} from './local-dialogue.js';
@@ -63,7 +64,7 @@ $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').valu
 let chatBusy=false;
 let routine={city:'',tasks:[]};try{const p=JSON.parse(localStorage.getItem('jarvis-daily-v1')||'{}');routine={city:typeof p.city==='string'?p.city.slice(0,100):'',tasks:Array.isArray(p.tasks)?p.tasks.filter(x=>typeof x==='string').slice(0,30):[]};}catch{}
 $('daily-city').value=routine.city;$('daily-tasks').value=routine.tasks.join('\n');$('daily-save').onclick=()=>{try{const p={city:$('daily-city').value.trim().slice(0,100),tasks:$('daily-tasks').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30)};localStorage.setItem('jarvis-daily-v1',JSON.stringify(p));routine=p;$('daily-status').textContent='Rotina salva. A cidade será enviada ao Open-Meteo ao consultar o clima.';}catch(e){$('daily-status').textContent=e.message;}};
-const chatUI=mountChat(conversation,{onChange:showConversation,onSwitch:()=>{clearNext();voiceUI?.stop();chatFiles.reset();},isBusy:()=>chatBusy});
+const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{clearNext();voiceUI?.stop();chatFiles.reset();},isBusy:()=>chatBusy});
 let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidden=true;}
@@ -148,6 +149,13 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  out.textContent=text;
  conversation.remember(input,{kind:topic?'knowledge':'tool',goal:topic,sequence},text);
  showConversation();e.target.reset();
+ }
+ const historyQuery=historySearchRequest(input);
+ if(historyQuery){
+ const hits=chatUI.recall(historyQuery);
+ reply(summarizeHistoryMatches(hits.length));
+ chatUI.showRecall(hits);
+ return;
  }
  const voice=voiceCommand(input);
  if(voice==='mute'){voiceUI?.mute();reply('A leitura em voz alta foi desativada. Podemos continuar por texto.');return;}

@@ -62,6 +62,33 @@ verify(/escolheu Prismal/.test(await restoredAsk('O segundo'))&&restoredDoc.getE
 verify(/escolheu GameForge/.test(await restoredAsk('Não, o primeiro')),'aceita correção da escolha');
 await restoredAsk('Qual a capital do Brasil?');
 verify(/qual lista/i.test(await restoredAsk('O segundo')),'mudança de assunto encerra a lista anterior');
+const restoredWindow=frame.contentWindow;
+restoredWindow.confirm=()=>true;
+const oldTurns=[
+ {input:'Planejamento do jogo',answer:'Anotações da fase.'},
+ {input:'A iluminação volumétrica ficou pronta',answer:'Combinei sombras suaves com as lâmpadas do túnel.'},
+ ...Array.from({length:34},()=>({input:'Outro assunto',answer:'Certo.'}))
+];
+const fixtureSearch=new restoredWindow.File([archiveModule.exportConversation({
+ id:'planning',topic:null,turns:oldTurns,at:'2026-07-01T00:00:00Z'
+})],'planejamento.json',{type:'application/json'});
+const importedSearch=new restoredWindow.DataTransfer();importedSearch.items.add(fixtureSearch);
+const importControl=restoredDoc.getElementById('chat-import');importControl.files=importedSearch.files;
+await importControl.onchange({target:importControl});
+restoredDoc.getElementById('chat-clear').click();
+verify(/Encontrei um trecho/.test(await restoredAsk('O que conversamos sobre iluminacao volumetrica?')),'chat recupera conversa antiga por assunto sem acento');
+const restoreNext=restoredDoc.getElementById('chat-next');
+verify(restoreNext.textContent.includes('lâmpadas do túnel'),'mostra trecho da conversa de origem');
+const stateSearch=JSON.parse(restoredWindow.localStorage.getItem(archiveModule.CHAT_KEY));
+verify(!stateSearch.chats.find(chat=>chat.id===stateSearch.active).turns.at(-1).answer.includes('lâmpadas'), 'histórico atual guarda o resultado sem replicar o trecho');
+await restoreNext.querySelector('button').onclick();
+verify(restoredDoc.activeElement.dataset.turn==='1'&&restoredDoc.activeElement.textContent.includes('iluminação volumétrica'),'abre e destaca mensagem antiga');
+const searchBox=restoredDoc.getElementById('chat-filter');searchBox.value='volumetrica';
+restoredDoc.getElementById('chat-filter-form').onsubmit({preventDefault(){}});
+const results=restoredDoc.getElementById('chat-sessions');
+verify(results.querySelectorAll('.chat-session').length===1&&results.querySelector('.chat-session').textContent==='Planejamento do jogo','busca na barra lateral encontra assunto fora do título');
+results.querySelector('[aria-label="Excluir Planejamento do jogo"]').click();
+verify(/Não encontrei/.test(await restoredAsk('Busque no histórico por iluminação volumétrica')),'exclusão retira a conversa da busca');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

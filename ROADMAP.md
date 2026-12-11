@@ -97,10 +97,10 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP72: Compreensão de arquiteturas de software — integrado à main 1606690; mapa AST de imports relativos, módulos, dependentes, ciclos e alcance transitivo de revisão, cobertura parcial explícita; CI do PR aprovado, deploy a verificar.
 - CP73: Geração de código por componentes — integrado à main 57567d8; seis modelos parametrizados, contrato de API, validação AST, caminhos e colisões declaradas, exportação JS; CI do PR aprovado, deploy a verificar.
 - CP74: Correções envolvendo múltiplos arquivos — integrado à main e568b0e; operações exatas, nova candidata, comparação AST/arquitetura, bloqueios e pacote revisado; CI do PR aprovado, deploy a verificar.
-- CP75: Ambiente isolado de execução e testes — implementado na branch de revisão; interpretador AST restrito a funções numéricas/booleanas, casos esperados, orçamento, Worker cancelável e relatório; CI a verificar.
+- CP75: Ambiente isolado de execução e testes — integrado à main e961ea7; interpretador AST restrito a funções numéricas/booleanas, casos esperados, orçamento, Worker cancelável e relatório; CI do PR aprovado, deploy a verificar.
 
 ### Fase 6 — Desenvolvimento de jogos
-- CP76: Interpretação aprofundada de GDDs — planejado.
+- CP76: Interpretação aprofundada de GDDs — implementado na branch de revisão; extração rastreável, 11 categorias temáticas, sinalizações de restrições e ambiguidades, cobertura, rascunho CP69 e exportação; CI a verificar.
 - CP77: Criação de jogos 2D mais completos — planejado.
 - CP78: Criação de protótipos 3D — planejado.
 - CP79: Geração de mapas, fases e missões — planejado.

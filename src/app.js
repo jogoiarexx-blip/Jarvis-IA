@@ -70,6 +70,8 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:interpretar gdd|analisar gdd)[.!?\s]*$/i.test(input)){out.textContent='Análise de GDD preparada. Cole ou carregue o documento, revise os trechos e selecione os requisitos para um rascunho de desenvolvimento.';nextModule('gdd-deep-run','Abrir interpretação de GDDs',async()=>{(await modules.get('gdd-deep-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+
  if(/^\s*(?:jarvis[, ]+)?testar c[oó]digo isolado[.!?\s]*$/i.test(input)){out.textContent='Ambiente de testes preparado. Abra o painel, informe uma função numérica ou booleana e os casos esperados. Nenhuma execução foi autorizada.';nextModule('isolated-run','Abrir ambiente de testes',async()=>{(await modules.get('isolated-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
 
  if(/^\s*(?:jarvis[, ]+)?corrigir m[uú]ltiplos arquivos[.!?\s]*$/i.test(input)){out.textContent='Correção coordenada preparada. Carregue a amostra JavaScript e informe as operações exatas no painel; nenhuma alteração será aplicada automaticamente.';nextModule('correction-run','Abrir correções de múltiplos arquivos',async()=>{(await modules.get('correction-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
@@ -308,3 +310,5 @@ dashboard.onOpen('correction-run',()=>modules.get('correction-run'));
 
 modules.register('isolated-run',()=>import('./isolated-testing-view.js').then(m=>m.mountIsolatedTesting()));
 dashboard.onOpen('isolated-run',()=>modules.get('isolated-run'));
+
+modules.register('gdd-deep-run',()=>import('./gdd-understanding-view.js').then(m=>m.mountGddUnderstanding(async draft=>{await modules.get('dynamic-create');$('dynamic-goal').value=draft.goal;$('dynamic-revision').value=draft.revision;$('dynamic-tasks').value=draft.draft;await dashboard.open('dynamic-create');})));dashboard.onOpen('gdd-deep-run',()=>modules.get('gdd-deep-run'));

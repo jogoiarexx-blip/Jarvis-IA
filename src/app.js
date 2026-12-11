@@ -1,3 +1,4 @@
+import {basicCalculation} from './basic-conversation.js';
 import {socialIntent,socialReply,lastMeaningfulTurn} from './social-dialogue.js';
 import {mountWorkspace} from './workspace-view.js';
 import {dailyPlan,dailyCombined,localWeather} from './daily.js';
@@ -141,6 +142,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  else{const p=await import('./project-memory.js'),state=p.validateProjects(JSON.parse(localStorage.getItem(p.PROJECT_KEY)||JSON.stringify(p.emptyProjects()))),active=state.projects.find(x=>x.id===state.active);answer=active?'Memória do projeto ativo: '+active.name+'\n\n'+(p.formatProjectMatches(p.retrieveProject(state,active.id,request.query,{limit:4}))||'Nenhum registro relacionado.'):'Nenhum projeto ativo selecionado.';}
  out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();e.target.reset();return;}
  }
+ const calculation=basicCalculation(input);if(calculation!==null){out.textContent=calculation;conversation.remember(input,{kind:'tool'},calculation);showConversation();e.target.reset();return;}
  const social=socialIntent(input);
  if(social){const reply=socialReply(social,dashboard.getProfile(),conversation.turns);if(reply){out.textContent=reply.text;conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
  const previous=conversation.turns.at(-1)?.input||'';const daily=dailyPlan(input,dailyPlan(previous));if(daily.length){let weather='';if(daily.some(k=>['greeting','weather'].includes(k))&&routine.city)try{weather=await localWeather(routine.city);}catch{weather='Clima indisponível no momento.';}out.textContent=dailyCombined(daily,{name:dashboard.getProfile().name,tasks:routine.tasks,weather});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}

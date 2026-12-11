@@ -1,7 +1,7 @@
+import {greetingPrefix} from './basic-conversation.js';
 export function dailyIntent(s){
  let t=s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[!?.,;:]/g,' ').replace(/\b(hj|oq|q|eh|hrs)\b/g,x=>({hj:'hoje',oq:'o que',q:'que',eh:'e',hrs:'horas'}[x])).replace(/\s+/g,' ').trim();
- t=t.replace(/^jarvis\s+/,'');const greeting=/^(bom dia|boa tarde|boa noite|ola|oi)(?:\s|$)/.test(t);
- t=t.replace(/^(bom dia|boa tarde|boa noite|ola|oi)(?:\s+|$)/,'').replace(/^jarvis(?:\s+|$)/,'').replace(/\s+jarvis$/,'').trim();
+ const prefix=greetingPrefix(t),greeting=prefix.greeted;t=prefix.rest.replace(/^jarvis(?:\s+|$)/,'').replace(/\s+jarvis$/,'').trim();
  if(!t&&greeting)return 'greeting';
  if(/^(?:que dia (?:e|estamos)(?: hoje)?|qual (?:e )?(?:a )?data(?: de hoje)?|qual (?:e )?o dia(?: de hoje)?|que dia da semana (?:e|estamos)(?: hoje)?|hoje e que dia|que dia hoje)$/.test(t))return 'date';
  if(/^(?:que horas (?:sao|e)(?: agora)?|qual (?:e )?o horario(?: agora)?|que horas agora|me diga as horas)$/.test(t))return 'time';

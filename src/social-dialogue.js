@@ -1,9 +1,11 @@
 // CP55: bounded social dialogue, no implied consent, no new stored data.
+import {greetingPrefix} from './basic-conversation.js';
 import {profile} from './personality.js';
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/^(?:jarvis|jarves)[, ]+/,'').replace(/[, ]+(?:jarvis|jarves)[.!?]*$/,'').replace(/[.!?]+$/,'').trim().replace(/[ \t]+/g,' ');
 export function socialIntent(input){
  if(typeof input!=='string'||!input.trim()||input.length>160||/[\r\n;:]/.test(input))return null;
- const s=norm(input);
+ const {greeted,rest}=greetingPrefix(input);const s=greeted?rest:norm(input);
+ if(greeted&&!s)return 'greeting';
  if(/^(?:obrigad[oa](?: mesmo)?|muito obrigad[oa]|valeu(?: mesmo)?|vlw|agradeco|brigad[oa])$/.test(s))return 'thanks';
  if(/^(?:beleza|blz|entendi|entendido|certo|ok|okay|ta bom|tranquilo|show|perfeito|legal|boa|otimo|excelente|bacana)$/.test(s))return 'ack';
  if(/^(?:tudo bem|tudo certo|como (?:voce esta|vc ta|voce ta|vai voce|vai)|e ai|eae|fala jarvis|esta ai|ta ai|voce esta ai|vc ta ai)$/.test(s))return 'presence';
@@ -16,9 +18,10 @@ export function socialIntent(input){
 }
 // Static variants per mode; previous identical social reply is avoided when possible.
 const lines={
+ greeting:['Olá! Como posso ajudar você hoje?','Oi! Estou aqui. O que vamos fazer?','Olá! Pronto para ajudar.'],
  thanks:['De nada.','Por nada.','À disposição.'],
  ack:['Entendido. Nenhuma ação foi executada.','Certo. Nenhuma ação foi autorizada.'],
- presence:['Estou disponível. Em que posso ajudar?','Estou pronto para receber sua pergunta.'],
+ presence:['Tudo certo por aqui! Como posso ajudar?','Estou pronto para conversar. E você, tudo bem?'],
  bye:['Até mais.','Até a próxima.'],
  apology:['Tudo bem. Podemos continuar.','Sem problema. Como posso ajudar?'],
  repair:['Posso tentar esclarecer. Qual parte ficou confusa ou incorreta?','Indique o trecho que precisa de revisão. Não vou assumir que está correto.'],

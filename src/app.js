@@ -1,3 +1,4 @@
+import {dialogueSequence} from './dialogue-sequence.js';
 import {unsafeAction} from './portuguese.js';
 import {basicDialogue,dialogueFollowup,dialogueCorrection,voiceCommand,preferenceRequest} from './local-dialogue.js';
 import {socialIntent,socialReply,lastMeaningfulTurn} from './social-dialogue.js';
@@ -143,9 +144,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  else{const p=await import('./project-memory.js'),state=p.validateProjects(JSON.parse(localStorage.getItem(p.PROJECT_KEY)||JSON.stringify(p.emptyProjects()))),active=state.projects.find(x=>x.id===state.active);answer=active?'Memória do projeto ativo: '+active.name+'\n\n'+(p.formatProjectMatches(p.retrieveProject(state,active.id,request.query,{limit:4}))||'Nenhum registro relacionado.'):'Nenhum projeto ativo selecionado.';}
  out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();e.target.reset();return;}
  }
- function reply(text,topic=null){
+ function reply(text,topic=null,sequence=null){
  out.textContent=text;
- conversation.remember(input,topic?{kind:'knowledge',goal:topic}:{kind:'tool'},text);
+ conversation.remember(input,{kind:topic?'knowledge':'tool',goal:topic,sequence},text);
  showConversation();e.target.reset();
  }
  const voice=voiceCommand(input);
@@ -169,11 +170,13 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(!confirm('Salvar a preferência por respostas '+preference.value+' neste navegador?')){reply('A preferência anterior foi mantida.');return;}
  setResponsePreference(localStorage,preference.value);reply('Salvei sua preferência por respostas '+preference.value+'.');return;
  }
+ const previousTurn=lastMeaningfulTurn(conversation.turns);
+ const guided=await dialogueSequence(input,previousTurn?.sequence);
+ if(guided){reply(guided.text,guided.topic,guided.sequence);return;}
  const social=socialIntent(input);
  if(social){const reply=socialReply(social,dashboard.getProfile(),conversation.turns);if(reply){out.textContent=reply.text;conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
  const simple=basicDialogue(input);
  if(simple?.kind==='calculation'){reply(simple.text);return;}
- const previousTurn=lastMeaningfulTurn(conversation.turns);
  const previousTopic=previousTurn?.topic;
  const followup=previousTopic&&previousTopic===conversation.topic&&await dialogueFollowup(input,previousTopic);
  if(followup){reply(followup.text,followup.topic);return;}

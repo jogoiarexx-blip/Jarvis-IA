@@ -1,3 +1,4 @@
+import {validateSequence} from './dialogue-sequence.js';
 // CP46-C: opt-in browser-local conversation archive; no automatic knowledge teaching.
 export const CHAT_KEY='jarvis-chat-archive-v1';
 const MAX_CHATS=12,MAX_CHARS=600000,MAX_TURNS=1000;
@@ -8,7 +9,15 @@ export function validateArchive(s){
  let total=0;const ids=new Set(),chats=s.chats.map(c=>{
  if(!c||typeof c.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(c.id)||ids.has(c.id)||!Array.isArray(c.turns)||c.turns.length>MAX_TURNS||!Number.isFinite(Date.parse(c.at)))throw Error('Conversa inválida');
  ids.add(c.id);const title=bounded(c.title,80),topic=c.topic===null?null:bounded(c.topic,2000);
- const turns=c.turns.map(t=>{if(!t)throw Error('Turno inválido');const input=bounded(t.input,2000),answer=bounded(t.answer,4000);const topic=t.topic===undefined?null:bounded(t.topic,2000);total+=input.length+answer.length+(topic?.length||0);return topic===null?{input,answer}:{input,answer,topic};});
+ const turns=c.turns.map(t=>{
+  if(!t)throw Error('Turno inválido');
+  const turn={input:bounded(t.input,2000),answer:bounded(t.answer,4000)};
+  if(t.topic!==undefined)turn.topic=bounded(t.topic,2000);
+  if(t.sequence!==undefined)turn.sequence=validateSequence(t.sequence);
+  total+=turn.input.length+turn.answer.length+(turn.topic?.length||0)
+   +(turn.sequence?.items.reduce((sum,item)=>sum+item.length,0)||0);
+  return turn;
+ });
  return {id:c.id,title,topic,at:c.at,turns};});
  if(total>MAX_CHARS||s.active!==null&&!ids.has(s.active))throw Error('Limite ou conversa ativa inválida');
  return {version:1,active:s.active,chats};

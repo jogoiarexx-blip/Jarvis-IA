@@ -42,9 +42,26 @@ verify(!/desenha cenários/.test(await ask('E ela ajuda nos jogos?')),'nova conv
 const imported=new w.DataTransfer();imported.items.add(exportFile);$('chat-import').files=imported.files;await $('chat-import').onchange({target:$('chat-import')});
 verify($('chat-save-status').textContent.includes('importada e salva'),'importação JSON pelo controle do chat');
 verify(/desenha cenários/.test(await ask('E ela ajuda nos jogos?')),'contexto é retomado após importação');
+verify(/Tema 1 de 3 — LOD/.test(await ask('Vamos estudar três temas: LOD, texturas e iluminação. Comece pelo primeiro.')),'estudo começa pelo primeiro tema');
+verify(/Tema 2 de 3 — texturas/.test(await ask('Próxima')),'próxima avança a sequência de estudo');
+await ask('Valeu');
+verify(/Tema 2 de 3 — texturas/.test(await ask('Onde paramos?')),'retoma o tema atual após agradecimento');
 await new Promise(resolve=>{frame.addEventListener('load',resolve,{once:true});frame.contentWindow.location.reload();});
 await wait(()=>frame.contentDocument.querySelectorAll('#chat-history .chat-message').length>0);
 verify(frame.contentDocument.getElementById('chat-history').textContent.includes('desenha cenários'),'conversa restaurada após recarregar');
+const restoredDoc=frame.contentDocument;
+const restoredAsk=async text=>{
+ const form=restoredDoc.getElementById('chat');
+ restoredDoc.getElementById('message').value=text;
+ await form.onsubmit({preventDefault(){},target:form});
+ return restoredDoc.getElementById('chat-result').textContent;
+};
+verify(/Tema 3 de 3 — iluminação/.test(await restoredAsk('Procima')),'retoma a sequência após recarregar');
+verify(/1\. GameForge/.test(await restoredAsk('Tenho dois projetos, GameForge e Prismal.')),'reconhece e lista os projetos mencionados');
+verify(/escolheu Prismal/.test(await restoredAsk('O segundo'))&&restoredDoc.getElementById('chat-next').hidden,'referência ordinal seleciona o projeto na conversa');
+verify(/escolheu GameForge/.test(await restoredAsk('Não, o primeiro')),'aceita correção da escolha');
+await restoredAsk('Qual a capital do Brasil?');
+verify(/qual lista/i.test(await restoredAsk('O segundo')),'mudança de assunto encerra a lista anterior');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

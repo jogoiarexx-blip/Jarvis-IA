@@ -1,3 +1,4 @@
+import {lastMeaningfulTurn} from './social-dialogue.js';
 import {normalize} from './core.js';
 import {interpret,respond} from './language.js';
 export class Conversation{
@@ -13,6 +14,9 @@ export class Conversation{
  if(accepted){if(intent.kind==='knowledge')this.topic=intent.goal;else if(intent.kind==='query')this.topic=intent.goal;else if(intent.kind==='fact')this.topic=intent.fact;else if(intent.kind==='rule')this.topic=intent.conclusion;else if(intent.kind==='unknown'||intent.kind==='clarify')this.topic=null;}
  const turn={input:String(input).slice(0,2000),answer:String(answer).slice(0,4000)};
  if(accepted&&intent.kind==='knowledge')turn.topic=intent.goal;
+ const previous=lastMeaningfulTurn(this.turns);
+ const sequence=intent.sequence||(turn.topic&&previous?.topic===turn.topic?previous.sequence:null);
+ if(accepted&&sequence)turn.sequence=sequence;
  this.transcript.push(turn);
  this.turns.push(turn);
  if(this.turns.length>30)this.turns.shift();

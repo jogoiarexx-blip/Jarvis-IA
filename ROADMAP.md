@@ -107,8 +107,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP80: Evolução e otimização de jogos existentes — integrado à main b619d63; inventário local, duplicatas SHA-256, auditoria, modelos, hipóteses de otimização e comparação A/B declarada com critérios visuais e gameplay; CI do PR aprovado, deploy a verificar.
 
 ### Fase 7 — Integração e comunicação
-- CP81: Integração bidirecional com GameForge — implementado nas branches de revisão dos dois repositórios; backup v1 de entrada e revisão JSON de retorno vinculada por SHA-256; CI a verificar.
-- CP82: Integração com Open Bot — planejado.
+- CP81: Integração bidirecional com GameForge — lado Jarvis integrado à main cc1525c; lado GameForge PR #119 em validação; backup v1 de entrada e revisão JSON de retorno vinculada por SHA-256; CI Jarvis aprovado, deploy e integração completa a verificar.
+- CP82: Integração com Open Bot — implementado na branch de revisão como intercâmbio manual de tarefas/retornos, escopo e revisão base, SHA-256, aprovação de exportação e conferência de evidências declaradas; adaptador API do Open Bot não confirmado; CI a verificar.
 - CP83: Conhecimentos de emulação, recomp e decomp — planejado.
 - CP84: Comunicação por voz mais natural — planejado.
 - CP85: Compreensão multimodal de arquivos — planejado.

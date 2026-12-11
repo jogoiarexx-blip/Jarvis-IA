@@ -100,8 +100,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 - CP75: Ambiente isolado de execução e testes — integrado à main e961ea7; interpretador AST restrito a funções numéricas/booleanas, casos esperados, orçamento, Worker cancelável e relatório; CI do PR aprovado, deploy a verificar.
 
 ### Fase 6 — Desenvolvimento de jogos
-- CP76: Interpretação aprofundada de GDDs — implementado na branch de revisão; extração rastreável, 11 categorias temáticas, sinalizações de restrições e ambiguidades, cobertura, rascunho CP69 e exportação; CI a verificar.
-- CP77: Criação de jogos 2D mais completos — planejado.
+- CP76: Interpretação aprofundada de GDDs — integrado à main 8fd5d91; extração rastreável, 11 categorias temáticas, sinalizações de restrições e ambiguidades, cobertura, rascunho CP69 e exportação; CI do PR aprovado, deploy a verificar.
+- CP77: Criação de jogos 2D mais completos — implementado na branch de revisão; arena Canvas 2D parametrizada, ondas, combate, obstáculos, economia e melhorias, componentes CP73, prévia e exportação; CI a verificar.
 - CP78: Criação de protótipos 3D — planejado.
 - CP79: Geração de mapas, fases e missões — planejado.
 - CP80: Evolução e otimização de jogos existentes — planejado.

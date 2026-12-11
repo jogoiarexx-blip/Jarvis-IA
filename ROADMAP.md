@@ -102,8 +102,8 @@ Plano aprovado na conversa; etapas futuras são metas, não funcionalidades comp
 ### Fase 6 — Desenvolvimento de jogos
 - CP76: Interpretação aprofundada de GDDs — integrado à main 8fd5d91; extração rastreável, 11 categorias temáticas, sinalizações de restrições e ambiguidades, cobertura, rascunho CP69 e exportação; CI do PR aprovado, deploy a verificar.
 - CP77: Criação de jogos 2D mais completos — integrado à main 7d61f27; arena Canvas 2D parametrizada, ondas, combate, obstáculos, economia e melhorias, componentes CP73, prévia e exportação; CI do PR aprovado, deploy a verificar.
-- CP78: Criação de protótipos 3D — implementado na branch de revisão; labirinto conectado por semente, primeira pessoa, colisões e coleta, WebGL agrupado, qualidade leve e prévia isolada; CI a verificar.
-- CP79: Geração de mapas, fases e missões — planejado.
+- CP78: Criação de protótipos 3D — integrado à main 8fc1830; labirinto conectado por semente, primeira pessoa, colisões e coleta, WebGL agrupado, qualidade leve e prévia isolada; CI do PR aprovado após correção de inicialização WebGL, deploy a verificar.
+- CP79: Geração de mapas, fases e missões — implementado na branch de revisão; campanha determinística de 2–6 fases, objetivos acessíveis, missões opcionais, recompensas, desbloqueio, prévia tática e manifesto JSON; CI a verificar.
 - CP80: Evolução e otimização de jogos existentes — planejado.
 
 ### Fase 7 — Integração e comunicação

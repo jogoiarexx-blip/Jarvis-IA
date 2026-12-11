@@ -1,8 +1,10 @@
+import {reasoningReply} from './education-reasoning.js';
 import {educationReply} from './education-library.js';
 import {classifyEducation,loadEducation} from './education-neural.js';
 import {mapEducationIntent} from './education-supervised.js';
 // Neural evidence is advisory; symbolic routes retain priority.
 export async function hybridEducationReply(input,{previous=null,storage,load,model,classify=classifyEducation}={}){
+ let solved;try{solved=reasoningReply(input);}catch(e){return {text:'Não foi possível validar os valores do cálculo.',goal:input};}if(solved)return solved;
  const result=await educationReply(input,{previous,...(load?{load}:{})});
  if(!result)return null;
  let prediction=null;

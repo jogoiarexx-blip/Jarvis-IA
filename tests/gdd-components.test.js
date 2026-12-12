@@ -4,7 +4,7 @@ import {prepareAttachment,executeAttachment} from '../src/chat-attachments.js';
 const raw='# Jogo\n## Mecânicas\n'+('- Andar e correr\n'.repeat(400))+'## Sistemas\n- Vida máxima do jogador: 150\n- Inventário: capacidade de 24 itens\n- Tempo de recarga: 800 ms\n- Pool de objetos: 64 objetos\n- Distância base do LOD: 50 metros\n- Limite de transições: 1000 transições';
 const load=async g=>(await import('data:text/javascript;base64,'+Buffer.from(g.code).toString('base64')))[g.name];
 test('GDD extrai seis parâmetros explícitos mesmo depois da amostra inicial',()=>{
- const p=planGddComponents(raw);assert.equal(p.components.length,6);assert.deepEqual(p.components.map(x=>x.parameter),[150,800,24,64,50,1000]);assert.ok(p.components.every(x=>x.refs[0].line>400));assert.equal(p.unresolved.length,0);
+ const p=planGddComponents(raw);assert.equal(p.components.length,6);assert.deepEqual(Object.fromEntries(p.components.map(x=>[x.kind,x.parameter])),{health:150,inventory:24,cooldown:800,pool:64,lod:50,state:1000});assert.ok(p.components.every(x=>x.refs[0].line>400));assert.equal(p.unresolved.length,0);
 });
 test('GDD não inventa valores, rejeita conflitos, contexto opcional e limites inválidos',()=>{
  const p=planGddComponents('# Jogo\n## Sistemas\n- Vida máxima: 150\n- Vida máxima: 80\n- Inventário: 0 itens\n- Não usar LOD\n- O jogador tem uma recarga.\n## Opcional\n- Pool de objetos: 64 objetos');

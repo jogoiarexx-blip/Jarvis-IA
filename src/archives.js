@@ -37,7 +37,7 @@ export function inspectEntries(entries){
  const filePaths=new Set(files.map(f=>f.path));for(const p of [...filePaths,...dirs]){const parts=p.split('/');while(parts.length>1){parts.pop();if(filePaths.has(parts.join('/')))throw Error('Conflito arquivo/diretório');}}
  const categories={};for(const f of files){const k=f.category;categories[k]??={files:0,bytes:0};categories[k].files++;categories[k].bytes+=f.bytes;}
  const groups=new Map();for(const f of files){if(!f.bytes||f.blocked)continue;const a=groups.get(f.bytes)||[];a.push(f.path);groups.set(f.bytes,a);}
- return {files,dirs:dirs.length,total,compressed,categories,largest:[...files].sort((a,b)=>b.bytes-a.bytes).slice(0,20),candidates:[...groups.values()].filter(a=>a.length>1),blocked:files.filter(f=>f.blocked).length};
+ return {files,dirs:dirs.length,dirPaths:dirs,total,compressed,categories,largest:[...files].sort((a,b)=>b.bytes-a.bytes).slice(0,20),candidates:[...groups.values()].filter(a=>a.length>1),blocked:files.filter(f=>f.blocked).length};
 }
 export function summarize(info){
  const suggestions=[];const total=info.total||1;
@@ -122,4 +122,53 @@ export async function triageZIP(file,context,{load=zipLoad,onProgress=()=>{},can
   const architecture=[...directories.values()].sort((a,b)=>a.directory.localeCompare(b.directory));
   return {inventory:summarize(info),architecture:architecture.slice(0,120),omittedDirectories:Math.max(0,architecture.length-120),eligible:eligible.length,analyzed:sources.length,attempted,bytesProcessed:bytes,skipped,triage:sources.length?triageProject(sources,context):null,warning:'Inventário de todo o ZIP; análise estática limitada à amostra de até 64 fontes JS/TS/JSON e 2 MB. Diretórios e imports não comprovam arquitetura semântica nem causa. Nenhum arquivo executado ou alterado.'};
  },load);
+}
+
+
+// Rebuild only bounded, fully readable archives. Never silently omit entries.
+const zipHash=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+function patchableArchive(info){
+ if(info.files.length+info.dirs>256||info.total>LIMITS.createTotal||info.blocked)throw Error('Reconstrução integral exige até 256 entradas, 64 MiB descompactados e nenhuma entrada bloqueada.');
+}
+async function zipPatchSource(file,path,load){
+ path=safePath(path);
+ return open(file,async(info,map)=>{
+  patchableArchive(info);const f=info.files.find(x=>x.path===path);
+  if(!f||f.ignored||f.bytes>LIMITS.code)throw Error('Fonte indisponível ou fora dos limites');
+  const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await readBounded(map.get(path),LIMITS.code));
+  return {raw,name:path.split('/').at(-1)};
+ },load);
+}
+export async function prepareZIPPatch(file,path,{load=zipLoad}={}){
+ if(!file||file.size>LIMITS.createTotal)throw Error('ZIP acima de 64 MiB para reconstrução');
+ const {raw,name}=await zipPatchSource(file,path,load),{proposePatch}=await import('./code-patch.js'),p=await proposePatch(name,raw);
+ return {version:1,path,archiveSha256:await zipHash(await file.arrayBuffer()),bundle:p.bundle,diff:p.diff,manualFindings:p.manualFindings,warning:'Candidata para revisão. O ZIP reconstruído preserva caminhos e bytes dos demais arquivos, não metadados como permissões, datas, comentários ou compressão. Guarde o ZIP original para reversão exata.'};
+}
+export async function rebuildZIPPatch(file,expected,{approved=false,load=zipLoad,cancelled=()=>false,onProgress=()=>{}}={}){
+ if(approved!==true)throw Error('Aprovação explícita necessária');
+ const stop=()=>{if(cancelled())throw Error('Reconstrução cancelada');};
+ stop();const plan=await prepareZIPPatch(file,expected?.path,{load});
+ if(JSON.stringify(plan)!==JSON.stringify(expected))throw Error('ZIP ou plano alterado; prepare novamente');
+ if(!plan.bundle.edits.length)throw Error('Nenhuma correção candidata');
+ const {raw,name}=await zipPatchSource(file,plan.path,load),{validatePatch}=await import('./patch-validation.js');
+ const checked=await validatePatch(name,raw,plan.bundle,{approved:true});stop();
+ if(!checked.ok)return {ok:false,report:{path:plan.path,validation:checked.report,warning:plan.warning}};
+ const expectedHashes=new Map(),candidate=new TextEncoder().encode(checked.patch.candidate);
+ const rebuilt=await open(file,async(info,map,z)=>{
+  patchableArchive(info);if(info.total-info.files.find(f=>f.path===plan.path).bytes+candidate.length>LIMITS.createTotal)throw Error('Candidata acima do limite total');
+  const writer=new z.ZipWriter(new z.BlobWriter('application/zip'));
+  try{
+   for(const dir of info.dirPaths){stop();await writer.add(dir+'/',undefined,{directory:true,level:0});}
+   let count=0;
+   for(const f of info.files){stop();const data=f.path===plan.path?candidate:await readBounded(map.get(f.path));expectedHashes.set(f.path,await zipHash(data));await writer.add(f.path,new z.BlobReader(new Blob([data])),{level:0});onProgress(++count,info.files.length);}
+   return {blob:await writer.close(),dirs:[...info.dirPaths].sort()};
+  }catch(e){await writer.close().catch(()=>{});throw e;}
+ },load);
+ stop();
+ await open(rebuilt.blob,async(info,map)=>{
+  if(JSON.stringify([...info.dirPaths].sort())!==JSON.stringify(rebuilt.dirs)||info.files.length!==expectedHashes.size)throw Error('Estrutura do ZIP candidato divergente');
+  for(const f of info.files){stop();if(!expectedHashes.has(f.path)||await zipHash(await readBounded(map.get(f.path)))!==expectedHashes.get(f.path))throw Error('Integridade divergente: '+f.path);}
+ },load);
+ stop();
+ return {ok:true,blob:rebuilt.blob,report:{path:plan.path,archiveSha256:plan.archiveSha256,candidateArchiveSha256:await zipHash(await rebuilt.blob.arrayBuffer()),filesVerified:expectedHashes.size,dirsVerified:rebuilt.dirs.length,baseSha256:plan.bundle.baseSha256,candidateSha256:plan.bundle.candidateSha256,validation:checked.report,bundle:plan.bundle,warning:plan.warning}};
 }

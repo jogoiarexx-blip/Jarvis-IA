@@ -184,3 +184,6 @@ No Planejamento dinâmico, selecione uma tarefa com falha atual e a categoria do
 
 ### Revisão de código ligada à investigação
 Após analisar hipóteses, selecione um JS/JSON suspeito no painel Investigação de causas. Prepare a candidata, revise o diff e confirme a validação estática; baixe a cópia, patch, original e contexto quando disponíveis. A seleção do arquivo é humana, o catálogo é restrito e a validação não executa o jogo. Alterar investigação, arquivo ou escopo invalida a preparação; nenhum estado de checkpoint é alterado automaticamente.
+
+### Triagem de múltiplos arquivos na investigação
+Execute a investigação e selecione até 16 arquivos JS/TS/JSON da mesma pasta. A triagem usa menções de nomes, alertas da categoria e relações de dependência estáticas para sugerir ordem de revisão. Arquivos sem evidência ficam sem classificação; imports ausentes podem estar fora da amostra. Os limites adicionais do auditor são 200 mil caracteres por arquivo e 2 milhões no total. Caminhos de subpastas não são preservados no seletor. Escolha explicitamente um arquivo JS/JSON sugerido para preparar um patch pelo fluxo já existente; não há correção automática nem diagnóstico causal.

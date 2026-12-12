@@ -136,6 +136,17 @@ try{
  verify(gd('investigate-patch-validate').disabled&&gd('investigate-patch-prepare').disabled&&!gd('investigate-patch-outputs').textContent,'mudança de investigação invalida resultados');
  
 }finally{if(oldFailurePlan===null)failureStore.removeItem(failurePlanModule.PLAN_KEY);else failureStore.setItem(failurePlanModule.PLAN_KEY,oldFailurePlan);}
+
+gd('investigate-scope').value='geral';gd('investigate-category').value='inicialização';gd('investigate-problem').value='Erro em data.json:1';gd('investigate-problem').oninput();gd('investigate-run').click();
+const triageDt=new restoredWindow.DataTransfer();triageDt.items.add(new restoredWindow.File(['{"speed":4,}'],'data.json',{type:'application/json'}));triageDt.items.add(new restoredWindow.File(['const x=1;'],'other.js'));
+const triageInput=gd('investigate-triage-files');triageInput.files=triageDt.files;triageInput.onchange();
+verify(!gd('investigate-triage-run').disabled&&gd('investigate-triage-use').disabled,'triagem exige análise antes de selecionar candidata');
+await gd('investigate-triage-run').onclick();
+verify(gd('investigate-triage-choice').value==='data.json'&&gd('investigate-triage-choice').options.length===1,'triagem prioriza arquivo mencionado e não inventa candidato');
+gd('investigate-triage-use').onclick();await gd('investigate-patch-prepare').onclick();
+verify(!gd('investigate-patch-validate').disabled&&gd('investigate-patch-result').textContent.includes('json-trailing-comma'),'triagem transfere arquivo original ao fluxo de patch');
+triageInput.onchange();
+verify(gd('investigate-patch-validate').disabled&&gd('investigate-triage-use').disabled,'mudança da amostra invalida escolha e candidata');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

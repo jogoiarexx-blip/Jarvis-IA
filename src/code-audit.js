@@ -73,3 +73,37 @@ export function auditProject(input){
  return {files:reports.length,lines:reports.reduce((a,r)=>a+r.lines,0),languages,findings,manifests,declared:[...declared].sort(),external:[...external].sort(),edges,unresolved,cycles,reports,warning:'Análise heurística da amostra, não compilação. Dependências podem estar fora da amostra; nenhum código executado.'};
 }
 export function compactReport(r){return {files:r.files,lines:r.lines,languages:r.languages,findings:r.findings,unresolved:r.unresolved,cycles:r.cycles,warning:r.warning,reports:r.reports.filter(x=>x.findings.length).map(x=>({path:x.path,findings:x.findings}))};}
+
+// Rank review candidates by explicit evidence, never by probability of being the cause.
+const symptomRules={
+ 'desempenho':['frame-allocation','frame-texture','gpu-readback','sync-io','frame-log','shadow-budget','unbounded-loop'],
+ 'inicialização':['invalid-json','delimiter','sync-io'],
+ 'gráficos':['frame-texture','gpu-readback','shadow-budget','delimiter'],
+ 'controles':['delimiter','unbounded-loop','loose-equality'],
+ 'rede':['delimiter','sync-io','unbounded-loop']
+};
+export function triageProject(input,{symptom,problem}){
+ if(!Object.hasOwn(symptomRules,symptom)||typeof problem!=='string'||!problem.trim()||problem.length>500)throw Error('Contexto de investigação inválido');
+ const audit=auditProject(input),rows=audit.reports.map(r=>({path:r.path,reasons:[],score:0}));
+ const byPath=new Map(rows.map(r=>[r.path,r]));
+ const add=(row,points,reason)=>{row.score+=points;row.reasons.push(reason);};
+ const anchors=new Set(),baseCounts=new Map();
+ for(const r of rows){const name=r.path.split('/').at(-1);baseCounts.set(name,(baseCounts.get(name)||0)+1);}
+ const tokens=new Set(problem.match(/[A-Za-z0-9_./-]+/g)||[]);
+ for(const r of audit.reports){
+  const row=byPath.get(r.path),name=r.path.split('/').at(-1);
+  if(tokens.has(r.path)||(baseCounts.get(name)===1&&tokens.has(name))){
+   anchors.add(r.path);add(row,8,{kind:'menção no erro',detail:'Nome ou caminho presente na descrição do problema'});
+  }
+  const findings=r.findings.filter(f=>symptomRules[symptom].includes(f.id));
+  if(findings.length)add(row,Math.min(4,findings.length),{kind:'alertas relevantes',findings:findings.slice(0,12)});
+  const unresolved=audit.unresolved.filter(e=>e.from===r.path);
+  if(symptom==='inicialização'&&unresolved.length)add(row,2,{kind:'dependência não resolvida na amostra',dependencies:unresolved.slice(0,12)});
+ }
+ for(const e of audit.edges){
+  const other=anchors.has(e.from)?e.to:anchors.has(e.to)?e.from:null;
+  if(other&&!anchors.has(other)){const row=byPath.get(other);if(!row.reasons.some(x=>x.kind==='dependência de arquivo mencionado'))add(row,2,{kind:'dependência de arquivo mencionado',edge:e});}
+ }
+ rows.sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path));
+ return {symptom,problem,files:audit.files,edges:audit.edges,unresolved:audit.unresolved,cycles:audit.cycles,candidates:rows.filter(x=>x.score>0),unranked:rows.filter(x=>!x.score).map(x=>x.path),warning:'Pontuação heurística de prioridade de revisão, não probabilidade nem causa comprovada. Dependências ausentes podem estar fora da amostra. Nenhum código executado ou alterado.'};
+}

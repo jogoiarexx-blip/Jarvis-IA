@@ -31,3 +31,12 @@ test('análise genérica de arquivo não GDD mantém fluxo existente',async()=>{
  const f=new File(['const a=1;'],'code.js'),p=await prepareAttachment(f,'Analise');assert.equal(p.request.kind,'workflow');assert.equal(p.request.command,'analisar arquivo');
  await assert.rejects(()=>prepareAttachment(f,'Analise e crie o jogo'),/GDD/);
 });
+
+test('análise GDD exporta roadmap revisável sem gerar jogo ou exigir nova autorização',async()=>{
+ const f=file(),p=await prepareAttachment(f,'Analise');
+ assert.ok(p.plan.roadmap.checkpoints>=2);assert.equal(p.plan.roadmap.assigned,180);
+ const result=await executeAttachment(f,'Analise',p,{approved:true}),roadmap=result.outputs.find(x=>x.name==='jarvis-gdd-roadmap.json').report;
+ assert.equal(roadmap.omitted,1021);assert.ok(roadmap.checkpoints.every(x=>x.status==='proposto'));
+ assert.match(await result.outputs.find(x=>x.name==='GDD-roadmap.txt').blob.text(),/ROADMAP PROPOSTO/);
+ assert.ok(!result.outputs.some(x=>x.name==='index.html'));
+});

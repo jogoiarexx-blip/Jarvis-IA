@@ -33,5 +33,22 @@ test('função pura respeita precedência, escopo e curto-circuito',()=>{
 test('função pura recusa chamadas, laços, propriedades, tipos e fontes excedentes',()=>{
  const c=parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[],"expected":1}]')[0];
  for(const source of ['function f(){return fetch(1);}','function f(){while(true){}return 1;}','function f(){return globalThis.x;}','function f(){return 1;} alert(1);','function f(){return true+1;}','function f(){return 1/0;}','function f(){return 1;}'+ ' '.repeat(12000)])assert.equal(runSmokeCase(c,source).status,'erro');
- assert.throws(()=>parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[{}],"expected":1}]'));
+ assert.throws(()=>parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":["texto"],"expected":1}]'));
+});
+
+test('programa puro chama funções locais, lê objetos e soma arrays',()=>{
+ const c=parseSmokeCases('[{"kind":"function","path":"game.js","key":"total","args":[[{"hp":10},{"hp":20}]],"expected":60}]')[0];
+ const src='function twice(n){return n*2;}\nexport function total(items){\n let sum=0;\n for(const item of items){\n sum=sum+twice(item.hp);\n }\n return sum;\n}';
+ const r=runSmokeCase(c,src);assert.equal(r.status,'passou');assert.equal(r.actual,60);assert.ok(r.trace.some(t=>t.fn==='twice'&&t.line===1));assert.equal(r.trace.filter(t=>t.operation==='iteração').length,2);
+});
+test('coleções literais, escopo e rastreamento de erro',()=>{
+ const c=parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[],"expected":6}]')[0];
+ assert.equal(runSmokeCase(c,'function f(){const a=[2,4];const o={hp:a[1]};return o.hp+a.length;}').status,'passou');
+ const r=runSmokeCase(c,'function f(){\nconst a=[2];\nreturn a[2];\n}');assert.equal(r.status,'erro');assert.equal(r.last.line,3);
+ assert.equal(runSmokeCase(c,'function f(){let x=1;if(true){let x=2;x=3;}return x+5;}').status,'passou');
+});
+test('repetições e chamadas são limitadas; host e protótipos continuam bloqueados',()=>{
+ const c=parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[],"expected":1}]')[0];
+ for(const src of ['function f(){return f();}','function f(){return fetch(1);}','function f(){const a={hp:1};return a.constructor;}','function f(){const a=[1];a[0]=2;return 1;}','function f(){let x=0;for(const i of [1,2]){for(const j of [1,2,3,4,5,6,7,8]){for(const k of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]){x=x+1;}}}return x;}'])assert.equal(runSmokeCase(c,src).status,'erro');
+ assert.throws(()=>parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[{"__proto__":1}],"expected":1}]'));
 });

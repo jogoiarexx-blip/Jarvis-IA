@@ -165,6 +165,7 @@ const collectionCases=smokeModule.parseSmokeCases('[{"kind":"function","path":"g
 const collectionSource='function twice(n){return n*2;}\nfunction total(items){\nlet sum=0;\nfor(const item of items){sum=sum+twice(item.hp);}\nreturn sum;\n}';
 const collectionReport=await smokeModule.smokeInWorker(collectionCases,[collectionSource],[collectionSource]);
 verify(collectionReport.ok&&collectionReport.rows[0].after.trace.some(t=>t.fn==='twice'&&t.line===1),'Worker interpreta coleções e registra chamadas locais por linha');
+verify(gd('investigate-smoke-learn').disabled&&gd('investigate-smoke-save').disabled,'aprendizado exige resultado comparativo e revisão');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

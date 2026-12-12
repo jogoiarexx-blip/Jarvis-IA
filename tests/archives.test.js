@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {safePath,category,inspectEntries,summarize,duplicateGroups,readBounded,validateCreate,triageZIP,prepareZIPPatch,rebuildZIPPatch} from '../src/archives.js';
+import {safePath,category,inspectEntries,summarize,duplicateGroups,readBounded,validateCreate,triageZIP,prepareZIPPatch,rebuildZIPPatch,prepareZIPBatch,rebuildZIPBatch} from '../src/archives.js';
 const entry=(filename,u=10,c=5,extra={})=>({filename,uncompressedSize:u,compressedSize:c,...extra});
 test('recusa caminhos inseguros e duplicados',()=>{for(const p of ['../a','/a','a/../../b','a\\b','C:x','a//b'])assert.throws(()=>safePath(p));assert.throws(()=>inspectEntries([entry('a'),entry('a')]));assert.throws(()=>inspectEntries([entry('a'),entry('a/b')]));});
 test('inventário e categorias de assets',()=>{const i=inspectEntries([entry('assets/a.png',100,60),entry('assets/b.glb',200,120),entry('src/main.js',20,10),entry('assets/c.png',100,50)]);assert.equal(i.total,420);assert.equal(i.categories['texturas/imagens'].bytes,200);assert.equal(i.largest[0].path,'assets/b.glb');assert.equal(i.candidates.length,1);assert.ok(summarize(i).suggestions.length);});
@@ -53,4 +53,20 @@ test('patch ZIP recusa pacote bloqueado e arquivo sem correção candidata',asyn
  await assert.rejects(()=>prepareZIPPatch(archiveBlob(rows),'src/data.json',{load}),/entrada bloqueada/);
  const file=archiveBlob(patchRows()),plan=await prepareZIPPatch(file,'other/data.json',{load});
  await assert.rejects(()=>rebuildZIPPatch(file,plan,{approved:true,load}),/Nenhuma correção/);
+});
+
+test('lote ZIP valida duas correções e preserva dependências e dados',async()=>{
+ const rows=patchRows();rows[3].bytes=bytesOf('{"other":true,}');rows.push({path:'src/main.js',bytes:bytesOf("import './data.json';")});
+ const file=archiveBlob(rows),load=simulatedZIP(),plan=await prepareZIPBatch(file,['other/data.json','src/data.json'],{load});
+ assert.equal(plan.patches.length,2);assert.deepEqual(plan.dependencySample.affectedEdges,[{from:'src/main.js',to:'src/data.json',line:1}]);
+ const r=await rebuildZIPBatch(file,plan,{approved:true,load});assert.equal(r.ok,true);assert.equal(r.report.dependenciesPreserved,true);assert.equal(r.report.filesVerified,4);
+ const output=JSON.parse(await r.blob.text());assert.deepEqual(output.find(x=>x.path==='assets/a.bin').bytes,[0,255,17]);assert.deepEqual(output.find(x=>x.path==='other/data.json').bytes,bytesOf('{"other":true}'));assert.deepEqual(output.find(x=>x.path==='src/data.json').bytes,bytesOf('{"speed":4}'));
+ assert.deepEqual(JSON.parse(await file.text()),rows);
+});
+test('lote ZIP rejeita tudo se uma fonte não possui candidata',async()=>{
+ const file=archiveBlob(patchRows()),load=simulatedZIP(),plan=await prepareZIPBatch(file,['src/data.json','other/data.json'],{load});
+ const r=await rebuildZIPBatch(file,plan,{approved:true,load});assert.equal(r.ok,false);assert.equal(r.blob,undefined);
+ await assert.rejects(()=>prepareZIPBatch(file,['src/data.json','src/data.json'],{load}),/duplicada/);
+ await assert.rejects(()=>rebuildZIPBatch(file,plan,{load}),/Aprovação/);
+ await assert.rejects(()=>rebuildZIPBatch(file,{...plan,archiveSha256:'x'},{approved:true,load}),/alterado/);
 });

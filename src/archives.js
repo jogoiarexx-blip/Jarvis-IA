@@ -153,14 +153,20 @@ export async function rebuildZIPPatch(file,expected,{approved=false,load=zipLoad
  const {raw,name}=await zipPatchSource(file,plan.path,load),{validatePatch}=await import('./patch-validation.js');
  const checked=await validatePatch(name,raw,plan.bundle,{approved:true});stop();
  if(!checked.ok)return {ok:false,report:{path:plan.path,validation:checked.report,warning:plan.warning}};
- const expectedHashes=new Map(),candidate=new TextEncoder().encode(checked.patch.candidate);
+ const {rebuilt,expectedHashes}=await rebuildArchive(file,new Map([[plan.path,new TextEncoder().encode(checked.patch.candidate)]]),{load,stop,onProgress});
+ stop();
+ return {ok:true,blob:rebuilt.blob,report:{path:plan.path,archiveSha256:plan.archiveSha256,candidateArchiveSha256:await zipHash(await rebuilt.blob.arrayBuffer()),filesVerified:expectedHashes.size,dirsVerified:rebuilt.dirs.length,baseSha256:plan.bundle.baseSha256,candidateSha256:plan.bundle.candidateSha256,validation:checked.report,bundle:plan.bundle,warning:plan.warning}};
+}
+
+async function rebuildArchive(file,candidates,{load,stop,onProgress}){
+ const expectedHashes=new Map();
  const rebuilt=await open(file,async(info,map,z)=>{
-  patchableArchive(info);if(info.total-info.files.find(f=>f.path===plan.path).bytes+candidate.length>LIMITS.createTotal)throw Error('Candidata acima do limite total');
+  patchableArchive(info);if(info.total+info.files.reduce((n,f)=>n+(candidates.has(f.path)?candidates.get(f.path).length-f.bytes:0),0)>LIMITS.createTotal)throw Error('Candidata acima do limite total');
   const writer=new z.ZipWriter(new z.BlobWriter('application/zip'));
   try{
    for(const dir of info.dirPaths){stop();await writer.add(dir+'/',undefined,{directory:true,level:0});}
    let count=0;
-   for(const f of info.files){stop();const data=f.path===plan.path?candidate:await readBounded(map.get(f.path));expectedHashes.set(f.path,await zipHash(data));await writer.add(f.path,new z.BlobReader(new Blob([data])),{level:0});onProgress(++count,info.files.length);}
+   for(const f of info.files){stop();const data=candidates.has(f.path)?candidates.get(f.path):await readBounded(map.get(f.path));expectedHashes.set(f.path,await zipHash(data));await writer.add(f.path,new z.BlobReader(new Blob([data])),{level:0});onProgress(++count,info.files.length);}
    return {blob:await writer.close(),dirs:[...info.dirPaths].sort()};
   }catch(e){await writer.close().catch(()=>{});throw e;}
  },load);
@@ -169,6 +175,58 @@ export async function rebuildZIPPatch(file,expected,{approved=false,load=zipLoad
   if(JSON.stringify([...info.dirPaths].sort())!==JSON.stringify(rebuilt.dirs)||info.files.length!==expectedHashes.size)throw Error('Estrutura do ZIP candidato divergente');
   for(const f of info.files){stop();if(!expectedHashes.has(f.path)||await zipHash(await readBounded(map.get(f.path)))!==expectedHashes.get(f.path))throw Error('Integridade divergente: '+f.path);}
  },load);
- stop();
- return {ok:true,blob:rebuilt.blob,report:{path:plan.path,archiveSha256:plan.archiveSha256,candidateArchiveSha256:await zipHash(await rebuilt.blob.arrayBuffer()),filesVerified:expectedHashes.size,dirsVerified:rebuilt.dirs.length,baseSha256:plan.bundle.baseSha256,candidateSha256:plan.bundle.candidateSha256,validation:checked.report,bundle:plan.bundle,warning:plan.warning}};
+ return {rebuilt,expectedHashes};
+}
+
+function batchPaths(paths){
+ if(!Array.isArray(paths)||!paths.length||paths.length>8)throw Error('Selecione de 1 a 8 fontes');
+ const normalized=paths.map(safePath);
+ if(new Set(normalized).size!==normalized.length)throw Error('Fonte duplicada');
+ return normalized.sort();
+}
+// Read a bounded, deterministic dependency sample, prioritizing all selected files.
+async function batchSources(file,paths,load,stop=()=>{}){
+ return open(file,async(info,map)=>{
+  patchableArchive(info);
+  const selected=new Set(paths),files=info.files.filter(f=>/\.(?:js|mjs|cjs|jsx|ts|tsx|json)$/i.test(f.path));
+  if(paths.some(p=>!files.some(f=>f.path===p&&!f.ignored&&f.bytes<=LIMITS.code)))throw Error('Fonte selecionada indisponível');
+  files.sort((a,b)=>Number(selected.has(b.path))-Number(selected.has(a.path))||a.path.localeCompare(b.path));
+  const sources=[],skipped=[];let bytes=0,attempted=0;
+  for(const f of files){
+   stop();if(f.ignored||f.bytes>LIMITS.code||attempted>=LIMITS.codeFiles||bytes+f.bytes>LIMITS.codeTotal){skipped.push(f.path);continue;}
+   attempted++;bytes+=f.bytes;
+   try{const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await readBounded(map.get(f.path),LIMITS.code));if(text.includes('\0'))throw Error('Binário');sources.push({path:f.path,text});}catch{skipped.push(f.path);}
+   await new Promise(r=>setTimeout(r,0));
+  }
+  if(paths.some(p=>!sources.some(f=>f.path===p)))throw Error('Amostra não contém todas as fontes selecionadas');
+  return {sources,skipped};
+ },load);
+}
+export async function prepareZIPBatch(file,paths,{load=zipLoad}={}){
+ if(!file||file.size>LIMITS.createTotal)throw Error('ZIP acima de 64 MiB para reconstrução');
+ paths=batchPaths(paths);const {sources,skipped}=await batchSources(file,paths,load),{proposePatch}=await import('./code-patch.js'),patches=[];
+ for(const path of paths){const source=sources.find(f=>f.path===path),p=await proposePatch(path.split('/').at(-1),source.text);patches.push({path,bundle:p.bundle,diff:p.diff,manualFindings:p.manualFindings});}
+ const graph=auditProject(sources),selected=new Set(paths);
+ return {version:1,paths,archiveSha256:await zipHash(await file.arrayBuffer()),patches,dependencySample:{files:sources.map(f=>f.path),skipped,affectedEdges:graph.edges.filter(e=>selected.has(e.from)||selected.has(e.to)),unresolved:graph.unresolved.filter(e=>selected.has(e.from))},warning:'Lote revisável: somente correções do catálogo, não reparo semântico coordenado. Validação estática de dependências na amostra; nenhuma execução. Preserve o ZIP original; metadados e compressão não são preservados.'};
+}
+export async function rebuildZIPBatch(file,expected,{approved=false,load=zipLoad,cancelled=()=>false,onProgress=()=>{}}={}){
+ if(approved!==true)throw Error('Aprovação explícita necessária');
+ const stop=()=>{if(cancelled())throw Error('Reconstrução cancelada');};
+ stop();const plan=await prepareZIPBatch(file,expected?.paths,{load});stop();
+ if(JSON.stringify(plan)!==JSON.stringify(expected))throw Error('ZIP ou plano alterado; prepare novamente');
+ const report={archiveSha256:plan.archiveSha256,paths:plan.paths,validations:[],dependencySample:plan.dependencySample,warning:plan.warning};
+ const {sources}=await batchSources(file,plan.paths,load,stop),{validatePatch}=await import('./patch-validation.js'),candidates=new Map(),texts=new Map();
+ for(const p of plan.patches){
+  stop();if(!p.bundle.edits.length){report.validations.push({path:p.path,ok:false,reason:'Nenhuma correção candidata'});return {ok:false,report};}
+  const checked=await validatePatch(p.path.split('/').at(-1),sources.find(f=>f.path===p.path).text,p.bundle,{approved:true});stop();
+  report.validations.push({path:p.path,ok:checked.ok,report:checked.report});
+  if(!checked.ok)return {ok:false,report};
+  texts.set(p.path,checked.patch.candidate);candidates.set(p.path,new TextEncoder().encode(checked.patch.candidate));
+ }
+ const before=auditProject(sources),after=auditProject(sources.map(f=>({path:f.path,text:texts.get(f.path)??f.text})));
+ const graph=r=>JSON.stringify({edges:r.edges,unresolved:r.unresolved,cycles:r.cycles,external:r.external,declared:r.declared});
+ report.dependenciesPreserved=graph(before)===graph(after);
+ if(!report.dependenciesPreserved)return {ok:false,report};
+ stop();const {rebuilt,expectedHashes}=await rebuildArchive(file,candidates,{load,stop,onProgress});
+ stop();return {ok:true,blob:rebuilt.blob,report:{...report,candidateArchiveSha256:await zipHash(await rebuilt.blob.arrayBuffer()),filesVerified:expectedHashes.size,dirsVerified:rebuilt.dirs.length,patches:plan.patches.map(p=>({path:p.path,bundle:p.bundle}))}};
 }

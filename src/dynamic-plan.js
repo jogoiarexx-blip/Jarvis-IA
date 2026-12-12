@@ -62,3 +62,12 @@ export const SAMPLE_TASKS=Object.freeze([
  {id:'testar',priority:5,deps:['implementar'],title:'Executar testes A/B e revisar regressões'},
  {id:'revisar',priority:5,deps:['testar'],title:'Revisar evidências e decidir sobre publicação'}
 ].map(t=>Object.freeze({...t,deps:Object.freeze(t.deps)})));
+
+// Only currently failed tasks can seed an investigation. Evidence remains user-declared.
+export function draftFailureInvestigation(plan,taskId){
+ const p=validatePlan(plan),status=planStatus(p),task=status.rows.find(t=>t.id===taskId);
+ if(!task||task.state!=='falhou')throw Error('Selecione uma tarefa atualmente com falha');
+ const history=p.events.filter(e=>e.task===taskId),failure=history.at(-1);
+ if(failure?.action!=='falhar')throw Error('Falha atual não localizada');
+ return {task:taskId,title:task.title,goal:p.goal,project:p.project,scope:p.project===null?'geral':'projeto',revision:p.revision,problem:failure.reason,at:failure.at,history,blocked:status.rows.filter(t=>t.failed.includes(taskId)).map(t=>t.id),warning:'Falha declarada, não causa comprovada. Reproduza na revisão indicada, compare experiências no mesmo escopo, teste uma candidata isolada e registre o resultado. Nenhum código será alterado.'};
+}

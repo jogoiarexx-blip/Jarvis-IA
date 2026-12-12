@@ -79,3 +79,32 @@ export function formatGddDetailed(r){
  lines.push('','Trechos não exibidos: '+Math.max(0,r.total-r.rows.length)+'. Revise o documento original antes de aprovar tarefas.');
  return lines.join('\n');
 }
+
+// A deterministic, review-only roadmap; lexical mentions are not confirmed requirements.
+const roadmapOrder=['concept','tech','gameplay','world','ai','missions','progress','ui','art','network','unclassified','qa'];
+const roadmapPriorities={concept:5,tech:5,gameplay:5,world:4,ai:4,missions:3,progress:3,ui:3,art:2,network:3,unclassified:5,qa:5};
+export function draftGddRoadmap(report){
+ if(!report||report.version!==1||!Array.isArray(report.rows)||!Number.isInteger(report.total)||report.total<report.rows.length)throw Error('Relatório GDD inválido');
+ const groups=new Map(roadmapOrder.map(id=>[id,[]]));
+ for(const row of report.rows){
+  const primary=roadmapOrder.find(id=>row.categories.includes(id))||'unclassified';
+  groups.get(primary).push({id:row.id,line:row.line,text:row.text,section:row.section,categories:[...row.categories],flags:[...row.flags]});
+ }
+ const checkpoints=[{id:'CP01',theme:'review',title:'Revisar escopo e evidências',priority:5,deps:[],references:[],criteria:['Confirmar requisitos, restrições, exemplos e itens opcionais no GDD original.','Revisar trechos não amostrados e completar dependências reais antes de implementar.'],status:'proposto'}];
+ for(const theme of roadmapOrder){
+  const references=groups.get(theme);if(!references.length)continue;
+  const previous=checkpoints.at(-1).id,id='CP'+String(checkpoints.length+1).padStart(2,'0');
+  checkpoints.push({id,theme,title:theme==='unclassified'?'Esclarecer trechos não classificados':GDD_CATEGORIES.find(c=>c.id===theme).label,priority:roadmapPriorities[theme],deps:[previous],references,criteria:['Validar cada referência com o responsável e definir testes verificáveis.','Registrar resultado esperado, evidência e decisão de aceite.'],status:'proposto'});
+ }
+ checkpoints.push({id:'CP'+String(checkpoints.length+1).padStart(2,'0'),theme:'integration',title:'Integração e regressões',priority:5,deps:[checkpoints.at(-1).id],references:[],criteria:['Executar testes acordados e registrar resultados na revisão correta.','Verificar desempenho no hardware-alvo e preservar funcionalidades aprovadas.'],status:'proposto'});
+ return {version:1,title:report.title,revision:report.revision,examined:report.total,assigned:report.rows.length,omitted:report.total-report.rows.length,truncated:report.truncated,checkpoints,warning:'Prioridades e dependências sequenciais são propostas por regras fixas, não inferências do GDD. Cada trecho amostrado aparece uma vez; categorias secundárias são preservadas. Nenhum requisito está aprovado, nenhum plano ativo foi salvo e nenhuma implementação foi executada.'};
+}
+export function formatGddRoadmap(r){
+ const lines=['ROADMAP PROPOSTO: '+r.title,'Trechos examinados: '+r.examined+' | atribuídos: '+r.assigned+' | não detalhados: '+r.omitted,r.warning];
+ for(const cp of r.checkpoints){
+  lines.push('',cp.id+' — '+cp.title+' | prioridade proposta '+cp.priority+'/5','Dependências propostas: '+(cp.deps.join(', ')||'nenhuma'),'Estado: '+cp.status);
+  for(const criterion of cp.criteria)lines.push('Critério proposto: '+criterion);
+  for(const ref of cp.references)lines.push(ref.id+' | linha '+ref.line+' | '+ref.text+' | temas: '+(ref.categories.join(', ')||'não classificados')+' | sinalizações: '+(ref.flags.join('; ')||'nenhuma pela regra disponível'));
+ }
+ return lines.join('\n');
+}

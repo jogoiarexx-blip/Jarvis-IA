@@ -1,6 +1,6 @@
 // Restricted smoke-test interpreter. Never evaluate or import user JavaScript.
 import {safePath} from './archives.js';
-import {runPureFunction} from './pure-function.js';
+import {tracePureFunction,validatePureArgs} from './pure-function.js';
 const scalar=x=>x===null||typeof x==='boolean'||typeof x==='string'&&x.length<=500||typeof x==='number'&&Number.isFinite(x);
 export function parseSmokeCases(raw){
  if(typeof raw!=='string'||raw.length>12000)throw Error('Especificação acima do limite');
@@ -14,7 +14,7 @@ export function parseSmokeCases(raw){
    return {kind:c.kind,path,key:c.key,expected:c.expected};
   }
   if(!/\.(?:js|mjs|cjs)$/i.test(path)||typeof c.key!=='string'||!/^[A-Za-z_$][\w$]{0,79}$/.test(c.key))throw Error('Constante inválida');
-  if(c.kind==='function'){if(!Array.isArray(c.args)||c.args.length>8||!c.args.every(x=>x===null||typeof x==='boolean'||typeof x==='number'&&Number.isFinite(x))||typeof c.expected==='string')throw Error('Argumentos ou retorno da função inválidos');return {kind:c.kind,path,key:c.key,args:c.args,expected:c.expected};}
+  if(c.kind==='function'){if(typeof c.expected==='string')throw Error('Retorno da função inválido');return {kind:c.kind,path,key:c.key,args:validatePureArgs(c.args),expected:c.expected};}
   return {kind:c.kind,path,key:c.key,expected:c.expected};
  });
 }
@@ -27,7 +27,9 @@ export function runSmokeCase(c,text){
    actual=JSON.parse(text);
    for(const k of c.key){if(actual===null||typeof actual!=='object'||!Object.hasOwn(actual,k))throw Error('Chave ausente: '+k);actual=actual[k];}
   }else if(c.kind==='function'){
-   actual=runPureFunction(text,c.key,c.args);
+   const r=tracePureFunction(text,c.key,c.args);const debug={steps:r.steps,trace:r.trace,truncated:r.truncated};
+   if(!r.ok)return {status:'erro',reason:r.error,last:r.last,...debug};
+   return {status:Object.is(r.value,c.expected)?'passou':'falhou',actual:r.value,expected:c.expected,...debug};
   }else{
    // Whole-source grammar: a single const declaration; no calls, imports, loops, or globals.
    const m=/^\s*(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*(Math\.[A-Za-z]+|Number\.[A-Za-z_]+|-?(?:0|[1-9]\d*)(?:\.\d+)?|true|false|null)\s*;\s*$/.exec(text);

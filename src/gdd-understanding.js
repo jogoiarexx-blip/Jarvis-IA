@@ -67,3 +67,15 @@ export function draftGddPlan(report,selected){
  return {goal,revision,tasks:candidate.tasks,draft:formatTaskDraft(candidate.tasks),references:rows.map(r=>({id:r.id,line:r.line,text:r.text,flags:r.flags})),warning:'Rascunho de tarefas para revisão humana. Dependências específicas ainda precisam ser definidas. Nenhum plano ativo salvo ou tarefa executada.'};
 }
 export function formatGdd(r){return ['GDD: '+r.title,'Linhas: '+r.lines+' | Trechos examinados: '+(r.scan?.examined??r.total)+' | Amostra detalhada: '+r.rows.length+'/'+r.total,'Cobertura de temas (menções, não completude):',...r.coverage.map(c=>c.label+' — '+c.status+' ('+c.count+')'),'Trechos com sinalizações: '+(r.scan?.flagged??r.rows.filter(x=>x.flags.length).length),r.scan?'Seções resumidas: '+r.scan.sections.length+(r.scan.omittedSectionRows?' | '+r.scan.omittedSectionRows+' trechos de outras seções incluídos apenas nos totais':''):'',r.truncated?'Cobertura parcial dos detalhes: limite de amostra ou tamanho de trecho atingido.':'',r.warning].filter(Boolean).join('\n');}
+
+// Detailed downloadable report; retain the compact summary for existing UI consumers.
+export function formatGddDetailed(r){
+ const lines=[formatGdd(r),'','SEÇÕES EXAMINADAS (resumo limitado)'];
+ for(const section of r.scan?.sections??[])lines.push(section.section+' | linhas '+section.firstLine+'–'+section.lastLine+' | trechos: '+section.count+' | sinalizados: '+section.flagged);
+ lines.push('','AMOSTRA DETALHADA — não representa todos os requisitos');
+ for(const row of r.rows){
+  lines.push('',row.id+' | linha '+row.line+' | '+(row.section||'(sem seção)'),row.text,'Temas: '+(row.categories.join(', ')||'não classificados'),'Sinalizações: '+(row.flags.join('; ')||'nenhuma pela regra disponível'),'Estado: '+row.status);
+ }
+ lines.push('','Trechos não exibidos: '+Math.max(0,r.total-r.rows.length)+'. Revise o documento original antes de aprovar tarefas.');
+ return lines.join('\n');
+}

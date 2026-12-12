@@ -124,6 +124,17 @@ try{
  await gd('dynamic-failure-investigate').onclick();
  verify(gd('investigate-problem').value==='Nebulon 084'&&gd('investigate-revision').value==='fixture'&&gd('investigate-result').textContent.includes('Teste isolado'),'investigação usa falha e experiência anterior do mesmo escopo');
  verify(failureStore.getItem(failurePlanModule.PLAN_KEY)===snapshot,'investigação não altera plano');
+ const patchInput=gd('investigate-patch-file'),patchFile=new restoredWindow.File(['{"speed":4,}'],'data.json',{type:'application/json'}),patchDt=new restoredWindow.DataTransfer();patchDt.items.add(patchFile);patchInput.files=patchDt.files;patchInput.onchange();
+ verify(!gd('investigate-patch-prepare').disabled&&gd('investigate-patch-validate').disabled,'investigação exige preparação antes de validar patch');
+ await gd('investigate-patch-prepare').onclick();
+ verify(!gd('investigate-patch-validate').disabled&&gd('investigate-patch-result').textContent.includes('json-trailing-comma')&&gd('investigate-patch-result').textContent.includes('Nebulon 084'),'patch exibe candidata e contexto da falha');
+ patchInput.onchange();verify(gd('investigate-patch-validate').disabled,'alteração do arquivo invalida patch');
+ await gd('investigate-patch-prepare').onclick();await gd('investigate-patch-validate').onclick();
+ verify(gd('investigate-patch-outputs').textContent.includes('Baixar data.json.patch')&&gd('investigate-patch-outputs').textContent.includes('jarvis-contexto-correcao.json'),'patch validado exporta cópia e contexto');
+ verify(failureStore.getItem(failurePlanModule.PLAN_KEY)===snapshot,'validação não conclui checkpoint');
+ gd('investigate-problem').value='Outro problema';gd('investigate-problem').oninput();
+ verify(gd('investigate-patch-validate').disabled&&gd('investigate-patch-prepare').disabled&&!gd('investigate-patch-outputs').textContent,'mudança de investigação invalida resultados');
+ 
 }finally{if(oldFailurePlan===null)failureStore.removeItem(failurePlanModule.PLAN_KEY);else failureStore.setItem(failurePlanModule.PLAN_KEY,oldFailurePlan);}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }

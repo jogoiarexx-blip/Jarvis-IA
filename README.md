@@ -175,3 +175,6 @@ Experimento 0.8.3 — retomada do roadmap: em Rede neural profunda, Avaliar conf
 
 ### GDD no chat — análise de documentos longos
 Os comandos naturais “Vamos criar um jogo”, “Analise” e “Analise e crie o jogo” foram corrigidos na main após CI de 569 testes e 265 verificações Chromium. O analisador passa a examinar todas as linhas elegíveis de um GDD de até 100 mil caracteres, contando temas e sinalizações no documento inteiro, com amostra rastreável de até 180 trechos incluindo evidências tardias. Limite de 120 seções resumidas; demais entram nos totais. Não equivale a compreensão semântica nem implementação de todos os requisitos. CI da ampliação pendente.
+
+### Acompanhamento do roadmap GDD
+Após aprovar a análise do GDD no chat, baixe o roadmap com referências e critérios e use **Preparar acompanhamento do roadmap**. Confirme o preenchimento do Planejamento dinâmico, selecione o escopo e revise antes de aprovar. Um plano local existente não é substituído. O painel registra início, conclusão, falha e nova tentativa com justificativa, bloqueia dependências pendentes e indica progresso. Consulte `andamento do plano` (ou `andamento do plano do projeto`). Os critérios detalhados permanecem no relatório original; resultados são declarados pelo usuário, não testes executados pelo Jarvis. Nenhuma alteração em jogos é automática.

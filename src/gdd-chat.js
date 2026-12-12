@@ -1,5 +1,5 @@
 // Natural GDD requests: preserve strict workflow approval, but resolve the attached subject.
-import {analyzeGdd,formatGdd} from './gdd-understanding.js';
+import {analyzeGdd,formatGddDetailed} from './gdd-understanding.js';
 import {planPrototype,generatePrototype} from './prototype-generator.js';
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const genres={coleta:'coleta',sobrevivencia:'sobrevivência',corrida:'corrida'};
@@ -48,7 +48,7 @@ export async function planGddAttachment(raw,name,request){
 export async function executeGddAttachment(raw,name,request,expected){
  const plan=await planGddAttachment(raw,name,request);
  if(JSON.stringify(plan)!==JSON.stringify(expected))throw Error('GDD ou plano alterado; revise novamente.');
- const report=analyzeGdd(raw,{name}),outputs=[{kind:'report',name:'jarvis-gdd-analise.json',report},{kind:'file',name:'GDD-analise.txt',blob:new Blob([formatGdd(report)],{type:'text/plain;charset=utf-8'}),integrity:{status:'relatório de extração'}}];
+ const report=analyzeGdd(raw,{name}),outputs=[{kind:'report',name:'jarvis-gdd-analise.json',report},{kind:'file',name:'GDD-analise.txt',blob:new Blob([formatGddDetailed(report)],{type:'text/plain;charset=utf-8'}),integrity:{status:'relatório de extração'}}];
  let summary='GDD analisado: '+report.title+'. '+report.scan.examined+' trechos examinados; '+report.rows.length+' na amostra detalhada. '+report.scan.flagged+' trechos sinalizados para revisão. Temas encontrados: '+(report.coverage.filter(c=>c.count).map(c=>c.label).join(', ')||'nenhum pelo vocabulário disponível')+'.'+(report.truncated?' Detalhes limitados; a contagem abrange todo o texto elegível.':'');
  if(plan.prototype){
  const r=generatePrototype(plan.projection,plan.prototype,{approved:true});

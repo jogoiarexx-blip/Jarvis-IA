@@ -9,6 +9,7 @@ export function mountKnowledgeLinks(){
  }catch(e){out.textContent=e.message;graph=null;}}
  $('links-scope').onchange=refresh;
  $('links-search').onclick=()=>{try{out.textContent=formatAssociations(exploreAssociations(context(),$('links-query').value));}catch(e){out.textContent=e.message;}};
+ $('links-experience').onclick=async()=>{try{const {queryExperience}=await import('./experience-retrieval.js');out.textContent=queryExperience(localStorage,$('links-scope').value,$('links-query').value);}catch(e){out.textContent=e.message;}};
  $('links-save').onclick=()=>{try{const c=context(),g=buildAssociations(c),draft={id:crypto.randomUUID(),from:$('links-from').value,to:$('links-to').value,type:$('links-type').value,source:$('links-source').value,at:new Date().toISOString()};const next=reviewLink(c.links,g,draft,true);if(!confirm('Registrar ou reforçar esta relação revisada? Isso não comprova causalidade nem executa tarefas.'))return;localStorage.setItem(LINKS_KEY,JSON.stringify(next));refresh();out.textContent='Relação revisada salva.';}catch(e){out.textContent=e.message;}};
  refresh();return {refresh};
 }

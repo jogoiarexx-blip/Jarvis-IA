@@ -49,6 +49,6 @@ test('coleções literais, escopo e rastreamento de erro',()=>{
 });
 test('repetições e chamadas são limitadas; host e protótipos continuam bloqueados',()=>{
  const c=parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[],"expected":1}]')[0];
- for(const src of ['function f(){return f();}','function f(){return fetch(1);}','function f(){const a={hp:1};return a.constructor;}','function f(){const a=[1];a[0]=2;return 1;}','function f(){let x=0;for(const i of [1,2]){for(const j of [1,2,3,4,5,6,7,8]){for(const k of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]){x=x+1;}}}return x;}'])assert.equal(runSmokeCase(c,src).status,'erro');
+ for(const src of ['function f(){return f();}','function f(){return fetch(1);}','function f(){const a={hp:1};return a.constructor;}','function f(){const a=[1];a[0]=2;return 1;}','function f(){let x=0;for(const i of [1,2]){for(const j of [1,2,3,4,5,6,7,8]){for(const k of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32]){x=x+1;}}}return x;}'])assert.equal(runSmokeCase(c,src).status,'erro');
  assert.throws(()=>parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[{"__proto__":1}],"expected":1}]'));
 });

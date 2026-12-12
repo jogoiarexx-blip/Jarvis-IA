@@ -230,3 +230,22 @@ export async function rebuildZIPBatch(file,expected,{approved=false,load=zipLoad
  stop();const {rebuilt,expectedHashes}=await rebuildArchive(file,candidates,{load,stop,onProgress});
  stop();return {ok:true,blob:rebuilt.blob,report:{...report,candidateArchiveSha256:await zipHash(await rebuilt.blob.arrayBuffer()),filesVerified:expectedHashes.size,dirsVerified:rebuilt.dirs.length,patches:plan.patches.map(p=>({path:p.path,bundle:p.bundle}))}};
 }
+
+
+// Compare the exact approved base and candidate archives with a bounded test suite.
+export async function compareZIPSmoke(base,candidate,report,cases,{load=zipLoad,runner,cancelled=()=>false}={}){
+ const stop=()=>{if(cancelled())throw Error('Testes cancelados');};
+ const m=await import('./zip-smoke.js'),validated=m.parseSmokeCases(JSON.stringify(cases));
+ if(!base||!candidate||base.size>LIMITS.archive||candidate.size>LIMITS.archive||!report?.archiveSha256||!report?.candidateArchiveSha256)throw Error('Pacotes ou relatório inválidos');
+ stop();if(await zipHash(await base.arrayBuffer())!==report.archiveSha256||await zipHash(await candidate.arrayBuffer())!==report.candidateArchiveSha256)throw Error('Hash do pacote diverge do relatório');
+ const read=blob=>open(blob,async(info,map)=>{
+  const values=new Map();
+  for(const c of validated){stop();if(values.has(c.path))continue;const f=info.files.find(x=>x.path===c.path);if(!f||f.blocked||f.ignored||f.bytes>LIMITS.code){values.set(c.path,null);continue;}
+   try{values.set(c.path,new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await readBounded(map.get(c.path),LIMITS.code)));}catch{values.set(c.path,null);}
+  }
+  return validated.map(c=>values.get(c.path));
+ },load);
+ const before=await read(base),after=await read(candidate);stop();
+ const result=await (runner||m.smokeInWorker)(validated,before,after);stop();
+ return {...result,archiveSha256:report.archiveSha256,candidateArchiveSha256:report.candidateArchiveSha256};
+}

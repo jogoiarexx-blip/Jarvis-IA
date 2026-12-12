@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {analyzeGdd,draftGddPlan,formatGdd,formatGddDetailed} from '../src/gdd-understanding.js';
+import {analyzeGdd,draftGddPlan,formatGdd,formatGddDetailed,draftGddRoadmap,formatGddRoadmap} from '../src/gdd-understanding.js';
 import {parseTaskDraft,makePlan} from '../src/dynamic-plan.js';
 const example='# Jogo\n## Gameplay\n- Andar e correr\n- Não permitir salto\n## Economia\n- Dinheiro e inventário\n## Desempenho\n- Meta de 30 FPS em hardware fraco\n## Multiplayer\n- Opcional: cooperativo';
 test('CP76 extrai requisitos com rastreabilidade e categorias',()=>{const r=analyzeGdd(example);assert.equal(r.title,'Jogo');assert.equal(r.rows[0].id,'GDD-L3');assert.ok(r.rows[0].categories.includes('gameplay'));assert.ok(r.coverage.find(c=>c.id==='tech').count);assert.ok(r.coverage.find(c=>c.id==='qa').status.includes('não localizado'));});
@@ -30,4 +30,21 @@ test('GDD TXT detalhado preserva referências, restrições e limites explícito
  const source='# Jogo\n## Gameplay\n'+'- Andar e correr\n'.repeat(400)+'## Multiplayer\n- Não permitir modo online';
  const r=analyzeGdd(source),report=formatGddDetailed(r),late=r.rows.at(-1);
  assert.match(report,/SEÇÕES EXAMINADAS/);assert.ok(report.includes(late.id+' | linha '+late.line));assert.match(report,/Não permitir modo online/);assert.match(report,/restrição ou negação a revisar/);assert.ok(report.includes('Trechos não exibidos: '+(r.total-r.rows.length)));assert.equal((report.match(/GDD-L\d+ \| linha /g)||[]).length,r.rows.length);assert.match(report,/Estado: a revisar/);
+});
+
+test('roadmap GDD agrupa a amostra sem duplicar referências e mantém dependências revisáveis',()=>{
+ const r=analyzeGdd('# Jogo\n## Gameplay\n- Combate e dinheiro\n- Não permitir salto\n## Extra\n- xyz\n## Testes\n- Opcional: validar controle');
+ const p=draftGddRoadmap(r),refs=p.checkpoints.flatMap(c=>c.references);
+ assert.deepEqual(refs.map(x=>x.id).sort(),r.rows.map(x=>x.id).sort());
+ assert.equal(p.checkpoints[0].theme,'review');assert.equal(p.checkpoints.at(-1).theme,'integration');
+ assert.ok(p.checkpoints.some(c=>c.theme==='unclassified'));
+ assert.ok(refs.find(x=>x.text.includes('dinheiro')).categories.includes('progress'));
+ assert.ok(refs.find(x=>x.text.includes('Não permitir')).flags.length);
+ for(const [i,c] of p.checkpoints.entries()){assert.ok(c.deps.every(d=>p.checkpoints.slice(0,i).some(x=>x.id===d)));assert.equal(c.status,'proposto');assert.ok(c.criteria.length);}
+ assert.match(formatGddRoadmap(p),/prioridade proposta/);
+});
+test('roadmap GDD não confunde amostra com cobertura total e aceita relatório sem trechos',()=>{
+ const r=analyzeGdd('- Combate\n'.repeat(400)),p=draftGddRoadmap(r);
+ assert.equal(p.examined,400);assert.equal(p.assigned,r.rows.length);assert.equal(p.omitted,400-r.rows.length);assert.match(formatGddRoadmap(p),/não detalhados: 220/);
+ assert.equal(draftGddRoadmap(analyzeGdd('# Jogo')).checkpoints.length,2);
 });

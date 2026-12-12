@@ -181,3 +181,6 @@ Após aprovar a análise do GDD no chat, baixe o roadmap com referências e crit
 
 ### Investigação de falhas dos checkpoints
 No Planejamento dinâmico, selecione uma tarefa com falha atual e a categoria do problema; use **Investigar falha do checkpoint**. A investigação recebe a justificativa, revisão e escopo, consulta experiências anteriores e apresenta hipóteses e testes controlados. O painel mostra tarefas bloqueadas e falhas anteriores. Não muda o estado do plano, não executa correções nem trata resultados anteriores como prova da causa atual.
+
+### Revisão de código ligada à investigação
+Após analisar hipóteses, selecione um JS/JSON suspeito no painel Investigação de causas. Prepare a candidata, revise o diff e confirme a validação estática; baixe a cópia, patch, original e contexto quando disponíveis. A seleção do arquivo é humana, o catálogo é restrito e a validação não executa o jogo. Alterar investigação, arquivo ou escopo invalida a preparação; nenhum estado de checkpoint é alterado automaticamente.

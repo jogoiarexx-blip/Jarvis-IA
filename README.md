@@ -178,3 +178,6 @@ Os comandos naturais “Vamos criar um jogo”, “Analise” e “Analise e cri
 
 ### Acompanhamento do roadmap GDD
 Após aprovar a análise do GDD no chat, baixe o roadmap com referências e critérios e use **Preparar acompanhamento do roadmap**. Confirme o preenchimento do Planejamento dinâmico, selecione o escopo e revise antes de aprovar. Um plano local existente não é substituído. O painel registra início, conclusão, falha e nova tentativa com justificativa, bloqueia dependências pendentes e indica progresso. Consulte `andamento do plano` (ou `andamento do plano do projeto`). Os critérios detalhados permanecem no relatório original; resultados são declarados pelo usuário, não testes executados pelo Jarvis. Nenhuma alteração em jogos é automática.
+
+### Investigação de falhas dos checkpoints
+No Planejamento dinâmico, selecione uma tarefa com falha atual e a categoria do problema; use **Investigar falha do checkpoint**. A investigação recebe a justificativa, revisão e escopo, consulta experiências anteriores e apresenta hipóteses e testes controlados. O painel mostra tarefas bloqueadas e falhas anteriores. Não muda o estado do plano, não executa correções nem trata resultados anteriores como prova da causa atual.

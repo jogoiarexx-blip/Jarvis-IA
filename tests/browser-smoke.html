@@ -106,7 +106,7 @@ fd('links-feedback-outcome').value='funcionou';fd('links-feedback-evidence').val
 verify(fd('links-result').textContent.includes('Resultado registrado')&&experienceModule.readLessons(restoredWindow.localStorage).entries.some(x=>x.revision==='fixture2'),'084 registra resultado explícito no mesmo histórico');
 fd('links-recommend').click();verify(fd('links-result').textContent.includes('NÃO REPETIR SEM INVESTIGAR')&&fd('links-result').textContent.includes('1 sucesso(s), 1 falha(s)'),'084 novo sucesso não oculta falha anterior');
 fd('links-feedback-undo').click();verify(restoredWindow.localStorage.getItem(experienceModule.LESSON_KEY)===feedbackBefore,'084 desfazer resultado restaura memória anterior');
-verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
+verify(!!restoredDoc.getElementById('balanced-run')&&restoredDoc.getElementById('balanced-stop').disabled,'083 treinamento balanceado exige início explícito');verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});
 </script>

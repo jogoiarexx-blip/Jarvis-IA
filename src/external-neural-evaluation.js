@@ -3,9 +3,11 @@ import {TRAIN,HOLDOUT,LEGACY_HOLDOUT,LABELS} from './intent-v2-data.js';
 import {words,trainIntent,predictIntent} from './intent-v2.js';
 import {CHALLENGE,trainDeep,predictDeep} from './intent-deep.js';
 import {CALIBRATION,EVALUATION} from './confidence-data.js';
+import {ENSEMBLE_EVALUATION} from './ensemble-data.js';
+import {BALANCED_TRAIN,BALANCED_EVALUATION} from './sparse-balanced-data.js';
 import {calibrateConfidence,measurePredictions} from './confidence-calibration.js';
 const key=s=>words(s).join(' ');
-const reserved=new Set([...TRAIN,...HOLDOUT,...LEGACY_HOLDOUT,...CHALLENGE,...CALIBRATION,...EVALUATION].map(x=>key(x.text)));
+const reserved=new Set([...TRAIN,...HOLDOUT,...LEGACY_HOLDOUT,...CHALLENGE,...CALIBRATION,...EVALUATION,...ENSEMBLE_EVALUATION,...BALANCED_TRAIN,...BALANCED_EVALUATION].map(x=>key(x.text)));
 export function validateExternal(raw){
  if(!raw||raw.version!==1||typeof raw.source!=='string'||!raw.source.trim()||raw.source.length>200||raw.confirmedIndependent!==true)throw Error('Declare a origem e confirme que os casos foram separados antes da avaliação.');
  if(!Array.isArray(raw.cases)||raw.cases.length<100||raw.cases.length>300)throw Error('Informe 100 a 300 comandos rotulados.');

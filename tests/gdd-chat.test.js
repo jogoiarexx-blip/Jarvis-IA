@@ -14,7 +14,7 @@ test('relato real: criação natural sem anexo, análise curta e pedido combinad
 test('GDD longo: analise prepara relatório sem criar jogo',async()=>{
  const f=file();assert.ok(f.size>42000);const p=await prepareAttachment(f,'Analise');assert.equal(p.request.kind,'gdd');assert.equal(p.plan.prototype,null);
  await assert.rejects(()=>executeAttachment(f,'Analise',p));
- const r=await executeAttachment(f,'Analise',p,{approved:true});assert.equal(r.ok,true);assert.equal(r.outputs[0].report.title,'Brinquedos vs Pesadelos');assert.equal(r.outputs[0].report.truncated,true);assert.ok(!r.outputs.some(x=>x.name==='index.html'));
+ const r=await executeAttachment(f,'Analise',p,{approved:true});assert.equal(r.ok,true);assert.equal(r.outputs[0].report.title,'Brinquedos vs Pesadelos');assert.equal(r.outputs[0].report.truncated,true);assert.equal(r.outputs[0].report.scan.examined,1201);assert.match(r.summary,/1201 trechos examinados/);assert.ok(!r.outputs.some(x=>x.name==='index.html'));
 });
 test('pedido combinado gera relatório, protótipo limitado e GDD original com aprovação',async()=>{
  const f=file(),q='Analise e crie o jogo',p=await prepareAttachment(f,q);

@@ -10,3 +10,18 @@ test('CP76 rascunho compatível com planejamento, não persistido',()=>{const r=
 test('CP76 seleção explícita, referências únicas e válidas',()=>{const r=analyzeGdd(example);assert.throws(()=>draftGddPlan(r,[]));assert.throws(()=>draftGddPlan(r,['GDD-L3','GDD-L3']));assert.throws(()=>draftGddPlan(r,['x']));});
 test('CP76 texto simples e títulos sem conteúdo não contam como requisito',()=>{const r=analyzeGdd('# Gameplay\n## Economia\n');assert.equal(r.rows.length,0);assert.ok(r.coverage.every(x=>x.count===0));assert.throws(()=>analyzeGdd(''));assert.throws(()=>analyzeGdd('x'.repeat(100001)));});
 test('CP76 barras verticais em trechos não quebram formato CP69',()=>{const r=analyzeGdd('- A | B');const p=draftGddPlan(r,['GDD-L1']);assert.deepEqual(parseTaskDraft(p.draft),p.tasks);});
+
+test('GDD longo examina temas e restrições após as primeiras 180 linhas',()=>{
+ const source='# Jogo\n## Gameplay\n'+'- Andar e correr\n'.repeat(400)+'## Multiplayer\n- Não permitir modo online\n## Desempenho\n- Meta de 30 FPS\n## Economia\n- Inventário e dinheiro';
+ const r=analyzeGdd(source);
+ assert.equal(r.total,403);assert.equal(r.scan.examined,403);assert.equal(r.coverage.find(x=>x.id==='gameplay').count,400);assert.equal(r.coverage.find(x=>x.id==='network').count,1);assert.equal(r.scan.flagged,1);assert.ok(r.rows.some(x=>x.text==='Não permitir modo online'));assert.ok(r.rows.some(x=>x.text==='Inventário e dinheiro'));assert.ok(r.rows.length<=180);assert.ok(r.scan.sections.some(x=>x.section.includes('Economia')));assert.equal(r.truncated,true);
+ assert.match(formatGdd(r),/Trechos examinados: 403/);
+});
+test('GDD amostra mantém ordem, IDs únicos e referências selecionáveis',()=>{
+ const r=analyzeGdd('# Jogo\n'+Array.from({length:350},(_,i)=>'## Seção '+i+'\n- Combate '+i).join('\n'));
+ assert.equal(r.scan.examined,350);assert.equal(r.scan.sections.length,120);assert.equal(r.scan.omittedSectionRows,230);assert.equal(r.coverage.find(x=>x.id==='gameplay').count,350);assert.ok(r.coverage.find(x=>x.id==='gameplay').refsTruncated);assert.equal(new Set(r.rows.map(x=>x.id)).size,r.rows.length);assert.ok(r.rows.every((x,i)=>i===0||x.line>r.rows[i-1].line));assert.ok(r.rows.at(-1).text.includes('349'));assert.equal(draftGddPlan(r,[r.rows.at(-1).id]).references[0].line,r.rows.at(-1).line);
+});
+test('GDD varredura não contabiliza código e citações tardias como requisitos',()=>{
+ const r=analyzeGdd('- Gameplay\n'.repeat(200)+'\n```js\n- Multiplayer\n```\n> Economia\n## Testes\n- Opcional: teste controlado');
+ assert.equal(r.scan.examined,201);assert.equal(r.coverage.find(x=>x.id==='network').count,0);assert.equal(r.coverage.find(x=>x.id==='progress').count,0);assert.equal(r.scan.flagged,1);
+});

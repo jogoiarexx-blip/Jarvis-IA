@@ -16,28 +16,43 @@ const catalog=[
 ];
 export const GDD_CATEGORIES=Object.freeze(catalog.map(([id,label])=>Object.freeze({id,label})));
 const classify=s=>catalog.filter(x=>x[2].test(norm(s))).map(x=>x[0]);
-const MAX_ROWS=180,MAX_SOURCE=100000;
+const MAX_ROWS=180,MAX_SOURCE=100000,MAX_SECTIONS=120,MAX_REFS=180;
 export function analyzeGdd(source,{name='GDD.md',revision=''}={}){
  if(typeof source!=='string'||!source.trim()||source.length>MAX_SOURCE||source.includes('\0'))throw Error('GDD vazio ou acima de 100 mil caracteres');
  if(typeof name!=='string'||!name.trim()||name.length>240||typeof revision!=='string'||revision.length>120)throw Error('Identificação inválida');
- const lines=source.split(/\r?\n/);let headings=[],fence=null,total=0,skipped=0,title='',rows=[],truncated=false;
+ const lines=source.split(/\r?\n/);let headings=[],fence=null,total=0,skipped=0,title='',rows=[],truncated=false,flagged=0,longRows=0;
+ const first=[],tail=[],sectionFirst=new Map(),firstCategory=new Map(),lastCategory=new Map(),firstFlag=new Map(),lastFlag=new Map(),sections=new Map();let omittedSectionRows=0;
+ const counts=new Map(GDD_CATEGORIES.map(c=>[c.id,{count:0,refs:[]}])) ;
  for(let i=0;i<lines.length;i++){
  const raw=lines[i],line=raw.trim();if(!line)continue;
  const delimiter=line.match(/^(`{3,}|~{3,})/);if(delimiter){const marker=delimiter[1];if(!fence)fence=marker;else if(marker[0]===fence[0]&&marker.length>=fence.length)fence=null;skipped++;continue;}if(fence){skipped++;continue;}
  const h=line.match(/^(#{1,6})\s+(.+)$/);if(h){const level=h[1].length,label=h[2].replace(/\s+#+$/,'').trim();if(!title&&level===1)title=label.slice(0,120);headings=headings.filter(x=>x.level<level);headings.push({level,label:label.slice(0,160)});continue;}
  if(/^[-*_]{3,}$/.test(line)||/^>/.test(line)||/^\|?\s*:?-{3,}/.test(line)){skipped++;continue;}
  const bullet=line.match(/^(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?(.+)$/),content=bullet?bullet[1]:line;
- total++;if(rows.length>=MAX_ROWS){truncated=true;continue;}
+ total++;
  const section=headings.map(h=>h.label).join(' / '),nearest=headings.at(-1)?.label??'',direct=classify(content),categories=[...new Set([...direct,...classify(nearest)])];
  const n=norm(content);
  const flags=[];if(/\b(nao|sem|proibido|evitar|not|never|without)\b/.test(n))flags.push('restrição ou negação a revisar');
  if(/\b(opcional|talvez|futuramente|avaliar|possivel|a definir|tbd|optional|maybe)\b/.test(n))flags.push('opcional ou indefinido');
  if(/\?|\b(exemplo|example)\b/.test(n))flags.push('pergunta ou exemplo');
  if(content.length>600)flags.push('trecho truncado');
- rows.push({id:'GDD-L'+(i+1),line:i+1,section,text:content.slice(0,600),kind:bullet?'item':'texto',categories,flags,status:'a revisar'});
+ const row={id:'GDD-L'+(i+1),line:i+1,section,text:content.slice(0,600),kind:bullet?'item':'texto',categories,flags,status:'a revisar'};
+ if(flags.length)flagged++;if(content.length>600)longRows++;
+ if(first.length<MAX_ROWS)first.push(row);tail.push(row);if(tail.length>45)tail.shift();
+ for(const id of categories){const count=counts.get(id);count.count++;if(count.refs.length<MAX_REFS)count.refs.push(row.id);if(!firstCategory.has(id))firstCategory.set(id,row);lastCategory.set(id,row);}
+ for(const flag of flags){if(!firstFlag.has(flag))firstFlag.set(flag,row);lastFlag.set(flag,row);}
+ const sectionKey=section||'(sem seção)';
+ if(!sections.has(sectionKey)&&sections.size<MAX_SECTIONS){sections.set(sectionKey,{section:sectionKey,firstLine:i+1,lastLine:i+1,count:0,flagged:0,categories:[]});sectionFirst.set(sectionKey,row);}
+ const sec=sections.get(sectionKey);if(sec){sec.count++;sec.lastLine=i+1;if(flags.length)sec.flagged++;for(const id of categories)if(!sec.categories.includes(id))sec.categories.push(id);}else omittedSectionRows++;
+ 
  }
- const coverage=GDD_CATEGORIES.map(c=>{const matched=rows.filter(r=>r.categories.includes(c.id));return {...c,count:matched.length,refs:matched.map(r=>r.id),status:matched.length?'menção identificada':'não localizado na amostra'};});
- return {version:1,name:name.trim(),revision:revision.trim(),title:title||name.trim().replace(/\.(md|txt)$/i,'').slice(0,120),lines:lines.length,total,skipped,truncated:truncated||rows.some(r=>r.flags.includes('trecho truncado')),rows,coverage,warning:'Extração por seções e vocabulário, não compreensão semântica geral. Menções não confirmam requisitos ou implementação. Ausência na amostra não prova ausência no GDD. Revise restrições, exemplos, ambiguidades e cobertura.'};
+ // Keep all original rows for small inputs. For large inputs retain head, late evidence,
+ // category/flag representatives and section starters; never mistake the sample for scan coverage.
+ if(total<=MAX_ROWS)rows=first;
+ else{const sample=new Map();for(const row of [...first.slice(0,60),...firstCategory.values(),...lastCategory.values(),...firstFlag.values(),...lastFlag.values(),...tail,...sectionFirst.values(),...first]){if(sample.size>=MAX_ROWS)break;sample.set(row.id,row);}rows=[...sample.values()].sort((a,b)=>a.line-b.line);}
+ truncated=total>rows.length||longRows>0;
+ const coverage=GDD_CATEGORIES.map(c=>{const hit=counts.get(c.id),matched=rows.filter(r=>r.categories.includes(c.id));return {...c,count:hit.count,refs:matched.map(r=>r.id),sampledCount:matched.length,firstRefs:hit.refs,refsTruncated:hit.count>hit.refs.length,status:hit.count?'menção identificada':'não localizado no texto examinado'};});
+ return {version:1,name:name.trim(),revision:revision.trim(),title:title||name.trim().replace(/\.(md|txt)$/i,'').slice(0,120),lines:lines.length,total,skipped,truncated,rows,coverage,scan:{examined:total,flagged,longRows,sections:[...sections.values()],omittedSectionRows,detailLimit:MAX_ROWS},warning:'Todas as linhas elegíveis foram examinadas por regras de vocabulário; os trechos exibidos são uma amostra limitada. Blocos de código e citações são excluídos. Menções não confirmam requisitos ou implementação; ausência de menção não prova ausência de requisito. Revise restrições, exemplos e ambiguidades.'};
 }
 export function draftGddPlan(report,selected){
  if(!report||report.version!==1||!Array.isArray(report.rows)||!Array.isArray(selected)||!selected.length||selected.length>18)throw Error('Selecione de 1 a 18 referências revisadas');
@@ -51,4 +66,4 @@ export function draftGddPlan(report,selected){
  const candidate=makePlan({goal,revision,tasks},true);
  return {goal,revision,tasks:candidate.tasks,draft:formatTaskDraft(candidate.tasks),references:rows.map(r=>({id:r.id,line:r.line,text:r.text,flags:r.flags})),warning:'Rascunho de tarefas para revisão humana. Dependências específicas ainda precisam ser definidas. Nenhum plano ativo salvo ou tarefa executada.'};
 }
-export function formatGdd(r){return ['GDD: '+r.title,'Linhas: '+r.lines+' | Trechos: '+r.rows.length+'/'+r.total,'Cobertura de temas (não completude):',...r.coverage.map(c=>c.label+' — '+c.status+' ('+c.count+')'),'Trechos com sinalizações: '+r.rows.filter(x=>x.flags.length).length,r.truncated?'Cobertura parcial: limites de extração atingidos.':'',r.warning].filter(Boolean).join('\n');}
+export function formatGdd(r){return ['GDD: '+r.title,'Linhas: '+r.lines+' | Trechos examinados: '+(r.scan?.examined??r.total)+' | Amostra detalhada: '+r.rows.length+'/'+r.total,'Cobertura de temas (menções, não completude):',...r.coverage.map(c=>c.label+' — '+c.status+' ('+c.count+')'),'Trechos com sinalizações: '+(r.scan?.flagged??r.rows.filter(x=>x.flags.length).length),r.scan?'Seções resumidas: '+r.scan.sections.length+(r.scan.omittedSectionRows?' | '+r.scan.omittedSectionRows+' trechos de outras seções incluídos apenas nos totais':''):'',r.truncated?'Cobertura parcial dos detalhes: limite de amostra ou tamanho de trecho atingido.':'',r.warning].filter(Boolean).join('\n');}

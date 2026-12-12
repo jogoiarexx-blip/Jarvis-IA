@@ -1,7 +1,7 @@
 // Sparse softmax classifier: exact vocabulary, character fragments and word pairs.
 // No hashed feature collisions; training vocabulary is learned only from training rows.
 import {LABELS,TRAIN,HOLDOUT,LEGACY_HOLDOUT} from './intent-v2-data.js';
-import {words,trainIntent,predictIntent} from './intent-v2.js';
+import {words,trainIntent,predictIntent,validateExamples} from './intent-v2.js';
 import {CHALLENGE} from './intent-deep.js';
 import {CALIBRATION,EVALUATION} from './confidence-data.js';
 import {ENSEMBLE_EVALUATION} from './ensemble-data.js';
@@ -16,18 +16,20 @@ export function featureCounts(text){
  for(let i=1;i<ts.length;i++)put('b:'+ts[i-1]+' '+ts[i],.65);
  return counts;
 }
-export function trainSparse({epochs=100,seed=37}={}){
+export function trainSparse({epochs=100,seed=37,examples=[],unknownWeight=1}={}){
  if(!Number.isInteger(epochs)||epochs<1||epochs>120||!Number.isInteger(seed))throw Error('Treino inválido');
- const counts=TRAIN.map(x=>featureCounts(x.text)),df=new Map();
+ if(!Number.isFinite(unknownWeight)||unknownWeight<.5||unknownWeight>2)throw Error('Peso de classe inválido');
+ const corpus=[...TRAIN,...validateExamples(examples)];
+ const counts=corpus.map(x=>featureCounts(x.text)),df=new Map();
  for(const row of counts)for(const k of row.keys())df.set(k,(df.get(k)||0)+1);
  const keys=[...df.keys()].sort();if(keys.length>16000)throw Error('Vocabulário acima do limite');
- const vocabulary=new Map(keys.map((k,i)=>[k,i])),idf=Float64Array.from(keys,k=>1+Math.log((1+TRAIN.length)/(1+df.get(k)))),known=new Set(TRAIN.flatMap(x=>tokens(x.text))),N=keys.length;
+ const vocabulary=new Map(keys.map((k,i)=>[k,i])),idf=Float64Array.from(keys,k=>1+Math.log((1+corpus.length)/(1+df.get(k)))),known=new Set(corpus.flatMap(x=>tokens(x.text))),N=keys.length;
  function encode(counts){const pairs=[];let norm=0;for(const [k,v] of counts){const i=vocabulary.get(k);if(i===undefined)continue;const w=v*idf[i];pairs.push([i,w]);norm+=w*w;}norm=Math.sqrt(norm)||1;return pairs.map(([i,v])=>[i,v/norm]);}
- const rows=TRAIN.map((r,i)=>({x:encode(counts[i]),y:LABELS.indexOf(r.label)})),w=new Float64Array(N*O),bias=new Float64Array(O),p=new Float64Array(O),order=rows.map((_,i)=>i),random=rng(seed);
+ const rows=corpus.map((r,i)=>({x:encode(counts[i]),y:LABELS.indexOf(r.label)})),w=new Float64Array(N*O),bias=new Float64Array(O),p=new Float64Array(O),order=rows.map((_,i)=>i),random=rng(seed);
  function forward(x){let max=-Infinity;for(let k=0;k<O;k++){let z=bias[k];for(const [i,v] of x)z+=w[k*N+i]*v;p[k]=z;max=Math.max(max,z);}let sum=0;for(let k=0;k<O;k++){p[k]=Math.exp(p[k]-max);sum+=p[k];}for(let k=0;k<O;k++)p[k]/=sum;}
  let loss=0;
  for(let e=0;e<epochs;e++){for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}loss=0;const rate=.25*(1-.65*e/epochs);
- for(const i of order){const {x,y}=rows[i];forward(x);loss-=Math.log(Math.max(p[y],1e-12));for(let k=0;k<O;k++){const d=p[k]-(k===y?1:0);bias[k]-=rate*d;for(const [j,v] of x)w[k*N+j]-=rate*d*v;}}}
+ for(const i of order){const {x,y}=rows[i];forward(x);loss-=Math.log(Math.max(p[y],1e-12));for(let k=0;k<O;k++){const d=(p[k]-(k===y?1:0))*(y===LABELS.indexOf('unknown')?unknownWeight:1);bias[k]-=rate*d;for(const [j,v] of x)w[k*N+j]-=rate*d*v;}}}
  function predict(text){const ts=tokens(text),x=encode(featureCounts(text));forward(x);const ranked=LABELS.map((label,i)=>({label,score:p[i]})).sort((a,b)=>b.score-a.score),top=ranked[0],margin=top.score-ranked[1].score,coverage=ts.length?ts.filter(t=>known.has(t)).length/ts.length:0;
  return {label:x.length&&top.label!=='unknown'&&top.score>=.60&&margin>=.20&&coverage>=.30?top.label:null,top:top.label,score:top.score,margin,coverage};}
  return {predict,info:{features:N,parameters:w.length+bias.length,weightBytes:w.byteLength+bias.byteLength,idfBytes:idf.byteLength,epochs,seed,loss:loss/rows.length,trainingRows:rows.length}};

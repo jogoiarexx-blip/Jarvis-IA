@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {safePath,category,inspectEntries,summarize,duplicateGroups,readBounded,validateCreate,triageZIP,prepareZIPPatch,rebuildZIPPatch,prepareZIPBatch,rebuildZIPBatch} from '../src/archives.js';
+import {safePath,category,inspectEntries,summarize,duplicateGroups,readBounded,validateCreate,triageZIP,prepareZIPPatch,rebuildZIPPatch,prepareZIPBatch,rebuildZIPBatch,compareZIPSmoke} from '../src/archives.js';
 const entry=(filename,u=10,c=5,extra={})=>({filename,uncompressedSize:u,compressedSize:c,...extra});
 test('recusa caminhos inseguros e duplicados',()=>{for(const p of ['../a','/a','a/../../b','a\\b','C:x','a//b'])assert.throws(()=>safePath(p));assert.throws(()=>inspectEntries([entry('a'),entry('a')]));assert.throws(()=>inspectEntries([entry('a'),entry('a/b')]));});
 test('inventário e categorias de assets',()=>{const i=inspectEntries([entry('assets/a.png',100,60),entry('assets/b.glb',200,120),entry('src/main.js',20,10),entry('assets/c.png',100,50)]);assert.equal(i.total,420);assert.equal(i.categories['texturas/imagens'].bytes,200);assert.equal(i.largest[0].path,'assets/b.glb');assert.equal(i.candidates.length,1);assert.ok(summarize(i).suggestions.length);});
@@ -69,4 +69,12 @@ test('lote ZIP rejeita tudo se uma fonte não possui candidata',async()=>{
  await assert.rejects(()=>prepareZIPBatch(file,['src/data.json','src/data.json'],{load}),/duplicada/);
  await assert.rejects(()=>rebuildZIPBatch(file,plan,{load}),/Aprovação/);
  await assert.rejects(()=>rebuildZIPBatch(file,{...plan,archiveSha256:'x'},{approved:true,load}),/alterado/);
+});
+
+test('testes comparativos ZIP vinculados aos hashes exatos',async()=>{
+ const file=archiveBlob(patchRows()),load=simulatedZIP(),plan=await prepareZIPBatch(file,['src/data.json'],{load}),built=await rebuildZIPBatch(file,plan,{approved:true,load});
+ const {compareSmokeCases}=await import('../src/zip-smoke.js');
+ const cases=[{kind:'json',path:'src/data.json',key:['speed'],expected:4}];
+ const r=await compareZIPSmoke(file,built.blob,built.report,cases,{load,runner:compareSmokeCases});assert.equal(r.ok,true);assert.equal(r.rows[0].before.status,'erro');assert.equal(r.rows[0].after.status,'passou');
+ await assert.rejects(()=>compareZIPSmoke(file,built.blob,{...built.report,candidateArchiveSha256:'wrong'},cases,{load,runner:compareSmokeCases}),/Hash/);
 });

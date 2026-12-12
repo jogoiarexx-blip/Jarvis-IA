@@ -108,3 +108,15 @@ export function formatGddRoadmap(r){
  }
  return lines.join('\n');
 }
+
+// Bridge to the existing supervised task graph, without activating or storing a plan.
+export function draftGddTracking(roadmap){
+ if(!roadmap||roadmap.version!==1||!Array.isArray(roadmap.checkpoints)||!roadmap.checkpoints.length||roadmap.checkpoints.length>30||typeof roadmap.title!=='string'||typeof roadmap.revision!=='string')throw Error('Roadmap inválido');
+ if(roadmap.checkpoints.some(c=>c.status!=='proposto'))throw Error('Use um roadmap proposto');
+ const goal=('Desenvolver '+roadmap.title).replace(/[\x00-\x1f]/g,' ').trim().slice(0,500),revision=roadmap.revision;
+ const tasks=roadmap.checkpoints.map(c=>({id:c.id,priority:c.priority,deps:c.deps,title:c.title}));
+ const validated=makePlan({goal,revision,tasks},true);
+ const draft=formatTaskDraft(validated.tasks);
+ if(draft.length>15000||validated.tasks.some(t=>/[|\r\n]/.test(t.title)))throw Error('Título incompatível com o editor');
+ return {goal:validated.goal,revision:validated.revision,tasks:validated.tasks,draft,warning:'Rascunho não aprovado. Consulte o roadmap original para critérios e referências; registre evidências ao concluir ou falhar. Nenhum plano ativo alterado.'};
+}

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {analyzeGdd,draftGddPlan,formatGdd} from '../src/gdd-understanding.js';
+import {analyzeGdd,draftGddPlan,formatGdd,formatGddDetailed} from '../src/gdd-understanding.js';
 import {parseTaskDraft,makePlan} from '../src/dynamic-plan.js';
 const example='# Jogo\n## Gameplay\n- Andar e correr\n- Não permitir salto\n## Economia\n- Dinheiro e inventário\n## Desempenho\n- Meta de 30 FPS em hardware fraco\n## Multiplayer\n- Opcional: cooperativo';
 test('CP76 extrai requisitos com rastreabilidade e categorias',()=>{const r=analyzeGdd(example);assert.equal(r.title,'Jogo');assert.equal(r.rows[0].id,'GDD-L3');assert.ok(r.rows[0].categories.includes('gameplay'));assert.ok(r.coverage.find(c=>c.id==='tech').count);assert.ok(r.coverage.find(c=>c.id==='qa').status.includes('não localizado'));});
@@ -24,4 +24,10 @@ test('GDD amostra mantém ordem, IDs únicos e referências selecionáveis',()=>
 test('GDD varredura não contabiliza código e citações tardias como requisitos',()=>{
  const r=analyzeGdd('- Gameplay\n'.repeat(200)+'\n```js\n- Multiplayer\n```\n> Economia\n## Testes\n- Opcional: teste controlado');
  assert.equal(r.scan.examined,201);assert.equal(r.coverage.find(x=>x.id==='network').count,0);assert.equal(r.coverage.find(x=>x.id==='progress').count,0);assert.equal(r.scan.flagged,1);
+});
+
+test('GDD TXT detalhado preserva referências, restrições e limites explícitos',()=>{
+ const source='# Jogo\n## Gameplay\n'+'- Andar e correr\n'.repeat(400)+'## Multiplayer\n- Não permitir modo online';
+ const r=analyzeGdd(source),report=formatGddDetailed(r),late=r.rows.at(-1);
+ assert.match(report,/SEÇÕES EXAMINADAS/);assert.ok(report.includes(late.id+' | linha '+late.line));assert.match(report,/Não permitir modo online/);assert.match(report,/restrição ou negação a revisar/);assert.ok(report.includes('Trechos não exibidos: '+(r.total-r.rows.length)));assert.equal((report.match(/GDD-L\d+ \| linha /g)||[]).length,r.rows.length);assert.match(report,/Estado: a revisar/);
 });

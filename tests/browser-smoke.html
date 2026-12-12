@@ -152,6 +152,7 @@ await gd('investigate-triage-run').onclick();
 verify(gd('investigate-triage-result').textContent.includes('não ambos')&&gd('investigate-triage-export').disabled,'triagem recusa ZIP junto de arquivos avulsos');
 zipTriageInput.value='';zipTriageInput.onchange();await gd('investigate-triage-run').onclick();
 verify(!gd('investigate-triage-export').disabled,'relatório de triagem disponível para exportação');
+verify(gd('investigate-zip-patch-prepare').disabled&&gd('investigate-zip-patch-build').disabled,'patch ZIP exige triagem ZIP e candidata revisada');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

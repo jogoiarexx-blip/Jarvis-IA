@@ -161,6 +161,10 @@ verify(gd('investigate-zip-smoke-cases').maxLength===12000,'especificação de t
 const pureCases=smokeModule.parseSmokeCases('[{"kind":"function","path":"damage.js","key":"damage","args":[100,20],"expected":80}]');
 const pureReport=await smokeModule.smokeInWorker(pureCases,['function damage(hp,hit){return hp+hit;}'],['function damage(hp,hit){const left=hp-hit;if(left<0){return 0;}return left;}']);
 verify(pureReport.ok&&pureReport.rows[0].improved,'Worker interpreta função pura com parâmetros e condição');
+const collectionCases=smokeModule.parseSmokeCases('[{"kind":"function","path":"game.js","key":"total","args":[[{"hp":10},{"hp":20}]],"expected":60}]');
+const collectionSource='function twice(n){return n*2;}\nfunction total(items){\nlet sum=0;\nfor(const item of items){sum=sum+twice(item.hp);}\nreturn sum;\n}';
+const collectionReport=await smokeModule.smokeInWorker(collectionCases,[collectionSource],[collectionSource]);
+verify(collectionReport.ok&&collectionReport.rows[0].after.trace.some(t=>t.fn==='twice'&&t.line===1),'Worker interpreta coleções e registra chamadas locais por linha');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

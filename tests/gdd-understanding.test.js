@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {analyzeGdd,draftGddPlan,formatGdd,formatGddDetailed,draftGddRoadmap,formatGddRoadmap} from '../src/gdd-understanding.js';
-import {parseTaskDraft,makePlan} from '../src/dynamic-plan.js';
+import {analyzeGdd,draftGddPlan,formatGdd,formatGddDetailed,draftGddRoadmap,formatGddRoadmap,draftGddTracking} from '../src/gdd-understanding.js';
+import {parseTaskDraft,makePlan,planStatus,recordPlanEvent} from '../src/dynamic-plan.js';
 const example='# Jogo\n## Gameplay\n- Andar e correr\n- Não permitir salto\n## Economia\n- Dinheiro e inventário\n## Desempenho\n- Meta de 30 FPS em hardware fraco\n## Multiplayer\n- Opcional: cooperativo';
 test('CP76 extrai requisitos com rastreabilidade e categorias',()=>{const r=analyzeGdd(example);assert.equal(r.title,'Jogo');assert.equal(r.rows[0].id,'GDD-L3');assert.ok(r.rows[0].categories.includes('gameplay'));assert.ok(r.coverage.find(c=>c.id==='tech').count);assert.ok(r.coverage.find(c=>c.id==='qa').status.includes('não localizado'));});
 test('CP76 preserva negações e opcionais sem convertê-los em promessa',()=>{const r=analyzeGdd(example);assert.match(r.rows[1].text,/Não permitir/);assert.ok(r.rows[1].flags.includes('restrição ou negação a revisar'));assert.ok(r.rows.at(-1).flags.includes('opcional ou indefinido'));assert.ok(r.rows.every(x=>x.status==='a revisar'));});
@@ -47,4 +47,20 @@ test('roadmap GDD não confunde amostra com cobertura total e aceita relatório 
  const r=analyzeGdd('- Combate\n'.repeat(400)),p=draftGddRoadmap(r);
  assert.equal(p.examined,400);assert.equal(p.assigned,r.rows.length);assert.equal(p.omitted,400-r.rows.length);assert.match(formatGddRoadmap(p),/não detalhados: 220/);
  assert.equal(draftGddRoadmap(analyzeGdd('# Jogo')).checkpoints.length,2);
+});
+
+test('roadmap conecta ao plano supervisionado, bloqueia dependências e registra falha e reteste',()=>{
+ const r=analyzeGdd('# Jogo\n## Gameplay\n- Combate'),d=draftGddTracking(draftGddRoadmap(r));
+ assert.deepEqual(parseTaskDraft(d.draft),d.tasks);
+ assert.throws(()=>makePlan(d,false));
+ let p=makePlan(d,true);const [first,next]=p.tasks;
+ const event=(task,action,reason='Evidência declarada')=>({task,action,reason,at:'2026-01-01T00:00:00.000Z'});
+ assert.throws(()=>recordPlanEvent(p,event(next.id,'iniciar'),true));
+ assert.throws(()=>recordPlanEvent(p,event(first.id,'iniciar'),false));
+ p=recordPlanEvent(p,event(first.id,'iniciar'),true);
+ p=recordPlanEvent(p,event(first.id,'falhar','Teste falhou'),true);
+ assert.equal(planStatus(p).failed,1);assert.equal(planStatus(p).rows[1].status,'bloqueada por falha');
+ for(const action of ['tentar novamente','iniciar','concluir'])p=recordPlanEvent(p,event(first.id,action),true);
+ assert.deepEqual(planStatus(p).ready,[next.id]);assert.equal(planStatus(p).completed,1);
+ assert.equal(p.events.length,5);assert.equal(p.events[1].reason,'Teste falhou');
 });

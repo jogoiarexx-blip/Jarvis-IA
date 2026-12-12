@@ -7,6 +7,7 @@ import {decodeForge,inspectForge} from './gameforge-bridge.js';
 import {proposePatch} from './code-patch.js';
 import {validatePatch} from './patch-validation.js';
 import {planPrototype,generatePrototype} from './prototype-generator.js';
+import {gddRequest,looksLikeGdd,planGddAttachment,executeGddAttachment} from './gdd-chat.js';
 import {validateProjects} from './project-memory.js';
 export const CHAT_FILE_LIMIT=32*1024*1024;
 function requireFile(file){if(!file||typeof file.name!=='string'||!file.name||file.name.length>240||!Number.isSafeInteger(file.size)||file.size<1||file.size>CHAT_FILE_LIMIT)throw Error('Anexe um arquivo de até 32 MiB, não vazio.');}
@@ -17,6 +18,7 @@ export function attachmentRequest(input){
  if(/^(?:criar prototipo|crie um prototipo|gerar prototipo|criar jogo a partir do gdd)$/.test(n))return {kind:'prototype'};
  if(/^(?:propor correcoes|proponha correcoes|proponha correcoes no codigo|corrigir codigo|corrija o codigo|gerar patch|propor patch)$/.test(n))return {kind:'patch'};
  if(/^(?:gameforge\s*:\s*analisar|analise o backup do gameforge|analisar backup gameforge)$/.test(n))return {kind:'forge'};
+ const gdd=gddRequest(raw);if(gdd)return gdd;
  const route=conversationalRoute(raw);
  if(['knowledge','project','recall','clarify','identity','help','teach','reason'].includes(route.kind))throw Error('Com anexo, informe uma ação explícita; esta frase parece consulta ou ensino.');
  if(route.kind==='draft'&&route.module==='agent-mission')return {kind:'mission',mission:route.mission,goal:route.command};
@@ -29,7 +31,16 @@ export function attachmentRequest(input){
 }
 export async function prepareAttachment(file,input,{history=[],projectState=null,delimiter=';'}={}){
  requireFile(file);if(![';',','].includes(delimiter))throw Error('Separador inválido');
- const request=attachmentRequest(input),meta={name:file.name,bytes:file.size,lastModified:file.lastModified};
+ let request=attachmentRequest(input);const meta={name:file.name,bytes:file.size,lastModified:file.lastModified};
+ if(request.kind==='contextual-analysis'){
+ if(/\.(?:txt|md)$/i.test(file.name)&&file.size<=120000){const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(looksLikeGdd(file.name,raw))request={kind:'gdd',create:false,genre:null};}
+ if(request.kind==='contextual-analysis')request={kind:'workflow',command:'analisar arquivo',parsed:parseWorkflow('analisar arquivo')};
+ }
+ if(request.kind==='gdd'){
+ if(!/\.(?:txt|md)$/i.test(file.name)||file.size>120000)throw Error('Para analisar e criar a partir de GDD, anexe TXT/MD de até 120 KB e 100 mil caracteres.');
+ const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+ return {request,meta,delimiter,plan:await planGddAttachment(raw,file.name,request)};
+ }
  if(request.kind==='prototype'){
  if(!/\.(?:txt|md)$/i.test(file.name)||file.size>120000)throw Error('Anexe GDD TXT/MD de até 120 KB.');const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());return {request,meta,delimiter,plan:planPrototype(raw)};
  }
@@ -55,6 +66,10 @@ export async function executeAttachment(file,input,expected,{approved=false,sign
  const check=await prepareAttachment(file,input,{history:expected?.history||[],projectState,delimiter:expected?.delimiter});
  if(JSON.stringify(check)!==JSON.stringify(expected))throw Error('Plano ou projeto mudou; prepare novamente.');
  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+ if(check.request.kind==='gdd'){
+ onProgress('Analisando requisitos do GDD');const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());const result=await executeGddAttachment(raw,file.name,check.request,check.plan);
+ if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};return result;
+ }
  if(check.request.kind==='prototype'){
  onProgress('Gerando protótipo Canvas 2D');const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());const r=generatePrototype(raw,check.plan,{approved:true});if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};return {ok:true,outputs:[{kind:'file',name:'index.html',blob:new Blob([r.html],{type:'text/html'}),integrity:{status:'gerado por template',warnings:[r.manifest.validation]}},{kind:'report',name:'jarvis-prototype.json',report:r.manifest},{kind:'file',name:'GDD.md',blob:new Blob([r.gdd],{type:'text/plain'}),integrity:{status:'GDD original'}}],summary:'Protótipo '+r.manifest.plan.spec.title+' gerado. '+r.manifest.plan.spec.stages+' fases; '+r.manifest.plan.unmapped.length+' linhas não implementadas automaticamente. Baixe index.html e abra no navegador; ainda não testei este jogo no seu dispositivo.'};
  }

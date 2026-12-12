@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {safePath,category,inspectEntries,summarize,duplicateGroups,readBounded,validateCreate,triageZIP} from '../src/archives.js';
+import {safePath,category,inspectEntries,summarize,duplicateGroups,readBounded,validateCreate,triageZIP,prepareZIPPatch,rebuildZIPPatch} from '../src/archives.js';
 const entry=(filename,u=10,c=5,extra={})=>({filename,uncompressedSize:u,compressedSize:c,...extra});
 test('recusa caminhos inseguros e duplicados',()=>{for(const p of ['../a','/a','a/../../b','a\\b','C:x','a//b'])assert.throws(()=>safePath(p));assert.throws(()=>inspectEntries([entry('a'),entry('a')]));assert.throws(()=>inspectEntries([entry('a'),entry('a/b')]));});
 test('inventário e categorias de assets',()=>{const i=inspectEntries([entry('assets/a.png',100,60),entry('assets/b.glb',200,120),entry('src/main.js',20,10),entry('assets/c.png',100,50)]);assert.equal(i.total,420);assert.equal(i.categories['texturas/imagens'].bytes,200);assert.equal(i.largest[0].path,'assets/b.glb');assert.equal(i.candidates.length,1);assert.ok(summarize(i).suggestions.length);});
@@ -20,4 +20,37 @@ test('triagem ZIP limita tentativas, prioriza caminho citado e permite cancelame
  const r=await triageZIP({size:100},{symptom:'rede',problem:'Erro src/a69.js'},{load:zipFixture(entries)});
  assert.equal(r.attempted,64);assert.equal(r.analyzed,64);assert.equal(r.skipped.length,6);assert.equal(r.triage.candidates[0].path,'src/a69.js');
  await assert.rejects(()=>triageZIP({size:100},{symptom:'rede',problem:'erro'},{load:zipFixture(entries),cancelled:()=>true}),/cancelada/);
+});
+
+const archiveBlob=rows=>new Blob([JSON.stringify(rows)],{type:'application/zip'});
+const simulatedZIP=({corrupt=false}={})=>async()=>({
+ BlobReader:class{constructor(blob){this.blob=blob;}},
+ BlobWriter:class{},
+ ZipReader:class{constructor(reader){this.blob=reader.blob;}async getEntries(){return JSON.parse(await this.blob.text()).map(row=>{if(row.directory)return entry(row.path,0,0,{directory:true});const bytes=Uint8Array.from(row.bytes);return entry(row.path,bytes.length,bytes.length,{encrypted:row.encrypted,async getData(w){const writer=w.writable.getWriter();await writer.write(bytes);await writer.close();}});});}async close(){}},
+ ZipWriter:class{constructor(){this.rows=[];}async add(path,reader,options){if(options.directory){this.rows.push({path,directory:true});return;}const bytes=[...new Uint8Array(await reader.blob.arrayBuffer())];if(corrupt&&path==='assets/a.bin')bytes[0]^=1;this.rows.push({path,bytes});}async close(){return archiveBlob(this.rows);}}
+});
+const bytesOf=s=>[...new TextEncoder().encode(s)];
+const patchRows=()=>[{path:'src/data.json',bytes:bytesOf('{"speed":4,}')},{path:'assets/a.bin',bytes:[0,255,17]},{path:'empty/',directory:true},{path:'other/data.json',bytes:bytesOf('{"other":true}')}];
+test('patch ZIP preserva subpastas, diretório vazio e bytes não modificados',async()=>{
+ const file=archiveBlob(patchRows()),load=simulatedZIP(),original=await file.text(),plan=await prepareZIPPatch(file,'src/data.json',{load});
+ assert.equal(plan.path,'src/data.json');assert.equal(plan.bundle.edits.length,1);assert.equal(plan.archiveSha256.length,64);
+ const result=await rebuildZIPPatch(file,plan,{approved:true,load});
+ assert.equal(result.ok,true);assert.equal(result.report.filesVerified,3);assert.equal(result.report.dirsVerified,1);
+ const rows=JSON.parse(await result.blob.text()),byPath=new Map(rows.map(x=>[x.path,x]));
+ assert.deepEqual(byPath.get('assets/a.bin').bytes,[0,255,17]);assert.deepEqual(byPath.get('other/data.json').bytes,patchRows()[3].bytes);assert.equal(byPath.get('empty/').directory,true);assert.equal(new TextDecoder().decode(Uint8Array.from(byPath.get('src/data.json').bytes)),'{"speed":4}');assert.equal(await file.text(),original);
+});
+test('patch ZIP recusa ausência de aprovação, plano alterado, outra base e corrupção',async()=>{
+ const file=archiveBlob(patchRows()),load=simulatedZIP(),plan=await prepareZIPPatch(file,'src/data.json',{load});
+ await assert.rejects(()=>rebuildZIPPatch(file,plan,{load}),/Aprovação/);
+ await assert.rejects(()=>rebuildZIPPatch(file,{...plan,diff:'outro'},{approved:true,load}),/alterado/);
+ const rows=patchRows();rows[1].bytes[0]=1;
+ await assert.rejects(()=>rebuildZIPPatch(archiveBlob(rows),plan,{approved:true,load}),/alterado/);
+ await assert.rejects(()=>rebuildZIPPatch(file,plan,{approved:true,load:simulatedZIP({corrupt:true})}),/Integridade divergente/);
+ await assert.rejects(()=>rebuildZIPPatch(file,plan,{approved:true,load,cancelled:()=>true}),/cancelada/);
+});
+test('patch ZIP recusa pacote bloqueado e arquivo sem correção candidata',async()=>{
+ const rows=patchRows();rows[1].encrypted=true;const load=simulatedZIP();
+ await assert.rejects(()=>prepareZIPPatch(archiveBlob(rows),'src/data.json',{load}),/entrada bloqueada/);
+ const file=archiveBlob(patchRows()),plan=await prepareZIPPatch(file,'other/data.json',{load});
+ await assert.rejects(()=>rebuildZIPPatch(file,plan,{approved:true,load}),/Nenhuma correção/);
 });

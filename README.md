@@ -187,3 +187,6 @@ Após analisar hipóteses, selecione um JS/JSON suspeito no painel Investigaçã
 
 ### Triagem de múltiplos arquivos na investigação
 Execute a investigação e selecione até 16 arquivos JS/TS/JSON da mesma pasta. A triagem usa menções de nomes, alertas da categoria e relações de dependência estáticas para sugerir ordem de revisão. Arquivos sem evidência ficam sem classificação; imports ausentes podem estar fora da amostra. Os limites adicionais do auditor são 200 mil caracteres por arquivo e 2 milhões no total. Caminhos de subpastas não são preservados no seletor. Escolha explicitamente um arquivo JS/JSON sugerido para preparar um patch pelo fluxo já existente; não há correção automática nem diagnóstico causal.
+
+### Triagem de projeto ZIP na investigação
+Selecione um ZIP (até 128 MiB) em vez de arquivos avulsos, execute a triagem e exporte o JSON. O inventário conserva caminhos, categorias e resumo de até 120 diretórios; a análise prioriza fontes mencionadas no erro e lê até 64 fontes JS/TS/JSON, 200 KB por entrada e 2 MB no total. Dependências/builds e entradas inseguras são ignoradas ou recusadas pelo leitor ZIP. O relatório indica omissões e relações estáticas, não causas comprovadas. A transferência direta de caminhos ZIP ao sistema de patches fica pendente; extraia e revise a fonte individualmente. Nenhum código executado ou arquivo alterado.

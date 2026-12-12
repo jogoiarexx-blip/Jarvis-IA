@@ -19,3 +19,19 @@ test('limites, caminhos e propriedades próprias',()=>{
  assert.equal(runSmokeCase(c,'{}').status,'erro');assert.equal(runSmokeCase(c,'{"constructor":1}').status,'passou');
  assert.equal(runSmokeCase(c,null).status,'erro');
 });
+test('função pura compara cálculo, variáveis e condições',()=>{
+ const cases=parseSmokeCases('[{"kind":"function","path":"damage.js","key":"damage","args":[100,20],"expected":80}]');
+ const r=compareSmokeCases(cases,['function damage(hp,hit){return hp+hit;}'],['function damage(hp,hit){const left=hp-hit;if(left<0){return 0;}return left;}']);
+ assert.equal(r.ok,true);assert.equal(r.rows[0].improved,true);assert.equal(r.rows[0].after.actual,80);
+});
+test('função pura respeita precedência, escopo e curto-circuito',()=>{
+ const c=parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[4,true],"expected":14}]')[0];
+ assert.equal(runSmokeCase(c,'function f(x,ok){const n=2+x*3;if(ok || 1/0 > 0){return n;}else{return 0;}}').status,'passou');
+ assert.equal(runSmokeCase(c,'function f(x,ok){if(ok){const n=14;}return n;}').status,'erro');
+ assert.equal(runSmokeCase(c,'function f(x,ok){const x=14;return x;}').status,'erro');
+});
+test('função pura recusa chamadas, laços, propriedades, tipos e fontes excedentes',()=>{
+ const c=parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[],"expected":1}]')[0];
+ for(const source of ['function f(){return fetch(1);}','function f(){while(true){}return 1;}','function f(){return globalThis.x;}','function f(){return 1;} alert(1);','function f(){return true+1;}','function f(){return 1/0;}','function f(){return 1;}'+ ' '.repeat(12000)])assert.equal(runSmokeCase(c,source).status,'erro');
+ assert.throws(()=>parseSmokeCases('[{"kind":"function","path":"game.js","key":"f","args":[{}],"expected":1}]'));
+});

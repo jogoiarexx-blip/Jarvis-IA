@@ -1,5 +1,5 @@
 // Natural GDD requests: preserve strict workflow approval, but resolve the attached subject.
-import {analyzeGdd,formatGddDetailed} from './gdd-understanding.js';
+import {analyzeGdd,formatGddDetailed,draftGddRoadmap,formatGddRoadmap} from './gdd-understanding.js';
 import {planPrototype,generatePrototype} from './prototype-generator.js';
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const genres={coleta:'coleta',sobrevivencia:'sobrevivência',corrida:'corrida'};
@@ -28,7 +28,7 @@ function explicitGenre(raw){
 }
 export async function planGddAttachment(raw,name,request){
  const report=analyzeGdd(raw,{name});
- const digest=await hash(raw);
+ const digest=await hash(raw),roadmap=draftGddRoadmap(report);
  let projection=null,prototype=null,reason='';
  if(request.create){
  // Prefer the full structured generator when possible; otherwise make an explicit limited projection.
@@ -43,13 +43,16 @@ export async function planGddAttachment(raw,name,request){
  }else reason='O gênero não foi identificado como coleta, sobrevivência ou corrida. A análise pode ser executada agora; para gerar um protótipo, anexe novamente e peça “Analise e crie o jogo como sobrevivência” (ou coleta/corrida). Não vou escolher um gênero por você.';
  }
  }
- return {title:request.create?'Análise de GDD e criação limitada de protótipo':'Análise do GDD',sourceHash:digest,analysis:{title:report.title,lines:report.lines,extracted:report.rows.length,total:report.total,examined:report.scan.examined,flagged:report.scan.flagged,sections:report.scan.sections.length,truncated:report.truncated,coverage:report.coverage.map(({id,label,count,status,sampledCount})=>({id,label,count,status,sampledCount}))},prototype,projection,reason,warning:'Análise por seções e vocabulário; não é compreensão integral. Protótipo Canvas 2D somente quando suportado, não jogo completo. Original preservado; nenhuma execução sem aprovação.'};
+ return {title:request.create?'Análise de GDD e criação limitada de protótipo':'Análise do GDD',sourceHash:digest,analysis:{title:report.title,lines:report.lines,extracted:report.rows.length,total:report.total,examined:report.scan.examined,flagged:report.scan.flagged,sections:report.scan.sections.length,truncated:report.truncated,coverage:report.coverage.map(({id,label,count,status,sampledCount})=>({id,label,count,status,sampledCount}))},roadmap:{checkpoints:roadmap.checkpoints.length,assigned:roadmap.assigned,omitted:roadmap.omitted,warning:roadmap.warning},prototype,projection,reason,warning:'Análise por seções e vocabulário; não é compreensão integral. Protótipo Canvas 2D somente quando suportado, não jogo completo. Original preservado; nenhuma execução sem aprovação.'};
 }
 export async function executeGddAttachment(raw,name,request,expected){
  const plan=await planGddAttachment(raw,name,request);
  if(JSON.stringify(plan)!==JSON.stringify(expected))throw Error('GDD ou plano alterado; revise novamente.');
  const report=analyzeGdd(raw,{name}),outputs=[{kind:'report',name:'jarvis-gdd-analise.json',report},{kind:'file',name:'GDD-analise.txt',blob:new Blob([formatGddDetailed(report)],{type:'text/plain;charset=utf-8'}),integrity:{status:'relatório de extração'}}];
  let summary='GDD analisado: '+report.title+'. '+report.scan.examined+' trechos examinados; '+report.rows.length+' na amostra detalhada. '+report.scan.flagged+' trechos sinalizados para revisão. Temas encontrados: '+(report.coverage.filter(c=>c.count).map(c=>c.label).join(', ')||'nenhum pelo vocabulário disponível')+'.'+(report.truncated?' Detalhes limitados; a contagem abrange todo o texto elegível.':'');
+ const roadmap=draftGddRoadmap(report);
+ outputs.push({kind:'file',name:'GDD-roadmap.txt',blob:new Blob([formatGddRoadmap(roadmap)],{type:'text/plain;charset=utf-8'}),integrity:{status:'roadmap proposto para revisão'}},{kind:'report',name:'jarvis-gdd-roadmap.json',report:roadmap});
+ summary+=' Roadmap proposto: '+roadmap.checkpoints.length+' checkpoints; '+roadmap.omitted+' trechos fora da amostra. Revise prioridades, dependências e critérios antes de implementar.';
  if(plan.prototype){
  const r=generatePrototype(plan.projection,plan.prototype,{approved:true});
  outputs.push({kind:'file',name:'index.html',blob:new Blob([r.html],{type:'text/html'}),integrity:{status:'protótipo por template',warnings:[plan.reason||plan.warning]}},{kind:'report',name:'jarvis-prototype.json',report:{...r.manifest,sourceHash:plan.sourceHash,projectionWarning:plan.reason||plan.warning}},{kind:'file',name:'GDD-original.md',blob:new Blob([raw],{type:'text/plain;charset=utf-8'}),integrity:{status:'texto original preservado'}});

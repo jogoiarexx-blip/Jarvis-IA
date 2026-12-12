@@ -178,3 +178,6 @@ Os comandos naturais “Vamos criar um jogo”, “Analise” e “Analise e cri
 
 ### Componentes funcionais a partir do GDD
 Em um anexo Markdown/TXT, peça “Gere componentes do GDD” ou “Analise e crie o jogo”. Reconhece declarações explícitas como `Vida máxima do jogador: 150`, `Inventário: capacidade de 24 itens`, `Tempo de recarga: 800 ms`, `Pool de objetos: 64 objetos`, `Distância base do LOD: 50 metros` e `Limite de transições: 1000 transições`. Após aprovação, exporta módulos .mjs separados, com sintaxe validada e manifesto de linhas de origem. Não deduz parâmetros de prosa, não implementa requisitos não reconhecidos nem integra componentes ao protótipo. Conflitos e parâmetros inválidos ficam para revisão. CI pendente.
+
+### GDD — sistemas no protótipo jogável
+No fluxo “Analise e crie o jogo”, módulos compatíveis são embutidos no HTML autônomo: vida em todos os gêneros, inventário com depósito de cristais na base verde (coleta) e intervalo de disparos em ms (sobrevivência). Dano padrão de um terço da vida máxima, arredondado para cima, declarado no plano. Pool, LOD e estados permanecem exportáveis, sem integração fictícia. Outros gêneros não são gerados automaticamente. CI pendente.

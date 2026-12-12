@@ -123,6 +123,10 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(/^\s*(?:jarvis[, ]+)?revisar conhecimentos(?: do projeto)?[.!?\s]*$/i.test(input)){
  const m=await import('./knowledge-review.js'),scope=/do projeto/i.test(input)?'projeto':'geral';out.textContent=m.formatReview(m.auditKnowledge(m.readReviewContext(localStorage),scope),m.readReviews(localStorage));nextModule('review-run','Abrir revisão de conhecimentos',()=>{$('review-scope').value=scope;});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;
  }
+ if(/^\s*(?:jarvis[, ]+)?(?:o que (?:j[aá] )?tentamos|quais (?:foram as )?tentativas|o que aprendemos com os testes)\b/i.test(input)){
+ const m=await import('./experience-retrieval.js'),req=m.experienceRequest(input);
+ if(req){out.textContent=m.queryExperience(localStorage,req.scope,req.query);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ }
  if(/^\s*(?:jarvis[, ]+)?(?:experi[eê]ncias|li[cç][oõ]es)(?:\s|:)/i.test(input)){
  const m=await import('./lessons.js'),req=m.lessonRequest(input);
  if(req){const v=await import('./lessons-view.js'),project=v.lessonProject(localStorage,req.project);out.textContent=m.formatLessons(m.recallLessons(m.readLessons(localStorage),project,req.query));conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}

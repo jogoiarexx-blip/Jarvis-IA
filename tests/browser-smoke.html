@@ -95,6 +95,8 @@ verify(!correctionDoc.getElementById('reply-undo').disabled,'084 restauração d
 correctionDoc.getElementById('reply-undo').click();
 verify(!/Nome fictício revisado/.test(await restoredAsk('O que significa Nebulon 42?')),'084 desfazer correção remove reaproveitamento');
 
+const experienceModule=await import('../src/lessons.js');const experienceState=experienceModule.readLessons(restoredWindow.localStorage);restoredWindow.localStorage.setItem(experienceModule.LESSON_KEY,JSON.stringify(experienceModule.saveLesson(experienceState,{id:'smoke084case',project:null,problem:'Nebulon 084',attempt:'Teste isolado',evidence:'Não resolveu o problema',revision:'fixture',outcome:'falhou',at:'2026-12-10T00:00:00Z'},true)));
+const experienceAnswer=await restoredAsk('O que já tentamos sobre Nebulon 084?');verify(/FALHOU/.test(experienceAnswer)&&/Teste isolado/.test(experienceAnswer)&&/fixture/.test(experienceAnswer)&&restoredDoc.getElementById('chat-next').hidden,'084 recupera experiência real pelo chat sem executar');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

@@ -63,3 +63,11 @@ export function formatInvestigation(r,prior=[]){
  return ('Problema: '+r.problem+'\nRevisão: '+(r.revision||'não informada')+'\n\n'+r.rows.map(h=>h.title+' — '+h.state+'\n'+h.tests.map(t=>t.id+' ['+t.status+']: '+t.protocol+(t.evidence?' | Evidência: '+t.evidence:'')).join('\n')).join('\n\n')+(prior.length?'\n\nExperiências anteriores (contexto, não prova atual):\n'+prior.slice(0,4).map(x=>x.attempt+' — '+x.outcome+' | '+x.revision+(x.sameRevision?' (mesma revisão declarada)':' (comparabilidade não confirmada)')).join('\n'):'')).slice(0,3500)+'\n\n'+r.warning;
 }
 export function investigationRequest(input){const m=input.match(/^\s*(?:jarvis[, ]+)?investigar( do projeto)?\s*:\s*(desempenho|inicializa[cç][aã]o|gr[aá]ficos|controles|rede)\s*:\s*(.+)$/i);if(!m)return null;const s=m[2].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace('inicializacao','inicialização').replace('graficos','gráficos');return {scope:m[1]?'projeto':'geral',symptom:s,problem:m[3].trim()};}
+
+// Link a user-selected source file to an investigation without asserting causality.
+export function patchInvestigationContext(report,scope,project,fileName){
+ if(!report||!SYMPTOMS.includes(report.symptom)||!Array.isArray(report.rows)||!Array.isArray(report.prior))throw Error('Execute uma investigação primeiro');
+ if(!['geral','projeto'].includes(scope)||(scope==='geral'?project!==null:typeof project!=='string'||!project))throw Error('Escopo inválido');
+ if(typeof fileName!=='string'||!fileName||fileName.length>120||!/^[A-Za-z0-9_][A-Za-z0-9_.-]*\.(?:js|mjs|cjs|json)$/i.test(fileName))throw Error('Selecione um arquivo JS ou JSON suportado');
+ return {scope,project,problem:field(report.problem,500),revision:field(report.revision,120,true),symptom:report.symptom,fileName,hypotheses:report.rows.map(h=>({id:h.id,state:h.state})),warning:'Arquivo selecionado pelo usuário; não comprova relação com a falha. Correções de catálogo são candidatas estáticas; teste o problema original antes de substituir.'};
+}

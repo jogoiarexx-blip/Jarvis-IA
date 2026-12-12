@@ -98,6 +98,14 @@ verify(!/Nome fictício revisado/.test(await restoredAsk('O que significa Nebulo
 const experienceModule=await import('../src/lessons.js');const experienceState=experienceModule.readLessons(restoredWindow.localStorage);restoredWindow.localStorage.setItem(experienceModule.LESSON_KEY,JSON.stringify(experienceModule.saveLesson(experienceState,{id:'smoke084case',project:null,problem:'Nebulon 084',attempt:'Teste isolado',evidence:'Não resolveu o problema',revision:'fixture',outcome:'falhou',at:'2026-12-10T00:00:00Z'},true)));
 const experienceAnswer=await restoredAsk('O que já tentamos sobre Nebulon 084?');verify(/FALHOU/.test(experienceAnswer)&&/Teste isolado/.test(experienceAnswer)&&/fixture/.test(experienceAnswer)&&restoredDoc.getElementById('chat-next').hidden,'084 recupera experiência real pelo chat sem executar');
 const recommendationAnswer=await restoredAsk('O que podemos tentar sobre Nebulon 084?');verify(/NÃO REPETIR SEM INVESTIGAR/.test(recommendationAnswer)&&/Teste isolado/.test(recommendationAnswer)&&restoredDoc.getElementById('chat-next').hidden,'084 recomendações não repetem falhas automaticamente');
+const feedbackBefore=restoredWindow.localStorage.getItem(experienceModule.LESSON_KEY);
+const feedbackNav=[...restoredDoc.querySelectorAll('#module-nav button')].find(x=>x.textContent==='Associações de conhecimento');await feedbackNav.onclick();
+const fd=id=>restoredDoc.getElementById(id);fd('links-scope').value='global';fd('links-query').value='Nebulon 084';fd('links-recommend').click();
+verify(!fd('links-feedback-save').disabled&&fd('links-feedback-choice').textContent.includes('Teste isolado'),'084 resultado vinculado à tentativa consultada');
+fd('links-feedback-outcome').value='funcionou';fd('links-feedback-evidence').value='Reteste controlado funcionou';fd('links-feedback-revision').value='fixture2';fd('links-feedback-save').click();
+verify(fd('links-result').textContent.includes('Resultado registrado')&&experienceModule.readLessons(restoredWindow.localStorage).entries.some(x=>x.revision==='fixture2'),'084 registra resultado explícito no mesmo histórico');
+fd('links-recommend').click();verify(fd('links-result').textContent.includes('NÃO REPETIR SEM INVESTIGAR')&&fd('links-result').textContent.includes('1 sucesso(s), 1 falha(s)'),'084 novo sucesso não oculta falha anterior');
+fd('links-feedback-undo').click();verify(restoredWindow.localStorage.getItem(experienceModule.LESSON_KEY)===feedbackBefore,'084 desfazer resultado restaura memória anterior');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

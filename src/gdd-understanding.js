@@ -17,7 +17,7 @@ const catalog=[
 export const GDD_CATEGORIES=Object.freeze(catalog.map(([id,label])=>Object.freeze({id,label})));
 const classify=s=>catalog.filter(x=>x[2].test(norm(s))).map(x=>x[0]);
 const MAX_ROWS=180,MAX_SOURCE=100000,MAX_SECTIONS=120,MAX_REFS=180;
-export function analyzeGdd(source,{name='GDD.md',revision=''}={}){
+export function analyzeGdd(source,{name='GDD.md',revision='',onRow=null}={}){
  if(typeof source!=='string'||!source.trim()||source.length>MAX_SOURCE||source.includes('\0'))throw Error('GDD vazio ou acima de 100 mil caracteres');
  if(typeof name!=='string'||!name.trim()||name.length>240||typeof revision!=='string'||revision.length>120)throw Error('Identificação inválida');
  const lines=source.split(/\r?\n/);let headings=[],fence=null,total=0,skipped=0,title='',rows=[],truncated=false,flagged=0,longRows=0;
@@ -37,6 +37,7 @@ export function analyzeGdd(source,{name='GDD.md',revision=''}={}){
  if(/\?|\b(exemplo|example)\b/.test(n))flags.push('pergunta ou exemplo');
  if(content.length>600)flags.push('trecho truncado');
  const row={id:'GDD-L'+(i+1),line:i+1,section,text:content.slice(0,600),kind:bullet?'item':'texto',categories,flags,status:'a revisar'};
+ if(onRow!==null)onRow(row);
  if(flags.length)flagged++;if(content.length>600)longRows++;
  if(first.length<MAX_ROWS)first.push(row);tail.push(row);if(tail.length>45)tail.shift();
  for(const id of categories){const count=counts.get(id);count.count++;if(count.refs.length<MAX_REFS)count.refs.push(row.id);if(!firstCategory.has(id))firstCategory.set(id,row);lastCategory.set(id,row);}

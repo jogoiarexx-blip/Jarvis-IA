@@ -1,5 +1,5 @@
 // CP32: local ZIP inventory and bounded extraction; never executes contents.
-import {language,auditProject} from './code-audit.js';
+import {language,auditProject,triageProject} from './code-audit.js';
 const MiB=1024*1024;
 export const LIMITS=Object.freeze({archive:128*MiB,entries:4096,declared:2*1024*MiB,entry:16*MiB,hashBudget:64*MiB,code:200000,codeTotal:2000000,codeFiles:64,createTotal:64*MiB});
 const zipLoad=()=>import('https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.57/+esm');
@@ -95,4 +95,31 @@ export function validateCreate(files){
 }
 export async function createZIP(files,load=zipLoad){
  const a=validateCreate(files),z=await load(),w=new z.ZipWriter(new z.BlobWriter('application/zip'));try{for(const f of a)await w.add(f.path,new z.BlobReader(f.blob),{level:5});}catch(e){await w.close().catch(()=>{});throw e;}return w.close();
+}
+
+// Bounded source triage with original ZIP paths; no archive content is executed.
+export async function triageZIP(file,context,{load=zipLoad,onProgress=()=>{},cancelled=()=>false}={}){
+ if(!context||typeof context.problem!=='string'||!context.problem.trim()||context.problem.length>500)throw Error('Contexto inválido');
+ return open(file,async(info,map)=>{
+  const sources=[],skipped=[];let bytes=0,attempted=0;
+  const eligible=info.files.filter(f=>/\.(?:js|mjs|cjs|jsx|ts|tsx|json)$/i.test(f.path));
+  const tokens=new Set(context.problem.match(/[A-Za-z0-9_./-]+/g)||[]);
+  const names=new Map();for(const f of eligible){const name=f.path.split('/').at(-1);names.set(name,(names.get(name)||0)+1);}
+  const priority=f=>tokens.has(f.path)?2:names.get(f.path.split('/').at(-1))===1&&tokens.has(f.path.split('/').at(-1))?1:0;
+  const ordered=[...eligible].sort((a,b)=>priority(b)-priority(a)||a.path.localeCompare(b.path));
+  for(const f of ordered){
+   if(cancelled())throw Error('Triagem cancelada');
+   let reason=f.ignored?'diretório de dependências/build ignorado':f.blocked||null;
+   if(!reason&&(f.bytes>LIMITS.code||attempted>=LIMITS.codeFiles||bytes+f.bytes>LIMITS.codeTotal))reason='limite de amostra';
+   if(reason){skipped.push({path:f.path,reason});continue;}
+   attempted++;bytes+=f.bytes;
+   try{const data=await readBounded(map.get(f.path),LIMITS.code),text=new TextDecoder('utf-8',{fatal:true}).decode(data);if(text.includes('\0'))throw Error('binário');sources.push({path:f.path,text});}catch{skipped.push({path:f.path,reason:'extração ou texto inválido'});}
+   onProgress(sources.length,eligible.length);await new Promise(r=>setTimeout(r,0));
+  }
+  if(cancelled())throw Error('Triagem cancelada');
+  const directories=new Map();
+  for(const f of info.files){const slash=f.path.lastIndexOf('/'),directory=slash<0?'(raiz)':f.path.slice(0,slash);const row=directories.get(directory)||{directory,files:0,bytes:0};row.files++;row.bytes+=f.bytes;directories.set(directory,row);}
+  const architecture=[...directories.values()].sort((a,b)=>a.directory.localeCompare(b.directory));
+  return {inventory:summarize(info),architecture:architecture.slice(0,120),omittedDirectories:Math.max(0,architecture.length-120),eligible:eligible.length,analyzed:sources.length,attempted,bytesProcessed:bytes,skipped,triage:sources.length?triageProject(sources,context):null,warning:'Inventário de todo o ZIP; análise estática limitada à amostra de até 64 fontes JS/TS/JSON e 2 MB. Diretórios e imports não comprovam arquitetura semântica nem causa. Nenhum arquivo executado ou alterado.'};
+ },load);
 }

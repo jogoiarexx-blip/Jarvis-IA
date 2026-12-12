@@ -3,7 +3,7 @@ import {PROJECT_KEY,emptyProjects,validateProjects} from './project-memory.js';
 export function mountInvestigation(){
  const $=id=>document.getElementById(id),out=$('investigate-result'),root=$('investigate-tests');let fields=new Map(),last=null,pending=null,epoch=0,busy=false,triage=null,triageEpoch=0,triageBusy=false,chosenFile=null;
  const patchFile=()=>chosenFile||$('investigate-patch-file').files[0];
- function triageButtons(){$('investigate-triage-run').disabled=triageBusy||!last||!$('investigate-triage-files').files.length;const row=triage?.files.find(f=>f.name===$('investigate-triage-choice').value);$('investigate-triage-use').disabled=busy||triageBusy||!row||!/\.(?:js|mjs|cjs|json)$/i.test(row.name);}
+ function triageButtons(){$('investigate-triage-run').disabled=triageBusy||!last||!($('investigate-triage-files').files.length||$('investigate-triage-zip').files.length);$('investigate-triage-export').disabled=triageBusy||!triage;const row=triage?.files.find(f=>f.name===$('investigate-triage-choice').value);$('investigate-triage-use').disabled=busy||triageBusy||!row||!/\.(?:js|mjs|cjs|json)$/i.test(row.name);}
  function invalidateTriage(){triageEpoch++;triage=null;chosenFile=null;$('investigate-triage-result').textContent='';$('investigate-triage-choice').replaceChildren();triageButtons();invalidatePatch();}
  const scope=()=>{const s=$('investigate-scope').value;const project=s==='projeto'?validateProjects(JSON.parse(localStorage.getItem(PROJECT_KEY)||JSON.stringify(emptyProjects()))).active:null;if(s==='projeto'&&!project)throw Error('Selecione projeto ativo');return {scope:s,project};};
  function patchButtons(){$('investigate-patch-prepare').disabled=busy||!last||!patchFile();$('investigate-patch-validate').disabled=busy||!pending;triageButtons();}
@@ -18,9 +18,12 @@ export function mountInvestigation(){
  $('investigate-category').onchange=refresh;for(const id of ['investigate-scope','investigate-problem','investigate-revision'])$(id).oninput=()=>{refresh();};$('investigate-run').onclick=run;
  $('investigate-patch-file').onchange=()=>{chosenFile=null;invalidatePatch();};
  $('investigate-triage-files').onchange=invalidateTriage;
+ $('investigate-triage-zip').onchange=invalidateTriage;
+ $('investigate-triage-export').onclick=()=>{try{if(!triage)throw Error('Execute a triagem primeiro');checkContext(triage.context);download(new Blob([JSON.stringify({context:triage.context,report:triage.report},null,2)],{type:'application/json'}),'jarvis-triagem.json');}catch(e){$('investigate-triage-result').textContent=e.message;}};
  $('investigate-triage-choice').onchange=triageButtons;
  $('investigate-triage-run').onclick=async()=>{if(triageBusy||!last)return;invalidateTriage();const token=triageEpoch;triageBusy=true;triageButtons();try{
- const context=last,files=Array.from($('investigate-triage-files').files);checkContext(context);
+ const context=last,files=Array.from($('investigate-triage-files').files),zip=$('investigate-triage-zip').files[0];checkContext(context);
+ if(zip){if(files.length)throw Error('Selecione ZIP ou arquivos avulsos, não ambos.');if(!/\.zip$/i.test(zip.name))throw Error('Selecione um ZIP');const m=await import('./archives.js');const report=await m.triageZIP(zip,context,{cancelled:()=>token!==triageEpoch,onProgress:(n,total)=>{if(token===triageEpoch)$('investigate-triage-result').textContent='Fontes lidas: '+n+' / '+total;}});if(token!==triageEpoch)return;checkContext(context);triage={files:[],context,report};$('investigate-triage-result').textContent=JSON.stringify(report,null,2);for(const c of report.triage?.candidates||[]){const option=document.createElement('option');option.value=c.path;option.textContent=c.path+' — prioridade '+c.score;$('investigate-triage-choice').append(option);}return;}
  if(!files.length||files.length>16||files.some(f=>!f.size||f.size>800000||! /\.(?:js|mjs|cjs|ts|tsx|jsx|json)$/i.test(f.name))||files.reduce((n,f)=>n+f.size,0)>4000000)throw Error('Selecione até 16 arquivos suportados, 800 KB por arquivo e 4 MB no total.');
  const sources=[];for(const f of files){sources.push({path:f.name,text:new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())});if(token!==triageEpoch)return;}
  const m=await import('./code-audit.js');if(token!==triageEpoch)return;checkContext(context);const report=m.triageProject(sources,context);triage={files,context,report};$('investigate-triage-result').textContent=JSON.stringify(report,null,2);

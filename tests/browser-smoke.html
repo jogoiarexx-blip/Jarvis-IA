@@ -147,6 +147,11 @@ gd('investigate-triage-use').onclick();await gd('investigate-patch-prepare').onc
 verify(!gd('investigate-patch-validate').disabled&&gd('investigate-patch-result').textContent.includes('json-trailing-comma'),'triagem transfere arquivo original ao fluxo de patch');
 triageInput.onchange();
 verify(gd('investigate-patch-validate').disabled&&gd('investigate-triage-use').disabled,'mudança da amostra invalida escolha e candidata');
+const zipTriageInput=gd('investigate-triage-zip'),zipTriageDt=new restoredWindow.DataTransfer();zipTriageDt.items.add(new restoredWindow.File(['fixture'],'project.zip'));zipTriageInput.files=zipTriageDt.files;zipTriageInput.onchange();
+await gd('investigate-triage-run').onclick();
+verify(gd('investigate-triage-result').textContent.includes('não ambos')&&gd('investigate-triage-export').disabled,'triagem recusa ZIP junto de arquivos avulsos');
+zipTriageInput.value='';zipTriageInput.onchange();await gd('investigate-triage-run').onclick();
+verify(!gd('investigate-triage-export').disabled,'relatório de triagem disponível para exportação');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

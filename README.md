@@ -175,3 +175,6 @@ Experimento 0.8.3 — retomada do roadmap: em Rede neural profunda, Avaliar conf
 
 ### GDD no chat — análise de documentos longos
 Os comandos naturais “Vamos criar um jogo”, “Analise” e “Analise e crie o jogo” foram corrigidos na main após CI de 569 testes e 265 verificações Chromium. O analisador passa a examinar todas as linhas elegíveis de um GDD de até 100 mil caracteres, contando temas e sinalizações no documento inteiro, com amostra rastreável de até 180 trechos incluindo evidências tardias. Limite de 120 seções resumidas; demais entram nos totais. Não equivale a compreensão semântica nem implementação de todos os requisitos. CI da ampliação pendente.
+
+### Componentes funcionais a partir do GDD
+Em um anexo Markdown/TXT, peça “Gere componentes do GDD” ou “Analise e crie o jogo”. Reconhece declarações explícitas como `Vida máxima do jogador: 150`, `Inventário: capacidade de 24 itens`, `Tempo de recarga: 800 ms`, `Pool de objetos: 64 objetos`, `Distância base do LOD: 50 metros` e `Limite de transições: 1000 transições`. Após aprovação, exporta módulos .mjs separados, com sintaxe validada e manifesto de linhas de origem. Não deduz parâmetros de prosa, não implementa requisitos não reconhecidos nem integra componentes ao protótipo. Conflitos e parâmetros inválidos ficam para revisão. CI pendente.

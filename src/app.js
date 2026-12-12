@@ -373,7 +373,7 @@ dashboard.onOpen('investigate-run',()=>modules.get('investigate-run'));
 modules.register('compare-run',()=>import('./solution-comparison-view.js').then(m=>m.mountSolutionComparison()));
 dashboard.onOpen('compare-run',()=>modules.get('compare-run'));
 
-modules.register('dynamic-create',()=>import('./dynamic-plan-view.js').then(m=>m.mountDynamicPlan()));
+modules.register('dynamic-create',()=>import('./dynamic-plan-view.js').then(m=>m.mountDynamicPlan({async onInvestigate(d,category,snapshot){const {readPlan}=await import('./dynamic-plan.js');const {SYMPTOMS}=await import('./investigation.js');if(!SYMPTOMS.includes(category))throw Error('Categoria inválida');const view=await modules.get('investigate-run');if(JSON.stringify(readPlan(localStorage))!==JSON.stringify(snapshot))throw Error('Plano alterado; revise a falha novamente.');if(d.project!==null){const v=await import('./project-memory.js');const active=v.validateProjects(JSON.parse(localStorage.getItem(v.PROJECT_KEY)||JSON.stringify(v.emptyProjects()))).active;if(active!==d.project)throw Error('Selecione o projeto original.');}$('investigate-scope').value=d.scope;$('investigate-category').value=category;$('investigate-problem').value=d.problem;$('investigate-revision').value=d.revision;view.refresh();await dashboard.open('investigate-run');$('investigate-run').click();}})));
 dashboard.onOpen('dynamic-create',async()=>{const m=await modules.get('dynamic-create');m.refresh();});
 
 modules.register('supervise-plan',()=>import('./supervised-agents-view.js').then(m=>m.mountSupervision()));

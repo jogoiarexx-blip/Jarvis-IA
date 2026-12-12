@@ -1,18 +1,20 @@
 // Restricted smoke-test interpreter. Never evaluate or import user JavaScript.
 import {safePath} from './archives.js';
+import {runPureFunction} from './pure-function.js';
 const scalar=x=>x===null||typeof x==='boolean'||typeof x==='string'&&x.length<=500||typeof x==='number'&&Number.isFinite(x);
 export function parseSmokeCases(raw){
  if(typeof raw!=='string'||raw.length>12000)throw Error('Especificação acima do limite');
  const cases=JSON.parse(raw);
  if(!Array.isArray(cases)||!cases.length||cases.length>16)throw Error('Informe de 1 a 16 testes');
  return cases.map(c=>{
-  if(!c||!['json','const'].includes(c.kind)||!scalar(c.expected))throw Error('Teste inválido; use esperado escalar');
+  if(!c||!['json','const','function'].includes(c.kind)||!scalar(c.expected))throw Error('Teste inválido; use esperado escalar');
   const path=safePath(c.path);
   if(c.kind==='json'){
    if(!/\.json$/i.test(path)||!Array.isArray(c.key)||c.key.length>12||c.key.some(k=>typeof k!=='string'||k.length>100))throw Error('Caminho JSON inválido');
    return {kind:c.kind,path,key:c.key,expected:c.expected};
   }
   if(!/\.(?:js|mjs|cjs)$/i.test(path)||typeof c.key!=='string'||!/^[A-Za-z_$][\w$]{0,79}$/.test(c.key))throw Error('Constante inválida');
+  if(c.kind==='function'){if(!Array.isArray(c.args)||c.args.length>8||!c.args.every(x=>x===null||typeof x==='boolean'||typeof x==='number'&&Number.isFinite(x))||typeof c.expected==='string')throw Error('Argumentos ou retorno da função inválidos');return {kind:c.kind,path,key:c.key,args:c.args,expected:c.expected};}
   return {kind:c.kind,path,key:c.key,expected:c.expected};
  });
 }
@@ -24,6 +26,8 @@ export function runSmokeCase(c,text){
   if(c.kind==='json'){
    actual=JSON.parse(text);
    for(const k of c.key){if(actual===null||typeof actual!=='object'||!Object.hasOwn(actual,k))throw Error('Chave ausente: '+k);actual=actual[k];}
+  }else if(c.kind==='function'){
+   actual=runPureFunction(text,c.key,c.args);
   }else{
    // Whole-source grammar: a single const declaration; no calls, imports, loops, or globals.
    const m=/^\s*(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*(Math\.[A-Za-z]+|Number\.[A-Za-z_]+|-?(?:0|[1-9]\d*)(?:\.\d+)?|true|false|null)\s*;\s*$/.exec(text);
@@ -40,7 +44,7 @@ export function compareSmokeCases(cases,before,after){
   const a=runSmokeCase(c,before[i]),b=runSmokeCase(c,after[i]);
   return {case:c,before:a,after:b,regression:a.status==='passou'&&b.status!=='passou',improved:a.status!=='passou'&&b.status==='passou'};
  });
- return {rows,passed:rows.filter(r=>r.after.status==='passou').length,regressions:rows.filter(r=>r.regression).length,ok:rows.every(r=>r.after.status==='passou'),warning:'Testes declarativos de JSON e interpretação de const isolada; não executa JavaScript arbitrário, DOM, jogo ou dependências. Não mede FPS.'};
+ return {rows,passed:rows.filter(r=>r.after.status==='passou').length,regressions:rows.filter(r=>r.regression).length,ok:rows.every(r=>r.after.status==='passou'),warning:'Testes declarativos de JSON, const isolada e subconjunto de função pura; não executa JavaScript arbitrário, DOM, jogo ou dependências. Não mede FPS.'};
 }
 export async function smokeInWorker(cases,before,after){
  if(typeof Worker!=='function')throw Error('Worker de testes indisponível');

@@ -1,0 +1,762 @@
+{
+  "curriculum": {
+    "train": 54,
+    "development": 18,
+    "fresh": 22
+  },
+  "development": {
+    "parameters": 97,
+    "epochs": 180,
+    "training": 54,
+    "total": 18,
+    "baseline": {
+      "correct": 10,
+      "falsePositive": 0,
+      "missed": 8
+    },
+    "candidate": {
+      "correct": 18,
+      "falsePositive": 0,
+      "missed": 0
+    },
+    "neuralOnly": {
+      "correct": 18,
+      "falsePositive": 0,
+      "missed": 0
+    },
+    "rows": [
+      {
+        "a": "oq significa GPU",
+        "b": "o que é processador gráfico",
+        "equivalent": true,
+        "score": 0.9993886520831298,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é nível de detalhe",
+        "b": "o que significa LOD",
+        "equivalent": true,
+        "score": 0.9998771619135486,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como posso utilizar InstancedMesh",
+        "b": "como aplicar instanciamento",
+        "equivalent": true,
+        "score": 0.9999355167694024,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que significa memória de vídeo",
+        "b": "qual o significado de VRAM",
+        "equivalent": true,
+        "score": 0.9996903362851216,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar object pool",
+        "b": "como utilizar reuso de objetos",
+        "equivalent": true,
+        "score": 0.9998970272915768,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é Web Worker",
+        "b": "o que significa web workers",
+        "equivalent": true,
+        "score": 0.9998863147243154,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é AST",
+        "b": "o que significa árvore sintática abstrata",
+        "equivalent": true,
+        "score": 0.9999355167694024,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "pra que serve WebAssembly",
+        "b": "para que serve wasm",
+        "equivalent": true,
+        "score": 0.9999355167694024,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é memória principal",
+        "b": "o que é memória de vídeo",
+        "equivalent": false,
+        "score": 0.00043812246579787606,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é LOD",
+        "b": "quais as limitações de LOD",
+        "equivalent": false,
+        "score": 0.0034957892951937475,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar Git",
+        "b": "como usar GitHub Pages",
+        "equivalent": false,
+        "score": 0.000016203662958140236,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é módulo 4",
+        "b": "o que é módulo 44",
+        "equivalent": false,
+        "score": 0.005683646417930202,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "oq é shader",
+        "b": "o que é vertex shader",
+        "equivalent": false,
+        "score": 0.002293747591204743,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é CPU",
+        "b": "o que é RSX",
+        "equivalent": false,
+        "score": 0.000016203662958140236,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar KTX2",
+        "b": "não use KTX2",
+        "equivalent": false,
+        "score": 0.000976929576040849,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar LOD",
+        "b": "como usar LOD e GPU",
+        "equivalent": false,
+        "score": 0.002037482132424226,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é zarg",
+        "b": "o que é zarg 2",
+        "equivalent": false,
+        "score": 0.03839554047970292,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é cache",
+        "b": "o que é banana",
+        "equivalent": false,
+        "score": 0.0009338889086653747,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      }
+    ],
+    "note": "Avaliação autoral de pares, não independente; nenhuma recuperação automática."
+  },
+  "freshReference": {
+    "parameters": 97,
+    "epochs": 180,
+    "training": 30,
+    "total": 22,
+    "baseline": {
+      "correct": 15,
+      "falsePositive": 0,
+      "missed": 7
+    },
+    "candidate": {
+      "correct": 22,
+      "falsePositive": 0,
+      "missed": 0
+    },
+    "neuralOnly": {
+      "correct": 18,
+      "falsePositive": 4,
+      "missed": 0
+    },
+    "rows": [
+      {
+        "a": "qual o significado de shader",
+        "b": "o que é fragment shader",
+        "equivalent": false,
+        "score": 0.9941321220353905,
+        "suggested": false,
+        "neuralSuggested": true,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "oq é culling",
+        "b": "qual o significado de frustum culling",
+        "equivalent": false,
+        "score": 0.9919781338501643,
+        "suggested": false,
+        "neuralSuggested": true,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar shader",
+        "b": "como aplicar vertex shader",
+        "equivalent": false,
+        "score": 0.9941321220353905,
+        "suggested": false,
+        "neuralSuggested": true,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "qual o significado de GPU",
+        "b": "o que é GPU integrada",
+        "equivalent": false,
+        "score": 0.0019808383205343577,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é RAM dedicada",
+        "b": "o que significa RAM",
+        "equivalent": false,
+        "score": 0.003695179110624373,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é instancing",
+        "b": "o que é draw call",
+        "equivalent": false,
+        "score": 0.00006150084229057707,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é PPU",
+        "b": "o que é SPU",
+        "equivalent": false,
+        "score": 0.00006150084229057707,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é GLB",
+        "b": "o que é glTF",
+        "equivalent": false,
+        "score": 0.806758361599995,
+        "suggested": false,
+        "neuralSuggested": true,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é atlas de textura",
+        "b": "como usar texture atlas",
+        "equivalent": false,
+        "score": 0.2852707604020683,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é módulo 10",
+        "b": "o que é módulo 11",
+        "equivalent": false,
+        "score": 0.006780982641481765,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é GPU",
+        "b": "o que é CPU e GPU",
+        "equivalent": false,
+        "score": 0.001329319303272452,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar LOD",
+        "b": "não aplique LOD",
+        "equivalent": false,
+        "score": 0.0024899030740611326,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que significa CPU",
+        "b": "qual o significado de processador",
+        "equivalent": true,
+        "score": 0.9981116051751066,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é frames por segundo",
+        "b": "oq significa FPS",
+        "equivalent": true,
+        "score": 0.9998140777870738,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar instanciamento",
+        "b": "como posso aplicar InstancedMesh",
+        "equivalent": true,
+        "score": 0.9998612860845233,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que significa mipmapping",
+        "b": "o que é mipmaps",
+        "equivalent": true,
+        "score": 0.9996337849488471,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é WebAssembly",
+        "b": "qual o significado de wasm",
+        "equivalent": true,
+        "score": 0.9998612860845233,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é produto escalar",
+        "b": "o que é matriz",
+        "equivalent": false,
+        "score": 0.00006150084229057707,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "pra que serve AST",
+        "b": "para que serve árvore sintática abstrata",
+        "equivalent": true,
+        "score": 0.9998612860845233,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é vertex shader",
+        "b": "oq significa vertex shader",
+        "equivalent": true,
+        "score": 0.9946195819621613,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": true,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é cache",
+        "b": "qual o significado de cache",
+        "equivalent": true,
+        "score": 0.9946195819621613,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": true,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é VRAM",
+        "b": "oq significa memória de vídeo",
+        "equivalent": true,
+        "score": 0.9996675305375999,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      }
+    ],
+    "note": "Avaliação autoral de pares, não independente; nenhuma recuperação automática."
+  },
+  "freshCandidate": {
+    "parameters": 97,
+    "epochs": 180,
+    "training": 54,
+    "total": 22,
+    "baseline": {
+      "correct": 15,
+      "falsePositive": 0,
+      "missed": 7
+    },
+    "candidate": {
+      "correct": 22,
+      "falsePositive": 0,
+      "missed": 0
+    },
+    "neuralOnly": {
+      "correct": 22,
+      "falsePositive": 0,
+      "missed": 0
+    },
+    "rows": [
+      {
+        "a": "qual o significado de shader",
+        "b": "o que é fragment shader",
+        "equivalent": false,
+        "score": 0.002293747591204743,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "oq é culling",
+        "b": "qual o significado de frustum culling",
+        "equivalent": false,
+        "score": 0.0013216351253691873,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar shader",
+        "b": "como aplicar vertex shader",
+        "equivalent": false,
+        "score": 0.002293747591204743,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "qual o significado de GPU",
+        "b": "o que é GPU integrada",
+        "equivalent": false,
+        "score": 0.000007013569566845097,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é RAM dedicada",
+        "b": "o que significa RAM",
+        "equivalent": false,
+        "score": 0.000011479513654033656,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é instancing",
+        "b": "o que é draw call",
+        "equivalent": false,
+        "score": 0.000016203662958140236,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é PPU",
+        "b": "o que é SPU",
+        "equivalent": false,
+        "score": 0.000016203662958140236,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é GLB",
+        "b": "o que é glTF",
+        "equivalent": false,
+        "score": 0.0013788684149962664,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": true,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é atlas de textura",
+        "b": "como usar texture atlas",
+        "equivalent": false,
+        "score": 0.041815482756435096,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é módulo 10",
+        "b": "o que é módulo 11",
+        "equivalent": false,
+        "score": 0.005683646417930202,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é GPU",
+        "b": "o que é CPU e GPU",
+        "equivalent": false,
+        "score": 0.0004473583100461949,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar LOD",
+        "b": "não aplique LOD",
+        "equivalent": false,
+        "score": 0.002576984064867022,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que significa CPU",
+        "b": "qual o significado de processador",
+        "equivalent": true,
+        "score": 0.9907996652508316,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é frames por segundo",
+        "b": "oq significa FPS",
+        "equivalent": true,
+        "score": 0.9998924679306409,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "como usar instanciamento",
+        "b": "como posso aplicar InstancedMesh",
+        "equivalent": true,
+        "score": 0.9999355167694024,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que significa mipmapping",
+        "b": "o que é mipmaps",
+        "equivalent": true,
+        "score": 0.9996289391247923,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é WebAssembly",
+        "b": "qual o significado de wasm",
+        "equivalent": true,
+        "score": 0.9999355167694024,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é produto escalar",
+        "b": "o que é matriz",
+        "equivalent": false,
+        "score": 0.000016203662958140236,
+        "suggested": false,
+        "neuralSuggested": false,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "pra que serve AST",
+        "b": "para que serve árvore sintática abstrata",
+        "equivalent": true,
+        "score": 0.9999355167694024,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é vertex shader",
+        "b": "oq significa vertex shader",
+        "equivalent": true,
+        "score": 0.9986191816914236,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": true,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é cache",
+        "b": "qual o significado de cache",
+        "equivalent": true,
+        "score": 0.9986191816914236,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": true,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      },
+      {
+        "a": "o que é VRAM",
+        "b": "oq significa memória de vídeo",
+        "equivalent": true,
+        "score": 0.9996903362851216,
+        "suggested": true,
+        "neuralSuggested": true,
+        "specificMismatch": false,
+        "baseline": false,
+        "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+      }
+    ],
+    "note": "Avaliação autoral de pares, não independente; nenhuma recuperação automática."
+  },
+  "note": "Reference: same expanded architecture trained on original 30 pairs; candidate: 54 pairs; both use explicit specificity guard. Original report superseded due to duplicate CPU/GPU pair. Fresh author-created set not independent."
+}

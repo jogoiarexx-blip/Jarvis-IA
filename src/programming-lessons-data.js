@@ -72,7 +72,7 @@ export const PROGRAMMING_LESSONS=[
     "level": "intermediário",
     "explanation": "Módulos JavaScript oferecem importação e exportação explícitas, escopo próprio e bindings vivos. O navegador resolve caminhos relativos a partir do módulo importador. import() retorna uma Promise e permite carregar funcionalidades apenas quando necessárias. Dependências circulares podem funcionar, mas o acesso a bindings antes da inicialização causa erros.",
     "practice": "Separe dados, lógica e interface. Use importação dinâmica para bibliotecas grandes e recursos opcionais. No GitHub Pages, sirva JavaScript com caminho correto e MIME apropriado; TypeScript precisa ser compilado ou transformado antes da execução pelo navegador.",
-    "example": "// math.js: export const double = n => n * 2;\n// app.js: import { double } from './math.js';\n// console.log(double(4)); // 8",
+    "example": "// math.js: export const double = n => n * 2;\n// app.js: import { double } from \"./math.js\";\n// console.log(double(4)); // 8",
     "pitfalls": "Não use caminhos absolutos que ignoram a subpasta do repositório. Falha de importação dinâmica deve ter tratamento; módulos podem manter estado mesmo após abandonar uma tela.",
     "exercise": "Separe a função de dano da interface e carregue um painel secundário por import().",
     "expected": "Verifique a URL final e o console, inclusive quando o painel não é aberto.",

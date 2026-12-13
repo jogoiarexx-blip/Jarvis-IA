@@ -1,3 +1,4 @@
+import {mountVault} from './conversation-vault-view.js';
 import {searchConversations} from './chat-history-search.js';
 import {CHAT_KEY,emptyArchive,validateArchive,saveConversation,removeConversation,formatConversation,exportConversation,importConversation} from './chat-archive.js';
 export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>{},isBusy=()=>false}={}){
@@ -86,7 +87,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  scroll.scrollTop=keepScroll?top+scroll.scrollHeight-height:scroll.scrollHeight;history();}
  $('chat-older').onclick=()=>{visibleTurns+=30;render({keepScroll:true});};
  function save(){if(!enabled||!conversation.turns.length)return true;try{persist(saveConversation(archive,{id,turns:conversation.transcript,topic:conversation.topic,at:new Date().toISOString()}));status('Conversa salva somente neste navegador.');history();return true;}catch(e){status('Não salva: '+e.message+'. Exclua conversas antigas ou exporte.');return false;}}
- $('chat-save-local').onchange=()=>{if(isBusy()){$('chat-save-local').checked=enabled;return;}if($('chat-save-local').checked){if(!confirm('Salvar mensagens neste navegador? Não inclua senhas ou tokens. O histórico não entra no backup geral.')){$('chat-save-local').checked=false;return;}try{persist(archive);enabled=true;save();history();}catch(e){enabled=false;$('chat-save-local').checked=false;status(e.message);}}else{if(!confirm('Desativar e apagar todas as conversas salvas neste navegador?')){$('chat-save-local').checked=true;return;}try{assertCurrent();localStorage.removeItem(CHAT_KEY);expectedRaw=null;archive=emptyArchive();enabled=false;history();status('Histórico persistente desativado. Conversa atual apenas na sessão.');}catch(e){$('chat-save-local').checked=enabled;status(e.message);}}};
+ $('chat-save-local').onchange=()=>{if(isBusy()){$('chat-save-local').checked=enabled;return;}if($('chat-save-local').checked){if(!confirm('Salvar mensagens neste navegador? Não inclua senhas ou tokens. O histórico não entra no backup geral.')){$('chat-save-local').checked=false;return;}try{persist(archive);enabled=true;save();history();}catch(e){enabled=false;$('chat-save-local').checked=false;status(e.message);}}else{if(!confirm('Desativar e apagar todas as conversas do histórico ativo? As cópias no arquivo IndexedDB são separadas.')){$('chat-save-local').checked=true;return;}try{assertCurrent();localStorage.removeItem(CHAT_KEY);expectedRaw=null;archive=emptyArchive();enabled=false;history();status('Histórico persistente desativado. Conversa atual apenas na sessão.');}catch(e){$('chat-save-local').checked=enabled;status(e.message);}}};
  function download(content,type,name){
  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -113,5 +114,11 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  $('chat-clear').onclick=()=>{if(isBusy()||!mayLeave())return;visibleTurns=30;onSwitch();conversation.clear();id=crypto.randomUUID();$('chat-result').textContent='';$('message').value='';if(enabled)try{persist({...archive,active:null});}catch(e){status(e.message);}onChange();};
  $('message').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!isBusy()){e.preventDefault();$('chat').requestSubmit();}};
  for(const b of document.querySelectorAll('[data-chat-prompt]'))b.onclick=()=>{if(!isBusy()){$('message').value=b.dataset.chatPrompt;$('message').focus();}};
+ mountVault({getActive:()=>({id,title:conversation.transcript[0]?.input.trim().slice(0,80)||'Conversa',turns:conversation.transcript,topic:conversation.topic,at:new Date().toISOString()}),getSaved:()=>{if(enabled)assertCurrent();return archive.chats;},download,isBusy,async restore(snapshot,index){
+ if(isBusy()||!mayLeave())return false;
+ const restored={...snapshot,id:crypto.randomUUID(),at:new Date().toISOString()};
+ if(enabled)persist(saveConversation(archive,restored));
+ visibleTurns=30;onSwitch();id=restored.id;conversation.restore(restored);$('message').value='';$('chat-result').textContent=restored.turns.at(-1)?.answer||'';onChange();await onNavigate();focusTurn(index);return true;
+ }});
  render();return {render,save,recall,showRecall,setBusy(v){$('chat-send').disabled=v;$('chat-clear').disabled=v;$('chat-save-local').disabled=v;$('chat-working').hidden=!v;}};
 }

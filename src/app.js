@@ -293,6 +293,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  return;
  }
  if(['none','knowledge'].includes(first.kind)){
+ const {javaLessonRequest,answerJavaLesson}=await import('./java-lessons.js');
+ const javaLesson=answerJavaLesson(javaLessonRequest(input));
+ if(javaLesson){reply(javaLesson.text,javaLesson.topic);return;}
  const {generalLessonRequest,answerGeneralLesson}=await import('./general-lessons.js');
  const generalLesson=answerGeneralLesson(generalLessonRequest(input));
  if(generalLesson){reply(generalLesson.text,generalLesson.topic);return;}

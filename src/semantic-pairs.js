@@ -32,6 +32,7 @@ const D=10,H=8,PARAMETERS=D*H+H+H+1;
 const rng=seed=>{let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};};
 function forward(w,x){const h=Array.from({length:H},(_,j)=>Math.tanh(w[D*H+j]+x.reduce((v,a,i)=>v+w[j*D+i]*a,0)));const p=1/(1+Math.exp(-(w.at(-1)+h.reduce((v,a,i)=>v+w[D*H+H+i]*a,0))));return {h,p};}
 export function trainSemanticPairs({contrast=true}={}){
+ semanticPairCurriculum();
  const r=rng(64),w=Array.from({length:PARAMETERS},()=>.3*(2*r()-1)),rows=(contrast?[...PAIR_TRAIN,...PAIR_CONTRAST]:PAIR_TRAIN).map(a=>({...features(a.a,a.b),y:Number(a.equivalent)}));
  for(let e=0;e<180;e++)for(const {x,y} of rows){const {h,p}=forward(w,x),err=p-y,rate=.08*(1-.6*e/180),dh=h.map((a,i)=>err*w[D*H+H+i]*(1-a*a));for(let j=0;j<H;j++){w[D*H+H+j]-=rate*err*h[j];w[D*H+j]-=rate*dh[j];for(let i=0;i<D;i++)w[j*D+i]-=rate*dh[j]*x[i];}w[w.length-1]-=rate*err;}
  return {weights:w,parameters:PARAMETERS,epochs:180,training:rows.length};

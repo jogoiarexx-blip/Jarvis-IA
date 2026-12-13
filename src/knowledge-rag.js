@@ -38,7 +38,7 @@ function source(r,mode){
  return {id:r.sourceId,title:r.title,text:safeText(text,1050),reference:r.reference||null,kind:isDeep?'lição autoral':'nota técnica autoral'};
 }
 function resolveQuestion(query,context){
- const s=key(query.replace(/^(?:jarvis|jarves)[, ]+/i,''));
+ const s=fold(query.replace(/^(?:jarvis|jarves)[, ]+/i,'')).replace(/[.!?]+$/,'').trim();
  const follow=[['practice',/^(?:como eu uso isso|como aplicar isso|na pratica)$/],['limits',/^(?:e os limites|quais os limites disso|quais sao os riscos disso)$/],['example',/^(?:me da um exemplo disso|me de um exemplo disso|exemplo disso)$/],['normal',/^(?:explica melhor|me explica melhor|continue explicando|resume isso)$/]];
  for(const [mode,re] of follow)if(re.test(s)){
   const active=lastMeaningfulTurn(context.turns||[]),topic=context.topic;

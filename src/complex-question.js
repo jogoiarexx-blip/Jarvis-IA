@@ -1,6 +1,7 @@
 // CP53: bounded, read-only question decomposition and authored relationships.
 import {searchTechnical} from './technical-library.js';
 import {conversationalRoute} from './chat-conversation.js';
+import {answerReasoningSchool} from './reasoning-school.js';
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const clean=s=>s.trim().replace(/[.!?]+$/,'').trim();
 const normalize=s=>fold(s).replace(/[^a-z0-9]+/g,' ').trim();
@@ -70,6 +71,10 @@ export function answerComplexQuestion(plan,{localLookup=()=>''}={}){
  if(plan.kind==='diagnostic'){
  const d=diagnostics.find(x=>x.id===plan.diagnostic);if(!d)return null;
  return {text:'Investigação: '+plan.topic+'\n\nHipóteses, não diagnóstico confirmado:\n'+d.hypotheses.map(x=>'• '+x).join('\n')+'\n\nEvidências necessárias:\n'+d.evidence.map(x=>'• '+x).join('\n')+'\n\nConceitos relacionados: '+d.topics.map(x=>searchTechnical(x)[0]?.note.title||x).join(', ')+'.\nNão examinei seu jogo nem medi seu hardware. Informe essas evidências para reduzir a incerteza.',topic:plan.topic};
+ }
+ if(plan.kind==='relation'&&plan.parts.length===2&&plan.parts.every(p=>p.id)){
+ const rel=relationFor(plan.parts[0].id,plan.parts[1].id),reasoned=answerReasoningSchool({ids:plan.parts.map(p=>p.id)});
+ if(reasoned)return {topic:plan.topic,text:(rel?'Relação conhecida: '+rel[2]+'\n\n':'')+reasoned.text};
  }
  const sections=[];let known=0;const ids=[];
  for(const [i,p] of plan.parts.entries()){

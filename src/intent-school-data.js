@@ -20,3 +20,18 @@ analyze:['quantas faces tem esse modelo do inimigo','mede a quantidade de triân
 scenes:['detecta onde o trailer troca de tomada','identifica os instantes de corte do gameplay','procure transições bruscas de quadro no clipe','acha as mudanças de cena nessa filmagem','compara quadros sucessivos pra localizar cortes','mostre os pontos de transição no vídeo'],
 unknown:['e aí jarvis beleza','me conta como funciona uma rede neural','corrige automaticamente todos os bugs','não faz auditoria nesse código','delete os modelos repetidos','converta o áudio pra wav e analise as cenas','publique a atualização na branch principal','qual é a diferença entre glb e obj','faz um jogo parecido com gta','me ajuda a conversar melhor','qual foi a última coisa que você aprendeu','execute os scripts dessa pasta']
 });
+
+// Additional negative examples teach abstention instead of guessing a file action.
+export const SCHOOL_CAUTION=rows({unknown:[
+'me explique como funciona a conversão de imagens','o que é um arquivo compactado','qual a diferença entre textura e material','quero aprender a fazer auditorias de código','me ensina a criar um modelo tridimensional','diga para que serve o formato png','qual a melhor maneira de organizar meus assets','como se mede o desempenho de um jogo','não mexa nas texturas do pacote','não analise a malha agora','nunca altere o formato do documento','exclua os arquivos com hash igual','mande a planilha para meu amigo','publique o projeto depois de testar','rode todos os módulos do jogo','faça um vídeo novo com cenas de ação','crie uma imagem de uma cidade','conserte o código e envie ao repositório','converta a foto e extraia a escrita','se tiver duplicatas remova elas','talvez eu queira mudar o formato da imagem','vou analisar os dados depois','não sei qual operação devo fazer no arquivo','quanto custa converter um modelo 3d'
+]});
+export const SCHOOL_FINAL=rows({
+convert:['mude a figura para webp por favor','quero uma cópia da tabela em xlsx','transforme este som em wav'],
+text:['leia pra mim os dizeres desse cartaz','extraia os dizeres da foto do documento','copie o conteúdo escrito nesse print'],
+audit:['procure defeitos estáticos nas rotinas do jogo','examine os erros de importação nos scripts','revise o código dos controles'],
+duplicates:['localize cópias byte a byte dos recursos','identifique texturas com o mesmo conteúdo','confira quais arquivos têm hash igual'],
+inventory:['catalogue os itens desse arquivo compactado','liste os recursos pelo tamanho em disco','mostre os tipos de assets existentes nesse pacote'],
+analyze:['verifique quantos vértices há no modelo','calcule as medidas numéricas da planilha','inspecione a duração do arquivo sonoro'],
+scenes:['marque os instantes de mudança de tomada','identifique as transições entre quadros do clipe','ache os cortes da filmagem de teste'],
+unknown:['como posso aprender sobre formatos de imagem','não quero que mexa no documento','publique os scripts corrigidos no meu repo','explique como funciona uma malha 3d','me ajuda a decidir qual ferramenta usar','converta e catalogue tudo automaticamente','queria conversar sobre meu dia','qual o seu nome','o que significa otimização de código']
+});

@@ -1,0 +1,44 @@
+name: Web Desktop Windows
+on:
+  push:
+    paths:
+      - 'desktop/web/**'
+      - 'scripts/prepare-web-desktop.mjs'
+      - 'scripts/build-web-desktop.ps1'
+      - '.github/workflows/web-desktop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cargo-pesada:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: jogoiarexx-blip/Carga-pesada
+          ref: 2605ad08b48ddc87bf300b513d28bd8ff9d94f17
+          path: cargo-source
+          persist-credentials: false
+      - name: Stage published game without executing source scripts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path cargo-web | Out-Null
+          foreach ($name in @('index.html','assets','icons','manifest.webmanifest','sw.js','THIRD_PARTY_THREE.txt')) {
+            Copy-Item -LiteralPath ("cargo-source/"+$name) -Destination cargo-web -Recurse
+          }
+      - name: Package and smoke test Carga Pesada
+        shell: pwsh
+        run: ./scripts/build-web-desktop.ps1 -Source cargo-web -Id carga-pesada -CargoSmoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carga-pesada-windows-x64
+          path: web-desktop-build/delivery/
+          if-no-files-found: error
+          retention-days: 14

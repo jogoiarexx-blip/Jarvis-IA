@@ -72,7 +72,7 @@ let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
 const localGeneration=mountLocalGeneration();
-let javaGamePanel,webDesktopPanel,nativeGamePanel;
+let javaGamePanel,webDesktopPanel,nativeGamePanel,developmentPanel;
 async function openJavaGame(){javaGamePanel??=(await import('./java-game-view.js')).mountJavaGame();javaGamePanel.prepare();}
 function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidden=true;}
 function nextModule(id,label,prepare=null){const root=$('chat-next'),b=document.createElement('button');root.replaceChildren();b.type='button';b.textContent=label;b.onclick=async()=>{try{if(prepare)await prepare();await dashboard.open(id);}catch(e){root.append(document.createTextNode(e.message));}};root.append(b);root.hidden=false;}
@@ -110,6 +110,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  }
  if(/^\s*(?:jarvis[, ]+)?(?:criar jogo em c\+\+|gerar jogo em c\+\+|criar jogo nativo|gerar jogo nativo)[.!?\s]*$/i.test(input)){
  nativeGamePanel??=(await import('./native-game-view.js')).mountNativeGame();nativeGamePanel.prepare();reply('Criador C++ nativo aberto. Configure, revise e exporte fontes; compile externamente para Windows x64.');return;
+ }
+ if(/^\s*(?:jarvis[, ]+)?(?:build engine|planejar desenvolvimento|criar jogo pelo gdd|desenvolver jogo pelo gdd)[.!?\s]*$/i.test(input)){
+ developmentPanel??=(await import('./development-engine-view.js')).mountDevelopmentEngine();developmentPanel.prepare();reply('Build Engine supervisionado aberto. Cole o GDD, escolha o destino, revise o plano e exporte o protótipo. Logs e revisão GameForge ficam no painel.');return;
  }
  const generative=generationRequest(input);
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}

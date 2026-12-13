@@ -6,7 +6,7 @@ export function mountContextLab(getConversation){
  $('context-school-train').onclick=()=>{try{const r=trainDialogueSchool();model=r.model;const {model:_,...report}=r;out.textContent=JSON.stringify(report,null,2);$('context-neural-test').disabled=false;}catch(e){out.textContent=e.message;}};
  // The experimental semantic model is intentionally isolated from chat and saved replies.
  const section=document.createElement('div'),heading=document.createElement('h3'),description=document.createElement('p'),train=document.createElement('button'),a=document.createElement('textarea'),b=document.createElement('textarea'),compare=document.createElement('button'),result=document.createElement('pre');
- heading.textContent='Escola de equivalência semântica';description.textContent='Experimento supervisionado. Pode confundir conceitos relacionados; nunca substitui respostas nem autoriza tarefas.';
+ heading.textContent='Escola de equivalência semântica';description.textContent='Experimento supervisionado: 54 pares de treino, 22 pares reservados, qualificadores e distinção de subtipos. Pode confundir conceitos relacionados; nunca substitui respostas nem autoriza tarefas.';
  train.type=compare.type='button';train.textContent='Treinar e avaliar pares';compare.textContent='Comparar perguntas';compare.disabled=true;
  a.maxLength=b.maxLength=500;a.rows=b.rows=2;a.placeholder='Primeira pergunta';b.placeholder='Segunda pergunta';a.setAttribute('aria-label','Primeira pergunta');b.setAttribute('aria-label','Segunda pergunta');result.setAttribute('aria-live','polite');
  section.append(heading,description,train,a,b,compare,result);out.after(section);

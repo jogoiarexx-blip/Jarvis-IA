@@ -227,6 +227,11 @@ for(const [question,expected] of [['responder com conhecimento: O que é RAG?','
 for(const [question,expected] of [['O que é Java?','JavaScript são linguagens diferentes'],['Aula sobre libGDX','LWJGL3'],['Como gerar jogos em EXE?','instaladores'],['Currículo de Java','54 lições aprofundadas'],['responder com conhecimento: O que é jpackage?','Fontes recuperadas'],['gerar resposta com fontes: Java','Modelo local indisponível']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes(expected),'CP Java 1: '+question+' => '+gd('chat-result').textContent.slice(0,200));
 }
+gd('message').value='Criar jogo em Java';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
+verify(gd('java-game-panel')?.open,'CP Java 2 painel pelo chat');
+gd('java-game-plan').click();verify(!gd('java-game-generate').disabled,'CP Java 2 plano revisado');
+gd('java-game-generate').click();verify(!gd('java-game-download').disabled&&gd('java-game-result').textContent.includes('7 arquivos'),'CP Java 2 projeto gerado');
+gd('java-game-genre').value='plataforma';gd('java-game-genre').onchange();verify(gd('java-game-download').disabled&&gd('java-game-goal').value==='1','CP Java 2 mudança invalida projeto');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

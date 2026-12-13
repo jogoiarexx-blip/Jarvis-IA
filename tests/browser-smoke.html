@@ -170,6 +170,23 @@ verify(gd('investigate-adaptive-strategies').textContent.includes('Estratégias 
 for(const [question,expected] of [['Qual a utilidade de LOD?','LOD'],['Qual a definição de mipmapping?','Mipmaps'],['E quais os riscos disso?','Limites de Mipmaps'],['Vamos voltar ao assunto anterior','Retomando o assunto anterior'],['Quais assuntos já conversamos?','Assuntos identificados nesta conversa']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes(expected),'CP2 chat: '+question+' => '+gd('chat-result').textContent.slice(0,150));
 }
+const vault=await import('../src/conversation-vault.js');
+const factory=restoredWindow.indexedDB;
+await vault.clearVault(factory,true);
+try{
+ const original=restoredWindow.localStorage.getItem('jarvis-chat-archive-v1');
+ const archivePanel=[...restoredDoc.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent==='Arquivo de memória (IndexedDB)');
+ verify(!!archivePanel,'CP3 painel de arquivo disponível');
+ const copy=[...archivePanel.querySelectorAll('button')].find(b=>b.textContent==='Copiar histórico salvo');
+ copy.click();await wait(()=>!copy.disabled);
+ const saved=await vault.readVault(factory);
+ verify(saved.length>0&&restoredWindow.localStorage.getItem('jarvis-chat-archive-v1')===original,'CP3 migração preserva originais');
+ const extra=Array.from({length:15},(_,i)=>({id:'vault-fixture-'+i,title:'LOD',topic:'LOD',at:'2026-12-13T00:00:00Z',turns:[{input:'O que é LOD?',answer:'Histórico local',topic:'LOD'}]}));
+ await vault.archiveSnapshots(factory,extra,{approved:true});
+ const all=await vault.readVault(factory);verify(all.length>12&&vault.searchVault(all,'nível de detalhe').some(h=>h.id==='vault-fixture-0'),'CP3 armazenamento real e busca por alias');
+ await vault.deleteArchived(factory,'vault-fixture-0',true);
+ verify(!(await vault.readVault(factory)).some(c=>c.id==='vault-fixture-0'),'CP3 exclusão persistente');
+}finally{await vault.clearVault(factory,true);}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

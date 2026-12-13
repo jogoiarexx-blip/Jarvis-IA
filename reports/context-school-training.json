@@ -1,0 +1,112 @@
+{
+  "parameters": 307,
+  "examples": {
+    "baseline": 104,
+    "candidate": 146
+  },
+  "epochs": 150,
+  "seed": 58,
+  "sets": {
+    "original": {
+      "baseline": {
+        "total": 24,
+        "correct": 23,
+        "accuracy": 0.9583333333333334,
+        "abstained": 0,
+        "confusion": [
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "candidate": {
+        "total": 24,
+        "correct": 23,
+        "accuracy": 0.9583333333333334,
+        "abstained": 0,
+        "confusion": [
+          [
+            11,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "newFalseContinuation": 0,
+      "lostCorrect": 0
+    },
+    "informal": {
+      "baseline": {
+        "total": 24,
+        "correct": 20,
+        "accuracy": 0.8333333333333334,
+        "abstained": 0,
+        "confusion": [
+          [
+            6,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            13
+          ]
+        ]
+      },
+      "candidate": {
+        "total": 24,
+        "correct": 22,
+        "accuracy": 0.9166666666666666,
+        "abstained": 1,
+        "confusion": [
+          [
+            6,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            13
+          ]
+        ]
+      },
+      "newFalseContinuation": 0,
+      "lostCorrect": 0
+    }
+  },
+  "eligible": true
+}

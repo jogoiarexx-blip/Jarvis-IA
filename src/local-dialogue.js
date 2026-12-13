@@ -55,9 +55,8 @@ export async function dialogueFollowup(input,topic){
  const expand=/^(?:explica de (?:um jeito (?:q|que) eu entenda|novo)|me explica melhor|me conta mais|detalha mais|pode simplificar|pode dar um exemplo|me da um exemplo)(?: por favor)?$/;
  const games=/^(?:e |mas )?(?:isso|ele|ela|esse recurso|essa tecnica) (?:ajuda|melhora|faz diferenca) (?:no fps|o fps|nos jogos|no game|no desempenho|o desempenho)$/;
  if(!expand.test(text)&&!games.test(text))return null;
- const {predictContext,trainContext}=await import('./context-neural.js');
- model??=trainContext();
- const prediction=predictContext(model,topic,text);
+ const {dialoguePrediction}=await import('./context-school.js');
+ const prediction=dialoguePrediction(topic,text);
  if(prediction.label!=='continuação')return null;
 
  const card=cardFor(topic);
@@ -68,7 +67,6 @@ export async function dialogueFollowup(input,topic){
  if(games.test(text)&&match?.note.id==='lod')return {text:'Sim. O LOD diminui o trabalho de renderizar objetos distantes. Isso pode melhorar os FPS se o custo de desenhar a cena for o gargalo.',topic};
  return null;
 }
-let model;
 
 export async function dialogueCorrection(input){
  if(/[;:\r\n]/.test(input)||input.length>240)return null;

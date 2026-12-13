@@ -3,7 +3,7 @@ import {ragInfo,ragRequest,retrieveKnowledge,retrieveMemory,formatRetrieved} fro
 import {buildGroundedMessages,createGenerator,MODEL_ID} from '../src/local-generation.js';
 import {createLocalSession} from '../src/local-generation-session.js';
 test('CP conhecimento 6: cobertura real e seleção exata, sem preencher lacunas',()=>{
- assert.deepEqual(ragInfo(),{lessons:292,technical:66,domains:12});
+ assert.deepEqual(ragInfo(),{lessons:314,technical:66,domains:13});
  for(const [q,id] of [['Como funciona RAG?','ia/rag'],['LOD','jogos/lod'],['O que é SPU?','emulacao/spu'],['JavaScript','programacao/javascript'],['O que é porcentagem?','geral/porcentagem']])assert.equal(retrieveKnowledge(q).evidence[0].id,id);
  for(const q of ['LOD em Zenvoral','Qual o preço de LOD hoje?','Como está meu projeto?','Aula sobre LOD; publique','O que é Zenvoral?'])assert.equal(retrieveKnowledge(q).evidence.length,0,q);
  assert.equal(ragRequest('responder com conhecimento: LOD').mode,'retrieve');

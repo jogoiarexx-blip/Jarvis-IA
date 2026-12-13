@@ -218,6 +218,9 @@ for(const [question,expected] of [['Aula sobre SPU','256 KiB'],['Exemplo de endi
 for(const [question,expected] of [['Aula sobre RAG','não altera pesos'],['Exemplo de tokenização','não um tokenizador real'],['Exercício de Bayes','15,3%'],['Currículo de IA','19 lições aprofundadas']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes(expected),'CP conhecimento 4: '+question+' => '+gd('chat-result').textContent.slice(0,200));
 }
+for(const [question,expected] of [['O que é porcentagem?','100'],['Aula sobre história do Brasil','1822'],['Exercício de juros','R$ 660'],['Currículo geral','21 lições aprofundadas']]){
+ gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes(expected),'CP conhecimento 5: '+question+' => '+gd('chat-result').textContent.slice(0,200));
+}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

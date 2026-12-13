@@ -49,7 +49,8 @@ async function transaction(factory,change){
 export const readVault=(factory)=>transaction(factory);
 export function archiveSnapshots(factory,chats,{approved=false,replace=false}={}){
  if(approved!==true)return Promise.reject(Error('Autorização necessária'));
- return transaction(factory,rows=>mergeSnapshots(rows,chats,{replace}));
+ let snapshot;try{snapshot=validateVault(chats);}catch(e){return Promise.reject(e);}
+ return transaction(factory,rows=>mergeSnapshots(rows,snapshot,{replace}));
 }
 export function deleteArchived(factory,id,approved=false){
  if(approved!==true)return Promise.reject(Error('Autorização necessária'));

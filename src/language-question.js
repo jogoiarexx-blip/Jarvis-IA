@@ -51,6 +51,7 @@ export function parseLanguageQuestion(input){
  if(clauses.length>3||clauses.some(x=>!x.trim()))return null;
  const parts=[];
  for(const clause of clauses){const p=parsePart(clause.trim(),parts.at(-1));if(!p)return null;parts.push(p);}
+ if(parts.every(p=>p.mode==='definition'&&!p.novel&&!p.corrected))return null; // Preserve CP53 definition compounds.
  if(parts.length===1&&!parts[0].novel&&!parts[0].corrected)return null; // Preserve existing canonical routes.
  if(parts.some(p=>p.corrected)&&parts.length>1)return null; // No guessing in compound questions.
  return {parts};

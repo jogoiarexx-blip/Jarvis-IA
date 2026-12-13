@@ -11,6 +11,7 @@ test('retoma assunto anterior e por nome ou alias sem executar',()=>{
  assert.equal(req('Quero voltar a falar de nível de detalhe').query,'LOD');
  assert.equal(req('Qual era o assunto anterior?').text,'O assunto anterior identificado foi LOD.');
  assert.equal(req('Vamos retomar GPU').kind,'clarify');
+ assert.equal(req('Retome LOD').query,'LOD');
  assert.equal(req('Vamos voltar ao assunto anterior',[a],'LOD').kind,'clarify');
 });
 test('distingue tipos de continuação e preserva tópico após agradecimento',()=>{

@@ -47,7 +47,7 @@ export function continuityRequest(input,{turns=[],topic=null}={}){
   if(!earlier)return {kind:'clarify',text:'Não encontrei outro assunto nesta conversa. Qual tema quer discutir?'};
   return s.startsWith('qual')?{kind:'recap',text:'O assunto anterior identificado foi '+earlier.topic+'.'}:{kind:'query',query:earlier.topic,mode:'normal',resume:true};
  }
- const m=s.match(/^(?:vamos voltar (?:a|ao|para|pra)|volta (?:a|ao|para|pra)|volte (?:a|ao|para|pra)|retome (?:o assunto )?|quero voltar a falar de|vamos retomar) (.{1,100})$/);
+ const m=s.match(/^(?:vamos voltar (?:a|ao|para|pra)|volta (?:a|ao|para|pra)|volte (?:a|ao|para|pra)|retome(?: o assunto)?|quero voltar a falar de|vamos retomar) (.{1,100})$/);
  // Named recall requires an exact topic or a unique technical alias actually seen in this chat.
  if(m){
   const key=conceptKey(m[1]),hit=recent.find(x=>x.key===key);

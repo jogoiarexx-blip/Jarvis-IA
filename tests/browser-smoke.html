@@ -167,6 +167,9 @@ const collectionReport=await smokeModule.smokeInWorker(collectionCases,[collecti
 verify(collectionReport.ok&&collectionReport.rows[0].after.trace.some(t=>t.fn==='twice'&&t.line===1),'Worker interpreta coleções e registra chamadas locais por linha');
 verify(gd('investigate-smoke-learn').disabled&&gd('investigate-smoke-save').disabled,'aprendizado exige resultado comparativo e revisão');
 verify(gd('investigate-adaptive-strategies').textContent.includes('Estratégias adaptativas'),'investigação exibe histórico adaptativo por escopo');
+for(const [question,expected] of [['Qual a utilidade de LOD?','LOD'],['Qual a definição de mipmapping?','Mipmaps'],['E quais os riscos disso?','Limites de Mipmaps'],['Vamos voltar ao assunto anterior','Retomando o assunto anterior'],['Quais assuntos já conversamos?','Assuntos identificados nesta conversa']]){
+ gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes(expected),'CP2 chat: '+question+' => '+gd('chat-result').textContent.slice(0,150));
+}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

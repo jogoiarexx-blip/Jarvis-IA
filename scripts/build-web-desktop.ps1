@@ -38,7 +38,7 @@ if ($CargoSmoke) { $argsList+= '--jarvis-cargo-smoke' }
 if ($env:GITHUB_ACTIONS -eq 'true') { $env:JARVIS_SOFTWARE_GL='1' }
 $p=Start-Process -FilePath $exe -ArgumentList $argsList -WorkingDirectory $env:TEMP -PassThru
 if (!$p.WaitForExit(65000)) { $p.Kill(); throw 'Timeout do smoke desktop.' }
-if ($p.ExitCode -ne 0 -or !(Test-Path -LiteralPath $env:JARVIS_DESKTOP_REPORT)) { throw "Falha do smoke desktop ($($p.ExitCode))." }
+if ($p.ExitCode -ne 0 -or !(Test-Path -LiteralPath $env:JARVIS_DESKTOP_REPORT)) { if (Test-Path -LiteralPath ($env:JARVIS_DESKTOP_REPORT+'.error.txt')) { Get-Content -LiteralPath ($env:JARVIS_DESKTOP_REPORT+'.error.txt') }; throw "Falha do smoke desktop ($($p.ExitCode))." }
 Get-Content -LiteralPath $env:JARVIS_DESKTOP_REPORT
 $report=Get-Content -LiteralPath $env:JARVIS_DESKTOP_REPORT -Raw | ConvertFrom-Json
 if (!$report.storageAfterReload -or !$report.checks.offlineBlocked) { throw 'Verificações desktop ausentes.' }

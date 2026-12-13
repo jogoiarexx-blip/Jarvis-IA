@@ -1,5 +1,5 @@
-const {app,BrowserWindow,protocol,net,session}=require('electron');
-const fs=require('node:fs');const path=require('node:path');const {pathToFileURL}=require('node:url');
+const {app,BrowserWindow,protocol,session}=require('electron');
+const fs=require('node:fs');const path=require('node:path');const {Readable}=require('node:stream');
 const {resolveAsset,localUrl}=require('./desktop-policy.cjs');
 const root=path.join(__dirname,'game');
 const smoke=process.argv.includes('--jarvis-smoke'),reportPath=process.env.JARVIS_DESKTOP_REPORT;
@@ -10,6 +10,21 @@ if(smoke&&process.env.JARVIS_DESKTOP_PROFILE)app.setPath('userData',process.env.
 if(smoke&&process.env.JARVIS_SOFTWARE_GL==='1'){app.commandLine.appendSwitch('use-angle','swiftshader');app.commandLine.appendSwitch('enable-unsafe-swiftshader');}
 protocol.registerSchemesAsPrivileged([{scheme:'jarvis-game',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true,corsEnabled:true}}]);
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ogg':'audio/ogg','.mp3':'audio/mpeg','.wav':'audio/wav','.mp4':'video/mp4','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.wasm':'application/wasm','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
+function fail(error){const message=String(error?.stack||error);if(smoke&&reportPath){try{fs.writeFileSync(reportPath+'.error.txt',message);}catch{}}console.error(message);app.exit(1);}
+function assetResponse(real,req){
+ const size=fs.statSync(real).size,headers={'Content-Type':mime[path.extname(real).toLowerCase()]||'application/octet-stream','Accept-Ranges':'bytes','Content-Length':String(size)};
+ const range=req.headers.get('range');
+ let start=0,end=size-1,status=200;
+ if(range){
+  const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+  if(!match||(!match[1]&&!match[2])||size===0)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+  if(!match[1]){start=Math.max(0,size-Number(match[2]));}else{start=Number(match[1]);if(match[2])end=Math.min(end,Number(match[2]));}
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>end||start>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+  status=206;headers['Content-Range']='bytes '+start+'-'+end+'/'+size;headers['Content-Length']=String(end-start+1);
+ }
+ return new Response(req.method==='HEAD'||size===0?null:Readable.toWeb(fs.createReadStream(real,{start,end})),{status,headers});
+}
 async function run(){
  const ses=session.defaultSession;
  ses.protocol.handle('jarvis-game',async req=>{
@@ -18,7 +33,7 @@ async function run(){
   try{
    const real=fs.realpathSync(target),diff=path.relative(fs.realpathSync(root),real);
    if(diff==='..'||diff.startsWith('..'+path.sep)||path.isAbsolute(diff)||!fs.statSync(real).isFile())return new Response('Not found',{status:404});
-   return net.fetch(pathToFileURL(real).href,{method:req.method,headers:req.headers,bypassCustomProtocolHandlers:true});
+   return assetResponse(real,req);
   }catch{return new Response('Not found',{status:404});}
  });
  ses.webRequest.onBeforeRequest((details,callback)=>callback({cancel:!(localUrl(details.url)||/^(?:data|blob):/.test(details.url))}));
@@ -31,7 +46,7 @@ async function run(){
  wc.on('will-redirect',(e,url)=>{if(!localUrl(url))e.preventDefault();});
  wc.on('will-attach-webview',e=>e.preventDefault());
  wc.on('before-input-event',(e,i)=>{if(i.type==='keyDown'&&i.key==='F11'){e.preventDefault();win.setFullScreen(!win.isFullScreen());}if(i.type==='keyDown'&&i.key==='Escape'&&win.isFullScreen()){win.setFullScreen(false);}});
- wc.on('render-process-gone',(_,d)=>{if(smoke){console.error('Renderer gone',d.reason);app.exit(1);}});
+ wc.on('render-process-gone',(_,d)=>{if(smoke)fail('Renderer gone: '+d.reason);});
  wc.on('console-message',(_e,details,...legacy)=>{const level=typeof details==='object'?details.level:details;const message=typeof details==='object'?details.message:legacy[0];if(level==='error'||level===3)errors.push(String(message).slice(0,400));});
  await win.loadURL('jarvis-game://game/index.html');
  if(!smoke)return;
@@ -51,6 +66,6 @@ async function run(){
  const report={format:'jarvis-desktop-smoke-v1',engine:process.versions.electron,platform:process.platform,arch:process.arch,state,checks,storageAfterReload:restored,consoleErrors:errors,visualGameplay:'not-run',softwareGL:process.env.JARVIS_SOFTWARE_GL==='1'};
  fs.writeFileSync(reportPath,JSON.stringify(report,null,2));console.log('DESKTOP_SMOKE_OK '+JSON.stringify(report));app.exit(0);
 }
-app.whenReady().then(run).catch(e=>{console.error(e);app.exit(1);});
+app.whenReady().then(run).catch(fail);
 app.on('window-all-closed',()=>app.quit());
-if(smoke)setTimeout(()=>app.exit(1),45000).unref();
+if(smoke)setTimeout(()=>fail('Timeout interno do smoke'),45000).unref();

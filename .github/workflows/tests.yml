@@ -17,3 +17,4 @@ jobs:
       - run: npm test
         env:
           JARVIS_REQUIRE_JAVA: '1'
+          JARVIS_REQUIRE_CPP: '1'

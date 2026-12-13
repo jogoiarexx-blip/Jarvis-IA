@@ -177,5 +177,6 @@
       "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
     }
   ],
-  "note": "Avaliação autoral de pares, não independente; nenhuma recuperação automática."
+  "note": "Relatório histórico inválido como avaliação separada: um par CPU/GPU foi repetido em treino e teste. Substituído por semantic-pair-round2.json, que valida ausência de sobreposição.",
+  "superseded": true
 }

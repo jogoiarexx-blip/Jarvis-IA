@@ -307,6 +307,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  return;
  }
  if(['none','knowledge'].includes(first.kind)){
+ const {serviceLessonRequest,answerServiceLesson}=await import('./service-lessons.js');
+ const serviceLesson=answerServiceLesson(serviceLessonRequest(input));
+ if(serviceLesson){reply(serviceLesson.text,serviceLesson.topic);return;}
  const {managedLessonRequest,answerManagedLesson}=await import('./managed-lessons.js');
  const managedLesson=answerManagedLesson(managedLessonRequest(input));
  if(managedLesson){reply(managedLesson.text,managedLesson.topic);return;}

@@ -250,6 +250,9 @@ for(const [question,expected] of [['Currículo de baixo nível','21 lições apr
 for(const [question,expected] of [['Currículo de linguagens gerenciadas','25 lições aprofundadas'],['Aula sobre Kotlin','nulabilidade'],['Aula sobre Swift','semântica de valor'],['Aula sobre Native AOT','self-contained'],['responder com conhecimento: ByteBuffer','Fontes recuperadas'],['gerar resposta com fontes: actors Swift','Modelo local indisponível']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.toLowerCase().includes(expected.toLowerCase()),'CP linguagens 3: '+question+' => '+gd('chat-result').textContent.slice(0,200));
 }
+for(const [question,expected] of [['Currículo de dados e servidores','26 lições aprofundadas'],['Currículo de Python','8 lições aprofundadas'],['Aula sobre Go','interfaces'],['Aula sobre Ruby','objetos'],['Aula sobre PHP','strict_types'],['Aula sobre linguagem R','data.frame'],['responder com conhecimento: gradiente Python','Fontes recuperadas'],['gerar resposta com fontes: httptest','Modelo local indisponível']]){
+ gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.toLowerCase().includes(expected.toLowerCase()),'CP linguagens 4: '+question+' => '+gd('chat-result').textContent.slice(0,200));
+}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

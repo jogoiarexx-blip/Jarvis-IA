@@ -31,7 +31,7 @@ export function schoolQuestion(input){
  matches.sort((a,b)=>b.alias.length-a.alias.length);
  const best=matches[0];if(!best||matches.some(x=>x.alias.length===best.alias.length&&x.id!==best.id))return null;
  // Reject extra subject words/compound questions; model sees only a short form.
- if(best.prefix.split(' ').length>8||/\b(?:e|ou|depois|tambem|isso|aquilo)\b/.test(best.prefix))return null;
+ if(best.prefix.split(' ').length>8||/\b(?:ou|depois|tambem|isso|aquilo)\b/.test(best.prefix))return null;
  const p=get().predict(best.prefix);
  if(p.mode==='unknown')return null;
  // Do not reinterpret a definition as an action. Mode-specific lexical cue must agree.

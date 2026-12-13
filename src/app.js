@@ -245,7 +245,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
   &&(input.trim().endsWith('?')||!!questionFrame(input)||/^\s*(?:oq|o que|qual|quem|como|quanto)\b/i.test(input));
  const reviewed=eligibleReview&&reviewedReplies.match(input);
  if(reviewed){
- const topic=simple?.topic||questionFrame(input)?.subject||first.query||input.trim();
+ const topic=simple?.topic||first.query||questionFrame(input)?.subject||input.trim();
  reply(styleReply('Sobre '+topic+'\n\n'+reviewed,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),topic);
  return;
  }

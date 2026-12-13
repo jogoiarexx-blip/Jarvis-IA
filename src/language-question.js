@@ -10,6 +10,7 @@ const frames=[
  ['practice',/^(?:como (?:posso )?(?:usar|aplicar|utilizar)|me da um exemplo de|me de um exemplo de) (.+)$/,false],
  ['practice',/^(?:como (?:eu )?(?:uso|aplico|utilizo)|como (?:eu )?uso na pratica|como colocar em pratica|de que maneira posso usar|me mostra um exemplo de) (.+)$/,true],
  ['limits',/^(?:quais (?:sao )?(?:os limites|as limitacoes|as desvantagens|os riscos) de) (.+)$/,false],
+ ['limits',/^quais (?:sao )?(?:os limites|as limitacoes|as desvantagens|os riscos) (disso|disto)$/,true],
  ['limits',/^(?:quais (?:sao )?os pontos fracos de|o que pode dar errado com|que cuidados devo ter com) (.+)$/,true],
  ['sources',/^(?:onde (?:posso )?(?:estudar|aprender sobre)|quais (?:sao )?as fontes de) (.+)$/,false],
  ['sources',/^(?:onde (?:eu )?(?:acho|encontro) (?:referencias|documentacao) (?:de|sobre)|onde posso me aprofundar em) (.+)$/,true]
@@ -37,7 +38,7 @@ function parsePart(text,prior){
  for(const [mode,re,novel] of frames){
  const m=re.exec(text);if(!m)continue;
  const subject=strip(m[1]);
- const hit=/^(?:isso|isto|esse conceito|essa tecnica)$/.test(subject)?prior&&!prior.corrected?{...prior,subject,corrected:false}:null:resolve(subject);
+ const hit=/^(?:isso|isto|disso|disto|esse conceito|essa tecnica)$/.test(subject)?prior&&!prior.corrected?{...prior,subject,corrected:false}:null:resolve(subject);
  if(hit)return {...hit,mode,novel};
  }
  return null;

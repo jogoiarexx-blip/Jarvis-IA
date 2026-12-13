@@ -5,12 +5,12 @@ o que é GPU|o que significa processador gráfico|1
 o que é LOD|qual o significado de nível de detalhe|1
 o que é RAM|o que significa memória principal|1
 o que é VRAM|o que significa memória de vídeo|1
-o que é GLB|o que significa modelo glb|1
+o que é GLB|o que significa formato glb|1
 o que é Git|qual o significado de Git|1
 como usar mipmaps|como aplicar mipmapping|1
 como usar atlas de textura|como aplicar texture atlas|1
 como usar instancing|como aplicar InstancedMesh|1
-pra que serve culling|para que serve frustum culling|1
+pra que serve culling|para que serve técnica de culling|1
 o que é shader|qual o significado de shaders|1
 o que é WebAssembly|o que significa wasm|1
 o que é CPU|o que significa processador|1
@@ -40,7 +40,7 @@ o que significa memória de vídeo|qual o significado de VRAM|1
 como usar object pool|como utilizar reuso de objetos|1
 o que é Web Worker|o que significa web workers|1
 o que é AST|o que significa árvore sintática abstrata|1
-pra que serve KTX2|para que serve Basis Universal|1
+pra que serve WebAssembly|para que serve wasm|1
 o que é memória principal|o que é memória de vídeo|0
 o que é LOD|quais as limitações de LOD|0
 como usar Git|como usar GitHub Pages|0

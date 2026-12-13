@@ -14,6 +14,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.3'
       - run: npm test
         env:
           JARVIS_REQUIRE_JAVA: '1'
@@ -21,3 +24,4 @@ jobs:
           JARVIS_REQUIRE_RUST: '1'
           JARVIS_REQUIRE_LOWLEVEL: '1'
           JARVIS_REQUIRE_MANAGED: '1'
+          JARVIS_REQUIRE_SERVICE: '1'

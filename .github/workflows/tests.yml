@@ -20,3 +20,4 @@ jobs:
           JARVIS_REQUIRE_CPP: '1'
           JARVIS_REQUIRE_RUST: '1'
           JARVIS_REQUIRE_LOWLEVEL: '1'
+          JARVIS_REQUIRE_MANAGED: '1'

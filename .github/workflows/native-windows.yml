@@ -1,0 +1,78 @@
+name: Native C++ Windows
+on:
+  push:
+    paths:
+      - 'src/native-game-*.js'
+      - 'src/java-game-generator.js'
+      - 'scripts/generate-native-game.mjs'
+      - '.github/workflows/native-windows.yml'
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Título
+        default: Aurora Native
+        type: string
+      genre:
+        description: Gênero
+        type: choice
+        options: [coleta, sobrevivencia]
+        default: coleta
+      goal:
+        description: Objetivo (vazio usa padrão)
+        type: string
+        default: ''
+      difficulty:
+        description: Dificuldade 1 a 5
+        type: string
+        default: '2'
+      seed:
+        description: Semente
+        type: string
+        default: '42'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env:
+      JARVIS_TITLE: ${{ inputs.title }}
+      JARVIS_GENRE: ${{ inputs.genre }}
+      JARVIS_GOAL: ${{ inputs.goal }}
+      JARVIS_DIFFICULTY: ${{ inputs.difficulty }}
+      JARVIS_SEED: ${{ inputs.seed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/generate-native-game.mjs
+      - name: Compile MSVC x64 and test
+        shell: pwsh
+        run: |
+          cmake -S generated-native-game -B native-build -A x64
+          if ($LASTEXITCODE -ne 0) { throw 'CMake failed' }
+          cmake --build native-build --config Release
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          ctest --test-dir native-build -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { throw 'CTest failed' }
+          $exe=(Resolve-Path native-build/Release/JarvisNative.exe).Path
+          $p=Start-Process -FilePath $exe -ArgumentList '--window-smoke' -PassThru -RedirectStandardOutput window-smoke.txt -RedirectStandardError window-error.txt
+          if (!$p.WaitForExit(20000)) { $p.Kill(); throw 'Window timeout' }
+          Get-Content window-smoke.txt
+          if ($p.ExitCode -ne 0 -or !(Select-String -Path window-smoke.txt -Pattern 'NATIVE_WINDOW_SMOKE_OK')) { throw 'Window smoke failed' }
+          New-Item -ItemType Directory -Path delivery | Out-Null
+          Copy-Item $exe delivery/
+          Copy-Item generated-native-game/README.md,generated-native-game/jarvis-native-game.json,window-smoke.txt delivery/
+          $report=[ordered]@{revision=$env:GITHUB_SHA;platform='windows-x64';compiler='MSVC';logicTests='passed';headless='passed';windowSmoke='passed';manualGameplay='not-run';signed=$false;bytes=(Get-Item $exe).Length}
+          $report | ConvertTo-Json | Set-Content delivery/build-report.json
+          Get-ChildItem delivery -File | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$_.Name } | Set-Content delivery/SHA256SUMS.txt
+          Write-Host ('NATIVE_WINDOWS_BUILD_OK bytes='+$report.bytes)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-native-windows-x64
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 14

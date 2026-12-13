@@ -6,7 +6,7 @@ function signed(s){
  return m?{atom:key(m[1]),negative:true}:{atom:t,negative:false};
 }
 export function reviewEvidence({facts=[],memoryFacts=[],project=null,technical=[],documents=[],reviewed='',multimodal=''}={}){
- if(!Array.isArray(facts)||!Array.isArray(memoryFacts)||memoryFacts.length>10000)throw Error('Memória de revisão inválida ou acima do limite');
+ if(!Array.isArray(facts)||!Array.isArray(memoryFacts)||memoryFacts.length>2000)throw Error('Memória de revisão inválida ou acima do limite');
  const selected=new Set(facts.filter(f=>f?.source==='Fato ensinado'&&clean(f.text)).map(f=>signed(f.text).atom));
  const groups=new Map();
  for(const text of [...memoryFacts,...facts.filter(f=>f?.source==='Fato ensinado').map(f=>f.text)]){
@@ -18,7 +18,7 @@ export function reviewEvidence({facts=[],memoryFacts=[],project=null,technical=[
  const blocked=new Set(conflicts.map(x=>signed(x.yes).atom));
  const safeFacts=facts.filter(f=>f?.source!=='Fato ensinado'||!blocked.has(signed(f.text).atom));
  const projectConflicts=(project?.rows||[]).filter(x=>x.conflict).length;
- const projectUnconfirmed=(project?.rows||[]).filter(x=>!x.conflict&&x.record?.state!=='comprovado').length;
+ const projectUnconfirmed=(project?.rows||[]).filter(x=>!x.conflict&&!['verificado pelo usuário','resolvido'].includes(x.record?.state)).length;
  const direct=technical.some(x=>x?.score>=100);
  const hasEvidence=technical.length||safeFacts.length||documents.length||clean(reviewed)||clean(multimodal)||(project?.rows||[]).length;
  const status=conflicts.length||projectConflicts?'divergente':!hasEvidence?'insuficiente':direct?'referência local':'material relacionado';
@@ -32,7 +32,7 @@ export function formatEvidenceReview(r){
   lines.push('Afirmações conflitantes foram retiradas dos blocos de conhecimento; não assumo qual afirmação é verdadeira.');
  }
  if(r.projectConflicts)lines.push('Registros do projeto em conflito: '+r.projectConflicts+'. Não os trate como conclusão confirmada.');
- if(r.projectUnconfirmed)lines.push('Registros do projeto sem estado comprovado: '+r.projectUnconfirmed+'.');
+ if(r.projectUnconfirmed)lines.push('Registros do projeto sem verificação ou resolução declarada: '+r.projectUnconfirmed+'.');
  if(r.status==='material relacionado')lines.push('Autocrítica: encontrei material relacionado, mas não uma referência técnica de conceito exato. A correspondência não comprova a resposta.');
  return lines.join('\n');
 }

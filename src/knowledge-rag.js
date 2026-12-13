@@ -1,4 +1,5 @@
 // CP6 knowledge: retrieval over native teaching material; no training or network lookup.
+import {JAVA_LESSONS} from './java-lessons-data.js';
 import {PROGRAMMING_LESSONS} from './programming-lessons-data.js';
 import {GAME_LESSONS} from './game-lessons-data.js';
 import {EMULATION_LESSONS} from './emulation-lessons-data.js';
@@ -12,7 +13,7 @@ import {matchReviewedReply} from './chat-replies.js';
 import {reviewEvidence} from './evidence-review.js';
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().replace(/\s+/g,' ');
 const key=s=>fold(s).replace(/^(?:o|a|os|as|um|uma) /,'').replace(/[.!?]+$/,'').trim();
-const catalogs=[['programacao',PROGRAMMING_LESSONS],['jogos',GAME_LESSONS],['emulacao',EMULATION_LESSONS],['ia',AI_LESSONS],['geral',GENERAL_LESSONS]];
+const catalogs=[['programacao',PROGRAMMING_LESSONS],['jogos',GAME_LESSONS],['emulacao',EMULATION_LESSONS],['ia',AI_LESSONS],['geral',GENERAL_LESSONS],['java',JAVA_LESSONS]];
 const safeText=(s,max)=>typeof s==='string'&&s.trim()&&!s.includes('\0')?s.trim().slice(0,max):'';
 export const MAX_EVIDENCE=3;
 const lessons=catalogs.flatMap(([scope,rows])=>rows.map(r=>({...r,scope,sourceId:scope+'/'+r.id,terms:[...new Set([r.title,...r.aliases].map(key))]})));

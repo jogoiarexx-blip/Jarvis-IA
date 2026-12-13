@@ -224,6 +224,9 @@ for(const [question,expected] of [['O que é porcentagem?','100'],['Aula sobre h
 for(const [question,expected] of [['responder com conhecimento: O que é RAG?','Fontes recuperadas'],['responder com conhecimento: LOD','histerese'],['responder com conhecimento: e os limites?','popping'],['gerar resposta com fontes: SPU','Modelo local indisponível'],['responder com conhecimento: Zenvoral desconhecido','Não encontrei evidência'],['responder com memória: CP6 nota inexistente','Não encontrei evidência']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.toLowerCase().includes(expected.toLowerCase()),'CP conhecimento 6: '+question+' => '+gd('chat-result').textContent.slice(0,300));
 }
+for(const [question,expected] of [['O que é Java?','JavaScript são linguagens diferentes'],['Aula sobre libGDX','LWJGL3'],['Como gerar jogos em EXE?','instaladores'],['Currículo de Java','54 lições aprofundadas'],['responder com conhecimento: O que é jpackage?','Fontes recuperadas'],['gerar resposta com fontes: Java','Modelo local indisponível']]){
+ gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes(expected),'CP Java 1: '+question+' => '+gd('chat-result').textContent.slice(0,200));
+}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

@@ -227,6 +227,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  const {contextualRequest,isContextualFollowup}=await import('./response-composer.js'),last=lastMeaningfulTurn(conversation.turns);
  let wasKnowledge=false;
  if(last&&conversation.topic){const prior=conversationalRoute(last.input,{topic:conversation.topic});wasKnowledge=prior.kind==='knowledge'||(isContextualFollowup(last.input)&&/^(?:Resposta|Resultado da análise|Vamos lá)?[^]*?(?:Resumo de |Aplicação prática: |Limites de |Fontes sobre )/.test(last.answer)&&last.answer.includes('Informações recuperadas localmente'));
+ if(!wasKnowledge&&last.answer.includes('Informações recuperadas localmente')){const {schoolQuestion}=await import('./question-school.js');wasKnowledge=!!schoolQuestion(last.input);}
  if(!wasKnowledge){const {parseComplexQuestion}=await import('./complex-question.js');wasKnowledge=!!parseComplexQuestion(last.input);}
  if(!wasKnowledge){const previous=contextualRequest(last.input,{topic:conversation.topic,lastInput:last.input,wasKnowledge:true});wasKnowledge=!!previous?.query&&last.answer.includes('Informações recuperadas localmente');}}
  const request=contextualRequest(input,{topic:conversation.topic,lastInput:last?.input||'',wasKnowledge});
@@ -247,6 +248,10 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  const complexCandidate=/\b(?:compare|diferen[cç]a|como|por qu[eê]|porque|causa|causas|explique|explica|o que|oq|o q|melhor|compara[cç][aã]o)\b/i.test(input);
  if(complexCandidate){const {parseComplexQuestion,answerComplexQuestion}=await import('./complex-question.js');const complex=parseComplexQuestion(input);if(complex){const result=answerComplexQuestion(complex,{localLookup:q=>retrieveFacts(data,q,2).map(x=>x.text+' ['+x.source+']').join('; ')});if(result){out.textContent=styleReply(result.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:result.topic},out.textContent);showConversation();e.target.reset();return;}}}
 
+ if(['none','knowledge'].includes(first.kind)){
+ const {schoolQuestion}=await import('./question-school.js'),school=schoolQuestion(input);
+ if(school&&(school.mode!=='normal'||first.kind==='none')){out.textContent=styleReply(await contextualAnswer(school.query,{mode:school.mode}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:school.query},out.textContent);showConversation();e.target.reset();return;}
+ }
  let route=first;
  if(first.kind==='none'&&(intent.kind==='unknown'||(intent.kind==='query'&&/\?\s*$/.test(input)&&! /^(?:é verdade que|e verdade que|consulte|verifique se|por que|porque|como sabe que|voc[eê] sabe se)\s/i.test(input.trim())))){const {parseWorkflow}=await import('./workflow.js');route=conversationalRoute(input,{topic:conversation.topic,parseWorkflow});}
  let answer=null,remember={kind:'tool'};

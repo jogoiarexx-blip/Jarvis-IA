@@ -1,0 +1,181 @@
+{
+  "parameters": 81,
+  "epochs": 180,
+  "training": 30,
+  "total": 18,
+  "baseline": {
+    "correct": 10,
+    "falsePositive": 0,
+    "missed": 8
+  },
+  "candidate": {
+    "correct": 17,
+    "falsePositive": 1,
+    "missed": 0
+  },
+  "rows": [
+    {
+      "a": "oq significa GPU",
+      "b": "o que é processador gráfico",
+      "equivalent": true,
+      "score": 0.9990221806907049,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é nível de detalhe",
+      "b": "o que significa LOD",
+      "equivalent": true,
+      "score": 0.9994846677813274,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "como posso utilizar InstancedMesh",
+      "b": "como aplicar instanciamento",
+      "equivalent": true,
+      "score": 0.9996059686822437,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que significa memória de vídeo",
+      "b": "qual o significado de VRAM",
+      "equivalent": true,
+      "score": 0.9992517323021846,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "como usar object pool",
+      "b": "como utilizar reuso de objetos",
+      "equivalent": true,
+      "score": 0.9995207914748039,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é Web Worker",
+      "b": "o que significa web workers",
+      "equivalent": true,
+      "score": 0.9998098813475345,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é AST",
+      "b": "o que significa árvore sintática abstrata",
+      "equivalent": true,
+      "score": 0.9996059686822437,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "pra que serve WebAssembly",
+      "b": "para que serve wasm",
+      "equivalent": true,
+      "score": 0.9996059686822437,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é memória principal",
+      "b": "o que é memória de vídeo",
+      "equivalent": false,
+      "score": 0.0005819235437223053,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é LOD",
+      "b": "quais as limitações de LOD",
+      "equivalent": false,
+      "score": 0.005811373089240516,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "como usar Git",
+      "b": "como usar GitHub Pages",
+      "equivalent": false,
+      "score": 0.00007309602411712943,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é módulo 4",
+      "b": "o que é módulo 44",
+      "equivalent": false,
+      "score": 0.0017639239437992904,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é shader",
+      "b": "o que é vertex shader",
+      "equivalent": false,
+      "score": 0.999858764512208,
+      "suggested": true,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é CPU",
+      "b": "o que é GPU",
+      "equivalent": false,
+      "score": 0.00007309602411712943,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "como usar KTX2",
+      "b": "não use KTX2",
+      "equivalent": false,
+      "score": 0.0007792622524205831,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "como usar LOD",
+      "b": "como usar LOD e GPU",
+      "equivalent": false,
+      "score": 0.0005358180844725463,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é zarg",
+      "b": "o que é zarg 2",
+      "equivalent": false,
+      "score": 0.0034546517463142057,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    },
+    {
+      "a": "o que é cache",
+      "b": "o que é banana",
+      "equivalent": false,
+      "score": 0.00002214138920061397,
+      "suggested": false,
+      "baseline": false,
+      "warning": "Sugestão de equivalência experimental; não substitui respostas nem autoriza ações."
+    }
+  ],
+  "note": "Avaliação autoral de pares, não independente; nenhuma recuperação automática."
+}

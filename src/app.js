@@ -307,6 +307,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  return;
  }
  if(['none','knowledge'].includes(first.kind)){
+ const {polyglotLessonRequest,answerPolyglotLesson}=await import('./polyglot-lessons.js');
+ const polyglotLesson=answerPolyglotLesson(polyglotLessonRequest(input));
+ if(polyglotLesson){reply(polyglotLesson.text,polyglotLesson.topic);return;}
  const {webdevLessonRequest,answerWebdevLesson}=await import('./webdev-lessons.js');
  const webdevLesson=answerWebdevLesson(webdevLessonRequest(input));
  if(webdevLesson){reply(webdevLesson.text,webdevLesson.topic);return;}

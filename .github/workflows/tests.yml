@@ -18,3 +18,4 @@ jobs:
         env:
           JARVIS_REQUIRE_JAVA: '1'
           JARVIS_REQUIRE_CPP: '1'
+          JARVIS_REQUIRE_RUST: '1'

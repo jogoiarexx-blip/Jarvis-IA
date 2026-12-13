@@ -272,6 +272,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  return;
  }
  if(['none','knowledge'].includes(first.kind)){
+ const {gameLessonRequest,answerGameLesson}=await import('./game-lessons.js');
+ const gameLesson=answerGameLesson(gameLessonRequest(input));
+ if(gameLesson){reply(gameLesson.text,gameLesson.topic);return;}
  const {lessonRequest,answerLesson}=await import('./programming-lessons.js');
  const lesson=answerLesson(lessonRequest(input));
  if(lesson){reply(lesson.text,lesson.topic);return;}

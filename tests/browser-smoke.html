@@ -253,6 +253,17 @@ for(const [question,expected] of [['Currículo de linguagens gerenciadas','25 li
 for(const [question,expected] of [['Currículo de dados e servidores','26 lições aprofundadas'],['Currículo de Python','8 lições aprofundadas'],['Aula sobre Go','interfaces'],['Aula sobre Ruby','objetos'],['Aula sobre PHP','strict_types'],['Aula sobre linguagem R','data.frame'],['responder com conhecimento: gradiente Python','Fontes recuperadas'],['gerar resposta com fontes: httptest','Modelo local indisponível']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.toLowerCase().includes(expected.toLowerCase()),'CP linguagens 4: '+question+' => '+gd('chat-result').textContent.slice(0,200));
 }
+for(const [question,expected] of [['Currículo de linguagens web','26 lições aprofundadas'],['Currículo de TypeScript','4 lições aprofundadas'],['Aula sobre Lua','tabelas'],['Aula sobre GDScript','Godot'],['Aula sobre Dart','null safety'],['Aula sobre SQL','chave primária'],['responder com conhecimento: histerese LOD','Fontes recuperadas'],['gerar resposta com fontes: metatable Lua','Modelo local indisponível']]){
+ gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.toLowerCase().includes(expected.toLowerCase()),'CP linguagens 5: '+question+' => '+gd('chat-result').textContent.slice(0,200));
+}
+const {WEBDEV_LESSONS}=await import('../src/webdev-lessons-data.js');
+const lessonFrame=document.createElement('iframe');lessonFrame.width='400';lessonFrame.height='240';document.body.append(lessonFrame);
+try{for(const r of WEBDEV_LESSONS.filter(x=>x.testLanguage==='html')){
+ await new Promise(resolve=>{lessonFrame.onload=resolve;lessonFrame.srcdoc='<!doctype html><meta charset="utf-8">'+r.example;});
+ const ld=lessonFrame.contentDocument,lw=lessonFrame.contentWindow;
+ const ok=r.id==='html-semantic'?ld.querySelector('label').control===ld.getElementById('volume')&&ld.querySelector('button').type==='button':r.id==='html-canvas'?ld.querySelector('canvas').width===640&&ld.querySelector('canvas').height===360&&ld.querySelector('canvas').getBoundingClientRect().width===320:r.id==='css-grid'?lw.getComputedStyle(ld.querySelector('.hud')).display==='grid'&&lw.getComputedStyle(ld.querySelector('.hud')).gap==='8px':r.id==='css-responsive'?ld.querySelector('.panel').getBoundingClientRect().width===100:false;
+ verify(ok,'CP linguagens 5 exemplo HTML/CSS '+r.id);
+}}finally{lessonFrame.remove();}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

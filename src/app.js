@@ -7,7 +7,7 @@ import {mountWorkspace} from './workspace-view.js';
 import {dailyPlan,dailyCombined,localWeather} from './daily.js';
 import {conversationalRoute,keywords,retrieveFacts} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
-import {neuralSuggestion} from './chat-replies.js';
+import {neuralSuggestion,correctionRequest,questionFrame} from './chat-replies.js';
 import {mountAttachments} from './chat-attachments-view.js';
 import {mountChat} from './chat-view.js';
 import {createLazyRegistry} from './runtime-cache.js';
@@ -159,6 +159,12 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  conversation.remember(input,{kind:topic?'knowledge':'tool',goal:topic,sequence},text);
  showConversation();e.target.reset();
  }
+ if(correctionRequest(input)){
+ const previous=conversation.turns.at(-1);
+ if(!previous){reply('Ainda não há uma pergunta anterior para corrigir.');return;}
+ nextModule('message','Revisar e ensinar resposta',()=>{reviewedReplies.prepareCorrection(previous);});
+ reply('Preparei a pergunta anterior para revisão. Abra o editor, escreva a resposta correta e confirme o salvamento. Ainda não aprendi nem alterei a memória.');return;
+ }
  const historyQuery=historySearchRequest(input);
  if(historyQuery){
  const hits=chatUI.recall(historyQuery);
@@ -236,10 +242,10 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
 
  const first=conversationalRoute(input,{topic:conversation.topic});
  const eligibleReview=['knowledge','none'].includes(first.kind)&&intent.kind!=='clarify'&&!unsafeAction(input)&&!/[;:\r\n]/.test(input)
-  &&(input.trim().endsWith('?')||/^\s*(?:oq|o que|qual|quem|como|quanto)\b/i.test(input));
+  &&(input.trim().endsWith('?')||!!questionFrame(input)||/^\s*(?:oq|o que|qual|quem|como|quanto)\b/i.test(input));
  const reviewed=eligibleReview&&reviewedReplies.match(input);
  if(reviewed){
- const topic=simple?.topic||first.query||input.trim();
+ const topic=simple?.topic||questionFrame(input)?.subject||first.query||input.trim();
  reply(styleReply('Sobre '+topic+'\n\n'+reviewed,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),topic);
  return;
  }

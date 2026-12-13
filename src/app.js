@@ -72,6 +72,8 @@ let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
 const localGeneration=mountLocalGeneration();
+let javaGamePanel;
+async function openJavaGame(){javaGamePanel??=(await import('./java-game-view.js')).mountJavaGame();javaGamePanel.prepare();}
 function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidden=true;}
 function nextModule(id,label,prepare=null){const root=$('chat-next'),b=document.createElement('button');root.replaceChildren();b.type='button';b.textContent=label;b.onclick=async()=>{try{if(prepare)await prepare();await dashboard.open(id);}catch(e){root.append(document.createTextNode(e.message));}};root.append(b);root.hidden=false;}
 const chatFiles=mountAttachments({async onRoadmap(roadmap){const {draftGddTracking}=await import('./gdd-understanding.js');const draft=draftGddTracking(roadmap);const {readPlan}=await import('./dynamic-plan.js');if(readPlan(localStorage))throw Error('Já existe um plano local. Exporte e arquive antes de preparar outro.');await modules.get('dynamic-create');if(!confirm('Preencher o editor de planejamento com o roadmap proposto? Revise critérios e referências no relatório original. Nenhuma tarefa será executada.'))return;if(readPlan(localStorage))throw Error('Já existe um plano local.');$('dynamic-goal').value=draft.goal;$('dynamic-revision').value=draft.revision;$('dynamic-tasks').value=draft.draft;await dashboard.open('dynamic-create');},isBusy:()=>chatBusy,setBusy(v){chatBusy=v;chatUI.setBusy(v);chatFiles.setBusy(v);if(v)voiceUI?.beforeSend();voiceUI?.refresh();},onAnswer(input,answer){$('chat-result').textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();chatUI.save();voiceUI?.onReply(answer);}});
@@ -99,6 +101,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
   }
   reply(formatRetrieved(result,{generated,unavailable}),result.topic);
   return;
+ }
+ if(/^\s*(?:jarvis[, ]+)?(?:criar jogo em java|criar jogo java|gerar jogo em java|gerar jogo java|criador de jogos java)[.!?\s]*$/i.test(input)){
+  await openJavaGame();reply('Criador de jogos Java aberto. Escolha exploração, sobrevivência, corrida ou plataforma; revise e baixe o projeto ZIP. Ainda não gera EXE.');return;
  }
  const generative=generationRequest(input);
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}

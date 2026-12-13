@@ -21,9 +21,10 @@ export function contextFeatures(topic,message,{history=true}={}){
  return [Number(!!t),overlap/Math.max(1,Math.min(words.size,prev.size)),denseCosine(a.vector,b.vector),b.coverage,Number(follow),Number(vague),Number(shift),Number(explicit),Number(compound),Math.min(1,words.size/8),Number(words.size===0),a.coverage,Number(reference),Number(followStyle),Number(uncertain)];
 }
 function forward(w,x){const a=new Float64Array(H),p=new Float64Array(O);for(let j=0;j<H;j++){let z=w[D*H+j];for(let i=0;i<D;i++)z+=w[j*D+i]*x[i];a[j]=Math.tanh(z);}const off=D*H+H,bo=off+H*O;for(let k=0;k<O;k++){let z=w[bo+k];for(let j=0;j<H;j++)z+=w[off+k*H+j]*a[j];p[k]=z;}const max=Math.max(...p);let sum=0;for(let k=0;k<O;k++){p[k]=Math.exp(p[k]-max);sum+=p[k];}for(let k=0;k<O;k++)p[k]/=sum;return {a,p};}
-export function trainContext({history=true,epochs=150,seed=58}={}){
+export function trainContext({history=true,epochs=150,seed=58,additional=[]}={}){
  if(typeof history!=='boolean'||!Number.isInteger(epochs)||epochs<1||epochs>200||!Number.isInteger(seed))throw Error('Treino inválido');
- const r=rng(seed),w=Float64Array.from({length:CONTEXT_PARAMETERS},()=>.25*(2*r()-1)),rows=CONTEXT_TRAIN.map(x=>({x:contextFeatures(x.topic,x.message,{history}),y:CONTEXT_LABELS.indexOf(x.label)})),order=rows.map((_,i)=>i),dh=new Float64Array(H),curve=[],off=D*H+H,bo=off+H*O;
+ if(!Array.isArray(additional)||additional.length>120||additional.some(x=>!x||!CONTEXT_LABELS.includes(x.label)||typeof x.topic!=='string'||typeof x.message!=='string'))throw Error('Currículo inválido');
+ const r=rng(seed),w=Float64Array.from({length:CONTEXT_PARAMETERS},()=>.25*(2*r()-1)),rows=[...CONTEXT_TRAIN,...additional].map(x=>({x:contextFeatures(x.topic,x.message,{history}),y:CONTEXT_LABELS.indexOf(x.label)})),order=rows.map((_,i)=>i),dh=new Float64Array(H),curve=[],off=D*H+H,bo=off+H*O;
  for(let e=0;e<epochs;e++){for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]];}let loss=0;const lr=.08*(1-.6*e/epochs);
  for(const i of order){const {x,y}=rows[i],{a,p}=forward(w,x);loss-=Math.log(Math.max(1e-12,p[y]));p[y]-=1;
  for(let j=0;j<H;j++){let z=0;for(let k=0;k<O;k++)z+=p[k]*w[off+k*H+j];dh[j]=z*(1-a[j]*a[j]);}

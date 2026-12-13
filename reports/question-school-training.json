@@ -1,0 +1,183 @@
+{
+  "parameters": 970,
+  "epochs": 160,
+  "training": 65,
+  "total": 24,
+  "correct": 22,
+  "wrongAccepted": 0,
+  "rows": [
+    {
+      "prefix": "oq significa",
+      "mode": "normal",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "qual é o significado de",
+      "mode": "normal",
+      "predicted": "normal"
+    },
+    {
+      "prefix": "me conta sobre",
+      "mode": "normal",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "pra que é usado",
+      "mode": "normal",
+      "predicted": "normal"
+    },
+    {
+      "prefix": "como posso usar",
+      "mode": "practice",
+      "predicted": "practice"
+    },
+    {
+      "prefix": "como posso aplicar",
+      "mode": "practice",
+      "predicted": "practice"
+    },
+    {
+      "prefix": "me dá um exemplo prático de",
+      "mode": "practice",
+      "predicted": "practice"
+    },
+    {
+      "prefix": "qual é a aplicação de",
+      "mode": "practice",
+      "predicted": "practice"
+    },
+    {
+      "prefix": "quais são as desvantagens de",
+      "mode": "limits",
+      "predicted": "limits"
+    },
+    {
+      "prefix": "qual é o limite de",
+      "mode": "limits",
+      "predicted": "limits"
+    },
+    {
+      "prefix": "quais são os riscos de",
+      "mode": "limits",
+      "predicted": "limits"
+    },
+    {
+      "prefix": "quais são os problemas de",
+      "mode": "limits",
+      "predicted": "limits"
+    },
+    {
+      "prefix": "onde posso estudar",
+      "mode": "sources",
+      "predicted": "sources"
+    },
+    {
+      "prefix": "onde posso aprender sobre",
+      "mode": "sources",
+      "predicted": "sources"
+    },
+    {
+      "prefix": "onde acho documentação de",
+      "mode": "sources",
+      "predicted": "sources"
+    },
+    {
+      "prefix": "quais são as referências de",
+      "mode": "sources",
+      "predicted": "sources"
+    },
+    {
+      "prefix": "não aplique",
+      "mode": "unknown",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "publique agora",
+      "mode": "unknown",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "me ajuda a criar",
+      "mode": "unknown",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "qual é o preço de",
+      "mode": "unknown",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "quanto custa usar",
+      "mode": "unknown",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "compare com",
+      "mode": "unknown",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "se eu quiser usar",
+      "mode": "unknown",
+      "predicted": "unknown"
+    },
+    {
+      "prefix": "converta e publique",
+      "mode": "unknown",
+      "predicted": "unknown"
+    }
+  ],
+  "warning": "Avaliação autoral de formas de pergunta, não linguagem livre.",
+  "integration": [
+    {
+      "input": "como posso usar LOD?",
+      "expected": "practice",
+      "actual": "practice"
+    },
+    {
+      "input": "quais são os limites de mipmaps?",
+      "expected": "limits",
+      "actual": "limits"
+    },
+    {
+      "input": "onde posso estudar WebAssembly?",
+      "expected": "sources",
+      "actual": "sources"
+    },
+    {
+      "input": "qual é o significado de GPU?",
+      "expected": "normal",
+      "actual": "normal"
+    },
+    {
+      "input": "me dá um exemplo prático de LOD?",
+      "expected": "practice",
+      "actual": "practice"
+    },
+    {
+      "input": "qual o preço de GPU?",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "input": "como usar GPU e CPU?",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "input": "não use LOD",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "input": "como usar LOD; publique o jogo",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "input": "onde posso estudar um conceito inexistente?",
+      "expected": null,
+      "actual": null
+    }
+  ]
+}

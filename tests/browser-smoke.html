@@ -230,8 +230,9 @@ for(const [question,expected] of [['O que é Java?','JavaScript são linguagens 
 gd('message').value='Criar jogo em Java';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
 verify(gd('java-game-panel')?.open,'CP Java 2 painel pelo chat');
 gd('java-game-plan').click();verify(!gd('java-game-generate').disabled,'CP Java 2 plano revisado');
-gd('java-game-generate').click();verify(!gd('java-game-download').disabled&&gd('java-game-result').textContent.includes('7 arquivos'),'CP Java 2 projeto gerado');
+gd('java-game-generate').click();verify(!gd('java-game-download').disabled&&gd('java-game-result').textContent.includes('8 arquivos'),'CP Java 2 projeto gerado');
 gd('java-game-genre').value='plataforma';gd('java-game-genre').onchange();verify(gd('java-game-download').disabled&&gd('java-game-goal').value==='1','CP Java 2 mudança invalida projeto');
+gd('java-game-plan').click();gd('java-game-generate').click();verify(!gd('java-game-copy-build').disabled&&gd('java-game-result').textContent.includes('build-windows.ps1'),'CP Java 3 build exportado');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

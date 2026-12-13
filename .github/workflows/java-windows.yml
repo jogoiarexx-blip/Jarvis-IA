@@ -1,0 +1,65 @@
+name: Java Windows Build
+on:
+  push:
+    paths:
+      - 'src/java-game-*.js'
+      - 'scripts/generate-java-windows.mjs'
+      - '.github/workflows/java-windows.yml'
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Título (letras, números, espaço, hífen e underscore)'
+        default: 'Aurora Java'
+        required: true
+        type: string
+      genre:
+        description: 'Gênero'
+        default: exploracao
+        type: choice
+        options: [exploracao, sobrevivencia, corrida, plataforma]
+      goal:
+        description: 'Objetivo (vazio usa padrão do gênero)'
+        default: ''
+        type: string
+      difficulty:
+        description: 'Dificuldade de 1 a 5'
+        default: '2'
+        type: string
+      seed:
+        description: 'Semente 0 a 4294967295'
+        default: '42'
+        type: string
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    env:
+      JARVIS_TITLE: ${{ inputs.title }}
+      JARVIS_GENRE: ${{ inputs.genre }}
+      JARVIS_GOAL: ${{ inputs.goal }}
+      JARVIS_DIFFICULTY: ${{ inputs.difficulty }}
+      JARVIS_SEED: ${{ inputs.seed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          architecture: x64
+      - run: node scripts/generate-java-windows.mjs
+      - name: Compile, test and package Windows
+        shell: pwsh
+        run: ./generated-java-game/build-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-java-windows-x64
+          path: generated-java-game/build-windows/delivery/
+          if-no-files-found: error
+          retention-days: 14

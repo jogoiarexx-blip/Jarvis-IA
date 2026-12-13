@@ -5,8 +5,8 @@ import {planJavaGame,generateJavaGame,zipJavaGame} from '../src/java-game-genera
 const specs=[['exploracao',6],['sobrevivencia',20],['corrida',60],['plataforma',1]].map(([genre,goal])=>({title:'Aurora Java',genre,goal,difficulty:2,seed:42}));
 test('CP Java 2: geração revisada, limites e ZIP offline',async()=>{
  const s=specs[0],p=planJavaGame(s);assert.throws(()=>generateJavaGame(s,p,false));assert.throws(()=>generateJavaGame({...s,seed:43},p,true));assert.throws(()=>planJavaGame({...s,title:'";bad'}));assert.throws(()=>planJavaGame({...s,genre:'3d'}));
- const r=generateJavaGame(s,p,true);assert.equal(Object.keys(r.files).length,7);assert.match(r.files['src/game/Config.java'],/EXPLORACAO/);assert.throws(()=>zipJavaGame({...r,files:{...r.files,'evil.txt':'x'}}));
- const z=new DataView(await zipJavaGame(r).arrayBuffer());assert.equal(z.getUint32(0,true),0x04034b50);assert.equal(z.getUint32(z.byteLength-22,true),0x06054b50);assert.equal(z.getUint16(z.byteLength-12,true),7);
+ const r=generateJavaGame(s,p,true);assert.equal(Object.keys(r.files).length,8);assert.match(r.files['src/game/Config.java'],/EXPLORACAO/);assert.throws(()=>zipJavaGame({...r,files:{...r.files,'evil.txt':'x'}}));
+ const z=new DataView(await zipJavaGame(r).arrayBuffer());assert.equal(z.getUint32(0,true),0x04034b50);assert.equal(z.getUint32(z.byteLength-22,true),0x06054b50);assert.equal(z.getUint16(z.byteLength-12,true),8);
 });
 test('CP Java 2: javac real, testes Java e smoke JAR em quatro gêneros',t=>{
  const v=spawnSync('javac',['-version'],{encoding:'utf8',timeout:5000});
@@ -23,3 +23,5 @@ test('CP Java 2: javac real, testes Java e smoke JAR em quatro gêneros',t=>{
   console.log('JAVA_REAL_BUILD_OK '+s.genre);
  }}finally{rmSync(root,{recursive:true,force:true});}
 });
+
+test('CP Java 3: exportação inclui script de build revisável e validação do runtime',()=>{const s=specs[0],r=generateJavaGame(s,planJavaGame(s),true),ps=r.files['build-windows.ps1'];assert.match(ps,/jpackage/);assert.match(ps,/WINDOWS_PORTABLE_LAUNCHER_OK/);assert.match(ps,/SHA256SUMS/);assert.match(ps,/installerInstallationTest='not-run'/);assert.match(r.files['src/game/Main.java'],/JARVIS_SMOKE_MARKER/);});

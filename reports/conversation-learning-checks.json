@@ -1,0 +1,103 @@
+{
+  "total": 16,
+  "passed": 16,
+  "rows": [
+    {
+      "question": "O que é LOD?",
+      "query": "O que significa LOD?",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "question": "Pra que serve LOD?",
+      "query": "Para que serve LOD?",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "question": "Como usar LOD?",
+      "query": "Como posso aplicar LOD?",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "question": "Me dá um exemplo de LOD?",
+      "query": "Me dê um exemplo prático de LOD?",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "question": "Quais os limites de LOD?",
+      "query": "Quais são as limitações de LOD?",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "question": "Quais os riscos de LOD?",
+      "query": "Qual o risco de LOD?",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "question": "Onde estudar LOD?",
+      "query": "Onde posso estudar LOD?",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "question": "O que é LOD?",
+      "query": "Pra que serve LOD?",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "question": "Como usar LOD?",
+      "query": "Me dê um exemplo de LOD?",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "question": "Quais os limites de LOD?",
+      "query": "Quais os riscos de LOD?",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "question": "Como usar LOD?",
+      "query": "Como usar LOD no meu jogo?",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "question": "O que é módulo 2?",
+      "query": "O que significa módulo 22?",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "question": "O que é módulo 2?",
+      "query": "O que significa modulo 2?",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "question": "Como usar LOD?",
+      "query": "Como usar LOD e GPU?",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "question": "Como usar LOD?",
+      "query": "Como usar LOD; publique o jogo",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "question": "Como usar LOD?",
+      "query": "Não use LOD",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "note": "Avaliação autoral de desenvolvimento executada diretamente. Não mede equivalência semântica livre."
+}

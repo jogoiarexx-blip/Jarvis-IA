@@ -15,26 +15,45 @@ export function removeReply(a,id,approved=false){if(approved!==true)throw Error(
 export function exactReply(a,q){return validateReplies(a).find(x=>norm(x.question)===norm(q))??null;}
 // 0.8.4: bounded transfer of reviewed definitions across equivalent question frames.
 // No similarity-only answer substitution; preserve accents, digits and subject boundaries.
-export function definitionKey(q){
+// Separate intent families: a definition is not a procedure, risk or example.
+const frames=[
+ ['definition',/^(?:o que [eé]|oq [eé]|o q [eé]|o que significa|oq significa|qual (?:[eé] )?o significado de)\s+(.+)$/u],
+ ['purpose',/^(?:pra que serve|para que serve|qual (?:[eé] )?a fun[cç][aã]o de)\s+(.+)$/u],
+ ['application',/^(?:como (?:posso )?(?:usar|utilizar|aplicar)(?: na pr[aá]tica)?)\s+(.+)$/u],
+ ['example',/^(?:me (?:d[aá]|d[eê]|mostre|mostra) um exemplo(?: pr[aá]tico)? de|qual (?:[eé] )?um exemplo de)\s+(.+)$/u],
+ ['limits',/^(?:quais (?:s[aã]o )?(?:os limites|as limita[cç][oõ]es) de|qual (?:[eé] )?o limite de)\s+(.+)$/u],
+ ['risks',/^(?:quais (?:s[aã]o )?os riscos de|qual (?:[eé] )?o risco de)\s+(.+)$/u],
+ ['sources',/^(?:quais (?:s[aã]o )?as (?:fontes|refer[eê]ncias) (?:de|sobre)|onde (?:posso )?(?:estudar|aprender sobre))\s+(.+)$/u]
+];
+const types={definition:'definição',purpose:'finalidade',application:'aplicação',example:'exemplo',limits:'limites',risks:'riscos',sources:'fontes'};
+export function questionFrame(q){
  if(typeof q!=='string'||q.length>500||/[\r\n;:]/.test(q)||unsafeAction(q))return null;
  const s=norm(q).replace(/^(?:jarvis|jarves)[, ]+/,'');
- const m=/^(?:o que [eé]|oq [eé]|o q [eé]|o que significa|oq significa|qual (?:[eé] )?o significado de)\s+(.+)$/u.exec(s);
- if(!m)return null;
- const subject=m[1].trim();
- if(subject.length>100||subject.split(/\s+/).length>10||!/^[\p{L}\p{N}][\p{L}\p{N} -]*$/u.test(subject)||/\b(?:isso|aquilo|isto|ele|ela|eles|elas|e|depois|tamb[eé]m|porqu[eê]|por que|como|quando|onde|qual|quais|quanto|quem|fa[çc]a|fazer|mande|mandar|mude|mudar|salve|salvar|converta|converter|analise|analisar|audite|auditar|liste|listar|extraia|extrair|encontre|encontrar)\b/u.test(subject))return null;
- return 'definition:'+subject;
+ for(const [mode,re] of frames){const m=re.exec(s);if(!m)continue;
+  const subject=m[1].trim();
+  if(subject.length>100||subject.split(/\s+/).length>10||!/^[\p{L}\p{N}][\p{L}\p{N} -]*$/u.test(subject)||/\b(?:isso|aquilo|isto|ele|ela|eles|elas|e|depois|tamb[eé]m|porqu[eê]|por que|como|quando|onde|qual|quais|quanto|quem|fa[çc]a|fazer|mande|mandar|mude|mudar|salve|salvar|converta|converter|analise|analisar|audite|auditar|liste|listar|extraia|extrair|encontre|encontrar|meu|minha|nosso|nossa|projeto ativo|agora|hoje|amanh[aã]|ontem)\b/u.test(subject))return null;
+  return {mode,subject,key:mode+':'+subject};
+ }
+ return null;
 }
+export function definitionKey(q){const f=questionFrame(q);return f?.mode==='definition'?f.key:null;}
+export function equivalentReplies(a,q){const rows=validateReplies(a),frame=questionFrame(q);return frame?rows.filter(x=>questionFrame(x.question)?.key===frame.key):[];}
 export function matchReviewedReply(a,q){
  const rows=validateReplies(a),exact=exactReply(rows,q);
  if(exact)return {kind:'exact',record:exact};
- const key=definitionKey(q);if(!key)return null;
- const matches=rows.filter(x=>definitionKey(x.question)===key);
- // Conflicting or duplicated interpretations require exact wording or human review.
- return matches.length===1?{kind:'equivalent-definition',record:matches[0]}:null;
+ const frame=questionFrame(q);if(!frame)return null;
+ const matches=equivalentReplies(rows,q);
+ // Multiple independently reviewed records require explicit wording; never resolve conflicts by recency.
+ return matches.length===1?{kind:frame.mode==='definition'?'equivalent-definition':'equivalent-question',mode:frame.mode,record:matches[0]}:null;
 }
 export function formatReviewedMatch(match){
  if(!match)return '';
- return (match.kind==='equivalent-definition'?'Pergunta equivalente reconhecida (definição):\n':'')+formatReplies([match.record]);
+ const label=match.kind==='equivalent-definition'?'definição':match.kind==='equivalent-question'?types[match.mode]:null;
+ return (label?'Pergunta equivalente reconhecida ('+label+'):\n':'')+formatReplies([match.record]);
+}
+export function correctionRequest(input){
+ if(typeof input!=='string'||input.length>120)return false;
+ return /^(?:jarvis[, ]+)?(?:corrigir (?:a )?[úu]ltima resposta|quero corrigir (?:a )?[úu]ltima resposta|vou te ensinar (?:a )?resposta|ensinar (?:a )?resposta correta)[.!?]*$/i.test(input.trim());
 }
 export function searchReplies(a,q){const terms=keywords(q);if(!terms.length)return [];return validateReplies(a).map(r=>{const k=new Set(keywords(r.question+' '+r.answer));return {r,score:terms.filter(t=>k.has(t)).length/terms.length};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.r.at.localeCompare(a.r.at)).slice(0,3).map(x=>x.r);}
 export function formatReplies(rows){return rows.map(r=>'Pergunta registrada: '+r.question+'\nResposta revisada: '+r.answer+'\nFonte declarada: '+r.source+' | '+r.at.slice(0,10)).join('\n\n');}

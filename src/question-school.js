@@ -35,7 +35,12 @@ export function schoolQuestion(input){
  const p=get().predict(best.prefix);
  if(p.mode==='unknown')return null;
  // Do not reinterpret a definition as an action. Mode-specific lexical cue must agree.
- const guards={normal:/^(?:o que|oq|o q|qual .*significado|qual .*funcao|me explica|me explique|me fala|me conta|como funciona|pra que|para que)\b/,practice:/^(?:como (?:posso )?(?:usar|aplicar|utilizar|aproveito|trabalhar|coloco)|me (?:da|de|mostre) um exemplo|qual .*aplicacao)\b/,limits:/^(?:quais?|o que)\b.*\b(?:limites?|limitacoes?|desvantagens?|riscos?|problemas?|errado)\b/,sources:/^(?:onde|quais?|me mostre)\b.*\b(?:estudar|aprende[r]?|documentacao|fontes|referencias|leio)\b/};
+ const guards={
+ normal:/^(?:o que e|oq e|o q e|(?:o que|oq|o q) significa|qual (?:e )?o significado de|qual (?:e )?a funcao de|me explica|me explique|me fala sobre|me conta sobre|como funciona|pra que serve|para que serve|pra que e usado)$/,
+ practice:/^(?:como (?:posso )?(?:usar|aplicar|utilizar)(?: na pratica)?|como aproveito|como trabalhar com|como coloco em pratica|me (?:da|de|mostre) um exemplo(?: pratico)? de|qual (?:e )?a aplicacao de)$/,
+ limits:/^(?:quais (?:sao )?(?:os limites|as limitacoes|as desvantagens|os riscos|os problemas) de|qual (?:e )?(?:o limite|a desvantagem) de|o que pode dar errado com)$/,
+ sources:/^(?:onde (?:posso )?(?:estudar|aprender sobre|encontrar documentacao de|acho documentacao de|leio sobre|consultar referencias de)|quais (?:sao )?(?:as fontes (?:sobre|de)|as referencias de)|qual a documentacao de|me mostre fontes sobre)$/
+ };
  if(!guards[p.mode].test(best.prefix))return null;
  return {query:best.alias,mode:p.mode,concept:best.id,prediction:p,warning:'Seleção de conteúdo local; não executa ações.'};
 }

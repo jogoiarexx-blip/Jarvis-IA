@@ -237,6 +237,10 @@ gd('message').value='Empacotar jogo web';await gd('chat').onsubmit({preventDefau
 gd('message').value='Aula sobre C++';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes('C++20'),'CP5 aula C++');
 gd('message').value='Criar jogo nativo';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('native-game-panel')?.open,'CP5 painel nativo');
 gd('native-plan').click();gd('native-generate').click();verify(!gd('native-download').disabled&&gd('native-result').textContent.includes('7 arquivos'),'CP5 projeto nativo');
+gd('message').value='Build Engine';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('development-panel')?.open,'CP6 painel desenvolvimento');
+gd('dev-plan').click();verify(!gd('dev-export').disabled&&gd('dev-result').textContent.includes('C++20'),'CP6 plano GDD nativo');
+gd('dev-platform').value='arm';gd('dev-platform').dispatchEvent(new (gd('dev-platform').ownerDocument.defaultView.Event)('change'));gd('dev-plan').click();verify(gd('dev-export').disabled&&gd('dev-result').textContent.includes('arm-review'),'CP6 destino ARM sem build');
+gd('dev-log').value='main.cpp: error C2664: incompatible type';gd('dev-diagnose').click();verify(gd('dev-diagnostics').textContent.includes('MAKEINTRESOURCEW'),'CP6 diagnóstico compilação');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

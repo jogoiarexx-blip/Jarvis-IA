@@ -201,6 +201,11 @@ try{
  verify(gd('learning-gaps-status').textContent.includes('1 com resposta revisada'),'CP5 reconhece correção salva');
  gd('reply-undo').click();verify(gd('learning-gaps-status').textContent.includes('1 pendentes'),'CP5 desfazer reabre lacuna');
 }finally{if(originalGaps===null)gapStore.removeItem(gapModule.GAP_KEY);else gapStore.setItem(gapModule.GAP_KEY,originalGaps);if(originalReplies===null)gapStore.removeItem('jarvis-reviewed-replies-v1');else gapStore.setItem('jarvis-reviewed-replies-v1',originalReplies);}
+verify(gd('local-gen-status').textContent.includes('Nenhum download iniciado')&&gd('local-gen-stop').disabled,'CP6 modelo desligado por padrão');
+gd('message').value='gerar resposta: explique LOD';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
+verify(gd('chat-result').textContent.includes('Modo generativo indisponível'),'CP6 sem modelo não inventa resposta');
+gd('message').value='O que é LOD?';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
+verify(gd('chat-result').textContent.includes('LOD')&&!gd('chat-result').textContent.includes('Modo generativo indisponível'),'CP6 modo normal preservado');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

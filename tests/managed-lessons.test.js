@@ -17,7 +17,7 @@ test('CP linguagens 3: currículo, catálogos, aliases e RAG',()=>{
  assert.equal(managedLessonRequest('Aula sobre Kotlin; publique'),null);
  console.log('MANAGED_CURRICULUM '+JSON.stringify(i));
 });
-function ready(t,cmd,args=['--version']){if(spawnSync(cmd,args,{encoding:'utf8',timeout:10000}).status===0)return true;if(process.env.JARVIS_REQUIRE_MANAGED==='1')assert.fail(cmd+' obrigatório');t.skip(cmd+' indisponível');return false;}
+function ready(t,cmd,args=['--version']){const r=spawnSync(cmd,args,{encoding:'utf8',timeout:90000});if(r.status===0)return true;if(process.env.JARVIS_REQUIRE_MANAGED==='1')assert.fail(cmd+' obrigatório: '+(r.error?.message||r.stderr||r.stdout||r.status));t.skip(cmd+' indisponível');return false;}
 function withTemp(fn){const root=mkdtempSync(join(tmpdir(),'jarvis-managed-'));const run=(cmd,args,cwd=root)=>{const r=spawnSync(cmd,args,{cwd,encoding:'utf8',timeout:90000,maxBuffer:1000000,env:{...process.env,DOTNET_CLI_TELEMETRY_OPTOUT:'1',DOTNET_NOLOGO:'1'}});assert.equal(r.status,0,cmd+' '+args.join(' ')+'\n'+r.stderr+'\n'+r.stdout+' '+r.error);return r.stdout;};try{fn(root,run);}finally{rmSync(root,{recursive:true,force:true});}}
 test('CP linguagens 3: Java 21 exemplos reais',t=>{
  if(!ready(t,'javac',['-version']))return;withTemp((root,run)=>{let n=0;for(const r of MANAGED_LESSONS.filter(x=>x.testLanguage==='java')){writeFileSync(join(root,'Main.java'),r.example);run('javac',['--release','21','-encoding','UTF-8','Main.java']);run('java',['-cp',root,'Main']);n++;}assert.equal(n,4);console.log('MANAGED_JAVA_OK '+n);});

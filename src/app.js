@@ -103,7 +103,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
   return;
  }
  if(/^\s*(?:jarvis[, ]+)?(?:criar jogo em java|criar jogo java|gerar jogo em java|gerar jogo java|criador de jogos java)[.!?\s]*$/i.test(input)){
-  await openJavaGame();reply('Criador de jogos Java aberto. Escolha exploração, sobrevivência, corrida ou plataforma; revise e baixe o projeto ZIP. Ainda não gera EXE.');return;
+  await openJavaGame();reply('Criador de jogos Java aberto. Escolha exploração, sobrevivência, corrida ou plataforma; revise e baixe o projeto ZIP. O ZIP inclui script Windows e link para compilação externa; o navegador não gera EXE diretamente.');return;
  }
  const generative=generationRequest(input);
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}

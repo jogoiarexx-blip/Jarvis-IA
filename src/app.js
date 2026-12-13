@@ -307,6 +307,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  return;
  }
  if(['none','knowledge'].includes(first.kind)){
+ const {lowlevelLessonRequest,answerLowlevelLesson}=await import('./lowlevel-lessons.js');
+ const lowlevelLesson=answerLowlevelLesson(lowlevelLessonRequest(input));
+ if(lowlevelLesson){reply(lowlevelLesson.text,lowlevelLesson.topic);return;}
  const {rustLessonRequest,answerRustLesson}=await import('./rust-lessons.js');
  const rustLesson=answerRustLesson(rustLessonRequest(input));
  if(rustLesson){reply(rustLesson.text,rustLesson.topic);return;}

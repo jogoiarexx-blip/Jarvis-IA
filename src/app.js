@@ -271,6 +271,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  reply(styleReply('Sobre '+topic+'\n\n'+reviewed,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),topic);
  return;
  }
+ if(['none','knowledge'].includes(first.kind)){
+ const {lessonRequest,answerLesson}=await import('./programming-lessons.js');
+ const lesson=answerLesson(lessonRequest(input));
+ if(lesson){reply(lesson.text,lesson.topic);return;}
+ }
  if(simple){reply(simple.text,simple.topic);return;}
 
  if(['none','knowledge'].includes(first.kind)){

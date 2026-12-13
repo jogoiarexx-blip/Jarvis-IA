@@ -206,6 +206,9 @@ gd('message').value='gerar resposta: explique LOD';await gd('chat').onsubmit({pr
 verify(gd('chat-result').textContent.includes('Modo generativo indisponível'),'CP6 sem modelo não inventa resposta');
 gd('message').value='O que é LOD?';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
 verify(gd('chat-result').textContent.includes('LOD')&&!gd('chat-result').textContent.includes('Modo generativo indisponível'),'CP6 modo normal preservado');
+for(const [question,expected] of [['Aula sobre closures','Critério de verificação'],['O que é event loop?','microtarefas'],['Exercício de JSON','entre 0 e 100'],['Currículo de programação','17 lições aprofundadas']]){
+ gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes(expected),'CP conhecimento 1: '+question+' => '+gd('chat-result').textContent.slice(0,200));
+}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

@@ -225,6 +225,18 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(!technical.length&&mode!=='sources'&&localStorage.getItem('jarvis-embedding-suggestions-v1')==='true'){try{const {approximateTechnical,formatRelated}=await import('./word-embeddings.js');related=formatRelated(approximateTechnical(query));}catch{}}
  return composeContextual(query,{mode,technical,related,facts,memoryFacts:data.facts,documents:q?documents.matches(q):[],multimodal:observations,reviewed:reviewedReplies.exact(input),project,projectRequested}).text;
  }
+ // CP2: recover context only from recorded knowledge turns in this chat.
+ const {continuityRequest}=await import('./conversation-continuity.js');
+ const continuity=continuityRequest(input,{turns:conversation.turns,topic:conversation.topic});
+ if(continuity){
+ if(continuity.kind==='query'){
+ const answer=await contextualAnswer(continuity.query,{mode:continuity.mode});
+ reply(styleReply((continuity.resume?'Retomando o assunto anterior:\n\n':'')+answer,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),continuity.query);
+ }else if(continuity.kind==='clarify'){
+ out.textContent=continuity.text;conversation.remember(input,{kind:'clarify'},out.textContent);showConversation();e.target.reset();
+ }else reply(continuity.text);
+ return;
+ }
  // Conversational layer: explicit symbolic teaching/query wins; draft actions remain review-only.
  let intent=conversation.resolve(input);
  if(['unknown','query','clarify'].includes(intent.kind)){

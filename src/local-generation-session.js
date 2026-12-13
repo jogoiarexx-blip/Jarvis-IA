@@ -1,4 +1,4 @@
-import {buildMessages,formatGenerated} from './local-generation.js';
+import {buildMessages,formatGenerated,buildGroundedMessages} from './local-generation.js';
 export function createLocalSession({makeWorker,onState=()=>{},loadTimeout=600000,generationTimeout=120000}){
  let worker=null,pending=null,seq=0,state='idle',history=[];
  function notify(s,text){state=s;onState(s,text);}
@@ -18,7 +18,7 @@ export function createLocalSession({makeWorker,onState=()=>{},loadTimeout=600000
   if(!p||m?.id!==p.id)return;
   if(m.type==='progress'&&p.type==='load'){notify('loading',String(m.text).slice(0,250));return;}
   if(m.type==='error'){dispose(String(m.text||'Falha no modelo'));return;}
-  if((p.type==='load'&&m.type!=='ready')||(p.type==='generate'&&m.type!=='result'))return;
+  if((p.type==='load'&&m.type!=='ready')||(['generate','grounded'].includes(p.type)&&m.type!=='result'))return;
   clearTimeout(p.timer);pending=null;notify('ready','Modelo local pronto.');p.resolve(m.text);
  }
  return {
@@ -27,6 +27,12 @@ export function createLocalSession({makeWorker,onState=()=>{},loadTimeout=600000
   if(state!=='idle')throw Error('Modelo já ativo ou em uso.');
   try{worker=makeWorker();worker.onmessage=handle;worker.onerror=()=>dispose('Falha no Worker ou no carregamento do runtime.');notify('loading','Preparando download do modelo…');await request('load',{},loadTimeout);}
   catch(e){if(worker)dispose(e.message);throw e;}
+ },
+ async generateGrounded(prompt,evidence){
+  if(state!=='ready')throw Error('Modelo local não carregado.');
+  buildGroundedMessages(prompt,evidence);
+  notify('generating','Gerando com material didático local…');
+  return request('grounded',{prompt:prompt.trim(),evidence:evidence.map(({id,title,text})=>({id,title,text}))},generationTimeout);
  },
  async generate(prompt){
   if(state!=='ready')throw Error('Ative e carregue o modelo local no painel primeiro.');

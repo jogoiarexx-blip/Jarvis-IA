@@ -1,7 +1,7 @@
 export const WEBDEV_LESSONS=[
   {
     "id": "js-collections",
-    "title": "JavaScript: Map, Set e identidade",
+    "title": "JavaScript — Map, Set e identidade",
     "aliases": [
       "map set javascript",
       "coleções javascript"
@@ -69,7 +69,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "js-async",
-    "title": "JavaScript: cancelamento e filas limitadas",
+    "title": "JavaScript — cancelamento e filas limitadas",
     "aliases": [
       "abortcontroller javascript",
       "cancelamento javascript",
@@ -92,7 +92,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "three-assets",
-    "title": "Three.js: ciclo de vida e compartilhamento de assets",
+    "title": "Three.js — ciclo de vida e compartilhamento de assets",
     "aliases": [
       "dispose three.js",
       "recursos three.js",
@@ -115,7 +115,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "three-stream",
-    "title": "Three.js: streaming, distância e histerese",
+    "title": "Three.js — streaming, distância e histerese",
     "aliases": [
       "streaming three.js",
       "histerese lod",
@@ -138,7 +138,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "ts-types",
-    "title": "TypeScript: tipos estruturais e narrowing",
+    "title": "TypeScript — tipos estruturais e narrowing",
     "aliases": [
       "typescript",
       "narrowing typescript",
@@ -207,7 +207,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "ts-errors",
-    "title": "TypeScript: módulos, strict e testes negativos",
+    "title": "TypeScript — módulos, strict e testes negativos",
     "aliases": [
       "strict typescript",
       "tsconfig",
@@ -230,7 +230,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "lua-tables",
-    "title": "Lua: tabelas e funções",
+    "title": "Lua — tabelas e funções",
     "aliases": [
       "lua",
       "tabelas lua",
@@ -299,7 +299,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "gd-state",
-    "title": "GDScript: nós e estado de jogo",
+    "title": "GDScript — nós e estado de jogo",
     "aliases": [
       "gdscript",
       "godot gdscript",
@@ -368,7 +368,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "dart-types",
-    "title": "Dart: null safety e classes",
+    "title": "Dart — null safety e classes",
     "aliases": [
       "dart",
       "null safety dart",
@@ -437,7 +437,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "sql-schema",
-    "title": "SQL: esquema, chaves e restrições",
+    "title": "SQL — esquema, chaves e restrições",
     "aliases": [
       "sql",
       "chave primária sql",
@@ -460,7 +460,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "sql-query",
-    "title": "SQL: JOIN, agregações e índices",
+    "title": "SQL — JOIN, agregações e índices",
     "aliases": [
       "join sql",
       "group by sql",
@@ -483,7 +483,7 @@ export const WEBDEV_LESSONS=[
   },
   {
     "id": "sql-tx",
-    "title": "SQL: transações e atomicidade",
+    "title": "SQL — transações e atomicidade",
     "aliases": [
       "transações sql",
       "rollback sql",

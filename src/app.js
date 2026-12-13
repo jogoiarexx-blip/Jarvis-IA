@@ -1,3 +1,4 @@
+import {mountLearningGaps} from './learning-gaps-view.js';
 import {historySearchRequest,summarizeHistoryMatches} from './chat-history-search.js';
 import {dialogueSequence} from './dialogue-sequence.js';
 import {unsafeAction} from './portuguese.js';
@@ -67,6 +68,7 @@ $('daily-city').value=routine.city;$('daily-tasks').value=routine.tasks.join('\n
 const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{clearNext();voiceUI?.stop();chatFiles.reset();},isBusy:()=>chatBusy});
 let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
+const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
 function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidden=true;}
 function nextModule(id,label,prepare=null){const root=$('chat-next'),b=document.createElement('button');root.replaceChildren();b.type='button';b.textContent=label;b.onclick=async()=>{try{if(prepare)await prepare();await dashboard.open(id);}catch(e){root.append(document.createTextNode(e.message));}};root.append(b);root.hidden=false;}
 const chatFiles=mountAttachments({async onRoadmap(roadmap){const {draftGddTracking}=await import('./gdd-understanding.js');const draft=draftGddTracking(roadmap);const {readPlan}=await import('./dynamic-plan.js');if(readPlan(localStorage))throw Error('Já existe um plano local. Exporte e arquive antes de preparar outro.');await modules.get('dynamic-create');if(!confirm('Preencher o editor de planejamento com o roadmap proposto? Revise critérios e referências no relatório original. Nenhuma tarefa será executada.'))return;if(readPlan(localStorage))throw Error('Já existe um plano local.');$('dynamic-goal').value=draft.goal;$('dynamic-revision').value=draft.revision;$('dynamic-tasks').value=draft.draft;await dashboard.open('dynamic-create');},isBusy:()=>chatBusy,setBusy(v){chatBusy=v;chatUI.setBusy(v);chatFiles.setBusy(v);if(v)voiceUI?.beforeSend();voiceUI?.refresh();},onAnswer(input,answer){$('chat-result').textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();chatUI.save();voiceUI?.onReply(answer);}});
@@ -159,6 +161,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  conversation.remember(input,{kind:topic?'knowledge':'tool',goal:topic,sequence},text);
  showConversation();e.target.reset();
  }
+ if(/^\s*(?:jarvis[, ]+)?(?:o que falta aprender|quais (?:são|sao) suas lacunas|escola de aprendizado cont[ií]nuo)[.!?\s]*$/i.test(input)){reply(learningGaps.report());return;}
  if(correctionRequest(input)){
  const previous=conversation.turns.at(-1);
  if(!previous){reply('Ainda não há uma pergunta anterior para corrigir.');return;}
@@ -223,7 +226,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(projectRequested){const {PROJECT_KEY,emptyProjects,validateProjects,retrieveProject}=await import('./project-memory.js');const s=validateProjects(JSON.parse(localStorage.getItem(PROJECT_KEY)||JSON.stringify(emptyProjects()))),p=s.projects.find(x=>x.id===s.active);if(p)project={name:p.name,rows:retrieveProject(s,p.id,query,{limit:3})};}
  const technical=searchTechnical(query);let related='';
  if(!technical.length&&mode!=='sources'&&localStorage.getItem('jarvis-embedding-suggestions-v1')==='true'){try{const {approximateTechnical,formatRelated}=await import('./word-embeddings.js');related=formatRelated(approximateTechnical(query));}catch{}}
- return composeContextual(query,{mode,technical,related,facts,memoryFacts:data.facts,documents:q?documents.matches(q):[],multimodal:observations,reviewed:reviewedReplies.exact(input),project,projectRequested}).text;
+ const result=composeContextual(query,{mode,technical,related,facts,memoryFacts:data.facts,documents:q?documents.matches(q):[],multimodal:observations,reviewed:reviewedReplies.exact(input),project,projectRequested});
+ if(!projectRequested)learningGaps.observe(input,result);
+ return result.text;
  }
  // CP2: recover context only from recorded knowledge turns in this chat.
  const {continuityRequest}=await import('./conversation-continuity.js');

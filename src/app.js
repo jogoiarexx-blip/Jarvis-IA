@@ -249,6 +249,10 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(complexCandidate){const {parseComplexQuestion,answerComplexQuestion}=await import('./complex-question.js');const complex=parseComplexQuestion(input);if(complex){const result=answerComplexQuestion(complex,{localLookup:q=>retrieveFacts(data,q,2).map(x=>x.text+' ['+x.source+']').join('; ')});if(result){out.textContent=styleReply(result.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:result.topic},out.textContent);showConversation();e.target.reset();return;}}}
 
  if(['none','knowledge'].includes(first.kind)){
+ const {parseReasoningSchool,answerReasoningSchool}=await import('./reasoning-school.js');const reasoning=answerReasoningSchool(parseReasoningSchool(input));
+ if(reasoning){out.textContent=styleReply(reasoning.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:reasoning.topic},out.textContent);showConversation();e.target.reset();return;}
+ }
+ if(['none','knowledge'].includes(first.kind)){
  const {schoolQuestion}=await import('./question-school.js'),school=schoolQuestion(input);
  if(school&&(school.mode!=='normal'||first.kind==='none')){out.textContent=styleReply(await contextualAnswer(school.query,{mode:school.mode}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:school.query},out.textContent);showConversation();e.target.reset();return;}
  }

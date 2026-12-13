@@ -1,0 +1,29 @@
+// Explicit directed teaching relations. Each edge has a condition and an observable check.
+// A chain is a conditional explanation, not a proof of transitive causality.
+const rows=[
+ ['lod','gpu','Modelos distantes mais simples podem reduzir o trabalho de geometria na GPU.','A redução precisa diminuir trabalho gráfico real, sem aumentar passes ou trocas de material.','Compare triângulos visíveis e tempo de GPU na mesma câmera.'],
+ ['culling','gpu','Excluir objetos não visíveis pode evitar processamento gráfico desnecessário.','O custo dos testes de visibilidade precisa ser menor que o trabalho evitado.','Compare objetos visíveis e tempo de GPU com a técnica ligada e desligada.'],
+ ['instancing','draw-calls','Instâncias compatíveis podem compartilhar comandos de desenho.','Geometria, material e passes precisam permitir agrupamento.','Compare draw calls por passe e por setor.'],
+ ['atlas','draw-calls','Compartilhar uma textura pode facilitar o agrupamento de materiais.','O atlas sozinho não agrupa comandos; o renderizador precisa combinar objetos compatíveis.','Compare quantidade de materiais e draw calls.'],
+ ['draw-calls','cpu','Menos submissões podem reduzir trabalho de preparação gráfica na CPU.','A submissão de comandos precisa representar custo relevante.','Meça tempo de CPU e contagem de comandos na mesma cena.'],
+ ['cpu','fps','Reduzir o tempo de CPU pode reduzir o tempo total de quadro.','A CPU precisa estar no caminho crítico; a GPU ou sincronização podem limitar a taxa.','Compare tempos de CPU e GPU, percentis e limite de quadros.'],
+ ['gpu','fps','Reduzir o tempo de GPU pode aumentar a taxa de quadros.','A GPU precisa limitar o quadro e não haver outro limite dominante.','Compare tempo de GPU, tempo de quadro e FPS sem alterar a cena.'],
+ ['ktx2','vram','Texturas transcodificadas para formato comprimido suportado podem ocupar menos VRAM.','O formato final precisa permanecer comprimido na GPU e a qualidade ser aceitável.','Confira formato residente, mipmaps e memória gráfica.'],
+ ['vram','fps','Evitar pressão excessiva de VRAM pode reduzir pausas e transferências de recursos.','A pressão de memória gráfica precisa ser a origem dos atrasos; menor uso isolado não garante FPS.','Meça residência, transferências e percentis de tempo de quadro.'],
+ ['mipmap','gpu','Mipmaps podem melhorar a localidade de amostragem de texturas distantes.','Amostragem e formato devem ser compatíveis; níveis adicionais ocupam memória.','Compare cintilação, memória e tempo de GPU.'],
+ ['pool','garbage','Reutilizar objetos pode reduzir alocações e pressão sobre o coletor.','O pool deve limitar retenção e reinicializar o estado de objetos reutilizados.','Compare alocações, frequência de coleta e memória retida.'],
+ ['garbage','cpu','Pausas de coleta podem aumentar o tempo de processamento observado.','A coleta precisa coincidir com os atrasos; o efeito depende do runtime.','Correlacione eventos de GC com picos de tempo de quadro.'],
+ ['streaming','ram','Descarregar regiões fora de uso pode limitar a memória de trabalho.','Recursos compartilhados e referências precisam ser liberados corretamente.','Meça memória antes e depois de atravessar setores.'],
+ ['ram','fps','Evitar pressão de memória pode reduzir paginação e pausas.','Só se pressão de memória for um gargalo; reduzir RAM não acelera automaticamente o jogo.','Compare picos de memória, paginação e tempos de quadro.'],
+ ['pathfinding','cpu','Limitar buscas de caminho por quadro pode controlar custo de lógica.','A distribuição precisa manter navegação suficientemente responsiva.','Meça duração das buscas e latência de resposta dos bots.'],
+ ['fsm','pathfinding','Estados de comportamento podem determinar quando um bot precisa recalcular rotas.','As transições precisam representar mudanças reais do objetivo.','Registre transições, frequência de busca e rotas inválidas.'],
+ ['backprop','loss','A retropropagação calcula gradientes da perda em relação aos parâmetros.','Gradientes corretos e um otimizador adequado são necessários para atualização.','Verifique gradientes e curva de perda.'],
+ ['loss','overfit','A diferença entre perda de treino e validação pode indicar sobreajuste.','Os conjuntos devem ser separados e representativos; a diferença não é prova isolada.','Compare métricas de treino e validação ao longo das épocas.'],
+ ['embedding','cosine','Embeddings permitem comparar representações vetoriais por cosseno.','O espaço vetorial precisa representar informação relevante; similaridade não é equivalência.','Teste pares equivalentes, diferentes e desconhecidos.'],
+ ['ast','unit-test','Uma AST pode ajudar a identificar funções candidatas a testes.','A análise sintática não determina a semântica nem os resultados esperados.','Defina entradas e saídas e execute testes em ambiente adequado.'],
+ ['unit-test','regression','Reexecutar casos anteriores pode detectar regressões cobertas pelos testes.','A suíte precisa cobrir os comportamentos relevantes.','Compare resultados anteriores e novos com os mesmos casos.'],
+ ['regression','rollback','Uma regressão confirmada pode justificar restaurar a revisão anterior.','A versão anterior precisa ser íntegra e a reversão compatível com dados e dependências.','Valide o estado restaurado e repita os testes.'],
+ ['recomp','cpu','Recompilar código pode mudar o custo de execução na CPU.','A tradução precisa preservar comportamento e o código gerado deve ser medido.','Compare a mesma cena, correção e tempo de CPU.'],
+ ['wasm','cpu','WebAssembly pode alterar o custo de determinadas rotinas computacionais.','O ganho depende do algoritmo, implementação e custo de comunicação com JavaScript.','Compare rotinas equivalentes com entradas idênticas.']
+];
+export const REASONING_EDGES=Object.freeze(rows.map(([from,to,claim,condition,check])=>Object.freeze({from,to,claim,condition,check,source:'Currículo técnico autoral do Jarvis'})));

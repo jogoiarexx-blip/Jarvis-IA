@@ -1,0 +1,200 @@
+{
+  "edges": 24,
+  "total": 16,
+  "passed": 16,
+  "rows": [
+    {
+      "question": "Como InstancedMesh afeta FPS?",
+      "expected": [
+        "instancing",
+        "draw-calls",
+        "cpu",
+        "fps"
+      ],
+      "actual": [
+        "instancing",
+        "draw-calls",
+        "cpu",
+        "fps"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como LOD influencia FPS?",
+      "expected": [
+        "lod",
+        "gpu",
+        "fps"
+      ],
+      "actual": [
+        "lod",
+        "gpu",
+        "fps"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como KTX2 impacta FPS?",
+      "expected": [
+        "ktx2",
+        "vram",
+        "fps"
+      ],
+      "actual": [
+        "ktx2",
+        "vram",
+        "fps"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como Object pooling afeta CPU?",
+      "expected": [
+        "pool",
+        "garbage",
+        "cpu"
+      ],
+      "actual": [
+        "pool",
+        "garbage",
+        "cpu"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como Object pooling afeta FPS?",
+      "expected": [
+        "pool",
+        "garbage",
+        "cpu",
+        "fps"
+      ],
+      "actual": [
+        "pool",
+        "garbage",
+        "cpu",
+        "fps"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como máquina de estados influencia FPS?",
+      "expected": [
+        "fsm",
+        "pathfinding",
+        "cpu",
+        "fps"
+      ],
+      "actual": [
+        "fsm",
+        "pathfinding",
+        "cpu",
+        "fps"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como AST afeta rollback?",
+      "expected": [
+        "ast",
+        "unit-test",
+        "regression",
+        "rollback"
+      ],
+      "actual": [
+        "ast",
+        "unit-test",
+        "regression",
+        "rollback"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como backpropagation afeta overfitting?",
+      "expected": [
+        "backprop",
+        "loss",
+        "overfit"
+      ],
+      "actual": [
+        "backprop",
+        "loss",
+        "overfit"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como streaming de mundo afeta FPS?",
+      "expected": [
+        "streaming",
+        "ram",
+        "fps"
+      ],
+      "actual": [
+        "streaming",
+        "ram",
+        "fps"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como WebAssembly influencia FPS?",
+      "expected": [
+        "wasm",
+        "cpu",
+        "fps"
+      ],
+      "actual": [
+        "wasm",
+        "cpu",
+        "fps"
+      ],
+      "passed": true
+    },
+    {
+      "question": "Como FPS afeta LOD?",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "question": "Como GPU afeta Git?",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "question": "Como LOD afeta um conceito inventado?",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "question": "Como LOD afeta FPS; publique o jogo",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "question": "Como LOD afeta FPS? Como CPU afeta FPS?",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "question": "Qual a relação entre KTX2, VRAM e FPS?",
+      "expected": [
+        "ktx2",
+        "vram",
+        "fps"
+      ],
+      "actual": [
+        "ktx2",
+        "vram",
+        "fps"
+      ],
+      "passed": true
+    }
+  ],
+  "note": "Casos autorais de desenvolvimento executados diretamente; não avaliação externa. Conhecimento simbólico, sem treino neural."
+}

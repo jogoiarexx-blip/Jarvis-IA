@@ -3,7 +3,7 @@ export function mountLocalGeneration(){
  const host=document.getElementById('learning-gaps'),el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
  const panel=el('details'),title=el('summary','Conversa generativa local (experimental)');panel.className='chat-library';panel.id='local-generation';
  const help=el('p','Qwen2.5 0,5B quantizado em 4 bits. Requer WebGPU e cerca de 1 GB de VRAM estimada, além de memória livre. O primeiro carregamento baixa centenas de MB do runtime e modelo externos; pode usar cache do navegador. Sem API paga. O modo normal permanece independente.');
- const instruction=el('p','Depois de carregar, use no chat: gerar resposta: sua pergunta. Somente essa pergunta e os últimos dois turnos generativos são enviados ao Worker local; não envia histórico geral nem ferramentas. Respostas podem estar erradas e não são ensinadas automaticamente.');
+ const instruction=el('p','Depois de carregar, use no chat: gerar resposta: sua pergunta. Somente essa pergunta e os últimos dois turnos generativos são enviados ao Worker local; não envia histórico geral nem ferramentas. Respostas podem estar erradas e não são ensinadas automaticamente. Use gerar resposta com fontes: sua pergunta para recuperar material didático público local; dados da memória pessoal nunca são enviados nesse modo.');
  const load=el('button','Carregar modelo local'),stop=el('button','Cancelar / descarregar'),status=el('p','Desativado. Nenhum download iniciado.');
  load.type=stop.type='button';load.id='local-gen-load';stop.id='local-gen-stop';status.id='local-gen-status';status.setAttribute('aria-live','polite');stop.disabled=true;
  const session=createLocalSession({makeWorker:()=>new Worker(new URL('./local-generation-worker.js',import.meta.url),{type:'module'}),onState(s,text){status.textContent=text;load.disabled=s!=='idle';stop.disabled=s==='idle';}});
@@ -14,5 +14,5 @@ export function mountLocalGeneration(){
  };
  stop.onclick=()=>session.dispose('Modelo descarregado; cache de download pode permanecer no navegador.');
  panel.append(title,help,instruction,load,stop,status);host.after(panel);
- return {generate:prompt=>session.generate(prompt),resetContext:()=>session.resetContext()};
+ return {get ready(){return session.state==='ready';},generateGrounded:(prompt,evidence)=>session.generateGrounded(prompt,evidence),generate:prompt=>session.generate(prompt),resetContext:()=>session.resetContext()};
 }

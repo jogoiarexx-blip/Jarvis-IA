@@ -79,6 +79,27 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ if(/^\s*(?:jarvis[, ]+)?(?:responder com conhecimento|gerar resposta com fontes|responder com mem[oó]ria)\s*:/i.test(input)){
+  const {ragRequest,retrieveKnowledge,retrieveMemory,formatRetrieved}=await import('./knowledge-rag.js');
+  const req=ragRequest(input);
+  if(!req){reply('Informe uma pergunta de até 500 caracteres depois dos dois pontos.');return;}
+  if(req.mode==='memory'){
+   try{
+    const {readLongMemory}=await import('./long-memory.js'),{REPLY_KEY,validateReplies}=await import('./chat-replies.js');
+    const result=retrieveMemory(req.query,{notes:readLongMemory(localStorage).notes,replies:validateReplies(JSON.parse(localStorage.getItem(REPLY_KEY)||'[]')),facts:data.facts});
+    reply(formatRetrieved(result,{memory:true}));
+   }catch(e){reply('Não foi possível consultar a memória local: '+e.message);}
+   return;
+  }
+  const result=retrieveKnowledge(req.query,{topic:conversation.topic,turns:conversation.turns});
+  let generated=null,unavailable=false;
+  if(req.mode==='generate'&&result.evidence.length){
+   if(localGeneration.ready){try{generated=await localGeneration.generateGrounded(req.query,result.evidence);}catch{unavailable=true;}}
+   else unavailable=true;
+  }
+  reply(formatRetrieved(result,{generated,unavailable}),result.topic);
+  return;
+ }
  const generative=generationRequest(input);
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}
  if((await import('./gdd-chat.js')).gameConversation(input)){out.textContent='Vamos criar um jogo! Você já tem um GDD? Anexe o arquivo TXT ou Markdown e diga “Analise e crie o jogo”. Se ainda não tem, conte o gênero, a ideia principal e se será 2D ou 3D. Posso analisar requisitos e gerar protótipos de coleta, sobrevivência ou corrida em Canvas 2D; ainda não construo jogos completos de qualquer gênero automaticamente.';conversation.remember(input,{kind:'knowledge',goal:'criação de jogo'},out.textContent);showConversation();e.target.reset();return;}

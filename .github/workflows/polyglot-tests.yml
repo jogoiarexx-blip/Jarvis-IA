@@ -1,0 +1,32 @@
+name: Specialized Language Tests
+on:
+  push:
+    paths:
+      - 'src/polyglot-*.js'
+      - 'tests/polyglot-lessons.test.js'
+      - '.github/workflows/polyglot-tests.yml'
+  pull_request:
+    paths:
+      - 'src/polyglot-*.js'
+      - 'tests/polyglot-lessons.test.js'
+      - '.github/workflows/polyglot-tests.yml'
+permissions:
+  contents: read
+jobs:
+  language-examples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install compiler and shader toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ghc elixir gfortran gnucobol fp-compiler glslang-tools spirv-tools
+      - run: node --test tests/polyglot-lessons.test.js
+        env:
+          JARVIS_REQUIRE_POLYGLOT: '1'

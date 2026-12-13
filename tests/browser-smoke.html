@@ -264,6 +264,10 @@ try{for(const r of WEBDEV_LESSONS.filter(x=>x.testLanguage==='html')){
  const ok=r.id==='html-semantic'?ld.querySelector('label').control===ld.getElementById('volume')&&ld.querySelector('button').type==='button':r.id==='html-canvas'?ld.querySelector('canvas').width===640&&ld.querySelector('canvas').height===360&&ld.querySelector('canvas').getBoundingClientRect().width===320:r.id==='css-grid'?lw.getComputedStyle(ld.querySelector('.hud')).display==='grid'&&lw.getComputedStyle(ld.querySelector('.hud')).gap==='8px':r.id==='css-responsive'?ld.querySelector('.panel').getBoundingClientRect().width===100:false;
  verify(ok,'CP linguagens 5 exemplo HTML/CSS '+r.id);
 }}finally{lessonFrame.remove();}
+for(const [question,expected] of [['Currículo de linguagens especializadas','24 lições aprofundadas'],['Currículo de shaders','4 lições aprofundadas'],['Aula sobre Haskell','funções puras'],['Aula sobre Elixir','BEAM'],['Aula sobre Zig','compt'],
+['Aula sobre Fortran','column-major'],['Aula sobre COBOL','PICTURE'],['Aula sobre Pascal','Free Pascal'],['responder com conhecimento: WGSL','Fontes recuperadas'],['gerar resposta com fontes: GLSL','Modelo local indisponível']]){
+ gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.toLowerCase().includes(expected.toLowerCase()),'CP linguagens 6: '+question+' => '+gd('chat-result').textContent.slice(0,200));
+}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

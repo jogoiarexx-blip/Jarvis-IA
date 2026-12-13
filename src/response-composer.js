@@ -1,4 +1,5 @@
 // CP54: deterministic, source-aware response composition, not free-form generation.
+import {reviewEvidence,formatEvidenceReview} from './evidence-review.js';
 const clean=s=>typeof s==='string'?s.trim():'';
 const key=s=>clean(s).normalize('NFC').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim();
 const fold=s=>key(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -52,20 +53,20 @@ function dedupe(rows){
 const labels={technical:'Conhecimento geral',reviewed:'Resposta revisada',fact:'Fato ensinado (não confirmado)',rule:'Regra ensinada (não é conclusão)',document:'Trecho de documento (não é prova)',multimodal:'Observação relacionada',project:'Registro do projeto (estado declarado)'};
 export function composeContextual(query,options={}){
  const mode=['normal','brief','practice','limits','sources'].includes(options.mode)?options.mode:'normal',subject=clean(query).slice(0,500);
- const conflicts=explicitConflicts(options.facts||[]);
- const all=dedupe(makeBlocks({...options,mode}));
- const warning=conflicts.length?'Divergência explícita na memória (não resolvida):\n'+conflicts.map(c=>'• '+c.yes.slice(0,240)+' / '+c.no.slice(0,240)).join('\n')+'\nRevise as fontes; não assumo qual afirmação é verdadeira.':'';
+ const review=reviewEvidence(options),conflicts=review.conflicts.slice(0,3);
+ const all=dedupe(makeBlocks({...options,facts:review.safeFacts,mode}));
+ const warning=formatEvidenceReview(review);
  const scope=options.project?'Projeto ativo: '+options.project.name+(options.project.rows?.length?' (registros locais, não auditoria ao vivo).': ' — nenhum registro relacionado encontrado.'):options.projectRequested?'Nenhum projeto ativo selecionado. A explicação abaixo é geral.':'';
  const title={normal:'Sobre ',brief:'Resumo de ',practice:'Aplicação prática: ',limits:'Limites de ',sources:'Fontes sobre '}[mode]+subject;
  const footer='Informações recuperadas localmente; não comprovam o estado real do seu jogo nem substituem testes.';
  const missing='Ainda não encontrei conhecimento local suficiente. Você pode ensinar uma informação revisada ou indexar um documento. Não vou inventar uma resposta.';
- if(!all.length)return {text:[title,scope,warning,missing,mode!=='sources'?clean(options.related).slice(0,700):''].filter(Boolean).join('\n\n'),sources:[],conflicts,omitted:0};
+ if(!all.length)return {text:[title,scope,warning,missing,mode!=='sources'?clean(options.related).slice(0,700):''].filter(Boolean).join('\n\n'),sources:[],conflicts,review:{status:review.status,blockedFacts:review.blockedFacts,projectConflicts:review.projectConflicts},omitted:0};
  const sources=[...new Set(all.flatMap(r=>r.sources))];
  const prefix=[title,scope,warning].filter(Boolean).join('\n\n');
  if(mode==='sources'){
  const rows=[];let count=0;
  for(const s of sources){const line='• '+s;if(prefix.length+rows.join('\n').length+line.length+footer.length+120>3700)break;rows.push(line);count++;}
- return {text:[prefix,'Fontes consultadas:\n'+rows.join('\n'),count<sources.length?'Outras fontes omitidas pelo limite de resposta.':'',footer].filter(Boolean).join('\n\n'),sources,conflicts,omitted:sources.length-count};
+ return {text:[prefix,'Fontes consultadas:\n'+rows.join('\n'),count<sources.length?'Outras fontes omitidas pelo limite de resposta.':'',footer].filter(Boolean).join('\n\n'),sources,conflicts,review:{status:review.status,blockedFacts:review.blockedFacts,projectConflicts:review.projectConflicts},omitted:sources.length-count};
  }
  let blocks=[],used=0;
  // Reserve footer and warning. Preserve entire blocks rather than cutting provenance mid-sentence.
@@ -77,5 +78,5 @@ export function composeContextual(query,options={}){
  blocks.push(text);used++;
  }
  const omitted=all.length-used;
- return {text:[prefix,blocks.join('\n\n'),omitted?omitted+' bloco(s) adicional(is) omitido(s) pelo limite; peça fontes ou mais detalhes.':'',footer].filter(Boolean).join('\n\n').slice(0,3900),sources,conflicts,omitted};
+ return {text:[prefix,blocks.join('\n\n'),omitted?omitted+' bloco(s) adicional(is) omitido(s) pelo limite; peça fontes ou mais detalhes.':'',footer].filter(Boolean).join('\n\n').slice(0,3900),sources,conflicts,review:{status:review.status,blockedFacts:review.blockedFacts,projectConflicts:review.projectConflicts},omitted};
 }

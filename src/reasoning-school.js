@@ -32,11 +32,16 @@ export function parseReasoningSchool(input){
  if(ids.some(x=>!x)||new Set(ids).size!==ids.length)return null;
  return {ids,topic:ids.map(x=>c.byId.get(x).title).join(' e ')};
 }
+// Review the structured chain against the taught catalog before presenting it.
+export function reviewReasoningPath(path,from,to){
+ if(!path||!Array.isArray(path.ids)||!Array.isArray(path.edges)||path.edges.length<1||path.edges.length>3||path.ids.length!==path.edges.length+1||path.ids[0]!==from||path.ids.at(-1)!==to||new Set(path.ids).size!==path.ids.length)return false;
+ return path.edges.every((e,i)=>e?.from===path.ids[i]&&e.to===path.ids[i+1]&&REASONING_EDGES.some(k=>['from','to','claim','condition','check','source'].every(field=>k[field]===e[field])));
+}
 export function answerReasoningSchool(plan){
  if(!plan||!Array.isArray(plan.ids)||plan.ids.length<2||plan.ids.length>4)return null;
  const {byId}=concepts();if(new Set(plan.ids).size!==plan.ids.length||plan.ids.some(x=>!byId.has(x)))return null;
  const title=id=>byId.get(id).title;
- const segments=plan.ids.slice(1).map((id,i)=>({from:plan.ids[i],to:id,path:reasonPath(plan.ids[i],id)}));
+ const segments=plan.ids.slice(1).map((id,i)=>(()=>{const from=plan.ids[i],path=reasonPath(from,id);return {from,to:id,path:reviewReasoningPath(path,from,id)?path:null};})());
  if(!segments.some(x=>x.path))return null;
  const parts=['Relação técnica: '+plan.ids.map(title).join(' → ')];
  for(const seg of segments){
@@ -46,5 +51,6 @@ export function answerReasoningSchool(plan){
  }
  const references=[...new Set(segments.flatMap(s=>s.path?.ids||[]).map(id=>byId.get(id).reference).filter(Boolean))];
  const footer='Fonte: relações técnicas autorais e biblioteca local do Jarvis.'+(references.length?' Referências para aprofundar: '+references.join(' | '):'')+'\nAs etapas são condicionais, não prova de causalidade transitiva, nem diagnóstico do seu projeto. Verifique cada condição com medições reais.';
- const body=parts.join('\n\n');return {topic:plan.ids.map(title).join(' e '),text:(body.length>2900?body.slice(0,2900)+'…\nCadeia exibida parcialmente.':body)+'\n\n'+footer,segments};
+ const selected=[];let omitted=0;for(const part of parts){if(omitted||selected.join('\n\n').length+part.length+2>2800){omitted++;continue;}selected.push(part);}
+ return {topic:plan.ids.map(title).join(' e '),text:selected.join('\n\n')+(omitted?'\n\nCadeia exibida parcialmente; '+omitted+' bloco(s) não exibido(s).':'')+'\n\n'+footer,segments};
 }

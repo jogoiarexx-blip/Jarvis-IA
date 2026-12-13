@@ -1,0 +1,133 @@
+{
+  "parameters": 26000,
+  "epochs": 100,
+  "seed": 37,
+  "training": {
+    "baseline": 192,
+    "candidate": 264,
+    "additional": 72,
+    "lossBaseline": 0.0007132337317524508,
+    "lossCandidate": 0.0005433352932978179
+  },
+  "sets": {
+    "school": {
+      "baseline": {
+        "total": 54,
+        "correct": 37,
+        "accuracy": 0.6851851851851852,
+        "wrongAccepted": 6,
+        "knownRejected": 11,
+        "unknown": 12,
+        "unknownRejected": 9
+      },
+      "candidate": {
+        "total": 54,
+        "correct": 45,
+        "accuracy": 0.8333333333333334,
+        "wrongAccepted": 6,
+        "knownRejected": 3,
+        "unknown": 12,
+        "unknownRejected": 8
+      }
+    },
+    "technical": {
+      "baseline": {
+        "total": 48,
+        "correct": 45,
+        "accuracy": 0.9375,
+        "wrongAccepted": 2,
+        "knownRejected": 1,
+        "unknown": 6,
+        "unknownRejected": 4
+      },
+      "candidate": {
+        "total": 48,
+        "correct": 44,
+        "accuracy": 0.9166666666666666,
+        "wrongAccepted": 2,
+        "knownRejected": 2,
+        "unknown": 6,
+        "unknownRejected": 4
+      }
+    },
+    "legacy": {
+      "baseline": {
+        "total": 32,
+        "correct": 32,
+        "accuracy": 1,
+        "wrongAccepted": 0,
+        "knownRejected": 0,
+        "unknown": 4,
+        "unknownRejected": 4
+      },
+      "candidate": {
+        "total": 32,
+        "correct": 31,
+        "accuracy": 0.96875,
+        "wrongAccepted": 0,
+        "knownRejected": 1,
+        "unknown": 4,
+        "unknownRejected": 4
+      }
+    },
+    "challenge": {
+      "baseline": {
+        "total": 16,
+        "correct": 11,
+        "accuracy": 0.6875,
+        "wrongAccepted": 5,
+        "knownRejected": 0,
+        "unknown": 9,
+        "unknownRejected": 4
+      },
+      "candidate": {
+        "total": 16,
+        "correct": 11,
+        "accuracy": 0.6875,
+        "wrongAccepted": 5,
+        "knownRejected": 0,
+        "unknown": 9,
+        "unknownRejected": 4
+      }
+    }
+  },
+  "gate": {
+    "ok": false,
+    "checks": {
+      "technical": false,
+      "legacy": true,
+      "technicalErrors": true,
+      "challenge": true,
+      "challengeErrors": false
+    },
+    "technical": {
+      "total": 48,
+      "correct": 44,
+      "accuracy": 0.9166666666666666,
+      "wrongAccepted": 2,
+      "knownRejected": 2,
+      "unknown": 6,
+      "unknownRejected": 4
+    },
+    "legacy": {
+      "total": 32,
+      "correct": 31,
+      "accuracy": 0.96875,
+      "wrongAccepted": 0,
+      "knownRejected": 1,
+      "unknown": 4,
+      "unknownRejected": 4
+    },
+    "challenge": {
+      "total": 16,
+      "correct": 11,
+      "accuracy": 0.6875,
+      "wrongAccepted": 5,
+      "knownRejected": 0,
+      "unknown": 9,
+      "unknownRejected": 4
+    }
+  },
+  "eligible": false,
+  "note": "Treinamento real CP56 executado com corpus autoral, não avaliação externa. Modelo não ativado automaticamente."
+}

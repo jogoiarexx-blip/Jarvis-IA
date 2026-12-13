@@ -1,0 +1,153 @@
+{
+  "parameters": 26000,
+  "epochs": 100,
+  "seed": 37,
+  "training": {
+    "baseline": 192,
+    "candidate": 288,
+    "additional": 96,
+    "lossBaseline": 0.0007132337317524508,
+    "lossCandidate": 0.0005073959729778609
+  },
+  "sets": {
+    "schoolDevelopment": {
+      "baseline": {
+        "total": 54,
+        "correct": 37,
+        "accuracy": 0.6851851851851852,
+        "wrongAccepted": 6,
+        "knownRejected": 11,
+        "unknown": 12,
+        "unknownRejected": 9
+      },
+      "candidate": {
+        "total": 54,
+        "correct": 44,
+        "accuracy": 0.8148148148148148,
+        "wrongAccepted": 3,
+        "knownRejected": 7,
+        "unknown": 12,
+        "unknownRejected": 10
+      }
+    },
+    "fresh": {
+      "baseline": {
+        "total": 30,
+        "correct": 22,
+        "accuracy": 0.7333333333333333,
+        "wrongAccepted": 5,
+        "knownRejected": 3,
+        "unknown": 9,
+        "unknownRejected": 4
+      },
+      "candidate": {
+        "total": 30,
+        "correct": 26,
+        "accuracy": 0.8666666666666667,
+        "wrongAccepted": 1,
+        "knownRejected": 3,
+        "unknown": 9,
+        "unknownRejected": 8
+      }
+    },
+    "technical": {
+      "baseline": {
+        "total": 48,
+        "correct": 45,
+        "accuracy": 0.9375,
+        "wrongAccepted": 2,
+        "knownRejected": 1,
+        "unknown": 6,
+        "unknownRejected": 4
+      },
+      "candidate": {
+        "total": 48,
+        "correct": 46,
+        "accuracy": 0.9583333333333334,
+        "wrongAccepted": 2,
+        "knownRejected": 0,
+        "unknown": 6,
+        "unknownRejected": 5
+      }
+    },
+    "legacy": {
+      "baseline": {
+        "total": 32,
+        "correct": 32,
+        "accuracy": 1,
+        "wrongAccepted": 0,
+        "knownRejected": 0,
+        "unknown": 4,
+        "unknownRejected": 4
+      },
+      "candidate": {
+        "total": 32,
+        "correct": 32,
+        "accuracy": 1,
+        "wrongAccepted": 0,
+        "knownRejected": 0,
+        "unknown": 4,
+        "unknownRejected": 4
+      }
+    },
+    "challenge": {
+      "baseline": {
+        "total": 16,
+        "correct": 11,
+        "accuracy": 0.6875,
+        "wrongAccepted": 5,
+        "knownRejected": 0,
+        "unknown": 9,
+        "unknownRejected": 4
+      },
+      "candidate": {
+        "total": 16,
+        "correct": 11,
+        "accuracy": 0.6875,
+        "wrongAccepted": 4,
+        "knownRejected": 1,
+        "unknown": 9,
+        "unknownRejected": 5
+      }
+    }
+  },
+  "gate": {
+    "ok": false,
+    "checks": {
+      "technical": true,
+      "legacy": true,
+      "technicalErrors": true,
+      "challenge": true,
+      "challengeErrors": false
+    },
+    "technical": {
+      "total": 48,
+      "correct": 46,
+      "accuracy": 0.9583333333333334,
+      "wrongAccepted": 2,
+      "knownRejected": 0,
+      "unknown": 6,
+      "unknownRejected": 5
+    },
+    "legacy": {
+      "total": 32,
+      "correct": 32,
+      "accuracy": 1,
+      "wrongAccepted": 0,
+      "knownRejected": 0,
+      "unknown": 4,
+      "unknownRejected": 4
+    },
+    "challenge": {
+      "total": 16,
+      "correct": 11,
+      "accuracy": 0.6875,
+      "wrongAccepted": 4,
+      "knownRejected": 1,
+      "unknown": 9,
+      "unknownRejected": 5
+    }
+  },
+  "eligible": false,
+  "note": "Segunda rodada com exemplos negativos; fresh é novo conjunto autoral reservado, não externo."
+}

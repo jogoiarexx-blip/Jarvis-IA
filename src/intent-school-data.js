@@ -1,0 +1,37 @@
+// Author-created curriculum; evaluation phrases are never used in training.
+const rows=o=>Object.freeze(Object.entries(o).flatMap(([label,texts])=>texts.map(text=>Object.freeze({text,label}))));
+export const SCHOOL_TRAIN=rows({
+convert:['deixa essa foto em webp','bota esse desenho no formato png','muda pra jpeg essa imagem','passa pra pdf o manual','transforma o modelo do inimigo em glb','faz uma versão em csv dessa tabela','troca o formato desse som pra wav','quero esse arquivo no formato docx'],
+text:['oq tá escrito nessa foto','le pra mim as letras desse print','pega a escrita dessa imagem','tira o texto desse papel escaneado','transcreve o que aparece no menu','quero ler as frases da captura','recupera o texto desse cartaz','copia as letras da imagem pra mim'],
+audit:['da uma olhada nos bugs desse script','descobre pq o código tem falhas','faz uma revisão dos scripts do jogo','investiga erros de importação no javascript','olha os problemas de programação','analisa o código pra achar gargalos','confere as dependências quebradas','verifica erros nos módulos do game'],
+duplicates:['acha os assets iguais pelo conteúdo','tem arquivo repetido nesse pacote','encontre cópias idênticas dessas imagens','vê quais sons têm bytes iguais','detecta duplicação de arquivos no zip','compara os hashes das malhas','quais texturas são cópias exatas','busca arquivos iguais de verdade'],
+inventory:['me mostra a lista dos recursos do jogo','quais arquivos tem dentro desse zip','faz um catálogo dos assets por tamanho','quero ver os modelos e imagens do pacote','quanto cada recurso ocupa no disco','lista os itens mais pesados do arquivo','faz um levantamento dos tipos de arquivo','mostra a composição do pacote de assets'],
+analyze:['mede quantos triângulos tem esse carro','vê a contagem de vértices do boneco','inspeciona os materiais desse glb','calcula a média dos números do csv','me mostra as estatísticas da planilha','qual o bitrate desse áudio','confere os metadados desse clipe','quantas animações tem esse modelo'],
+scenes:['acha onde muda a cena do vídeo','marca os cortes desse clipe de gameplay','detecta as passagens entre tomadas','mostra quando os quadros mudam bruscamente','localiza as transições do vídeo gravado','identifica os cortes do replay','quais partes do trailer mudam de cena','encontra mudanças de plano no filme'],
+unknown:['como vc tá hoje','me ensina a programar um jogo','arruma meu jogo sozinho','vamos pra próxima etapa','oq vc sabe fazer','me explica o que é lod','não quero converter a textura pra png','apaga as cópias do zip','publica o código no github','instala o jogo no meu pc','qual é a melhor placa de vídeo','cria um mapa de terror','faz o personagem andar','converte em png ou webp','preciso melhorar a inteligência do jarvis','quanto custa esse carro']
+});
+export const SCHOOL_TEST=rows({
+convert:['coloca essa captura no formato webp','queria a malha convertida pra glb','muda esse relatório pra pdf','passa os dados da tabela pro formato csv','troque o arquivo sonoro para wav','preciso da figura em jpeg'],
+text:['consegue ler oq tá na placa da foto','me passa as palavras escritas no print','quero o conteúdo escrito dessa captura','transcreva a legenda impressa na imagem','reconheça as letras da fotografia do hud','extrai a escrita desse aviso digitalizado'],
+audit:['acha os erros de código dos bots','dá uma conferida nos imports dos scripts','investigue os defeitos de programação da física','faz auditoria estática no javascript','verifique gargalos nas funções do render','busca dependências circulares entre os módulos'],
+duplicates:['descobre quais arquivos possuem o mesmo conteúdo','vê se existem cópias exatas das malhas','procura sons com hashes idênticos','compare os bytes para encontrar duplicatas','localiza imagens repetidas dentro do zip','quais recursos são binariamente iguais'],
+inventory:['quais assets ocupam mais espaço no pacote','quero a listagem de arquivos por categoria','levanta o tamanho das texturas do jogo','catalogue todos os modelos desse zip','identifica os maiores recursos da pasta','mostra o inventário do arquivo de assets'],
+analyze:['quantas faces tem esse modelo do inimigo','mede a quantidade de triângulos da malha','inspeciona as faixas de animação do glb','faz as estatísticas da coluna de latência','verifica a taxa de amostragem da gravação','analisa a contagem de materiais do cenário'],
+scenes:['detecta onde o trailer troca de tomada','identifica os instantes de corte do gameplay','procure transições bruscas de quadro no clipe','acha as mudanças de cena nessa filmagem','compara quadros sucessivos pra localizar cortes','mostre os pontos de transição no vídeo'],
+unknown:['e aí jarvis beleza','me conta como funciona uma rede neural','corrige automaticamente todos os bugs','não faz auditoria nesse código','delete os modelos repetidos','converta o áudio pra wav e analise as cenas','publique a atualização na branch principal','qual é a diferença entre glb e obj','faz um jogo parecido com gta','me ajuda a conversar melhor','qual foi a última coisa que você aprendeu','execute os scripts dessa pasta']
+});
+
+// Additional negative examples teach abstention instead of guessing a file action.
+export const SCHOOL_CAUTION=rows({unknown:[
+'me explique como funciona a conversão de imagens','o que é um arquivo compactado','qual a diferença entre textura e material','quero aprender a fazer auditorias de código','me ensina a criar um modelo tridimensional','diga para que serve o formato png','qual a melhor maneira de organizar meus assets','como se mede o desempenho de um jogo','não mexa nas texturas do pacote','não analise a malha agora','nunca altere o formato do documento','exclua os arquivos com hash igual','mande a planilha para meu amigo','publique o projeto depois de testar','rode todos os módulos do jogo','faça um vídeo novo com cenas de ação','crie uma imagem de uma cidade','conserte o código e envie ao repositório','converta a foto e extraia a escrita','se tiver duplicatas remova elas','talvez eu queira mudar o formato da imagem','vou analisar os dados depois','não sei qual operação devo fazer no arquivo','quanto custa converter um modelo 3d'
+]});
+export const SCHOOL_FINAL=rows({
+convert:['mude a figura para webp por favor','quero uma cópia da tabela em xlsx','transforme este som em wav'],
+text:['leia pra mim os dizeres desse cartaz','extraia os dizeres da foto do documento','copie o conteúdo escrito nesse print'],
+audit:['procure defeitos estáticos nas rotinas do jogo','examine os erros de importação nos scripts','revise o código dos controles'],
+duplicates:['localize cópias byte a byte dos recursos','identifique texturas com o mesmo conteúdo','confira quais arquivos têm hash igual'],
+inventory:['catalogue os itens desse arquivo compactado','liste os recursos pelo tamanho em disco','mostre os tipos de assets existentes nesse pacote'],
+analyze:['verifique quantos vértices há no modelo','calcule as medidas numéricas da planilha','inspecione a duração do arquivo sonoro'],
+scenes:['marque os instantes de mudança de tomada','identifique as transições entre quadros do clipe','ache os cortes da filmagem de teste'],
+unknown:['como posso aprender sobre formatos de imagem','não quero que mexa no documento','publique os scripts corrigidos no meu repo','explique como funciona uma malha 3d','me ajuda a decidir qual ferramenta usar','converta e catalogue tudo automaticamente','queria conversar sobre meu dia','qual o seu nome','o que significa otimização de código']
+});

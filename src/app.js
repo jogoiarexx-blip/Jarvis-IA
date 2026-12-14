@@ -72,7 +72,7 @@ let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
 const localGeneration=mountLocalGeneration();
-let javaGamePanel,webDesktopPanel,nativeGamePanel,developmentPanel,programmingPanel,modularPanel;
+let javaGamePanel,webDesktopPanel,nativeGamePanel,developmentPanel,programmingPanel,modularPanel,repairPanel;
 async function openJavaGame(){javaGamePanel??=(await import('./java-game-view.js')).mountJavaGame();javaGamePanel.prepare();}
 function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidden=true;}
 function nextModule(id,label,prepare=null){const root=$('chat-next'),b=document.createElement('button');root.replaceChildren();b.type='button';b.textContent=label;b.onclick=async()=>{try{if(prepare)await prepare();await dashboard.open(id);}catch(e){root.append(document.createTextNode(e.message));}};root.append(b);root.hidden=false;}
@@ -120,6 +120,9 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  }
  if(/^\s*(?:jarvis[, ]+)?(?:criar jogo modular|gerar jogo modular|gerador modular)[.!?\s]*$/i.test(input)){
  modularPanel??=(await import('./modular-game-view.js')).mountModularGame();modularPanel.prepare();reply('Gerador modular aberto. Selecione sistemas e revise dependências; exporte fontes e testes de uma arena 2D.');return;
+ }
+ if(/^\s*(?:jarvis[, ]+)?(?:autocorre[cç][aã]o supervisionada|laborat[oó]rio de corre[cç][aã]o|validar corre[cç][aã]o)[.!?\s]*$/i.test(input)){
+ repairPanel??=(await import('./repair-cycle-view.js')).mountRepairCycle();repairPanel.prepare();reply('Autocorreção supervisionada aberta. Cole o código, revise a proposta e valide a cópia. JSON admite teste de contrato; JavaScript não é executado no painel.');return;
  }
  const generative=generationRequest(input);
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}

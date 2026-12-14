@@ -274,6 +274,10 @@ gd('programming-analyze').click();verify(gd('programming-result').textContent.in
 gd('message').value='Criar jogo modular';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('modular-panel')?.open,'CP programação 2 painel modular');
 gd('modular-inventory').checked=false;gd('modular-combat').checked=false;gd('modular-plan').click();verify(gd('modular-result').textContent.includes('"automatic": true')&&!gd('modular-export').disabled,'CP programação 2 dependências automáticas');
 gd('modular-goal').value='4';gd('modular-goal').dispatchEvent(new (gd('modular-goal').ownerDocument.defaultView.Event)('input'));verify(gd('modular-export').disabled,'CP programação 2 aprovação invalidada');
+gd('message').value='Autocorreção supervisionada';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('repair-panel')?.open,'CP programação 3 painel');
+gd('repair-plan').click();for(let i=0;i<60&&gd('repair-run').disabled;i++)await new Promise(r=>setTimeout(r,50));verify(!gd('repair-run').disabled,'CP programação 3 plano JSON');
+gd('repair-panel').ownerDocument.defaultView.confirm=()=>true;gd('repair-run').click();for(let i=0;i<60&&gd('repair-export').disabled;i++)await new Promise(r=>setTimeout(r,50));verify(!gd('repair-export').disabled&&gd('repair-result').textContent.includes('contrato JSON aprovado'),'CP programação 3 teste JSON real');
+gd('repair-expected').value='{"hp":0}';gd('repair-expected').dispatchEvent(new (gd('repair-expected').ownerDocument.defaultView.Event)('input'));verify(gd('repair-export').disabled,'CP programação 3 resultado invalidado');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

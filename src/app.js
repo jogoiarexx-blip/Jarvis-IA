@@ -72,7 +72,7 @@ let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
 const localGeneration=mountLocalGeneration();
-let javaGamePanel,webDesktopPanel,nativeGamePanel,developmentPanel,programmingPanel,modularPanel,repairPanel;
+let javaGamePanel,webDesktopPanel,nativeGamePanel,developmentPanel,programmingPanel,modularPanel,repairPanel,polyPanel;
 async function openJavaGame(){javaGamePanel??=(await import('./java-game-view.js')).mountJavaGame();javaGamePanel.prepare();}
 function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidden=true;}
 function nextModule(id,label,prepare=null){const root=$('chat-next'),b=document.createElement('button');root.replaceChildren();b.type='button';b.textContent=label;b.onclick=async()=>{try{if(prepare)await prepare();await dashboard.open(id);}catch(e){root.append(document.createTextNode(e.message));}};root.append(b);root.hidden=false;}
@@ -123,6 +123,10 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  }
  if(/^\s*(?:jarvis[, ]+)?(?:autocorre[cç][aã]o supervisionada|laborat[oó]rio de corre[cç][aã]o|validar corre[cç][aã]o)[.!?\s]*$/i.test(input)){
  repairPanel??=(await import('./repair-cycle-view.js')).mountRepairCycle();repairPanel.prepare();reply('Autocorreção supervisionada aberta. Cole o código, revise a proposta e valide a cópia. JSON admite teste de contrato; JavaScript não é executado no painel.');return;
+ }
+ if(/^\s*(?:jarvis[, ]+)?(?:criar jogo em (?:rust|c#|python)|gerar jogo em (?:rust|c#|python)|gerador multilinguagem)[.!?\s]*$/i.test(input)){
+ const lang=/rust/i.test(input)?'rust':/c#/i.test(input)?'csharp':/python/i.test(input)?'python':null;
+ polyPanel??=(await import('./poly-game-view.js')).mountPolyGame();polyPanel.prepare(lang);reply('Gerador Rust, C# e Python aberto. Protótipo de coleta no console, com fontes e testes; build Windows externo.');return;
  }
  const generative=generationRequest(input);
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}

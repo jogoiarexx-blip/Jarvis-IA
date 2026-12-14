@@ -34,3 +34,4 @@ jobs:
           JARVIS_REQUIRE_MANAGED: '1'
           JARVIS_REQUIRE_SERVICE: '1'
           JARVIS_REQUIRE_WEBDEV: '1'
+          JARVIS_REQUIRE_POLY: '1'

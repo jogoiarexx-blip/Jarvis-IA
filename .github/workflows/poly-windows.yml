@@ -1,0 +1,112 @@
+name: Polyglot Windows Games
+on:
+  push:
+    paths:
+      - 'src/poly-game*.js'
+      - 'scripts/generate-poly-game.mjs'
+      - '.github/workflows/poly-windows.yml'
+  pull_request:
+    paths:
+      - 'src/poly-game*.js'
+      - 'scripts/generate-poly-game.mjs'
+      - '.github/workflows/poly-windows.yml'
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Título
+        default: Arena Aurora
+        type: string
+      goal:
+        description: Moedas 1 a 6
+        default: '4'
+        type: string
+      difficulty:
+        description: Dificuldade 1 a 3
+        default: '2'
+        type: string
+      seed:
+        description: Semente
+        default: '42'
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [rust, csharp, python]
+    runs-on: windows-2022
+    timeout-minutes: 15
+    env:
+      JARVIS_LANGUAGE: ${{ matrix.language }}
+      JARVIS_TITLE: ${{ inputs.title }}
+      JARVIS_GOAL: ${{ inputs.goal }}
+      JARVIS_DIFFICULTY: ${{ inputs.difficulty }}
+      JARVIS_SEED: ${{ inputs.seed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        if: matrix.language == 'csharp'
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        if: matrix.language == 'python'
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: node scripts/generate-poly-game.mjs
+      - name: Compile Windows x64 and test executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path delivery | Out-Null
+          $delivery=(Resolve-Path delivery).Path
+          Push-Location generated-poly-game
+          if ($env:JARVIS_LANGUAGE -eq 'rust') {
+            rustup default stable-x86_64-pc-windows-msvc
+            if ($LASTEXITCODE -ne 0) { throw 'Rust setup failed' }
+            cargo generate-lockfile --offline
+            if ($LASTEXITCODE -ne 0) { throw 'Cargo lock failed' }
+            cargo test --offline --locked
+            if ($LASTEXITCODE -ne 0) { throw 'Rust tests failed' }
+            cargo build --release --offline --locked
+            if ($LASTEXITCODE -ne 0) { throw 'Rust build failed' }
+            Copy-Item target/release/jarvis_grid.exe "$delivery/JarvisGrid.exe"
+          } elseif ($env:JARVIS_LANGUAGE -eq 'csharp') {
+            dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o published
+            if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed' }
+            Copy-Item published/JarvisGrid.exe "$delivery/JarvisGrid.exe"
+          } else {
+            python game.py --smoke
+            if ($LASTEXITCODE -ne 0) { throw 'Python source smoke failed' }
+            python -m pip install -r requirements-build.txt
+            if ($LASTEXITCODE -ne 0) { throw 'PyInstaller setup failed' }
+            python -m PyInstaller --noconfirm --clean --onefile --name JarvisGrid game.py
+            if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }
+            Copy-Item dist/JarvisGrid.exe "$delivery/JarvisGrid.exe"
+          }
+          Copy-Item README.md,jarvis-poly-game.json $delivery
+          Pop-Location
+          $exe=Join-Path $delivery JarvisGrid.exe
+          $out=& $exe --smoke
+          if ($LASTEXITCODE -ne 0 -or ($out -join ' ') -notmatch ('JARVIS_GAME_SMOKE_OK '+$env:JARVIS_LANGUAGE)) { throw 'Executable smoke failed' }
+          $out | Set-Content delivery/smoke.txt
+          $play=@('dddddd','r','swswsw','q') | & $exe
+          if ($LASTEXITCODE -ne 0 -or ($play -join ' ') -notmatch 'STATUS=WON' -or ($play -join ' ') -notmatch 'STATUS=LOST') { throw 'Gameplay smoke failed' }
+          $play | Set-Content delivery/gameplay.txt
+          $report=[ordered]@{revision=$env:GITHUB_SHA;language=$env:JARVIS_LANGUAGE;platform='windows-x64';logicSmoke='passed';scriptedGameplay='passed';manualGameplay='not-run';graphics='none';signed=$false;bytes=(Get-Item $exe).Length}
+          $report | ConvertTo-Json | Set-Content delivery/build-report.json
+          Get-ChildItem delivery -File | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$_.Name } | Set-Content delivery/SHA256SUMS.txt
+          Write-Host ('POLY_WINDOWS_OK '+$env:JARVIS_LANGUAGE+' bytes='+$report.bytes)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-${{ matrix.language }}-windows-x64
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 14

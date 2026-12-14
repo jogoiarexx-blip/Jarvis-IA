@@ -229,3 +229,7 @@ A composição de respostas consulta a memória de fatos completa (até 2 mil re
 
 ### Aprendizado por conversação — perguntas equivalentes
 Respostas revisadas podem ser recuperadas em sete famílias de perguntas (definição, finalidade, aplicação, exemplo, limites, riscos e fontes) com assunto textual idêntico. Não mistura famílias, não ignora acentos ou números e não generaliza por similaridade. Múltiplos registros equivalentes suspendem a transferência, mantendo consultas exatas; o editor avisa antes de salvar outro registro. No chat, `corrigir a última resposta` prepara a pergunta anterior para revisão explícita, sem gravar automaticamente. Preserva esquema de backup, fontes e desfazer. Aprendizado simbólico, não treinamento neural ou verificação externa.
+
+### CP01 — Perguntas práticas de Java e Rust
+
+O chat reconhece variações de perguntas sobre empacotamento Java para Windows, comparação entre app-image e exe no jpackage e empréstimo de String em Rust. Experimente “Como transformar meu jogo Java em .exe?” ou “Como evito mover uma String em Rust?”. A resposta começa com orientação prática e inclui a lição e sua referência. O reconhecimento usa regras locais para essas três situações. Não treina a rede neural, compila ou executa comandos. Perguntas fora dos padrões seguem o fluxo normal do chat.

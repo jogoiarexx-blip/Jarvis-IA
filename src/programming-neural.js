@@ -1,0 +1,49 @@
+export const LABELS=Object.freeze(["explicar","planejar","corrigir","otimizar","compilar","desconhecido"]);
+export const TRAIN=Object.freeze([{"text":"o que significa ownership em rust","label":"explicar"},{"text":"explique o funcionamento de ponteiros","label":"explicar"},{"text":"me ensina sobre classes java","label":"explicar"},{"text":"qual a diferença entre stack e heap","label":"explicar"},{"text":"o que são generics","label":"explicar"},{"text":"como funciona a coleta de lixo","label":"explicar"},{"text":"quero aprender programação funcional","label":"explicar"},{"text":"pra que serve uma interface","label":"explicar"},{"text":"defina concorrência","label":"explicar"},{"text":"explicação de shaders","label":"explicar"},{"text":"aula sobre memória","label":"explicar"},{"text":"ensine tipos de dados","label":"explicar"},{"text":"planeje a criação de um jogo","label":"planejar"},{"text":"organize os requisitos do projeto","label":"planejar"},{"text":"monte um roteiro de desenvolvimento","label":"planejar"},{"text":"quero dividir o trabalho em etapas","label":"planejar"},{"text":"elabore um plano de arquitetura","label":"planejar"},{"text":"estruture as tarefas de programação","label":"planejar"},{"text":"faça um roadmap de implementação","label":"planejar"},{"text":"quero projetar um sistema de inventário","label":"planejar"},{"text":"prepare a estrutura do projeto","label":"planejar"},{"text":"defina etapas para criar um mapa","label":"planejar"},{"text":"planejamento da campanha","label":"planejar"},{"text":"organize as dependências do sistema","label":"planejar"},{"text":"corrija o bug de colisão","label":"corrigir"},{"text":"conserte a falha de inicialização","label":"corrigir"},{"text":"investigue o erro do compilador","label":"corrigir"},{"text":"o programa está travando","label":"corrigir"},{"text":"resolva o problema da variável indefinida","label":"corrigir"},{"text":"debug do código com erro","label":"corrigir"},{"text":"identifique a causa do crash","label":"corrigir"},{"text":"arrume o defeito no inventário","label":"corrigir"},{"text":"o aplicativo fecha sozinho","label":"corrigir"},{"text":"encontre a origem da exceção","label":"corrigir"},{"text":"corrigir math.pi","label":"corrigir"},{"text":"depurar falha no carregamento","label":"corrigir"},{"text":"otimize o desempenho do jogo","label":"otimizar"},{"text":"aumente o fps","label":"otimizar"},{"text":"reduza o consumo de memória","label":"otimizar"},{"text":"melhore o frame time","label":"otimizar"},{"text":"deixe a renderização mais leve","label":"otimizar"},{"text":"diminua as draw calls","label":"otimizar"},{"text":"reduza o tamanho das texturas","label":"otimizar"},{"text":"melhorar performance na gpu","label":"otimizar"},{"text":"otimizar carregamento dos assets","label":"otimizar"},{"text":"evite alocação por quadro","label":"otimizar"},{"text":"reduzir uso de cpu","label":"otimizar"},{"text":"melhore a velocidade da engine","label":"otimizar"},{"text":"compile o projeto rust","label":"compilar"},{"text":"gere um executável windows","label":"compilar"},{"text":"construa o binário com cargo","label":"compilar"},{"text":"empacote o programa python","label":"compilar"},{"text":"build release em c#","label":"compilar"},{"text":"exporte o aplicativo android","label":"compilar"},{"text":"gerar exe em java","label":"compilar"},{"text":"produza o instalador do jogo","label":"compilar"},{"text":"compile para arm64","label":"compilar"},{"text":"crie um pacote de distribuição","label":"compilar"},{"text":"build nativo para linux","label":"compilar"},{"text":"compilar o código c++","label":"compilar"},{"text":"qual a previsão de chuva","label":"desconhecido"},{"text":"quanto custa um almoço","label":"desconhecido"},{"text":"bom dia tudo bem","label":"desconhecido"},{"text":"escreva uma poesia","label":"desconhecido"},{"text":"quero viajar de ônibus","label":"desconhecido"},{"text":"qual o nome dessa música","label":"desconhecido"},{"text":"me conte uma história","label":"desconhecido"},{"text":"qual é a capital da frança","label":"desconhecido"},{"text":"foto de cachorro","label":"desconhecido"},{"text":"receita de bolo","label":"desconhecido"},{"text":"qual a hora agora","label":"desconhecido"},{"text":"o que aconteceu ontem","label":"desconhecido"}].map(Object.freeze));
+export const HOLDOUT=Object.freeze([{"text":"me explica o conceito de borrowing","label":"explicar"},{"text":"qual a função do compilador","label":"explicar"},{"text":"quero estudar padrões de projeto","label":"explicar"},{"text":"o que significa polymorphism","label":"explicar"},{"text":"ensina como funciona um array","label":"explicar"},{"text":"faça um plano para o desenvolvimento","label":"planejar"},{"text":"estruturar as fases do jogo","label":"planejar"},{"text":"organize o roteiro do projeto","label":"planejar"},{"text":"definir requisitos e tarefas","label":"planejar"},{"text":"monte etapas para uma engine","label":"planejar"},{"text":"corrigir erro de sintaxe","label":"corrigir"},{"text":"investigar crash na abertura","label":"corrigir"},{"text":"conserte o bug no menu","label":"corrigir"},{"text":"depurar exceção do programa","label":"corrigir"},{"text":"arrumar falha de colisões","label":"corrigir"},{"text":"otimizar fps na gtx 1050","label":"otimizar"},{"text":"diminuir memória ram do jogo","label":"otimizar"},{"text":"melhorar o desempenho gráfico","label":"otimizar"},{"text":"reduzir draw calls na cidade","label":"otimizar"},{"text":"reduza tempo de carregamento","label":"otimizar"},{"text":"compilar o jogo para windows","label":"compilar"},{"text":"gerar executável em rust","label":"compilar"},{"text":"empacotar aplicativo em exe","label":"compilar"},{"text":"build de distribuição c#","label":"compilar"},{"text":"compile para linux arm","label":"compilar"},{"text":"preciso comprar pão","label":"desconhecido"},{"text":"resultado da loteria","label":"desconhecido"},{"text":"me diga uma piada","label":"desconhecido"},{"text":"quanto custa gasolina","label":"desconhecido"},{"text":"quero uma fotografia de uma praia","label":"desconhecido"}].map(Object.freeze));
+export const LAYERS=Object.freeze([512,24,6]);
+const [I,H,O]=LAYERS,HB=I*H,OW=HB+H,OB=OW+H*O;
+export const PARAMETERS=OB+O;
+function normalize(s){return s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();}
+function features(text){
+ const tokens=normalize(text).match(/[a-z0-9]+(?:\+\+|#)?/g)||[],stop=new Set('a o as os de da do das dos um uma em no na nos nas para pra por com e que me meu minha quero preciso como se'.split(' ')),m=new Map();
+ function add(s){let hash=2166136261;for(let i=0;i<s.length;i++)hash=Math.imul(hash^s.charCodeAt(i),16777619);const k=(hash>>>0)%I;m.set(k,(m.get(k)||0)+1);}
+ for(const token of tokens.filter(x=>!stop.has(x))){add('w:'+token);const w='^'+token+'$';for(let i=0;i+3<=w.length;i++)add('t:'+w.slice(i,i+3));}
+ const l=Math.sqrt([...m.values()].reduce((s,x)=>s+x*x,0))||1;return [...m].map(([i,v])=>[i,v/l]);
+}
+function forward(w,x){
+ const hidden=new Float64Array(H),p=new Float64Array(O);
+ for(let j=0;j<H;j++){let v=w[HB+j];for(const [i,q] of x)v+=w[j*I+i]*q;hidden[j]=Math.tanh(v);}
+ let max=-Infinity;for(let k=0;k<O;k++){let z=w[OB+k];for(let j=0;j<H;j++)z+=w[OW+k*H+j]*hidden[j];p[k]=z;max=Math.max(max,z);}
+ let sum=0;for(let k=0;k<O;k++){p[k]=Math.exp(p[k]-max);sum+=p[k];}for(let k=0;k<O;k++)p[k]/=sum;return {hidden,p};
+}
+export function trainProgramming(){
+ let seed=731;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const w=new Float64Array(PARAMETERS);
+ for(let i=0;i<HB;i++)w[i]=(random()*2-1)*.12;
+ for(let i=OW;i<OB;i++)w[i]=(random()*2-1)*Math.sqrt(6/(H+O));
+ const rows=TRAIN.map(r=>({x:features(r.text),y:LABELS.indexOf(r.label)})),order=rows.map((_,i)=>i);
+ let firstLoss=0,lastLoss=0;const epochs=100;
+ for(let epoch=0;epoch<epochs;epoch++){
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  let loss=0;const rate=.14*(1-.65*epoch/epochs);
+  for(const i of order){const {x,y}=rows[i],{hidden,p}=forward(w,x);loss-=Math.log(Math.max(1e-12,p[y]));p[y]-=1;const dh=new Float64Array(H);
+   for(let j=0;j<H;j++){let d=0;for(let k=0;k<O;k++)d+=p[k]*w[OW+k*H+j];dh[j]=d*(1-hidden[j]*hidden[j]);}
+   for(let k=0;k<O;k++){for(let j=0;j<H;j++)w[OW+k*H+j]-=rate*p[k]*hidden[j];w[OB+k]-=rate*p[k];}
+   for(let j=0;j<H;j++){for(const [i,q] of x)w[j*I+i]-=rate*dh[j]*q;w[HB+j]-=rate*dh[j];}
+  }
+  if(epoch===0)firstLoss=loss/rows.length;lastLoss=loss/rows.length;
+ }
+ return {weights:Array.from(w,x=>Number(x.toFixed(7))),firstLoss,lastLoss,epochs,trainCount:rows.length};
+}
+export function predictProgramming(weights,text){
+ if(!Array.isArray(weights)||weights.length!==PARAMETERS||weights.some(x=>!Number.isFinite(x)||Math.abs(x)>100)||typeof text!=='string'||!text.trim()||text.length>12000)throw Error('Entrada ou pesos inválidos.');
+ const x=features(text);if(!x.length)return {label:'desconhecido',top:'desconhecido',score:0,margin:0};
+ const p=forward(weights,x).p,rank=LABELS.map((label,i)=>({label,score:p[i]})).sort((a,b)=>b.score-a.score),top=rank[0],margin=top.score-rank[1].score;
+ return {label:top.label!=='desconhecido'&&top.score>=.65&&margin>=.20?top.label:'desconhecido',top:top.label,score:top.score,margin};
+}
+export function evaluateProgramming(weights){
+ const details=HOLDOUT.map(r=>({expected:r.label,predicted:predictProgramming(weights,r.text).label}));
+ const correct=details.filter(r=>r.expected===r.predicted).length,unknownWrong=details.filter(r=>r.expected==='desconhecido'&&r.predicted!=='desconhecido').length,wrongAccepted=details.filter(r=>r.predicted!=='desconhecido'&&r.expected!==r.predicted).length;
+ return {total:details.length,correct,accuracy:correct/details.length,unknownWrong,wrongAccepted,details};
+}

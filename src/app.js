@@ -72,7 +72,7 @@ let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
 const localGeneration=mountLocalGeneration();
-let javaGamePanel,webDesktopPanel,nativeGamePanel,developmentPanel,programmingPanel,modularPanel,repairPanel,polyPanel,technicalPanel;
+let javaGamePanel,webDesktopPanel,nativeGamePanel,developmentPanel,programmingPanel,modularPanel,repairPanel,polyPanel,technicalPanel,cognitionPanel;
 async function openJavaGame(){javaGamePanel??=(await import('./java-game-view.js')).mountJavaGame();javaGamePanel.prepare();}
 function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidden=true;}
 function nextModule(id,label,prepare=null){const root=$('chat-next'),b=document.createElement('button');root.replaceChildren();b.type='button';b.textContent=label;b.onclick=async()=>{try{if(prepare)await prepare();await dashboard.open(id);}catch(e){root.append(document.createTextNode(e.message));}};root.append(b);root.hidden=false;}
@@ -130,6 +130,8 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  }
  const technicalQuery=input.trim().match(/^(?:jarvis[, ]+)?mem[oó]ria t[eé]cnica(?:\s*:\s*([^\r\n;]{1,300}))?[.!?]?$/i);
  if(technicalQuery){const {readTechnicalMemory,recallTechnical,formatTechnical}=await import('./technical-experience.js');try{technicalPanel??=(await import('./technical-experience-view.js')).mountTechnicalExperience();technicalPanel.prepare(technicalQuery[1]||'todos');reply(technicalQuery[1]?formatTechnical(recallTechnical(readTechnicalMemory(localStorage),technicalQuery[1])):'Memória técnica aberta: sete receitas de laboratório e experiências locais de JSON revisadas.');}catch(e){reply('Memória técnica: '+e.message);}return;}
+ const cognitionQuery=input.trim().match(/^(?:jarvis[, ]+)?racioc[ií]nio t[eé]cnico(?:\s*:\s*([\s\S]{1,12000}))?[.!?]?$/i);
+ if(cognitionQuery){const {formatProgrammingReason}=await import('./programming-cognition.js');cognitionPanel??=(await import('./programming-cognition-view.js')).mountProgrammingCognition();const report=cognitionPanel.prepare(cognitionQuery[1]);reply(report?formatProgrammingReason(report):'Raciocínio técnico aberto. Descreva o problema para reunir intenções, conhecimento e experiências anteriores.');return;}
  const generative=generationRequest(input);
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}
  if((await import('./gdd-chat.js')).gameConversation(input)){out.textContent='Vamos criar um jogo! Você já tem um GDD? Anexe o arquivo TXT ou Markdown e diga “Analise e crie o jogo”. Se ainda não tem, conte o gênero, a ideia principal e se será 2D ou 3D. Posso analisar requisitos e gerar protótipos de coleta, sobrevivência ou corrida em Canvas 2D; ainda não construo jogos completos de qualquer gênero automaticamente.';conversation.remember(input,{kind:'knowledge',goal:'criação de jogo'},out.textContent);showConversation();e.target.reset();return;}

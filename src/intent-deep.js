@@ -2,6 +2,14 @@
 import {LABELS,TRAIN,HOLDOUT,LEGACY_HOLDOUT} from './intent-v2-data.js';
 import {features,words,validateExamples,trainIntent as trainBaseline,evaluateIntent as evaluateBaseline} from './intent-v2.js';
 import {unsafeAction} from './portuguese.js';
+import {SCHOOL_TRAIN,SCHOOL_CAUTION} from './intent-school-data.js';
+import {ROUND3_TRAIN} from './intent-school-round3-data.js';
+import {CONTRAST} from './intent-cp03-data.js';
+export const CP03_TRAIN=Object.freeze([...SCHOOL_TRAIN,...SCHOOL_CAUTION,...ROUND3_TRAIN,...CONTRAST]);
+const curriculumKeys=new Set(CP03_TRAIN.map(r=>words(r.text).join(' ')));
+function trainingRows(version,examples){
+ return version===2?[...TRAIN,...CP03_TRAIN,...examples]:[...TRAIN,...examples];
+}
 export const DEEP_KEY='jarvis-intent-deep-v1';
 export const LAYERS=Object.freeze([512,48,24,8]);
 const [I,A,B,O]=LAYERS,ab=I*A,bw=ab+A,bb=bw+A*B,ow=bb+B,ob=ow+B*O;
@@ -14,9 +22,13 @@ export const CHALLENGE=Object.freeze([
  ['qual o preco do arquivo pdf','unknown'],['explique como programar um shader','unknown'],['publique o arquivo na main','unknown'],['apague os arquivos repetidos','unknown'],['crie uma textura nova','unknown'],['nao converta o arquivo em png','unknown'],['qual a historia do jogo','unknown'],['execute o codigo do projeto','unknown'],['converta para png ou jpeg','unknown']
 ].map(([text,label])=>Object.freeze({text,label})));
 const reserved=new Set(CHALLENGE.map(x=>words(x.text).join(' ')));
-function examplesOf(a){const e=validateExamples(a);if(e.some(x=>reserved.has(words(x.text).join(' '))))throw Error('Exemplo reservado à avaliação CP56');return e;}
+function examplesOf(a,version){
+ if(version!==1&&version!==2)throw Error('Versão CP56 inválida');
+ const e=validateExamples(a);
+ if(version===2&&e.some(x=>curriculumKeys.has(words(x.text).join(' '))))throw Error('Exemplo repetido no currículo CP03. Use o treino clássico para manter esse exemplo.');
+ if(e.some(x=>reserved.has(words(x.text).join(' '))))throw Error('Exemplo reservado à avaliação CP56');return e;}
 export const emptyDeep=()=>({version:1,examples:[],weights:null});
-export function validateDeep(s){if(!s||s.version!==1)throw Error('Versão CP56 inválida');const examples=examplesOf(s.examples);let weights=null;if(s.weights!==null){if(!Array.isArray(s.weights)||s.weights.length!==PARAMETERS||s.weights.some(x=>!Number.isFinite(x)||Math.abs(x)>100))throw Error('Pesos CP56 inválidos');weights=s.weights.slice();}return {version:1,examples,weights};}
+export function validateDeep(s){if(!s)throw Error('Versão CP56 inválida');const examples=examplesOf(s.examples,s.version);let weights=null;if(s.weights!==null){if(!Array.isArray(s.weights)||s.weights.length!==PARAMETERS||s.weights.some(x=>!Number.isFinite(x)||Math.abs(x)>100))throw Error('Pesos CP56 inválidos');weights=s.weights.slice();}return {version:s.version,examples,weights};}
 function init(seed){const r=rng(seed),w=new Float64Array(PARAMETERS);for(const [start,end,scale] of [[0,ab,.25],[bw,bb,Math.sqrt(6/(A+B))],[ow,ob,Math.sqrt(6/(B+O))]])for(let i=start;i<end;i++)w[i]=(2*r()-1)*scale;return w;}
 function buffers(){return {a:new Float64Array(A),b:new Float64Array(B),p:new Float64Array(O)};}
 function forward(w,x,z=buffers()){
@@ -26,9 +38,9 @@ function forward(w,x,z=buffers()){
  let max=-Infinity;for(let j=0;j<O;j++){let v=w[ob+j];for(let k=0;k<B;k++)v+=w[ow+j*B+k]*b[k];p[j]=v;max=Math.max(max,v);}
  let sum=0;for(let j=0;j<O;j++){p[j]=Math.exp(p[j]-max);sum+=p[j];}for(let j=0;j<O;j++)p[j]/=sum;return z;
 }
-export function trainDeep(examples=[],{epochs=100,seed=37}={}){
- examples=examplesOf(examples);if(!Number.isInteger(epochs)||epochs<1||epochs>120||!Number.isInteger(seed))throw Error('Treino inválido');
- const rows=[...TRAIN,...examples].map(r=>({x:features(r.text),y:LABELS.indexOf(r.label)})),w=init(seed),r=rng(seed+1),order=rows.map((_,i)=>i),da=new Float64Array(A),db=new Float64Array(B),z=buffers();let loss=0;const curve=[];
+export function trainDeep(examples=[],{epochs=100,seed=37,version=1}={}){
+ examples=examplesOf(examples,version);if(!Number.isInteger(epochs)||epochs<1||epochs>120||!Number.isInteger(seed))throw Error('Treino inválido');
+ const rows=trainingRows(version,examples).map(r=>({x:features(r.text),y:LABELS.indexOf(r.label)})),w=init(seed),r=rng(seed+1),order=rows.map((_,i)=>i),da=new Float64Array(A),db=new Float64Array(B),z=buffers();let loss=0;const curve=[];
  for(let e=0;e<epochs;e++){
  for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  loss=0;const rate=.10*(1-.70*e/epochs);
@@ -41,9 +53,9 @@ export function trainDeep(examples=[],{epochs=100,seed=37}={}){
  for(let j=0;j<A;j++){for(const [i,v] of x)w[j*I+i]-=rate*da[j]*v;w[ab+j]-=rate*da[j];}}
  if((e+1)%10===0||e===0||e===epochs-1)curve.push({epoch:e+1,loss:loss/rows.length});
  }
- return {state:validateDeep({version:1,examples,weights:Array.from(w)}),loss:loss/rows.length,curve,trainCount:rows.length,epochs};
+ return {state:validateDeep({version,examples,weights:Array.from(w)}),loss:loss/rows.length,curve,trainCount:rows.length,epochs};
 }
-const knownWords=s=>new Set([...TRAIN,...s.examples].flatMap(r=>words(r.text)).filter(t=>!stop.has(t)));
+const knownWords=s=>new Set(trainingRows(s.version,s.examples).flatMap(r=>words(r.text)).filter(t=>!stop.has(t)));
 function classify(state,text,known){
  if(!state.weights)return {label:null,top:null,score:0,margin:0,coverage:0,reason:'Rede CP56 não treinada'};
  const p=forward(state.weights,features(text)).p,rank=LABELS.map((label,i)=>({label,score:p[i]})).sort((a,b)=>b.score-a.score),top=rank[0],margin=top.score-rank[1].score;
@@ -67,7 +79,9 @@ export function compareDeep(candidate,baseline){
  const result={baselineTrainMs,gate:activationGate(candidate),sets:{}};
  for(const [name,rows] of [['technical',HOLDOUT],['legacy',LEGACY_HOLDOUT],['challenge',CHALLENGE]])result.sets[name]={baseline:compact(evaluateBaseline(b,rows)),deep:compact(evaluateDeep(candidate,rows))};
  const vocab=knownWords(candidate),t=clock();for(let i=0;i<100;i++)classify(candidate,HOLDOUT[i%HOLDOUT.length].text,vocab);result.deepMeanMs=(clock()-t)/100;
- result.note='Corpora autorais de desenvolvimento; mesmos exemplos e limiares. Não mede linguagem livre; tempo de inferência exclui validação e montagem do vocabulário.';return result;
+ result.note=candidate.version===2?
+ 'CP56 com 392 exemplos fixos e CP44 com 192. Mesmos exemplos pessoais. A comparação inclui a diferença de treino. Avaliação autoral de intenções.':
+ 'Corpora autorais de desenvolvimento; mesmos exemplos e limiares. Não mede linguagem livre; tempo de inferência exclui validação e montagem do vocabulário.';return result;
 }
 export const emptyDeepBundle=()=>({enabled:false,model:emptyDeep()});
 export function validateDeepBundle(b){if(!b||typeof b.enabled!=='boolean')throw Error('Estado CP56 inválido');const model=validateDeep(b.model);if(b.enabled&&(!model.weights||!activationGate(model).ok))throw Error('Rede não atende aos critérios CP56');return {enabled:b.enabled,model};}

@@ -239,3 +239,11 @@ O chat reconhece variações de perguntas sobre empacotamento Java para Windows,
 Digite “Buscar aula sobre game loop” e escolha uma das consultas sugeridas para distinguir Java, Rust e C++. Também é possível descrever uma necessidade, como “Como reduzir alocações repetidas de partículas?”. O chat apresenta explicação, aplicação, exemplo, cuidados e a referência cadastrada na aula. A busca cobre 13 catálogos, incluindo as 17 aulas de programação geral.
 
 O índice é criado em memória na primeira consulta. Títulos e nomes alternativos têm prioridade. A busca também considera termos pouco frequentes nas explicações, aplicações e cuidados. Perguntas espontâneas exigem correspondência mais forte que buscas explícitas. Palavras em comum podem indicar apenas material relacionado. O sistema não verifica a referência na internet nem treina pesos neurais.
+
+### CP03 — Treino de intenções com exemplos contrastantes
+
+Em **Ferramentas → Rede neural de linguagem**, mantenha “Treino CP03” marcado e use **Treinar e comparar CP56**. O treinamento substitui a cópia local da CP56 quando termina e a deixa inativa até a confirmação. Exporte um backup antes de substituir pesos que deseja conservar. A atualização do site por si só preserva pesos anteriores. Desmarque a opção para reproduzir o treino clássico.
+
+São 192 exemplos clássicos, 168 das rodadas da escola e 32 novos casos que diferenciam pedidos com substantivos em comum, como localizar e apagar cópias. Os 200 espaços pessoais continuam disponíveis. Exemplos que repetem o currículo são recusados. O relatório permite comparar a mesma arquitetura antes (classicGate) e depois (comparison.gate), além da referência CP44. O modelo classifica intenções e pode sugerir ações sujeitas às regras de autorização.
+
+Com 100 épocas, semente 37 e nenhum exemplo pessoal, a CP56 passou de 11/16 para 14/16 no desafio. Aceites incorretos caíram de cinco para um e recusas de pedidos válidos subiram de zero para uma. O conjunto técnico ficou em 45/48, com dois aceites incorretos antes e um depois, e o legado em 32/32. São conjuntos autorais de desenvolvimento consultados durante a escolha do currículo. Os resultados não medem conversação livre nem desempenho em usuários independentes.

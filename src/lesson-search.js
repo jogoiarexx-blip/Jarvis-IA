@@ -98,8 +98,9 @@ export function lessonSearchReply(input){
  if(!top)return explicit?{topic:null,text:'Não encontrei uma aula com esses termos. Tente o nome do conceito ou da linguagem.'}:null;
  if(!explicit&&!top.confident)return null;
  if(next&&next.score>=top.score*0.8){
-  const options=results.filter(x=>x.score>=top.score*0.8).map(x=>'• Buscar aula sobre '+x.lesson.title);
-  return {topic:null,text:'Qual destas aulas você quer consultar?\n'+options.join('\n')};
+  const choices=results.filter(x=>x.score>=top.score*0.8).map(x=>x.lesson.title);
+  const options=choices.map(title=>'• Buscar aula sobre '+title);
+  return {topic:null,choices,text:'Qual destas aulas você quer consultar?\n'+options.join('\n')};
  }
  const r=top.lesson;
  return {topic:r.title,text:[

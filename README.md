@@ -255,3 +255,9 @@ No chat, pergunte “Como reduzir draw calls passo a passo?” ou “Explique em
 Para outros assuntos, use “Passo a passo de LOD até KTX2”. A busca percorre as relações cadastradas nas 314 aulas, dentro de um catálogo por vez, com até três ligações em qualquer direção. São sugestões de estudo. Uma relação temática por si só não estabelece causa ou pré-requisito. Se faltar uma ligação ou houver dúvida entre aulas, o chat pede mais detalhes.
 
 Experimente “Antes 30 FPS e 800 draw calls, depois 45 FPS e 400 draw calls”. Use FPS positivos e contagens inteiras sem separador de milhar. O chat calcula as variações e o tempo equivalente por quadro a partir dos valores informados. Não mede o jogo nem determina a causa da variação.
+
+### CP05 — Continuação de aulas no chat
+
+Experimente “Buscar aula sobre game loop Java”, “E em Rust?”, “Explica melhor” e “Como aplico isso no meu jogo?”. A troca usa dez grupos de assuntos com correspondências cadastradas. O chat abre a aula relacionada na linguagem pedida. Não traduz automaticamente o programa e não inspeciona seu jogo nessa consulta.
+
+Em uma aula, “continua” avança para aplicação, exercício e conferência. Em “Passo a passo de LOD até KTX2”, “próxima” detalha uma etapa por vez. O progresso é reconstruído a partir dos últimos 30 turnos da conversa atual, inclusive ao restaurar um histórico salvo. Agradecimentos breves preservam o tema. Listas guiadas mantêm seus controles anteriores. Continuar uma aula não autoriza executar uma tarefa.

@@ -44,7 +44,7 @@ function testSource(plan){
  if(has('inventory'))rows.push('test("coleta sem duplicação",()=>{const g=createGame();g.player.x=80;g.player.y=80;g.tick(0,{collect:true});g.tick(0,{collect:true});assert.equal(g.inventory.items.quantity("coin"),1);});');
  if(has('quest'))rows.push('test("inventário completa missão",()=>{const g=createGame();for(const c of g.inventory.coins.slice(0,CONFIG.goal)){g.player.x=c.x;g.player.y=c.y;g.tick(0,{collect:true});}assert.equal(g.status,"won");assert.equal(g.quest.complete,true);});');
  if(has('effects'))rows.push('test("ataque cria efeito e recicla recurso",()=>{const g=createGame();g.player.x=280;g.player.y=180;g.tick(0,{attack:true});assert.equal(g.effects.active.length,1);assert.equal(g.effects.pool.inUse,1);for(let i=0;i<3;i++)g.tick(100);assert.equal(g.effects.active.length,0);assert.equal(g.effects.pool.inUse,0);assert.equal(g.effects.pool.available,16);});');
- if(has('lod'))rows.push('test("distância altera detalhe com histerese",()=>{const g=createGame();g.player.x=320;g.tick(0);assert.equal(g.lod.level,0);g.player.x=420;g.tick(0);assert.equal(g.lod.level,1);g.player.x=370;g.tick(0);assert.equal(g.lod.level,0);g.player.x=620;g.tick(0);assert.equal(g.lod.level,2);});');
+ if(has('lod'))rows.push('test("distância altera detalhe com histerese",()=>{const g=createGame();g.player.x=320;g.player.y=210;g.tick(0);assert.equal(g.lod.level,0);g.player.x=420;g.tick(0);assert.equal(g.lod.level,1);g.player.x=370;g.tick(0);assert.equal(g.lod.level,0);g.player.x=620;g.tick(0);assert.equal(g.lod.level,2);});');
  return rows.join('\n')+'\n';
 }
 export function generateModularGame(input,review,approved){

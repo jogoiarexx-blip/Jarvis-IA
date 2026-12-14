@@ -247,3 +247,11 @@ Em **Ferramentas → Rede neural de linguagem**, mantenha “Treino CP03” marc
 São 192 exemplos clássicos, 168 das rodadas da escola e 32 novos casos que diferenciam pedidos com substantivos em comum, como localizar e apagar cópias. Os 200 espaços pessoais continuam disponíveis. Exemplos que repetem o currículo são recusados. O relatório permite comparar a mesma arquitetura antes (classicGate) e depois (comparison.gate), além da referência CP44. O modelo classifica intenções e pode sugerir ações sujeitas às regras de autorização.
 
 Com 100 épocas, semente 37 e nenhum exemplo pessoal, a CP56 passou de 11/16 para 14/16 no desafio. Aceites incorretos caíram de cinco para um e recusas de pedidos válidos subiram de zero para uma. O conjunto técnico ficou em 45/48, com dois aceites incorretos antes e um depois, e o legado em 32/32. São conjuntos autorais de desenvolvimento consultados durante a escolha do currículo. Os resultados não medem conversação livre nem desempenho em usuários independentes.
+
+### CP04 — Estudo em etapas e comparação de desempenho
+
+No chat, pergunte “Como reduzir draw calls passo a passo?” ou “Explique em etapas como transformar meu jogo Java em .exe”. Também há roteiros para entender ownership em Rust e identificar sobreajuste. Cada roteiro reúne práticas, critérios de conferência e referências cadastradas.
+
+Para outros assuntos, use “Passo a passo de LOD até KTX2”. A busca percorre as relações cadastradas nas 314 aulas, dentro de um catálogo por vez, com até três ligações em qualquer direção. São sugestões de estudo. Uma relação temática por si só não estabelece causa ou pré-requisito. Se faltar uma ligação ou houver dúvida entre aulas, o chat pede mais detalhes.
+
+Experimente “Antes 30 FPS e 800 draw calls, depois 45 FPS e 400 draw calls”. Use FPS positivos e contagens inteiras sem separador de milhar. O chat calcula as variações e o tempo equivalente por quadro a partir dos valores informados. Não mede o jogo nem determina a causa da variação.

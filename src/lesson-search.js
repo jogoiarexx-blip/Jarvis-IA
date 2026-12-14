@@ -107,3 +107,24 @@ export function lessonSearchReply(input){
   'Exemplo\n'+r.example,'Cuidados\n'+r.pitfalls,'Referência da aula\n'+r.reference
  ].join('\n\n')};
 }
+
+// Links describe related study topics, not prerequisites. IDs are local to a catalog.
+export function lessonPath(start,end){
+ if(!start||!end||start===end)return null;
+ const catalog=catalogs.find(group=>group.includes(start));
+ if(!catalog?.includes(end))return null;
+ const queue=[[start]],seen=new Set([start]);
+ for(const path of queue){
+  const last=path.at(-1);
+  if(last===end)return path;
+  if(path.length>=4)continue;
+  for(const item of catalog){
+   if(seen.has(item))continue;
+   if(last.related.includes(item.id)||item.related.includes(last.id)){
+    seen.add(item);
+    queue.push([...path,item]);
+   }
+  }
+ }
+ return null;
+}

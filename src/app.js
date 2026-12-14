@@ -224,6 +224,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  nextModule('message','Revisar e ensinar resposta',()=>{reviewedReplies.prepareCorrection(previous);});
  reply('Preparei a pergunta anterior para revisão. Abra o editor, escreva a resposta correta e confirme o salvamento. Ainda não aprendi nem alterei a memória.');return;
  }
+ if(/(?:\bpasso\s+a\s+passo\b|\bem\s+etapas\b|^\s*(?:(?:jarvis|jarves)[, ]+)?antes\b)/i.test(input)){
+  const {lessonSteps}=await import('./lesson-steps.js');
+  const result=lessonSteps(input);
+  if(result){reply(result.text,result.topic);return;}
+ }
  const historyQuery=historySearchRequest(input);
  if(historyQuery){
  const hits=chatUI.recall(historyQuery);
@@ -271,7 +276,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(correction){reply(correction.text,correction.topic);return;}
  const previous=conversation.turns.at(-1)?.input||'';const daily=dailyPlan(input,dailyPlan(previous));if(daily.length){let weather='';if(daily.some(k=>['greeting','weather'].includes(k))&&routine.city)try{weather=await localWeather(routine.city);}catch{weather='Clima indisponível no momento.';}out.textContent=dailyCombined(daily,{name:dashboard.getProfile().name,tasks:routine.tasks,weather});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*(?:jarvis[, ]+)?(?:criar prot[oó]tipo|crie um prot[oó]tipo|gerar prot[oó]tipo|criar jogo a partir do gdd)[.!?\s]*$/i.test(input)){out.textContent=(await modules.get('prototype-gdd')).prepareFromChat();nextModule('prototype-gdd','Abrir criador de protótipos');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Não sou um modelo generativo e não invento respostas quando não tenho conhecimento.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Para estudar, experimente “Passo a passo de LOD até KTX2”. Para comparar medições, escreva “Antes 30 FPS e 800 draw calls, depois 45 FPS e 400 draw calls”. Trabalho com regras e dados locais e posso errar.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*gameforge\s*:/i.test(input)){out.textContent=(await modules.get('forge-file')).prepareFromChat();nextModule('forge-file','Abrir integração GameForge');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*agentes?\s*:/i.test(input)){out.textContent=(await modules.get('agent-mission')).prepareFromChat(input.replace(/^\s*agentes?\s*:/i,'').trim());nextModule('agent-mission','Abrir missão');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(/^\s*racioc[ií]nio\s*:/i.test(input)){out.textContent=(await modules.get('reason-goal')).query(input.replace(/^\s*racioc[ií]nio\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}

@@ -12,6 +12,8 @@ for(const kind of Object.keys(kinds))test('Estúdio gera pacote e HTML independe
  assert.deepEqual(deserialize(result.files['projeto.json']),s);
  assert.match(result.standalone,/default-src 'none'/);
  assert.match(result.standalone,/connect-src 'none'/);
+ assert.match(result.files['index.html'],/style-src 'self';/);
+ assert.doesNotMatch(result.files['index.html'],/<style\b|\sstyle\s*=/i);
  assert.ok(!result.standalone.includes('<script src='));
  assert.ok(result.reports.every(x=>x.bytes>0&&x.lines>0));
  const zip=new DataView(await downloadPackage(result).arrayBuffer());

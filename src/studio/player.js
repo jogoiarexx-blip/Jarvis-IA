@@ -7,7 +7,7 @@ button{font:inherit;font-weight:800;cursor:pointer;color:inherit;border:1px soli
 .chip small{color:#c7d0e0;font-size:.68em;letter-spacing:.09em}
 #goal{color:var(--accent)}
 #pause{pointer-events:auto;margin-left:auto;min-width:0;min-height:0;width:clamp(32px,4.5cqw,64px);height:clamp(32px,4.5cqw,64px);font-size:clamp(12px,1.8cqw,20px);border-radius:12px}
-#hud .chip:nth-child(3){pointer-events:auto;cursor:pointer}
+#toggleStats{pointer-events:auto;cursor:pointer;min-height:0;border:none}
 #fps{display:block;position:absolute;right:2%;top:13%;padding:.32em .7em;border-radius:8px;font:600 clamp(10px,1.45cqw,17px) monospace;color:#fff;background:#030a22cd;pointer-events:none}
 #meter{position:absolute;bottom:3.5%;left:41%;width:18%;height:4px;background:#030a22cf;border-radius:6px}
 #meter div{background:var(--accent);height:100%;border-radius:6px;transform-origin:left}
@@ -50,7 +50,7 @@ export const playBody=`<main id="stage">
  <div id="hud" hidden>
   <div class="chip"><small>FASE</small><span id="level"></span></div>
   <div class="chip"><span id="life"></span></div>
-  <button class="chip" style="min-height:0;border:none" title="Mostrar ou ocultar FPS" id="toggleStats"><span id="goal"></span></button>
+  <button class="chip" title="Mostrar ou ocultar FPS" id="toggleStats"><span id="goal"></span></button>
   <div class="chip"><small>PTS</small><span id="score"></span></div>
   <button id="pause" aria-label="Pausar">Ⅱ</button>
  </div>

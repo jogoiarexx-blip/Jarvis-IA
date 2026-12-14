@@ -343,6 +343,19 @@ try{
  await sid('run').onclick();
  verify(sid('preview').srcdoc.includes('function bootSite'),'Estúdio gera página');
  await sid('stop').onclick();
+ await sid('editSite').onclick();
+ verify(sid('content').querySelector('[data-item=title]')?.value==='Identidade visual','Estúdio carrega edição de cartões');
+ sid('dismiss').click();await sid('gameKind').onclick();
+ await sid('content').querySelector('button.primary').onclick();
+ const choose=sd.querySelector('#kind');choose.value='coleta';await choose.onchange();
+ await sid('editLevels').onclick();
+ verify(sid('content').querySelectorAll('.tileGrid button').length===45,'Mapa do Estúdio em nove colunas');
+ const cells=sid('content').querySelector('.tileGrid');
+ await cells.querySelector('[data-mark="."]').onclick();
+ verify(cells.querySelectorAll('[data-mark=C]').length===6,'Pincel de cristal no editor de mapas');
+ sid('dismiss').click();
+ await sid('models').onclick();
+ verify(sid('content').querySelectorAll('[data-kind]').length===8,'Galeria de modelos do Estúdio');
 }finally{studio.remove();}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }

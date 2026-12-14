@@ -3,7 +3,7 @@ import {design} from './documents.js';
 import {createSimulation} from './simulation.js';
 import {runtimeConfig} from './build.js';
 import {illustrator} from './art.js';
-import {illustration} from './web.js';
+import {illustration,menuArt} from './web.js';
 import {createWorld3d} from '../world3d-engine.js';
 
 // Poster only: no animation loop or game input while working in the editor.
@@ -18,7 +18,11 @@ export function cover(s,poster){
   for(const [name,color] of Object.entries({ink,shade,a:mint,b:sun,c:hot}))layout.style.setProperty('--'+name,color);
   layout.style.background=s.kind==='portfolio'?ink:s.kind==='cardapio'?'#ffdbac':'linear-gradient(130deg,'+sun+','+mint+')';
   layout.style.color=s.kind==='portfolio'?'white':s.kind==='cardapio'?'#361d1b':ink;
-  layout.innerHTML='<div><small></small><strong></strong><span></span></div>'+illustration(s.kind,s.kind==='cardapio'?1:0);
+  layout.innerHTML='<div><small></small><strong></strong><span></span></div>'+illustration(s.kind,s.kind==='cardapio'?1:0,s.kind==='cardapio'&&menuArt(s));
+  if(s.photos.hero){
+   const image=document.createElement('img');image.src=s.photos.hero;image.alt=s.title;
+   layout.querySelector('svg').replaceWith(image);
+  }
   layout.querySelector('small').textContent=s.title;
   layout.querySelector('strong').textContent=s.summary.slice(0,94)+(s.summary.length>94?'…':'');
   layout.querySelector('span').textContent=s.cta;

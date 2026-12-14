@@ -9,6 +9,8 @@ export function studioIntent(input,prior){
  if(/\b(nao|nunca|deletar|apague|publique|publicar|execute|executar|automaticamente|sem|ou)\b/.test(q))return null;
  if(/^(?:abrir |abra )?(?:o )?estudio(?: de criacao| de jogos| jarvis)?$/.test(q))return {mode:'open'};
  if(/^(?:continuar|continue|retomar|editar|melhorar|reabrir|abrir) (?:a |o |um |meu |nosso |ultimo )?(?:jogo|game|site|projeto salvo)(?: salvo)?$/.test(q))return {mode:'resume'};
+ const edit=resumeCommand(input);
+ if(edit)return {mode:'edit',idea:input};
  if(gameConversation(input))return {mode:'new'};
  const create=/^(?:(?:quero|vamos|pode) )?(?:crie|criar|gere|gerar|faca|fazer|monte|montar|desenvolva|desenvolver|quero) (?:pra mim |para mim )?(?:(?:um|uma|o|a|meu|minha) )?(gdd|jogo|game|site|website|portfolio|landing page|cardapio|pagina de vendas)\b/.exec(q);
  const continuation=prior?.topic==='criação de jogo'&&/^(?:(?:um |de |quero |jogo |game |com )*)(?:corrida|coleta|plataforma|sobrevivencia|exploracao|labirinto|3d)/.test(q);
@@ -20,8 +22,29 @@ export function studioIntent(input,prior){
  return {mode:create?.[1]==='gdd'?'document':'proposal',idea:input};
 }
 
+export function resumeCommand(input){
+ if(typeof input!=='string'||input.length>500||/[;\r\n]/.test(input))return null;
+ const raw=input.trim().replace(/^jarvis[, ]+/i,'').replace(/[.!?]+$/,'');
+ if(/\b(nao|nunca|deletar|apague|publique|publicar|execute|executar|automaticamente|sem|ou)\b/.test(fold(raw)))return null;
+ const match=raw.match(/^(?:continuar|continue|retomar|editar|melhorar|reabrir|abrir) (?:o |meu |nosso )?(jogo|game|site|projeto) (?:chamad[oa] )?(?:"([^"]{1,64})"|“([^”]{1,64})”|([^,:]{1,64}?))(?:(?:\s+e\s+(?=adicion|alter|mud|troqu|aument|remov|diminu|coloq|deix)|\s*[:,]\s*)(.{1,260}))?$/i);
+ if(!match)return null;
+ const title=(match[2]||match[3]||match[4]).trim();
+ if(!title||/^(?:em|do|da|no|na|de|pelo|a partir de) /i.test(title))return null;
+ const noun=fold(match[1]);
+ return {title,domain:noun==='projeto'?'any':noun==='site'?'site':'game',change:match[5]||''};
+}
+export function matchProject(shelf,command){
+ return shelf.filter(entry=>{
+  const s=entry.history.at(-1).project;
+  return (command.domain==='any'||isGame(s)===(command.domain==='game'))&&fold(s.title)===fold(command.title);
+ });
+}
 export function describeStudio(intent){
  const result={...intent,label:'Abrir Estúdio',text:'O Estúdio reúne jogos, GDD, sites, código e versões locais.'};
+ if(intent.mode==='edit'){
+  const edit=resumeCommand(intent.idea);
+  return {...result,text:'Vou procurar “'+edit.title+'” entre os projetos locais do Estúdio. '+(edit.change?'Confira a proposta antes de salvar uma nova versão.':'Escolha o projeto para retomar a edição.'),label:'Localizar no Estúdio'};
+ }
  if(intent.mode==='resume')return {...result,text:'Abra os projetos salvos neste navegador ou importe o arquivo projeto.json. Você pode restaurar versões sem substituir o original.',label:'Continuar projeto'};
  if(intent.mode==='new'){
   result.text=intent.unsupported?'O modelo 3D disponível é um labirinto. A corrida e a plataforma são 2D. Escolha o modelo para começar.':

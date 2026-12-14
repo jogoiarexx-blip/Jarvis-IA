@@ -184,3 +184,109 @@ test('Bônus de passagem é preservado ao trocar de fase',()=>{
  const next=createSimulation(config,2,g.state.points,g.state.nextReward);
  assert.equal(next.state.life,4);assert.equal(next.state.shield,3);
 });
+
+import {verifyLayout,buildLayout} from '../src/studio/layout.js';
+import {readProjectFile} from '../src/studio/project-import.js';
+import {matchProject,resumeCommand} from '../src/studio/chat.js';
+
+test('Mapa manual mantém posições e não permite objetivos bloqueados',()=>{
+ const grid=Array(45).fill('.');
+ grid[0]='P';grid[8]='E';grid[16]='G';grid[22]='C';
+ const layout=grid.join(''),s=validate({...fresh('coleta'),chapters:{1:{layout}}});
+ const {state}=createSimulation(runtimeConfig(s));
+ assert.equal(state.target,1);
+ assert.equal(state.player.x,108);
+ assert.equal(state.crystals[0].x,480);
+ assert.deepEqual(readDesign(makeDocument(s),fresh()).project.chapters,s.chapters);
+ grid[1]=grid[9]='B';
+ assert.throws(()=>verifyLayout(grid.join(''),'coleta'),/isolado/);
+ assert.throws(()=>verifyLayout('P'.repeat(45),'coleta'));
+ assert.throws(()=>verifyLayout(layout,'sobrevivencia'));
+ assert.throws(()=>verifyLayout(layout,'plataforma'));
+});
+test('Caminhos do mapa acessíveis em 10 mil níveis densos',()=>{
+ for(let seed=1;seed<=5000;seed++)for(const kind of ['coleta','sobrevivencia']){
+  const target=seed%12+1,layout=buildLayout(kind,{seed,pressure:10,target});
+  const result=verifyLayout(layout,kind);
+  assert.equal(result.gems,kind==='coleta'?target:4);
+  assert.ok(result.guards>=1);
+ }
+});
+test('Importa ZIP local com dados íntegros e recusa pacote danificado',async()=>{
+ const s=propose('jogo de corrida com 5 fases e tema neon');
+ const zip=downloadPackage(compile(s));
+ assert.deepEqual(await readProjectFile(new File([zip],'modelo.zip')),s);
+ assert.deepEqual(await readProjectFile(new File([serialize(s)],'projeto.json')),s);
+ const data=new Uint8Array(await zip.arrayBuffer());
+ const index=Buffer.from(data).indexOf(Buffer.from('"format": "jarvis-studio"'));
+ assert.ok(index>0);data[index+1]^=1;
+ for(const bytes of [data,data.slice(0,-1),data.slice(0,10),new Uint8Array(56)]){
+  await assert.rejects(readProjectFile(new File([bytes],'modelo.zip')));
+ }
+});
+test('Continuação por nome não aplica alterações implícitas ou ambíguas',()=>{
+ const input='Continue o jogo Costa Turbo e adicione 2 fases';
+ assert.equal(studioIntent(input).mode,'edit');
+ const request=resumeCommand(input);
+ const game=fresh('corrida'),site={...fresh('portfolio'),title:game.title};
+ const shelf=[game,site].map(project=>({history:[{project}]}));
+ assert.equal(matchProject(shelf,request).length,1);
+ assert.equal(propose(request.change,game).stages,5);
+ assert.equal(game.stages,3);
+ assert.equal(matchProject([...shelf,shelf[0]],request).length,2);
+ assert.equal(resumeCommand('Continue o jogo Costa Turbo e publique'),null);
+});
+test('Comandos de site preservam o modelo e editam dados específicos',()=>{
+ const s=fresh('cardapio');
+ const updated=propose('adicione produto Trufa | Doces | Cacau | 5,90',s);
+ assert.equal(updated.kind,s.kind);assert.equal(siteItems(updated).at(-1).cents,590);
+ assert.equal(propose('botão para Ver ofertas',updated).cta,'Ver ofertas');
+ assert.equal(propose('contato: exemplo@example.com',s).contact,'exemplo@example.com');
+ assert.throws(()=>validate({...s,photos:{hero:'data:text/plain;base64,SG9sYQ=='}}));
+ assert.throws(()=>validate({...s,photos:{0:'data:image/webp;base64,AAAA'}}));
+});
+
+import {publicPage,publicPackage} from '../src/studio/showcase.js';
+import {story} from '../src/studio/narrative.js';
+
+test('Proposta aceita números por extenso, roteiro e mudanças visuais',()=>{
+ const s=propose('Crie um jogo de corrida chamado Pista Azul, com quatro fases, carro amarelo, chuva e protagonista Luan.');
+ assert.equal(s.stages,4);assert.equal(s.weather,'chuva');assert.equal(s.skin,'#ffcf34');assert.equal(story(s).hero,'Luan');
+ const updated=propose('Adicione duas fases',s);
+ assert.equal(updated.stages,6);
+ const doc=makeDocument(updated),restored=readDesign(doc,fresh('coleta')).project;
+ assert.equal(restored.skin,s.skin);assert.equal(restored.hero,s.hero);assert.equal(restored.weather,s.weather);
+ assert.match(doc,/Plano de produção/);
+ assert.throws(()=>validate({...s,skin:'url(e)' }));
+});
+test('A página pública exclui notas do editor e preserva as chamadas para jogar',async()=>{
+ const s={...fresh(),notes:'Somente no projeto',title:'<teste>'};
+ const photo='data:image/png;base64,YWJjZA==';
+ const html=publicPage(s,photo);
+ assert.ok(html.includes('&lt;teste&gt;')&&html.includes('href="jogar.html"'));
+ assert.ok(!html.includes(s.notes));
+ assert.ok(!publicPage(s,photo,true).includes('href="jogar.html"'));
+ assert.throws(()=>publicPage(s,'javascript:alert(1)'));
+ const bytes=await publicPackage(s,photo).arrayBuffer();
+ assert.equal(new DataView(bytes).getUint16(bytes.byteLength-12,true),2);
+ assert.ok(!new TextDecoder().decode(bytes).includes(s.notes));
+});
+test('Cardápio de pizzaria usa o produto solicitado',()=>{
+ const s=propose('Crie um site para uma pizzaria chamada Casa da Massa');
+ assert.equal(s.kind,'cardapio');assert.equal(s.title,'Casa da Massa');
+ assert.match(compile(s).standalone,/Margherita/);
+});
+test('Dobro de cristais só vale na fase premiada',()=>{
+ const config=runtimeConfig({...fresh('coleta'),goal:1});
+ for(const [value,score] of [[true,200],[false,100]]){
+  const game=createSimulation(config,1,0,{double:value});
+  Object.assign(game.state.player,game.state.crystals[0]);
+  game.step(1/60);
+  assert.equal(game.state.points,score);
+ }
+});
+test('O formato inicial do estúdio abre sem perder parâmetros',()=>{
+ const s=fresh('corrida'),legacy={...s};
+ for(const key of ['skin','weather','rewards','hero','premise','ending','photos'])delete legacy[key];
+ assert.deepEqual(validate(legacy),s);
+});

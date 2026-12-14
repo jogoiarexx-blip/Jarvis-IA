@@ -1,6 +1,9 @@
+import {story} from './narrative.js';
+import {sourceKit} from './source-kit.js';
 import {isGame,isCanvas,kinds,palettes,validate,compileRules,serialize,siteItems} from './model.js';
 import {makeDocument,design,stagePlan} from './documents.js';
 import {runLogic,parseLogic} from './logic.js';
+import {populateField} from './layout.js';
 import {createSimulation} from './simulation.js';
 import {illustrator} from './art.js';
 import {playCSS,playBody,bootGame} from './player.js';
@@ -28,13 +31,13 @@ function worldBody(s){
 }
 export function runtimeConfig(s){
  const {kind,title,seed,speed,lives,quality,theme}=s;
- if(isCanvas(s))return {kind,title,seed,speed,lives,quality,theme,colors:palettes[theme].slice(1),rules:compileRules(s.rules),logic:parseLogic(s.logic),levels:stagePlan(s).map(stage=>({...stage,colors:palettes[stage.theme].slice(1)})),label:kinds[kind],objective:design[kind].objective};
- if(isGame(s))return {title,seed,accent:palettes[theme][5].slice(1).match(/../g).map(h=>parseInt(h,16)/255),quality:quality==='low'?'low':'medium',size:s.size,crystals:s.goal};
+ if(isCanvas(s))return {kind,title,skin:s.skin,weather:s.weather,rewards:s.rewards,story:story(s),seed,speed,lives,quality,theme,colors:palettes[theme].slice(1),rules:compileRules(s.rules),logic:parseLogic(s.logic),levels:stagePlan(s).map(stage=>({...stage,colors:palettes[stage.theme].slice(1)})),label:kinds[kind],objective:design[kind].objective};
+ if(isGame(s))return {title,seed,ending:story(s).ending,accent:palettes[theme][5].slice(1).match(/../g).map(h=>parseInt(h,16)/255),quality:quality==='low'?'low':'medium',size:s.size,crystals:s.goal};
  return {title,kind,contact:s.contact,rows:siteItems(s)};
 }
 function baseSources(s,config){
  if(isCanvas(s))return {body:playBody,css:playCSS,
-  parts:{'logic.js':runLogic.toString(),'simulation.js':createSimulation.toString(),'art.js':illustrator.toString(),'main.js':bootGame.toString()+'\nbootGame(config,createSimulation,illustrator);'}};
+  parts:{'logic.js':runLogic.toString(),'simulation.js':populateField.toString()+'\n'+createSimulation.toString(),'art.js':illustrator.toString(),'main.js':bootGame.toString()+'\nbootGame(config,createSimulation,illustrator);'}};
  if(isGame(s))return {body:worldBody(s),css:worldStyle,parts:{'simulation.js':createWorld3d.toString(),'main.js':bootWorld3d.toString()+'\nbootWorld3d(config,createWorld3d);'}};
  const [ink,shade,hot,sun,mint]=palettes[s.theme].slice(1);
  return {body:siteBody({...s,rows:config.rows},esc),
@@ -59,7 +62,7 @@ export function compile(project,{start=1}={}){
  }
  const html=standalone=>{
   const src=standalone?"'unsafe-inline'":"'self'";
-  const policy="default-src 'none'; script-src "+src+"; style-src "+src+"; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'";
+  const policy="default-src 'none'; script-src "+src+"; style-src "+src+"; img-src data:; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'";
   const tags=Object.entries(scripts).map(([name,code])=>standalone?'<script>\n'+code+'\n</script>':'<script src="./src/'+name+'"></script>').join('\n');
   return '<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
    '<meta http-equiv="Content-Security-Policy" content="'+policy+'"><title>'+esc(s.title)+'</title>\n'+
@@ -69,11 +72,12 @@ export function compile(project,{start=1}={}){
  const standalone=html(true);
  const files={'index.html':html(false),'style.css':css};
  for(const [name,code] of Object.entries(scripts))files['src/'+name]=code;
+ Object.assign(files,sourceKit(Object.keys(scripts),s.kind));
  files['projeto.json']=serialize(s);
  if(isCanvas(s)&&s.logic)files['eventos.txt']=s.logic;
  files[isGame(s)?'GDD.md':'BRIEFING.md']=doc;
  files['LEIA-ME.md']=['# '+s.title,'','Abra offline.html diretamente no navegador. Para editar os arquivos separados, sirva esta pasta por HTTP local e abra index.html. O site também funciona no GitHub Pages.',
- '','O arquivo offline.html é uma cópia independente e não acompanha edições feitas em src/.',
+ '','Para editar fora do Estúdio, instale Node.js 20 ou superior. Não há dependências. Execute npm test na pasta do ZIP extraído para verificar a sintaxe e a inclusão de scripts. Depois, npm run build atualiza offline.html com o HTML, CSS e JavaScript editados. A ferramenta espera os nomes, os links e a ordem dos scripts originais.',
  '','Reabra projeto.json no Estúdio do Jarvis para continuar a edição por parâmetros. O projeto JSON guarda dados, não alterações externas em HTML, CSS ou JavaScript.',
  '','O arquivo de configuração é carregado antes dos outros scripts. Valide os arquivos de código com node --check antes de distribuir.',
  isGame(s)?design[s.kind].controls:'Revise o conteúdo de demonstração e confirme seus canais de contato antes de divulgar.'].join('\n');

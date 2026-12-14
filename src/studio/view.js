@@ -1,4 +1,6 @@
 import {scripts,parseLogic,runLogic} from './logic.js';
+import {buildLayout,symbols,verifyLayout} from './layout.js';
+import {story} from './narrative.js';
 import {stagePlan,targetRange,resizeChapters} from './campaign.js';
 import {fresh,kinds,limits,isCanvas,palettes,isGame,fields,validate,changes,switchKind,deserialize} from './model.js';
 import {makeDocument,readDesign,propose,detectKind} from './documents.js';
@@ -16,7 +18,8 @@ const make=(tag,text,cls)=>{
  if(cls)el.className=cls;
  return el;
 };
-let stack=historyStack(fresh()),session=null,saved=stack.current,tab='visual';
+const initialKind=new URLSearchParams(location.search).get('modelo');
+let stack=historyStack(fresh(initialKind&&Object.hasOwn(kinds,initialKind)?initialKind:'corrida')),session=null,saved=stack.current,tab='visual';
 let timer,pending=false,edited=false,programChanged=false,build=null,draftTimer;
 const current=()=>stack.current;
 const dirty=()=>pending||edited||programChanged||!saved||changes(saved,current()).length>0;
@@ -70,13 +73,13 @@ function refreshCap(){
  $('runHelp').textContent=help;
  $('viewport').classList.toggle('site',!isGame(s));
  $('mode').textContent=isGame(s)?(isCanvas(s)?'Canvas 2D':'WebGL'):'Responsivo';
- $('idea').placeholder=isGame(s)?'Ex.: adicione 2 fases, tema neon e 5 vidas':'Ex.: renomear para Estúdio Horizonte, tema azul';
+ $('idea').placeholder=s.kind==='labirinto'?'Ex.: 6 cristais, tema neon e semente 218':isGame(s)?'Ex.: adicione 2 fases, tema neon e 5 vidas':s.kind==='cardapio'?'Ex.: adicione item Trufa | Doces | Chocolate | 5,90':'Ex.: renomear para Estúdio Horizonte, tema azul';
 }
 function status(){
  $('projectStatus').textContent=session?'Versão '+session.number+(dirty()?' · Em edição':' · Salva'):'Rascunho local';
  $('name').textContent=current().title;
- $('undo').disabled=!stack.canUndo&&!pending;
- $('redo').disabled=!stack.canRedo||pending;
+ $('undo').disabled=!stack.canUndo&&!pending&&!edited;
+ $('redo').disabled=!stack.canRedo||pending||edited;
 }
 function updateFields(){
  const s=current(),game=isGame(s);
@@ -94,10 +97,18 @@ function updateFields(){
  props.goal.max=String(s.kind==='labirinto'?8:12);
  $('durationLabel').firstElementChild.textContent=s.kind==='corrida'?'Trecho (s base)':'Duração (s)';
  $('format').textContent='Uma linha por item. Nome | Categoria | Descrição'+(s.kind==='cardapio'?' | Preço':'');
+ $('narrative').hidden=!game;
+ for(const id of ['hero','premise','ending']){
+  $(id).value=s[id];
+  if(game)$(id).placeholder=story(s)[id];
+ }
  $('notes').value=s.notes;$('rules').value=s.rules;
  $('ruleBox').hidden=$('logicPanel').hidden=!isCanvas(s);
  $('logic').value=s.logic;$('logicReport').textContent='';programChanged=false;
  $('editLevels').hidden=!isCanvas(s);
+ $('editSite').hidden=game;
+ props.items.readOnly=Object.keys(s.photos).some(k=>k!=='hero');
+ if(props.items.readOnly)$('format').textContent='Edite os cartões pelo botão de conteúdo para manter as fotos na ordem correta.';
  $('docTab').textContent=game?'GDD':'Briefing';
  $('docName').textContent=game?'Documento de design':'Briefing do site';
  $('docEdit').hidden=!game;
@@ -127,6 +138,7 @@ function commit(){
  const data={...current()};
  for(const el of form.querySelectorAll('[name]'))data[el.name]=Object.hasOwn(limits,el.name)?el.valueAsNumber:el.value;
  data.chapters=resizeChapters(data.chapters,data.stages);
+ for(const id of ['hero','premise','ending'])data[id]=$(id).value;
  data.notes=$('notes').value;
  data.rules=$('rules').value;
  try{
@@ -182,7 +194,7 @@ $('kind').onchange=guard(()=>{
 });
 on('gameKind',()=>{if(!isGame(current()))setKind('corrida');});
 on('siteKind',()=>{if(isGame(current()))setKind('portfolio');});
-for(const el of [...form.querySelectorAll('input,textarea,select:not(#kind)'),$('notes'),$('rules')]){
+for(const el of [...form.querySelectorAll('input,textarea,select:not(#kind)'),$('notes'),$('rules'),$('hero'),$('premise'),$('ending')]){
  el.addEventListener('input',()=>{pending=true;stop();status();});
  el.addEventListener('change',guard(commit));
 }
@@ -227,10 +239,14 @@ function review(next,notice='',asNew=false){
  const diff=make('div');
  for(const k of Object.keys(fields)){
   if(!asNew&&!list.includes(fields[k]))continue;
-  if(asNew&&(!['title','kind','theme','summary','stages','goal','speed','difficulty','lives','notes'].includes(k)||(!isGame(data)&&!['title','kind','theme','summary','notes'].includes(k))))continue;
+  if(asNew&&(!['title','kind','theme','summary','notes'].includes(k)&&JSON.stringify(fresh(data.kind)[k])===JSON.stringify(data[k])))continue;
   const row=make('div',undefined,'listItem'),info=make('div');
-  const val=s=>k==='chapters'?JSON.stringify(s.chapters):k==='kind'?kinds[s.kind]:k==='theme'?palettes[s.theme][0]:String(s[k]||'—');
-  info.append(make('b',fields[k]),make('p',(asNew?'':val(current())+' → ')+val(data)));
+  const val=s=>k==='photos'?Object.keys(s.photos).length+' foto(s)':k==='chapters'?JSON.stringify(s.chapters):k==='kind'?kinds[s.kind]:k==='theme'?palettes[s.theme][0]:String(s[k]||'—');
+  const short=text=>text.length>360?text.slice(0,357)+'…':text;
+  info.append(make('b',fields[k]),make('p',(asNew?'':short(val(current()))+' → ')+short(val(data))));
+  if(val(data).length>360){
+   const detail=make('details');detail.append(make('summary','Mostrar campo completo'),make('pre',val(data)));info.append(detail);
+  }
   row.append(info);diff.append(row);
  }
  const confirmButton=button(asNew?'Criar projeto':'Aplicar alterações',()=>{
@@ -254,6 +270,22 @@ function newStarter(initial=''){
  kind.setAttribute('aria-label','Modelo do novo projeto');
  kind.add(new Option('Identificar pelo pedido',''));
  for(const [k,v] of Object.entries(kinds))kind.add(new Option(v,k));
+ const gallery=make('div',undefined,'templates');
+ const highlight=()=>{
+  const marked=kind.value||detectKind(idea.value);
+  for(const b of gallery.children)b.setAttribute('aria-pressed',String(marked===b.dataset.kind));
+ };
+ for(const [id,name] of Object.entries(kinds)){
+  const sample=fresh(id);
+  const b=button('',()=>{kind.value=kind.value===id?'':id;highlight();});
+  b.dataset.kind=id;
+  const preview=make('div',undefined,'thumbnail');
+  preview.innerHTML='<canvas width="320" height="180"></canvas><div id="caption" hidden><small></small><strong></strong></div>';
+  cover(sample,preview);preview.querySelector('#caption').remove();
+  b.append(preview,make('span',name));gallery.append(b);
+ }
+ kind.onchange=idea.oninput=highlight;
+ highlight();
  const next=button('Revisar projeto',()=>{
   if(!kind.value&&!detectKind(idea.value))throw Error('Escolha um modelo compatível com sua ideia.');
   const base=kind.value||detectKind(idea.value);
@@ -265,17 +297,19 @@ function newStarter(initial=''){
     next={...chosen,...Object.fromEntries(Object.entries(next).filter(([k,v])=>k!=='kind'&&v!==before[k]))};
    }
   }
+  if(next.kind==='labirinto')next.stages=1;
   review(next,'O modelo interpreta os parâmetros disponíveis. Confira os dados e ajuste o conteúdo de exemplo.',true);
  },'primary');
- dialog('Novo projeto',make('p','Descreva a ideia ou escolha um dos oito modelos.','help'),idea,kind,next,
+ dialog('Novo projeto',make('p','Descreva a ideia ou escolha um dos oito modelos.','help'),idea,gallery,kind,next,
   option('A partir de um GDD','Carregar .md ou .txt e conferir os campos reconhecidos.',()=>pick('design',true)),
-  option('Continuar de um arquivo','Reabrir projeto.json exportado pelo estúdio.',()=>pick('json')));
+  option('Continuar de um arquivo','Reabrir o ZIP ou JSON exportado pelo Estúdio.',()=>pick('json')));
 }
 on('newProject',()=>newStarter());
+on('models',()=>newStarter());
 function docDownload(){commit();download(isGame(current())?'GDD.md':'BRIEFING.md',makeDocument(current()),'text/markdown');}
 on('downloadDoc',docDownload);
 function documentEditor(raw,asNew){
- const text=make('textarea',undefined,'mono');text.value=raw;text.rows=18;text.maxLength=60000;
+ const text=make('textarea',undefined,'mono');text.value=raw;text.rows=18;text.maxLength=90000;
  text.setAttribute('aria-label','GDD em Markdown');
  const desc=make('p','Edite os campos no início e as anotações no fim. As seções de sistemas e progressão são reconstruídas pelos parâmetros.','note');
  const next=button('Ler parâmetros',()=>{
@@ -289,13 +323,16 @@ on('editDoc',()=>{commit();documentEditor(makeDocument(current()),false);});
 on('loadDoc',()=>pick('design'));
 function pick(type,asNew=false){
  const input=$('file');
- input.accept=type==='design'?'.txt,.md,.markdown':'.json';input.value='';
+ input.accept=type==='design'?'.txt,.md,.markdown':'.json,.zip';input.value='';
  input.onchange=guard(async()=>{
   const f=input.files[0];if(!f)return;
-  if(f.size>240000)throw Error('Arquivo acima de 240 KB.');
-  const text=await f.text();
-  if(type==='design')documentEditor(text,asNew);
-  else review(deserialize(text),'O projeto abre como cópia independente. Salve para incluí-lo no navegador.',true);
+  if(type==='design'){
+   if(f.size>240000)throw Error('Arquivo grande demais para o editor.');
+   documentEditor(await f.text(),asNew);
+  }else{
+   const {readProjectFile}=await import('./project-import.js');
+   review(await readProjectFile(f),'O projeto abre como cópia independente. Em ZIP, só os dados de projeto.json são lidos. Edições externas no código não são importadas.',true);
+  }
  });
  input.click();
 }
@@ -339,11 +376,22 @@ for(const b of all('[data-rule]'))b.onclick=guard(()=>{
  const s=current();
  apply({...s,rules:[s.rules,b.dataset.rule].filter(Boolean).join('\n')});
 });
+async function gamePage(s){
+ const {publicPage,publicPackage}=await import('./showcase.js');
+ const photo=$('cover').toDataURL('image/webp',.92);
+ const f=make('iframe');
+ f.title='Apresentação pública do jogo';
+ f.setAttribute('sandbox','');f.srcdoc=publicPage(s,photo,true);
+ dialog('Site do jogo',make('p','Confira a apresentação. Os botões Jogar e Baixar funcionam no ZIP extraído. As notas de desenvolvimento ficam fora do site.','help'),f,
+  button('Baixar site com jogo',()=>download(fileName()+'-site.zip',publicPackage(s,photo)),'primary'),
+  button('Voltar à exportação',exportMenu));
+}
 function exportMenu(){
  commit();
  const s=current(),build=getBuild();
  dialog('Exportar '+s.title,
   option('Projeto completo · ZIP','Arquivos editáveis, HTML independente, documento e JSON.',()=>download(fileName()+'.zip',downloadPackage(build))),
+  ...(isGame(s)?[option('Site do jogo · ZIP','Página de apresentação com capa, história, controles e acesso ao jogo.',()=>gamePage(s))]:[]),
   option('Abrir offline · HTML','Um arquivo independente, sem instalação. '+(build.bytes/1024).toFixed(1)+' KiB.',()=>download(fileName()+'.html',build.standalone,'text/html')),
   option('Continuar depois · JSON','Reabra o projeto em qualquer outro navegador com o Jarvis.',()=>download('projeto.json',build.files['projeto.json'],'application/json')),
   option((isGame(s)?'GDD':'Briefing')+' · Markdown','Inclui suas anotações de desenvolvimento.',docDownload),
@@ -383,7 +431,7 @@ function showVersions(){
 }
 function projectMenu(){
  const body=make('div');
- dialog('Seus projetos',option('Importar projeto.json','Abrir uma cópia exportada.',()=>pick('json')),body);
+ dialog('Seus projetos',option('Importar ZIP ou projeto.json','Abrir uma cópia exportada.',()=>pick('json')),body);
  const draft=readDraft(localStorage);
  if(draft)body.append(option('Recuperar rascunho · '+draft.project.title,date(draft.date),()=>{
   if(!discardOK())return;
@@ -421,11 +469,29 @@ display();
 async function fromChat(){
  const key='jarvis.studio.transfer.1';
  const raw=sessionStorage.getItem(key);
- if(!raw)return;
+ if(!raw){if(location.hash==='#novo')newStarter();else if(location.hash==='#projetos')projectMenu();return;}
  sessionStorage.removeItem(key);
  const request=JSON.parse(raw);
- if(typeof request.idea!=='string'||request.idea.length>60000)return;
+ if(typeof request.idea!=='string'||request.idea.length>90000)return;
  if(request.mode==='resume')return projectMenu();
+ if(request.mode==='edit'){
+  const {resumeCommand,matchProject}=await import('./chat.js');
+  const command=resumeCommand(request.idea);
+  if(!command)return;
+  const matches=matchProject(loadShelf(localStorage),command);
+  if(matches.length!==1){
+   projectMenu();
+   $('dialogError').textContent=matches.length?'Há vários projetos com esse nome. Selecione uma versão.':'Projeto não localizado. Abra um projeto salvo ou importe o ZIP.';
+   return;
+  }
+  const {id,history}=matches[0],v=history.at(-1);
+  reset(v.project,{id,number:v.number},v.project);
+  if(command.change){
+   $('idea').value=command.change;
+   review(propose(command.change,v.project),'Proposta para a versão '+v.number+'. Confira os dados antes de aplicar e salvar.');
+  }
+  return;
+ }
  if(request.mode==='new')return newStarter(request.idea);
  if(request.mode==='import')return documentEditor(request.idea,true);
  if(request.mode==='proposal'||request.mode==='document'){
@@ -450,7 +516,59 @@ function editCampaign(){
  const section=make('div',undefined,'numbers chapter');
  const stages=rows.map(row=>({...row}));
  const controls={};
- let index=0;
+ const tileMode=['coleta','sobrevivencia'].includes(base.kind);
+ const custom=rows.map(x=>!!base.chapters[x.level]?.layout);
+ const canvas=make('div',undefined,'tileEdit');
+ const tileBar=make('div',undefined,'tileBar');
+ const grid=make('div',undefined,'tileGrid');
+ const validation=make('p',undefined,'note');
+ let index=0,brush='C';
+ const paint=i=>{
+  const stage=stages[index];
+  const cells=stage.layout.split('');
+  if(cells[i]===brush)return;
+  if(cells[i]==='P'||cells[i]==='E')throw Error('Para mover o início ou a saída, selecione a ferramenta e toque em uma casa vazia.');
+  if(brush==='P'||brush==='E')cells[cells.indexOf(brush)]='.';
+  cells[i]=brush;stage.layout=cells.join('');custom[index]=true;
+  drawGrid();
+ };
+ function drawGrid(){
+  if(!tileMode)return;
+  const stage=stages[index];
+  $('dialogError').textContent='';
+  if(!custom[index]){
+   if(!Number.isSafeInteger(stage.seed)||!Number.isSafeInteger(stage.target)||stage.target>max||stage.target<min||!Number.isSafeInteger(stage.pressure))return;
+   stage.layout=buildLayout(base.kind,stage);
+  }
+  grid.replaceChildren();
+  for(const [i,mark] of stage.layout.split('').entries()){
+   const [icon,label]=symbols[mark];
+   const b=button(icon,()=>paint(i));
+   b.setAttribute('aria-label',label+' na coluna '+(1+i%9)+', linha '+(1+Math.floor(i/9)));
+   b.dataset.mark=mark;
+   grid.append(b);
+  }
+  if(base.kind==='coleta'){
+   controls.target.readOnly=custom[index];
+   if(custom[index])controls.target.value=stage.target=stage.layout.split('C').length-1;
+  }
+  try{
+   const info=verifyLayout(stage.layout,base.kind);
+   validation.className='note';
+   validation.textContent=(custom[index]?'Manual':'Pela semente')+' · '+info.gems+' cristais · '+info.guards+' guardas · Caminhos acessíveis';
+  }catch(err){validation.className='error';validation.textContent=err.message;}
+ }
+ if(tileMode){
+  for(const [key,[icon,name]] of Object.entries(symbols)){
+   if(key==='E'&&base.kind!=='coleta')continue;
+   const b=button(icon+' '+name,()=>{
+    brush=key;
+    for(const control of tileBar.children)control.setAttribute('aria-pressed',String(control===b));
+   });
+   b.dataset.brush=key;b.setAttribute('aria-pressed',String(key===brush));tileBar.append(b);
+  }
+  canvas.append(make('b','Mapa da fase'),make('p','Escolha um objeto e toque nas casas. O mapa manual substitui a distribuição da semente.','note'),tileBar,grid,validation);
+ }else canvas.hidden=true;
  function field(key,name,type='text',low,high){
   const el=make(type==='select'?'select':'input');
   const label=make('label',name);
@@ -459,7 +577,7 @@ function editCampaign(){
   if(type==='number'){el.min=low;el.max=high;}
   if(type==='text')el.maxLength=44;
   el.dataset.chapter=key;controls[key]=el;
-  el.oninput=()=>{stages[index][key]=type==='number'?el.valueAsNumber:el.value;};
+  el.oninput=()=>{stages[index][key]=type==='number'?el.valueAsNumber:el.value;if(['seed','target','pressure'].includes(key))drawGrid();};
   label.append(el);section.append(label);
  }
  field('name','Nome da fase');field('theme','Tema','select');
@@ -471,11 +589,19 @@ function editCampaign(){
   for(const item of stages)picker.add(new Option(item.level+' · '+item.name,item.level));
   picker.selectedIndex=index;
   for(const [key,el] of Object.entries(controls))el.value=stages[index][key];
+  drawGrid();
  }
  function collect(){
   const chapters={};
   for(let i=0;i<stages.length;i++){
    const overrides=Object.fromEntries(Object.entries(stages[i]).filter(([k,v])=>defaults[i][k]!==v));
+   if(tileMode){
+    if(!custom[i])delete overrides.layout;
+    else{
+     overrides.layout=stages[i].layout;
+     if(base.kind==='coleta')delete overrides.target;
+    }
+   }
    if(Object.keys(overrides).length)chapters[i+1]=overrides;
   }
   return validate({...base,chapters});
@@ -483,14 +609,19 @@ function editCampaign(){
  picker.onchange=()=>{index=picker.selectedIndex;draw();};
  draw();
  const actions=make('div',undefined,'actions');
- actions.append(button('Usar padrão',()=>{stages[index]={...defaults[index]};draw();}),
+ actions.append(button('Usar padrão',()=>{stages[index]={...defaults[index]};custom[index]=false;draw();}),
   button('Testar fase',()=>{
    const test=collect();
    apply(test);close();runPreview(index+1);
   }),button('Aplicar fases',()=>{apply(collect());close();toast('Campanha atualizada.');},'primary'));
- dialog('Direção de fases',make('p','Mude uma fase por vez. Valores personalizados substituem os ajustes gerais dessa fase. Testar aplica as edições e inicia uma prévia a partir da fase escolhida.','help'),picker,section,actions);
+ dialog('Direção de fases',make('p','Mude uma fase por vez. Valores personalizados substituem os ajustes gerais dessa fase. Testar aplica as edições e inicia uma prévia a partir da fase escolhida.','help'),picker,section,canvas,actions);
 }
 on('editLevels',editCampaign);
+on('editSite',async()=>{
+ commit();
+ const {editSite}=await import('./site-editor.js');
+ editSite(current(),{make,button,dialog,close,apply});
+});
 
 function logicChanged(){
  programChanged=$('logic').value.trim()!==current().logic;

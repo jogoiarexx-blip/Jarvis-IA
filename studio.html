@@ -49,9 +49,13 @@
      <label data-for="labirinto">Dimensão ímpar<input name="size" type="number" step="2"></label>
      <label data-for="game">Semente<input name="seed" type="number"></label>
     </div>
+    <label data-for="canvas">Cor do jogador<input type="color" name="skin"></label>
+    <label data-for="canvas">Clima<select name="weather"><option value="tema">Pelo tema</option><option value="limpo">Céu limpo</option><option value="neve">Neve</option><option value="chuva">Chuva</option></select></label>
+    <label data-for="canvas">Bônus entre fases<select name="rewards"><option value="escolha">Escolher um bônus</option><option value="nenhuma">Desligado</option></select></label>
     <label data-for="game">Qualidade<select name="quality"><option value="auto">Automática</option><option value="low">Econômica</option><option value="high">Alta</option></select></label>
     <label data-for="site">Texto do botão<input name="cta" maxlength="42"></label>
     <label data-for="site">Contato opcional<input name="contact" placeholder="E-mail ou 55 + DDD e telefone" maxlength="120"></label>
+    <button type="button" id="editSite" hidden>Editar cartões e fotos</button>
     <label data-for="site">Conteúdo do site<span id="format"></span><textarea name="items" rows="7" maxlength="6000"></textarea></label>
    </div>
   </form>
@@ -93,7 +97,7 @@
      </div>
      <iframe id="preview" sandbox="allow-scripts" title="Prévia isolada do projeto" referrerpolicy="no-referrer" hidden></iframe>
     </div>
-    <div class="frameBar bottom"><span id="metrics"></span><button class="small" id="stop" hidden>■ Parar prévia</button><span id="mode">HTML offline</span></div>
+    <div class="frameBar bottom"><span id="metrics"></span><button class="small" id="stop" hidden>■ Parar prévia</button><button class="small" id="models">Modelos ↗</button><span id="mode">HTML offline</span></div>
    </div>
    <p class="help" id="runHelp"></p>
    <div class="prompt">
@@ -105,7 +109,14 @@
   <div id="doc" class="pane" hidden>
    <article class="panel">
     <div class="line"><h2 id="docName">Documento de design</h2><button id="downloadDoc">Baixar .md</button></div>
-    <label>Anotações de desenvolvimento<textarea id="notes" rows="4" maxlength="12000" placeholder="História, personagens, pedidos futuros e restrições"></textarea></label>
+    <details id="narrative">
+     <summary>Roteiro e personagens</summary>
+     <p class="note">Use as sugestões ou escreva a história do seu jogo. Os campos vazios usam o roteiro do tema. A história orienta a apresentação, sem alterar o desenho dos personagens.</p>
+     <label>Protagonista<input id="hero" maxlength="64"></label>
+     <label>Premissa<input id="premise" maxlength="360"></label>
+     <label>Desfecho<input id="ending" maxlength="240"></label>
+    </details>
+    <label>Anotações de desenvolvimento<textarea id="notes" rows="4" maxlength="60000" placeholder="História, personagens, pedidos futuros e restrições"></textarea></label>
     <p class="note" id="notesHelp">Use os ajustes para mudar as mecânicas. As anotações entram no documento.</p>
     <div class="actions" id="docEdit"><button id="editDoc">Editar GDD</button><button id="loadDoc">Importar .md / .txt</button></div>
     <pre id="documentText"></pre>

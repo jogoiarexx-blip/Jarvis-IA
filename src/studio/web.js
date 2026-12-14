@@ -15,6 +15,18 @@ function cake(n,round){
  const pastry=round?cookie:brown;
  return '<ellipse cx="253" cy="267" rx="180" ry="68" fill="#361618" opacity=".18"/><ellipse cx="240" cy="248" rx="190" ry="75" fill="#e6b895"/><ellipse cx="240" cy="239" rx="190" ry="73" fill="#fff1d7"/><ellipse cx="240" cy="236" rx="157" ry="56" fill="#efd2aa"/>'+pastry(187,184,-14)+pastry(288,193,14)+pastry(237,111,-4)+dots(235,250,145,18);
 }
+function pizza(n){
+ const pie='<ellipse cx="240" cy="208" rx="171" ry="127" fill="#9a4928" opacity=".23"/><circle cx="240" cy="177" r="153" fill="#ad542b"/><circle cx="240" cy="169" r="151" fill="#ec9c46"/><circle cx="240" cy="169" r="132" fill="#c34123"/><circle cx="240" cy="169" r="121" fill="#ffdb78"/>';
+ const toppings=Array.from({length:26},(_,i)=>{
+  const a=i*2.4+n,r=Math.sqrt(i)*21,x=Math.round(240+r*Math.cos(a)),y=Math.round(169+r*Math.sin(a));
+  return '<g transform="translate('+x+' '+y+') rotate('+(i*36)+')">'+
+   (i%3===0?'<path d="M-5 0Q-18 -16 9 -21Q20 6-5 0" fill="#407951"/>':i%3===1?'<circle r="15" fill="#fff4ca"/>':'<circle r="18" fill="#de502c"/><circle r="11" fill="none" stroke="#ff8753" stroke-width="2"/>')+'</g>';
+ }).join('');
+ return pie+toppings+Array.from({length:4},(_,i)=>'<path d="M85 169h310" transform="rotate('+(i*45+17)+' 240 169)" stroke="#9c4921" opacity=".34" stroke-width="3"/>').join('');
+}
+export function menuArt(s){
+ return /pizza|margherita/i.test(s.title+' '+s.summary+' '+s.items);
+}
 function graphic(kind,n){
  if(kind==='cardapio')return cake(n,n%2===0);
  if(kind==='produto'){
@@ -30,18 +42,19 @@ function graphic(kind,n){
  if(motif===1)return '<g transform="translate(240 175)">'+Array.from({length:14},(_,i)=>'<rect x="-44" y="-152" width="88" height="160" rx="40" fill="'+(i%2?'var(--b)':'var(--a)')+'" transform="rotate('+i*360/14+')" />').join('')+'<circle r="53" fill="var(--ink)"/></g>';
  return Array.from({length:10},(_,i)=>'<rect x="'+(50+i*29)+'" y="'+(60+Math.sin(i*.65)*35)+'" rx="42" width="126" height="204" transform="rotate(-15 240 170)" fill="'+['var(--shade)','var(--a)','var(--b)'][i%3]+'" stroke="var(--ink)" stroke-width="3"/>').join('');
 }
-export function illustration(kind,n=0){
- return '<svg viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+graphic(kind,n)+'</svg>';
+export function illustration(kind,n=0,pizzeria=false){
+ return '<svg viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+(pizzeria?pizza(n):graphic(kind,n))+'</svg>';
 }
 export function siteBody(s,esc){
  const menu=s.kind==='cardapio',studio=s.kind==='portfolio';
  const section=menu?'Cardápio':studio?'Projetos':'Recursos';
  const groups=[...new Set(s.rows.map(x=>x.category))];
  const filters=s.rows.length>1?'<div class="filters">'+['Tudo',...groups].map((name,i)=>'<button data-filter="'+(i-1)+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div>':'';
+ const photo=(key,alt,fallback)=>s.photos[key]?'<img loading="'+(key==='hero'?'eager':'lazy')+'" src="'+s.photos[key]+'" alt="'+esc(alt)+'">':fallback;
  const cards=s.rows.map((item,i)=>{
-  const img=menu?cake(i+1,/cookie|biscoito/i.test(item.title)):graphic(s.kind,i+1);
+  const img=menu?(menuArt(s)?pizza(i):cake(i+1,/cookie|biscoito/i.test(item.title))):graphic(s.kind,i+1);
   const price=menu?'<strong>'+new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(item.cents/100)+'</strong><button class="pill" data-add="'+i+'" aria-label="Adicionar '+esc(item.title)+'">+ Adicionar</button>':'';
-  return '<article data-group="'+groups.indexOf(item.category)+'"><div class="thumb tone'+(i%3)+'"><svg viewBox="0 0 480 350" aria-hidden="true">'+img+'</svg></div>'+
+  return '<article data-group="'+groups.indexOf(item.category)+'"><div class="thumb tone'+(i%3)+'">'+photo(i,item.title,'<svg viewBox="0 0 480 350" aria-hidden="true">'+img+'</svg>')+'</div>'+
    '<div class="copy"><small>'+esc(item.category)+'</small><h3>'+esc(item.title)+'</h3><p>'+esc(item.description)+'</p>'+
    (menu?'<div class="buy">'+price+'</div>':'<a href="#contato">Falar sobre '+esc(item.title)+' ↗</a>')+'</div></article>';
  }).join('');
@@ -51,7 +64,7 @@ export function siteBody(s,esc){
  const bag=menu?'<dialog><header><h2>Sacola</h2><button id="close" aria-label="Fechar sacola">×</button></header><div id="lines"></div><p id="total" aria-live="polite"></p><textarea readonly id="order" aria-label="Resumo para copiar"></textarea><button class="pill" id="copy">Copiar pedido</button><p id="feedback" role="status"></p></dialog>':'';
  return '<header id="inicio"><a class="brand" href="#inicio"><i>✳</i> '+esc(s.title)+'</a><nav><a href="#lista">'+section+'</a><a href="#contato">Contato</a></nav>'+action+'</header>'+
   '<main><section class="hero"><div><small>'+[menu?'Sabores da casa':studio?'Portfólio selecionado':'Conheça o produto'][0]+'</small><h1>'+esc(s.summary)+'</h1><a class="pill" href="#lista">'+esc(s.cta)+' ↓</a></div>'+
-  '<div class="heroArt">'+illustration(s.kind,menu?1:0)+'</div></section><section id="lista"><h2>'+section+'</h2>'+filters+'<div class="grid">'+cards+'</div></section>'+faq+'</main>'+
+  '<div class="heroArt">'+photo('hero',s.title,illustration(s.kind,menu?1:0,menu&&menuArt(s)))+'</div></section><section id="lista"><h2>'+section+'</h2>'+filters+'<div class="grid">'+cards+'</div></section>'+faq+'</main>'+
   '<footer id="contato"><div><small>'+esc(s.title)+'</small><h2>'+(s.contact?'Vamos conversar?':'Até a próxima!')+'</h2></div>'+contact+'</footer>'+bag;
 }
 
@@ -72,6 +85,9 @@ h1{font-size:clamp(1.95rem,4.6vw,4.55rem);margin:.35em 0 .7em;max-width:22ch}
 h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:.6em}
 h3{font-size:1.5rem;margin-top:.35em}
 svg{width:100%;height:auto;display:block}
+.heroArt img,.thumb img{width:100%;display:block;object-fit:cover;border-radius:20px}
+.heroArt img{aspect-ratio:1.28}
+.thumb img{height:100%;min-height:0;border-radius:0}
 #lista,#faq{padding:4.5rem 0 1.5rem}
 .filters{justify-content:flex-start;flex-wrap:wrap;margin-bottom:1.6rem;gap:8px}
 .filters button[aria-pressed=false]{background:transparent;color:var(--ink);border-color:#0003}

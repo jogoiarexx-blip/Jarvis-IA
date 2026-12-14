@@ -140,7 +140,7 @@ export function bootWorld3d(spec,create){
  const s=game.state,p=s.player;gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(u.uEye,p.x,1.35,p.z);gl.uniform2f(u.uYaw,Math.sin(p.yaw),Math.cos(p.yaw));gl.uniform1f(u.uAspect,canvas.width/canvas.height);draw(staticMesh,0,0,0,1,1,1,1);
  for(const c of s.crystals)if(!c.collected)draw(gemMesh,c.x,1.07+Math.sin(s.time*3)*.12,c.z,.61,.1,.9,2);
  draw(cubeMesh,s.exit.x,.65,s.exit.z,1.05,s.collected===s.crystals.length?.25:2,s.collected===s.crystals.length?2:.25,.2);radar(s);
- const text='Cristais '+s.collected+'/'+s.crystals.length+' | '+Math.floor(s.time)+' s';if(hud.textContent!==text)hud.textContent=text;const msg=s.status==='won'?'Vitória!':paused?'Pausado':s.collected===s.crystals.length?'Saída liberada: encontre o portal verde.':'Explore e encontre os cristais.';if(status.textContent!==msg)status.textContent=msg;
+ const text='Cristais '+s.collected+'/'+s.crystals.length+' | '+Math.floor(s.time)+' s';if(hud.textContent!==text)hud.textContent=text;const msg=s.status==='won'?'Vitória! '+(spec.ending||''):paused?'Pausado':s.collected===s.crystals.length?'Saída liberada: encontre o portal verde.':'Explore e encontre os cristais.';if(status.textContent!==msg)status.textContent=msg;
  if(!announced){if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL no primeiro quadro');announced=true;notify('ready');}requestAnimationFrame(frame);}catch(e){stopped=true;status.textContent='Falha de renderização: '+e.message;notify('error');}}
  // Render the first frame synchronously: hidden or offscreen iframes may throttle RAF.
  frame(performance.now());

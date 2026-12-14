@@ -241,7 +241,7 @@ export function illustrator(canvas,config){
     line(paper,3,px+a*50,439,px+a*58,477+sin(t)*17);
    }
   }
-  car(px,453,1.06,config.theme==='glacial'?'#ff6745':'#fb4f46',s.player.vx*.036,true);
+  car(px,453,1.06,config.skin,s.player.vx*.036,true);
   if(s.shield)line(mint,4,px-91,456,px,467,px+91,456);
  }
  function traveler(p,platform,s){
@@ -259,16 +259,16 @@ export function illustrator(canvas,config){
    box(px-2,-6-dy,9,5,paper);
   }
   const flap=sin(s.clock*8)*4;
-  poly(hot,-7,-29,-20,-26,-34,-30+flap,-28,-23+flap,-39,-20+flap,-22,-18,-5,-23);
+  poly(config.skin,-7,-29,-20,-26,-34,-30+flap,-28,-23+flap,-39,-20+flap,-22,-18,-5,-23);
   poly(shade,-8,-30,8,-30,12,-11,-12,-11);
   box(-6,-25,12,10,mint);box(-2,-22,4,7,paper);
   line(ink,6,4,-24,5-stride*9,-15);
   disc(6-stride*9,-15,4,sun);
   disc(0,-37,15,ink);disc(1,-38,14,paper);
-  poly(hot,-13,-39,-8,-50,6,-51,9,-46,-3,-44);
+  poly(config.skin,-13,-39,-8,-50,6,-51,9,-46,-3,-44);
   disc(6,-37,10,ink);box(1,-39,15,6,ink);
   box(6,-41,7,3,mint);disc(12,-38,1,paper);
-  box(-10,-28,20,5,hot);
+  box(-10,-28,20,5,config.skin);
   c.restore();
  }
  function drone(g,t){
@@ -360,7 +360,26 @@ export function illustrator(canvas,config){
   }
   c.restore();
   if(s.hit>1.3)box(0,0,960,540,'#f8455429');
-  if(!low&&s.kind!=='corrida')for(let i=0;i<24;i++)disc((i*151+s.clock*7)%960,284+sin(i*13+s.clock*.34)*180,1,mint+'9a');
+  const theme=config.levels[s.level-1].theme;
+  const weather=config.weather==='tema'?(theme==='glacial'?'neve':theme==='floresta'?'folhas':'limpo'):config.weather;
+  if(weather==='limpo')return;
+  const amount=low?18:58;
+  if(weather==='chuva'){
+   c.beginPath();c.lineWidth=1.3;c.strokeStyle=paper+'70';
+   for(let i=0;i<amount;i++){
+    const x=(i*311.4+960-((s.clock*160)%960))%960,y=(i*151+s.clock*(445+15*(i%7)))%555;
+    c.moveTo(x,y);c.lineTo(x-5,y+16);
+   }
+   c.stroke();
+  }else{
+   const snow=weather==='neve';
+   c.fillStyle=snow?paper+'b6':mint+'6a';
+   for(let i=0;i<amount;i++){
+    const x=(i*151+s.clock*19+sin(s.clock+i)*17+960)%960;
+    const y=snow?(i*167+s.clock*(27+7*(i%6)))%540:270+sin(i*13+s.clock*.34)*190;
+    c.fillRect(x,y,i%3+1,snow?2:1.5);
+   }
+  }
  }
  return frame;
 }

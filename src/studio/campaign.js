@@ -1,3 +1,4 @@
+import {verifyLayout,buildLayout} from './layout.js';
 // The same plan powers the design document, cover, runtime and level editor.
 export const chapterNames={
  corrida:['Avenida do Sol','Curva do Farol','Travessia Azul','Via dos Arcos','Serra de Vidro','Porto Leste','Reta das Marés','Túnel do Vento','Parque das Torres','Linha do Céu','Ponte do Mirante','Último Horizonte'],
@@ -11,8 +12,13 @@ export function stagePlan(s){
  const count=s.kind==='labirinto'?1:s.stages;
  return Array.from({length:count},(_,i)=>{
   const base=s.kind==='corrida'?Math.round(s.duration*50*(1+i*.1)):s.kind==='sobrevivencia'?s.duration+2*i:s.goal;
-  return {level:i+1,name:chapterNames[s.kind][i],seed:(s.seed+i*7919)>>>0,theme:s.theme,
+  const row={level:i+1,name:chapterNames[s.kind][i],seed:(s.seed+i*7919)>>>0,theme:s.theme,
    pressure:Math.min(10,s.difficulty+i),target:base,...(s.chapters?.[i+1]||{})};
+  if(['coleta','sobrevivencia'].includes(s.kind)){
+   row.layout??=buildLayout(s.kind,row);
+   if(s.kind==='coleta')row.target=verifyLayout(row.layout,s.kind).gems;
+  }
+  return row;
  });
 }
 export function targetRange(kind){
@@ -33,6 +39,7 @@ export function cleanChapters(chapters,s,palettes){
    else if(field==='seed'&&Number.isInteger(value)&&value>=1&&value<=9999999)row.seed=value;
    else if(field==='pressure'&&Number.isInteger(value)&&value>=1&&value<=10)row.pressure=value;
    else if(field==='target'&&Number.isInteger(value)&&value>=min&&value<=max)row.target=value;
+   else if(field==='layout'){verifyLayout(value,s.kind);row.layout=value;}
    else throw Error('Campo inválido na fase '+key+': '+field.slice(0,30));
   }
   if(Object.keys(row).length)out[key]=row;

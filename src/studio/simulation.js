@@ -1,3 +1,4 @@
+import {populateField} from './layout.js';
 import {runLogic} from './logic.js';
 // Runtime with the local instruction interpreter: exported as the exact same source in standalone projects.
 export function createSimulation(config,level=1,carry=0,reward={}){
@@ -31,7 +32,7 @@ export function createSimulation(config,level=1,carry=0,reward={}){
   runLogic(config.logic?.[event],s);
  }
  function getCrystal(x,y){
-  s.points+=100;s.count++;s.charge=1;
+  s.points+=reward.double?200:100;s.count++;s.charge=1;
   sparkle(x,y,'good');emit('coletar');
  }
  function hurt(fall=false){
@@ -78,24 +79,7 @@ export function createSimulation(config,level=1,carry=0,reward={}){
   }
   s.world=s.blocks.at(-1).x+s.blocks.at(-1).w;
  }else{
-  s.portal={x:852,y:273};
-  const cells=[];
-  for(let y=0;y<5;y++)for(let x=0;x<9;x++){
-   if((x===4&&y===2)||(x===8&&y===2))continue;
-   cells.push({x:108+93*x,y:117+80*y});
-  }
-  function draw(){return cells.splice(Math.floor(random()*cells.length),1)[0];}
-  const gemCount=kind==="sobrevivencia"?4:s.target;
-  for(let i=0;i<gemCount;i++){
-   s.crystals.push(draw());
-  }
-  for(let i=0;i<Math.min(8,3+pressure);i++){
-   const b=draw();s.blocks.push({x:b.x-24,y:b.y-20,w:48,h:40});
-  }
-  for(let i=0;i<Math.min(7,1+Math.ceil(pressure*.6));i++){
-   const side=i%2;
-   s.guards.push({x:side?901:56,y:106+Math.floor(random()*345),offset:random()*6,dir:i%3===0?1:-1});
-  }
+  populateField(s,plan.layout);
  }
  function raceTick(dt,input,dx){
   const active=input.action&&s.charge>0;

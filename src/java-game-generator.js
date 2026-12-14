@@ -19,7 +19,7 @@ export function generateJavaGame(input,expected,approved){
 }
 // Store-only ZIP: fixed generated UTF-8 filenames; no dependencies or execution.
 const enc=new TextEncoder();
-function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+export function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
 export function zipJavaGame(result){
  const expected=generateJavaGame(result.plan.spec,result.plan,true);if(JSON.stringify(expected.files)!==JSON.stringify(result.files))throw Error('Arquivos divergentes do plano.');
  return zipGeneratedFiles(expected.files);

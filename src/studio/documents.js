@@ -1,3 +1,4 @@
+import {story,milestones} from './narrative.js';
 import {stagePlan,resizeChapters} from './campaign.js';
 export {stagePlan} from './campaign.js';
 import {isGame,isCanvas,fresh,validate,fold,kinds,palettes,switchKind,siteItems} from './model.js';
@@ -60,16 +61,22 @@ export function makeDocument(project){
    'Site estático, sem banco de dados, autenticação ou processamento de pagamentos.','','## Anotações',s.notes].join('\n');
  }
  const d=design[s.kind],canvas=isCanvas(s);
+ const narrative=story(s);
  const lines=['# GDD — '+s.title,...general,'Fases: '+(canvas?s.stages:1)];
- if(canvas)lines.push('Vidas: '+s.lives,'Dificuldade: '+s.difficulty,'Velocidade: '+s.speed);
+ for(const [field,key] of [['Protagonista','hero'],['Premissa','premise'],['Desfecho','ending']]){
+  if(s[key])lines.push(field+': '+s[key]);
+ }
+ if(canvas)lines.push('Cor do jogador: '+s.skin,'Clima: '+s.weather,'Bônus: '+s.rewards,'Vidas: '+s.lives,'Dificuldade: '+s.difficulty,'Velocidade: '+s.speed);
  if(['plataforma','coleta','labirinto'].includes(s.kind))lines.push('Cristais: '+s.goal);
  if(['corrida','sobrevivencia'].includes(s.kind))lines.push('Duração: '+s.duration);
  if(!canvas)lines.push('Dimensão: '+s.size);
  lines.push('','## 01 · Visão e público',d.pitch,'Para uma pessoa, em sessões curtas no celular ou computador.',
+  '','### História',narrative.hero,narrative.premise,'Conclusão prevista — '+narrative.ending,
   '','## 02 · Objetivo',d.objective,'','## 03 · Controles',d.controls,
   '','## 04 · Sistemas',d.system);
- if(canvas)lines.push('Cada cristal vale 100 pontos. As vidas são restauradas ao entrar na próxima fase. O placar continua. Uma derrota permite repetir a fase com o saldo de entrada.',
-  'Regras personalizadas',s.rules||'Nenhuma recompensa adicional.');
+ if(canvas)lines.push((s.rewards==='escolha'?'Entre fases, escolha uma vida a mais, um escudo de cinco segundos ou cristais com valor dobrado para a próxima fase. ':'')+'Cada cristal vale 100 pontos na pontuação base. As vidas são restauradas ao entrar na próxima fase. O placar continua. Uma derrota permite repetir a fase com o saldo de entrada. No HTML independente, use Salvar fase na pausa ou entre fases para retomar do início da fase salva no mesmo navegador.',
+  'Tecla F ou toque na meta para ver os FPS. No modo automático a resolução pode diminuir em intervalos lentos.',
+ 'Regras personalizadas',s.rules||'Nenhuma recompensa adicional.');
  if(canvas&&s.logic)lines.push('Eventos programados no editor · veja eventos.txt no pacote de fontes.');
  lines.push('','## 05 · Progressão','| '+headings[s.kind]+' | Cenário | Meta | Semente | '+(canvas?'Pressão':'Tamanho')+' |','| --- | --- | --- | --- | --- |');
  for(const stage of stagePlan(s))lines.push('| '+stage.level+'. '+stage.name+' | '+palettes[stage.theme][0]+' | '+targetLabel(s.kind,stage.target)+' | '+stage.seed+' | '+(canvas?stage.pressure:s.size+' × '+s.size)+' |');
@@ -78,7 +85,7 @@ export function makeDocument(project){
  lines.push('','## 06 · Direção visual e desempenho',canvas?'Ilustração vetorial em camadas. Paleta '+palettes[s.theme][0]+' com cores '+palettes[s.theme].slice(1).join(', ')+'. Simulação em passos fixos e resolução interna limitada.':'WebGL com neblina e geometria compartilhada. Minimapa e faixas de luz com a cor de destaque do tema.',
   'Qualidade: '+({auto:'automática',low:'econômica',high:'alta'})[s.quality],
   '','## 07 · Teste de aceitação',d.check,'Confirme pausa, reinício, controles por toque e teclado. Meça a fluidez no dispositivo de destino.',
-  '','## 08 · Escopo','Modelo local jogável. O resumo e as anotações orientam a direção do projeto. Recursos descritos apenas em texto não são implementados automaticamente.',
+  '',...milestones(s),'','## 08 · Escopo','Modelo local jogável. O resumo e as anotações orientam a direção do projeto. Recursos descritos apenas em texto não são implementados automaticamente.',
   '','## Anotações',s.notes);
  return lines.join('\n');
 }
@@ -99,14 +106,34 @@ function themeFrom(n){
 }
 export function propose(text,current=null){
  if(typeof text!=='string'||!text.trim()||text.length>2000)throw Error('Descreva sua ideia em até 2.000 caracteres.');
- const n=fold(text);
+ const numbers={uma:1,um:1,duas:2,dois:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12};
+ const n=fold(text).replace(/\b(uma|um|duas|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze)(?= (?:fases?|vidas?|niveis|cristais|segundos?)\b)/g,x=>String(numbers[x]));
  if(/\b(nao|nunca|exceto|sem|nem|apagar|publique|executar)\b/.test(n))throw Error('Separe mudanças positivas e específicas. Publicar e executar exigem ações próprias.');
- const kind=detectKind(n);
+ const kind=!current||/\b(?:modelo|genero|transformar em|transforme em)\b/.test(n)?detectKind(n):null;
  const s=current?(kind?switchKind(current,kind):{...current}):fresh(kind||'coleta');
- const title=text.trim().match(/(?:chamad[oa]|nome(?:ado)?|t[ií]tulo|batizad[oa]|renomear para)\s*[:=]?\s*["“]?([^",;\n”]+?)(?=["”,;\n]|\s+com\s+|\s+de\s+\d+\s+fases|[.!?]*$)/i);
+ const actor=text.match(/(?:protagonista|personagem chamado|personagem chamada)\s+(?:chamad[oa] )?([^,;.\n]{2,64}?)(?=,|;|\.|\s+com\s+|$)/i);
+ if(actor&&isGame(s))s.hero=actor[1].trim();
+ const title=text.replace(/(?:protagonista|personagem) chamad[oa] [^,;.]+/ig,'').trim().match(/(?:chamad[oa]|nome(?:ado)?|t[ií]tulo|batizad[oa]|renomear para)\s*[:=]?\s*["“]?([^",;\n”]+?)(?=["”,;\n]|\s+com\s+|\s+de\s+\d+\s+fases|[.!?]*$)/i);
  if(title)s.title=title[1].trim();
- const theme=themeFrom(n);
+ const theme=themeFrom(n.replace(/\b(?:carro|personagem|jogador|cor) (?:na cor |cor )?(?:azul|verde|roxo|roxa)\b/g,''));
  if(theme)s.theme=theme;
+ if(isCanvas(s)){
+  if(/\b(chuva|chuvoso)\b/.test(n))s.weather='chuva';
+  if(/\b(neve|nevando)\b/.test(n))s.weather='neve';
+  if(/\bceu limpo\b/.test(n))s.weather='limpo';
+  const color=n.match(/(?:carro|personagem|jogador|cor) (?:na cor |cor )?(azul|amarel[oa]|branc[oa]|verd[ea]|vermelh[oa]|rox[oa]|rosa|laranja)\b/);
+  if(color)s.skin=({azul:'#4e9aff',amarelo:'#ffcf34',amarela:'#ffcf34',branco:'#e9f0ff',branca:'#e9f0ff',verde:'#63f4a0',vermelho:'#fb594a',vermelha:'#fb594a',roxo:'#b579ff',roxa:'#b579ff',rosa:'#fc74bc',laranja:'#ff942e'})[color[1]]||s.skin;
+ }
+ const summary=text.match(/(?:resumo|apresenta[cç][aã]o|slogan)\s*(?:para|:|=)\s*(.{1,480})$/i);
+ if(summary)s.summary=summary[1].trim();
+ if(!isGame(s)){
+  const contact=text.match(/(?:contato|whatsapp|e-mail|email)\s*(?:para|:|=)?\s*([\w.+-]+@[\w.-]+\.[a-z]{2,}|\+?\d{10,15})/i);
+  if(contact)s.contact=contact[1];
+  const cta=text.match(/(?:bot[aã]o|cta)\s*(?:para|:|=)\s*([^,;\n]{1,42})/i);
+  if(cta)s.cta=cta[1].trim();
+  const card=text.match(/^(?:adicione|adicionar|inclua|incluir) (?:um )?(?:cart[aã]o|item|produto)\s*:?\s*(.+\|.+)$/i);
+  if(card)s.items+='\n'+card[1].trim();
+ }
  for(const [key,word] of Object.entries({stages:'fases?|niveis?',goal:'cristais|cristal',duration:'segundos?|s',lives:'vidas?'})){
   const m=n.match(new RegExp('(?:(adicione|adicionar|some|mais|retire|remova|menos) +)?(\\d+) *(?:'+word+')\\b'));
   if(m)s[key]=!m[1]?+m[2]:s[key]+(/retire|remova|menos/.test(m[1])?-1:1)*Number(m[2]);
@@ -124,9 +151,17 @@ export function propose(text,current=null){
  s.chapters=resizeChapters(s.chapters,s.stages);
  if(!current){
   s.notes='Pedido original\n'+text.trim();
-  if(!isGame(s)){
+  if(!isGame(s)&&!summary){
    const desc=text.match(/\b(?:para|sobre)\s+(.{3,120}?)(?=(?:[,;]|$))/i);
-   if(desc)s.summary=desc[1].trim();
+   if(desc&&s.kind!=='cardapio'){
+    const target=desc[1].trim().split(/\s+(?:chamad[ao]|com |tema |denominad[ao])/i)[0];
+    if(target&&!/^(meu|minha|um|uma)\b/i.test(target))s.summary=s.kind==='portfolio'?'Projetos selecionados de '+target+'.':'Conheça '+target+'.';
+   }
+   if(s.kind==='cardapio'&&/\b(pizzaria|pizzas?)\b/.test(n)){
+    if(!title)s.title='Forno da Vila';
+    s.summary='Pizza artesanal, com tempo para a massa crescer.';
+    s.items='Margherita | Clássicas | Tomate, queijo e manjericão. | 39,90\nQuatro queijos | Clássicas | Queijos e orégano. | 46,00\nDa horta | Especiais | Abobrinha, cebola e tomate. | 42,00';
+   }
   }
  }
  return validate(s);
@@ -134,10 +169,10 @@ export function propose(text,current=null){
 
 // Read only known settings. Extra prose remains visible as design notes.
 export function readDesign(raw,base){
- if(typeof raw!=='string'||!raw.trim()||raw.length>60000)throw Error('Use texto ou Markdown de até 60 mil caracteres.');
+ if(typeof raw!=='string'||!raw.trim()||raw.length>90000)throw Error('Use texto ou Markdown de até 90 mil caracteres.');
  const text=raw.replace(/\r\n?/g,'\n');
  const parts=text.split(/^## Anotações[ \t]*$/m);
- const known={titulo:'title',nome:'title',resumo:'summary',genero:'kind',tema:'theme',fases:'stages',vidas:'lives',dificuldade:'difficulty',velocidade:'speed',semente:'seed',cristais:'goal',objetivo:'objective',duracao:'duration',dimensao:'size',qualidade:'quality'};
+ const known={'cor do jogador':'skin',clima:'weather',bonus:'rewards',protagonista:'hero',premissa:'premise',desfecho:'ending',titulo:'title',nome:'title',resumo:'summary',genero:'kind',tema:'theme',fases:'stages',vidas:'lives',dificuldade:'difficulty',velocidade:'speed',semente:'seed',cristais:'goal',objetivo:'objective',duracao:'duration',dimensao:'size',qualidade:'quality'};
  const attrs={},unknown=[];
  for(const line of parts[0].split('\n')){
   const match=line.trim().replace(/\*\*/g,'').match(/^(?:[-*] )?([^:]{1,30}):\s*(.*)$/);
@@ -163,7 +198,7 @@ export function readDesign(raw,base){
   }else if(key==='objective'){
    if(/^\d+$/.test(value))s[['corrida','sobrevivencia'].includes(kind)?'duration':'goal']=Number(value);
    else unknown.push('Objetivo: '+value);
-  }else if(['title','summary'].includes(key))s[key]=value;
+  }else if(['title','summary','hero','premise','ending','skin','weather','rewards'].includes(key))s[key]=value;
   else{
    if(!/^\d+\s*%?$/.test(value))throw Error('Valor numérico inválido para '+key);
    s[key]=Number(value.replace('%',''));
@@ -176,7 +211,7 @@ export function readDesign(raw,base){
   s.notes=parts.slice(1).join('## Anotações').trim();
   const rules=parts[0].match(/^Regras personalizadas\n([\s\S]*?)(?:\nEventos programados[^\n]*)?\n\n## 05/m);
   if(rules)s.rules=rules[1]==='Nenhuma recompensa adicional.'?'':rules[1];
- }else if(unknown.length)s.notes=unknown.join('\n').slice(0,12000);
+ }else if(unknown.length)s.notes=unknown.join('\n');
  return {project:validate(s),recognized:Object.keys(attrs),unmapped:unknown.length};
 }
 const gamesOnly=kind=>isGame({kind});

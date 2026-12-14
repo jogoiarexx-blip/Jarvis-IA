@@ -1,3 +1,4 @@
+import {cleanPhotos} from './site-images.js';
 import {parseLogic} from './logic.js';
 import {cleanChapters} from './campaign.js';
 // Only declarative data crosses the project and preview boundaries.
@@ -34,9 +35,9 @@ export function fresh(kind='corrida'){
  if(!Object.hasOwn(defaults,kind))throw Error('Modelo desconhecido.');
  const [title,summary,theme,items='']=defaults[kind];
  return {kind,title,summary,theme,items,notes:'',stages:kind==='labirinto'?1:3,goal:5,lives:3,difficulty:2,speed:100,duration:25,seed:71,size:13,
-  chapters:{},logic:'',quality:'auto',rules:'',contact:'',cta:kind==='cardapio'?'Ver cardápio':kind==='produto'?'Conhecer recursos':'Ver projetos'};
+  skin:'#fb594a',weather:'tema',rewards:'escolha',hero:'',premise:'',ending:'',photos:{},chapters:{},logic:'',quality:'auto',rules:'',contact:'',cta:kind==='cardapio'?'Ver cardápio':kind==='produto'?'Conhecer recursos':'Ver projetos'};
 }
-const max={logic:4000,title:64,summary:480,notes:12000,items:6000,rules:1500,contact:120,cta:42};
+const max={hero:64,premise:360,ending:240,logic:4000,title:64,summary:480,notes:60000,items:6000,rules:1500,contact:120,cta:42};
 export function siteItems(s){
  const rows=s.items.split('\n').filter(x=>x.trim());
  if(rows.length<1||rows.length>24)throw Error('Inclua entre 1 e 24 itens no site.');
@@ -69,20 +70,22 @@ export function validate(data){
  const s=fresh(data.kind);
  for(const k of Object.keys(data))if(!Object.hasOwn(s,k))throw Error('Campo desconhecido: '+k.slice(0,60));
  for(const k of Object.keys(s)){
-  if(k==='chapters'||(k==='logic'&&data.logic===undefined))continue;
+  if(['skin','weather','rewards'].includes(k)&&data[k]===undefined)continue;
+  if(k==='photos'||k==='chapters'||(['logic','hero','premise','ending'].includes(k)&&data[k]===undefined))continue;
   if(!Object.hasOwn(data,k)||typeof data[k]!==typeof s[k])throw Error('Campo obrigatório: '+k);
   if(typeof data[k]==='string'){
    if(/[\u0000-\u0008\u000b-\u001f\u007f]/.test(data[k])||(!['items','notes','rules','logic'].includes(k)&&/[\n\t]/.test(data[k]))||data[k].length>(max[k]??32))throw Error('Revise o tamanho e os caracteres de '+k+'.');
    s[k]=data[k].trim();
   }else s[k]=data[k];
  }
+ if(!/^#[a-fA-F0-9]{6}$/.test(s.skin)||!['tema','neve','chuva','limpo'].includes(s.weather)||!['escolha','nenhuma'].includes(s.rewards))throw Error('Cor, clima ou bônus inválidos.');
  if(!s.title||!s.summary||!s.cta||!Object.hasOwn(palettes,s.theme)||!['auto','low','high'].includes(s.quality))throw Error('Revise título, apresentação, tema e qualidade.');
  for(const [k,[min,limit]] of Object.entries(limits)){
   if(!Number.isInteger(s[k])||s[k]<min||s[k]>limit)throw Error(k+' deve ser inteiro de '+min+' a '+limit+'.');
  }
  if(s.kind==='labirinto'&&(s.size%2===0||s.goal<2||s.goal>8))throw Error('Use uma dimensão ímpar e 2 a 8 cristais.');
+ s.photos=cleanPhotos(data.photos===undefined?{}:data.photos,isGame(s)?0:siteItems(s).length);
  if(!isGame(s)){
-  siteItems(s);
   if(s.contact&&!/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(s.contact)&&!/^\+?\d{10,15}$/.test(s.contact))throw Error('Use e-mail ou telefone com DDI e DDD, somente números.');
  }
  s.chapters=cleanChapters(data.chapters===undefined?{}:data.chapters,s,palettes);
@@ -92,7 +95,7 @@ export function validate(data){
 export function switchKind(s,kind){
  if(s.kind===kind)return {...s};
  const base=fresh(kind),old=fresh(s.kind);
- const next={...s,kind,chapters:{}};
+ const next={...s,kind,chapters:{},photos:{}};
  for(const k of ['title','summary','theme'])if(s[k]===old[k]||isGame(base)!==isGame(s))next[k]=base[k];
  if(!isGame(base)){
   next.cta=base.cta;
@@ -106,10 +109,10 @@ export function serialize(s){
  return JSON.stringify({format:'jarvis-studio',version:1,project:validate(s)},null,2);
 }
 export function deserialize(text){
- if(typeof text!=='string'||text.length>60000)throw Error('Use um projeto JSON de até 60 mil caracteres.');
+ if(typeof text!=='string'||text.length>1100000)throw Error('Use um projeto JSON de até 1,1 milhão de caracteres.');
  const obj=JSON.parse(text);
  if(obj?.format!=='jarvis-studio'||obj.version!==1)throw Error('Formato de projeto não reconhecido.');
  return validate(obj.project);
 }
-export const fields={kind:'Modelo',title:'Nome',summary:'Apresentação',theme:'Tema',notes:'Anotações',goal:'Cristais',duration:'Duração',difficulty:'Dificuldade',stages:'Fases',seed:'Semente',lives:'Vidas',speed:'Velocidade',quality:'Qualidade',size:'Labirinto',items:'Conteúdo',cta:'Botão',contact:'Contato',chapters:'Fases personalizadas',rules:'Regras',logic:'Lógica de eventos'};
+export const fields={kind:'Modelo',title:'Nome',skin:'Cor do jogador',weather:'Clima',rewards:'Bônus',hero:'Protagonista',premise:'Premissa',ending:'Desfecho',summary:'Apresentação',theme:'Tema',notes:'Anotações',goal:'Cristais',duration:'Duração',difficulty:'Dificuldade',stages:'Fases',seed:'Semente',lives:'Vidas',speed:'Velocidade',quality:'Qualidade',size:'Labirinto',items:'Conteúdo',cta:'Botão',contact:'Contato',photos:'Fotos',chapters:'Fases personalizadas',rules:'Regras',logic:'Lógica de eventos'};
 export const changes=(prev,next)=>Object.keys(fields).filter(k=>JSON.stringify(prev[k])!==JSON.stringify(next[k])).map(k=>fields[k]);

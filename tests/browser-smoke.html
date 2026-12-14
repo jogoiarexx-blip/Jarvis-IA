@@ -224,6 +224,15 @@ for(const [question,expected] of [['O que é porcentagem?','100'],['Aula sobre h
 for(const [question,expected] of [['responder com conhecimento: O que é RAG?','Fontes recuperadas'],['responder com conhecimento: LOD','histerese'],['responder com conhecimento: e os limites?','popping'],['gerar resposta com fontes: SPU','Modelo local indisponível'],['responder com conhecimento: Zenvoral desconhecido','Não encontrei evidência'],['responder com memória: CP6 nota inexistente','Não encontrei evidência']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.toLowerCase().includes(expected.toLowerCase()),'CP conhecimento 6: '+question+' => '+gd('chat-result').textContent.slice(0,300));
 }
+for(const [question,expected] of [
+ ['Como reduzir alocações repetidas de partículas?', 'Aula encontrada — Object pooling'],
+ ['Buscar aula sobre game loop','Qual destas aulas'],
+ ['Buscar aula sobre game loop rust','Game loop e colisões Rust']
+]){
+ gd('message').value=question;
+ await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
+ verify(gd('chat-result').textContent.includes(expected),'CP02 '+question+' => '+gd('chat-result').textContent.slice(0,150));
+}
 for(const [question,expected] of [['Como transformar meu jogo Java em .exe?','--main-jar'],['Qual a diferença entre app-image e exe no jpackage?','Distribua a pasta inteira'],['O que é Java?','JavaScript são linguagens diferentes'],['Aula sobre libGDX','LWJGL3'],['Como gerar jogos em EXE?','instaladores'],['Currículo de Java','54 lições aprofundadas'],['responder com conhecimento: O que é jpackage?','Fontes recuperadas'],['gerar resposta com fontes: Java','Modelo local indisponível']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.includes(expected),'CP Java 1: '+question+' => '+gd('chat-result').textContent.slice(0,200));
 }

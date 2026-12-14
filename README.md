@@ -233,3 +233,9 @@ Respostas revisadas podem ser recuperadas em sete famílias de perguntas (defini
 ### CP01 — Perguntas práticas de Java e Rust
 
 O chat reconhece variações de perguntas sobre empacotamento Java para Windows, comparação entre app-image e exe no jpackage e empréstimo de String em Rust. Experimente “Como transformar meu jogo Java em .exe?” ou “Como evito mover uma String em Rust?”. A resposta começa com orientação prática e inclui a lição e sua referência. O reconhecimento usa regras locais para essas três situações. Não treina a rede neural, compila ou executa comandos. Perguntas fora dos padrões seguem o fluxo normal do chat.
+
+### CP02 — Busca local em 314 aulas
+
+Digite “Buscar aula sobre game loop” e escolha uma das consultas sugeridas para distinguir Java, Rust e C++. Também é possível descrever uma necessidade, como “Como reduzir alocações repetidas de partículas?”. O chat apresenta explicação, aplicação, exemplo, cuidados e a referência cadastrada na aula. A busca cobre 13 catálogos, incluindo as 17 aulas de programação geral.
+
+O índice é criado em memória na primeira consulta. Títulos e nomes alternativos têm prioridade. A busca também considera termos pouco frequentes nas explicações, aplicações e cuidados. Perguntas espontâneas exigem correspondência mais forte que buscas explícitas. Palavras em comum podem indicar apenas material relacionado. O sistema não verifica a referência na internet nem treina pesos neurais.

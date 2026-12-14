@@ -267,6 +267,10 @@ try{for(const r of WEBDEV_LESSONS.filter(x=>x.testLanguage==='html')){
 for(const [question,expected] of [['Currículo de linguagens especializadas','22 lições aprofundadas'],['Currículo de shaders','5 lições aprofundadas'],['Aula sobre Haskell','funções puras'],['Aula sobre Zig','error unions'],['Aula sobre COBOL','PIC'],['Aula sobre WGSL','ilustrativo'],['responder com conhecimento: ISO C binding','Fontes recuperadas']]){
  gd('message').value=question;await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('chat-result').textContent.toLowerCase().includes(expected.toLowerCase()),'CP linguagens 6: '+question+' => '+gd('chat-result').textContent.slice(0,200));
 }
+gd('message').value='Planejar programação: Otimizar FPS; sem publicar main';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('programming-planner')?.open&&gd('programming-result').textContent.includes('REVIEW_ONLY'),'CP programação 1 painel e rascunho');
+verify(gd('programming-result').textContent.includes('restrição a revisar'),'CP programação 1 restrição preservada');
+gd('programming-input').value='Criar jogo Rust';gd('programming-input').dispatchEvent(new (gd('programming-input').ownerDocument.defaultView.Event)('input'));verify(gd('programming-export').disabled,'CP programação 1 plano anterior invalidado');
+gd('programming-analyze').click();verify(gd('programming-result').textContent.includes('native-rust')&&!gd('programming-export').disabled,'CP programação 1 Rust identificado');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

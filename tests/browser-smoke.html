@@ -310,6 +310,40 @@ gd('repair-expected').value='{"hp":42}';gd('repair-expected').dispatchEvent(new 
 gd('repair-learn').click();for(let i=0;i<60&&!gd('repair-result').textContent.includes('Total: 1');i++)await new Promise(r=>setTimeout(r,50));verify(gd('repair-result').textContent.includes('Total: 1'),'CP programação 5 grava experiência');
 gd('message').value='Memória técnica: vírgula final';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('technical-memory-panel')?.open&&gd('technical-memory-result').textContent.includes('Experiências locais: 1'),'CP programação 5 recupera memória');
 gd('technical-memory-clear').click();verify(gd('technical-memory-result').textContent.includes('Experiências locais: 0'),'CP programação 5 limpa memória');
+// Studio runs on its own page. Inspect only the editor and sandbox attributes.
+verify(gd('studio-link').getAttribute('href')==='./studio.html','Estúdio no menu lateral');
+gd('message').value='Crie um GDD de plataforma chamado Salto Astral com 6 fases';
+await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
+verify(gd('chat-result').textContent.includes('GDD — Salto Astral')&&gd('openStudioProposal'),'Estúdio cria GDD no chat');
+const studio=document.createElement('iframe');
+studio.width='390';studio.height='780';document.body.append(studio);
+try{
+ await new Promise(resolve=>{studio.onload=resolve;studio.src='../studio.html';});
+ const sd=studio.contentDocument,sid=id=>sd.getElementById(id);
+ await wait(()=>sid('name')?.textContent==='Costa Turbo');
+ verify(!sid('preview').hasAttribute('srcdoc')&&sid('preview').getAttribute('sandbox')==='allow-scripts','Estúdio sem execução automática');
+ sid('idea').value='Adicione 2 fases e 5 vidas';
+ await sid('suggest').onclick();
+ verify(sid('modal').open,'Estúdio separa proposta de aplicação');
+ await sid('content').querySelector('button.primary').onclick();
+ verify(sd.querySelector('[name=stages]').value==='5','Estúdio aplica parâmetros');
+ await sid('saveProject').onclick();
+ await sid('content').querySelector('button.primary').onclick();
+ verify(sid('projectStatus').textContent.includes('Versão 1'),'Estúdio salva versão');
+ await sd.querySelector('[data-tab=code]').onclick();
+ await sd.querySelector('[data-hook=combo]').onclick();
+ await sid('useLogic').onclick();
+ verify(sid('logicReport').textContent.includes('150 pts'),'Estúdio testa eventos');
+ await sid('run').onclick();
+ verify(sid('preview').srcdoc.includes('function createSimulation')&&sid('preview').srcdoc.includes('function runLogic'),'Estúdio gera HTML com simulação');
+ await sid('stop').onclick();
+ verify(!sid('preview').hasAttribute('srcdoc'),'Estúdio interrompe execução');
+ await sid('siteKind').onclick();
+ await sid('content').querySelector('button.primary').onclick();
+ await sid('run').onclick();
+ verify(sid('preview').srcdoc.includes('function bootSite'),'Estúdio gera página');
+ await sid('stop').onclick();
+}finally{studio.remove();}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

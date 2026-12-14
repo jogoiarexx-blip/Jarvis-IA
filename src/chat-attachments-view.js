@@ -19,6 +19,15 @@ export function mountAttachments({isBusy,setBusy,onAnswer,onRoadmap}){
  async function prepare(input){const file=selected;if(!file)return null;resetResult();box.hidden=false;try{const p=await prepareAttachment(file,input,{history:history(),projectState:projects(),delimiter:$('chat-file-sep').value});pending={file,input,p};details.textContent=JSON.stringify({file:p.meta.name,bytes:p.meta.bytes,plan:p.plan,delimiter:p.delimiter},null,2);out.textContent='Plano preparado. Nenhuma operação executada.';$('chat-file-run').disabled=false;selected=null;fileInput.value='';$('chat-file-label').textContent='Anexo vinculado ao plano revisável';return (p.request.kind==='gdd'?'Entendi: '+(p.request.create?'analisar o GDD e preparar a criação do jogo. ':'analisar o GDD anexado. ')+(p.plan.reason?p.plan.reason+' ':''):'Preparei um plano para '+file.name+'. ')+'Confira as etapas abaixo e pressione Executar plano aprovado. Nenhuma operação foi executada.';}catch(e){out.textContent=e.message;throw e;}}
  $('chat-file-run').onclick=async()=>{if(isBusy()||!pending||!confirm('Executar exatamente o plano exibido? O arquivo original permanece intacto.'))return;const p=pending;pending=null;setBusy(true);controller=new AbortController();$('chat-file-run').disabled=true;$('chat-file-stop').disabled=false;
  try{result=await executeAttachment(p.file,p.input,p.p,{approved:true,signal:controller.signal,projectState:projects(),onProgress:s=>out.textContent=s});display(result);feedbackVisibility();out.textContent=result.summary;
+ if(p.p.request.kind==='gdd'&&p.file.size<=240000&&/\.(?:txt|md|markdown)$/i.test(p.file.name)){
+  const raw=await p.file.text();
+  if(raw.length<=60000){
+   const {openStudio}=await import('./studio/chat.js');
+   const b=document.createElement('button');b.type='button';b.textContent='Revisar GDD no Estúdio';
+   b.onclick=()=>{try{openStudio({mode:'import',idea:raw});}catch(e){out.textContent=e.message;}};
+   outputs.append(b);
+  }
+ }
  try{let h=history();for(const t of result.attempts||[])h=recordTool(h,t.goal,t.strategy,t.ok);if(result.attempts?.length)localStorage.setItem(TOOL_HISTORY,JSON.stringify(h));}catch{}
  $('chat-file-save').disabled=!(result.ok&&result.projectId);onAnswer('Executar plano aprovado',result.summary);
  }catch(e){out.textContent='Falha: '+e.message;onAnswer('Executar plano aprovado',out.textContent);}finally{controller=null;$('chat-file-stop').disabled=true;setBusy(false);$('chat-file-label').textContent='Nenhum anexo';}};

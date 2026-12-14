@@ -286,6 +286,9 @@ gd('repair-expected').value='{"hp":42}';gd('repair-expected').dispatchEvent(new 
 gd('repair-learn').click();for(let i=0;i<60&&!gd('repair-result').textContent.includes('Total: 1');i++)await new Promise(r=>setTimeout(r,50));verify(gd('repair-result').textContent.includes('Total: 1'),'CP programação 5 grava experiência');
 gd('message').value='Memória técnica: vírgula final';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('technical-memory-panel')?.open&&gd('technical-memory-result').textContent.includes('Experiências locais: 1'),'CP programação 5 recupera memória');
 gd('technical-memory-clear').click();verify(gd('technical-memory-result').textContent.includes('Experiências locais: 0'),'CP programação 5 limpa memória');
+gd('message').value='Raciocínio técnico: Corrigir Math.pi em JavaScript; sem publicar na main';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('cognition-panel')?.open&&gd('cognition-result').textContent.includes('math-pi'),'CP programação 6 memória e raciocínio integrados');
+verify(gd('cognition-result').textContent.includes('REVIEW_ONLY')&&gd('cognition-result').textContent.includes('desconhecido'),'CP programação 6 restrição preservada');
+gd('cognition-evaluate').click();verify(gd('cognition-result').textContent.includes('"total": 30')&&gd('cognition-result').textContent.includes('"trainCount": 72'),'CP programação 6 avaliação neural');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

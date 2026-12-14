@@ -9,8 +9,8 @@ test('CP Java 2: geração revisada, limites e ZIP offline',async()=>{
  const z=new DataView(await zipJavaGame(r).arrayBuffer());assert.equal(z.getUint32(0,true),0x04034b50);assert.equal(z.getUint32(z.byteLength-22,true),0x06054b50);assert.equal(z.getUint16(z.byteLength-12,true),8);
 });
 test('CP Java 2: javac real, testes Java e smoke JAR em quatro gêneros',t=>{
- const v=spawnSync('javac',['-version'],{encoding:'utf8',timeout:5000});
- if(v.error||v.status!==0||!/^javac (?:2[1-9]|[3-9]\d)\b/.test(v.stdout.trim())){if(process.env.JARVIS_REQUIRE_JAVA==='1')assert.fail('JDK 21+ obrigatório no CI');t.skip('JDK 21+ indisponível');return;}
+ const v=spawnSync('javac',['-version'],{encoding:'utf8',timeout:30000});
+ if(v.error||v.status!==0||!/^javac (?:2[1-9]|[3-9]\d)\b/.test(v.stdout.trim())){if(process.env.JARVIS_REQUIRE_JAVA==='1')assert.fail('JDK 21+ obrigatório no CI. javac -version retornou '+(v.error?.message||v.stderr||v.stdout||v.status));t.skip('JDK 21+ indisponível');return;}
  const root=mkdtempSync(join(tmpdir(),'jarvis-java-'));
  function run(cmd,args,cwd){const r=spawnSync(cmd,args,{cwd,encoding:'utf8',timeout:30000,maxBuffer:500000});assert.equal(r.status,0,cmd+': '+r.stderr+' '+r.error);return r.stdout;}
  try{for(const s of specs){

@@ -271,6 +271,9 @@ gd('message').value='Planejar programação: Otimizar FPS; sem publicar main';aw
 verify(gd('programming-result').textContent.includes('restrição a revisar'),'CP programação 1 restrição preservada');
 gd('programming-input').value='Criar jogo Rust';gd('programming-input').dispatchEvent(new (gd('programming-input').ownerDocument.defaultView.Event)('input'));verify(gd('programming-export').disabled,'CP programação 1 plano anterior invalidado');
 gd('programming-analyze').click();verify(gd('programming-result').textContent.includes('native-rust')&&!gd('programming-export').disabled,'CP programação 1 Rust identificado');
+gd('message').value='Criar jogo modular';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('modular-panel')?.open,'CP programação 2 painel modular');
+gd('modular-inventory').checked=false;gd('modular-combat').checked=false;gd('modular-plan').click();verify(gd('modular-result').textContent.includes('"automatic": true')&&!gd('modular-export').disabled,'CP programação 2 dependências automáticas');
+gd('modular-goal').value='4';gd('modular-goal').dispatchEvent(new (gd('modular-goal').ownerDocument.defaultView.Event)('input'));verify(gd('modular-export').disabled,'CP programação 2 aprovação invalidada');
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }
 try{await main();out.textContent=JSON.stringify({ok:true,checks});}catch(e){out.textContent=JSON.stringify({ok:false,error:String(e.stack||e),checks});}await fetch('/__smoke_result',{method:'POST',body:out.textContent});

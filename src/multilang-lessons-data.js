@@ -1,7 +1,7 @@
 export const MULTILANG_LESSONS=[
   {
     "id": "hs-pure",
-    "title": "Haskell: funções puras e tipos",
+    "title": "Haskell — funções puras e tipos",
     "aliases": [
       "haskell",
       "funções puras haskell"
@@ -55,7 +55,7 @@ export const MULTILANG_LESSONS=[
     "level": "avançado",
     "explanation": "map transforma elementos, filter seleciona e folds reduzem estruturas. Avaliação preguiçosa permite produzir sequências sob demanda, mas acumular expressões não avaliadas pode aumentar memória. foldl' força acumulador até forma normal fraca e costuma ajudar em reduções estritas.",
     "practice": "Use listas para protótipos e meça alocações antes de otimizar. Prefira redução estrita quando apropriada e separe cálculo de efeitos.",
-    "example": "import Data.List (foldl')\nmain :: IO ()\nmain = if foldl' (+) 0 (filter (>2) [1,2,3,4 :: Int]) == 7 then pure () else fail \"fold\"",
+    "example": "import qualified Data.List as List\nmain :: IO ()\nmain = if List.foldl' (+) 0 (filter (>2) [1,2,3,4 :: Int]) == 7 then pure () else fail \"fold\"",
     "pitfalls": "foldl' não força profundamente toda estrutura. Lazy não significa custo zero.",
     "exercise": "Some valores maiores que dois.",
     "expected": "Sete.",
@@ -69,7 +69,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "ex-pattern",
-    "title": "Elixir: pattern matching e imutabilidade",
+    "title": "Elixir — pattern matching e imutabilidade",
     "aliases": [
       "elixir",
       "pattern matching elixir",
@@ -138,7 +138,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "zig-types",
-    "title": "Zig: tipos, optionals e erros",
+    "title": "Zig — tipos, optionals e erros",
     "aliases": [
       "zig",
       "error union zig",
@@ -207,7 +207,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "for-array",
-    "title": "Fortran: arrays e cálculo numérico",
+    "title": "Fortran — arrays e cálculo numérico",
     "aliases": [
       "fortran",
       "arrays fortran",
@@ -276,7 +276,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "cobol-data",
-    "title": "COBOL: registros e representação decimal",
+    "title": "COBOL — registros e representação decimal",
     "aliases": [
       "cobol",
       "picture cobol",
@@ -299,7 +299,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "cobol-flow",
-    "title": "COBOL: PERFORM e regras de negócio",
+    "title": "COBOL — PERFORM e regras de negócio",
     "aliases": [
       "perform cobol",
       "controle de fluxo cobol"
@@ -321,7 +321,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "pascal-record",
-    "title": "Pascal: records e tipos estruturados",
+    "title": "Pascal — records e tipos estruturados",
     "aliases": [
       "pascal",
       "free pascal",
@@ -344,7 +344,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "pascal-flow",
-    "title": "Pascal: funções e parâmetros var",
+    "title": "Pascal — funções e parâmetros var",
     "aliases": [
       "funções pascal",
       "parâmetro var pascal",
@@ -367,7 +367,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "glsl-vertex",
-    "title": "GLSL: vertex shader e coordenadas",
+    "title": "GLSL — vertex shader e coordenadas",
     "aliases": [
       "glsl",
       "vertex shader glsl",
@@ -390,7 +390,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "glsl-fragment",
-    "title": "GLSL: fragment shader e materiais",
+    "title": "GLSL — fragment shader e materiais",
     "aliases": [
       "fragment shader glsl",
       "material glsl",
@@ -413,7 +413,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "hlsl-stage",
-    "title": "HLSL: estágios e semânticas",
+    "title": "HLSL — estágios e semânticas",
     "aliases": [
       "hlsl",
       "sv_position",
@@ -436,7 +436,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "wgsl-stage",
-    "title": "WGSL: estágios e bindings WebGPU",
+    "title": "WGSL — estágios e bindings WebGPU",
     "aliases": [
       "wgsl",
       "shader webgpu",
@@ -482,7 +482,7 @@ export const MULTILANG_LESSONS=[
   },
   {
     "id": "interop-contract",
-    "title": "Integração multilinguagem: ABI e contratos",
+    "title": "Integração multilinguagem — ABI e contratos",
     "aliases": [
       "integração entre linguagens",
       "ffi multiplataforma",

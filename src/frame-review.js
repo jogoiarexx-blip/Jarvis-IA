@@ -33,7 +33,7 @@ function classify(node){
  if(['getImageData','readPixels'].includes(name))return 'readback';
  if(['querySelector','querySelectorAll','getElementById'].includes(name)&&owner==='document')return 'dom';
 }
-function walk(ast,visit){
+export function walk(ast,visit){
  const stack=[[ast,null,null,0]];
  while(stack.length){
   const [node,parent,state,depth]=stack.pop();
@@ -46,7 +46,7 @@ function walk(ast,visit){
   }
  }
 }
-function analyze({path,text}){
+export function parseGameJS({path,text}){
  let ast;
  for(const sourceType of (/\.mjs$/i.test(path)?['module']:/\.cjs$/i.test(path)?['script']:['module','script'])){
   try{
@@ -58,6 +58,12 @@ function analyze({path,text}){
    if(sourceType==='script'||/\.mjs$/i.test(path))return {error:{path,line:e.loc.line,column:e.loc.column+1}};
   }
  }
+ return {ast};
+}
+function analyze(file){
+ const result=parseGameJS(file);
+ if(!result.ast)return result;
+ const {ast}=result,{path}=file;
  const callbacks=new Set(),inline=new Set(),names=new Map(),freq=new Map();
  walk(ast,(n,p)=>{
   if(n.type==='CallExpression'&&['requestAnimationFrame','setAnimationLoop'].includes(prop(n.callee))){

@@ -8,7 +8,7 @@ const MiB=1048576;
 const limits={files:4096,code:64,codeTotal:2000000,hash:64*MiB,model:16*MiB,models:4};
 const relevant=new Set(['texturas/imagens','modelos 3D','áudio']);
 const ignored=p=>/(^|\/)(node_modules|\.git|dist|build|vendor)(\/|$)/i.test(p);
-export async function auditGameFiles(input,{signal,onProgress=()=>{},services={}}={}){
+export async function auditGameFiles(input,{signal,onProgress=()=>{},services={},onSources=()=>{}}={}){
  if(!Array.isArray(input)||!input.length||input.length>limits.files)throw Error('Selecione de 1 a 4096 arquivos');
  const seen=new Set(),files=input.map(f=>{const path=validPath(f.webkitRelativePath||f.name);if(seen.has(path.toLowerCase())||!Number.isSafeInteger(f.size)||f.size<0)throw Error('Caminho duplicado ou tamanho inválido');seen.add(path.toLowerCase());return {path,bytes:f.size,category:category(path),ignored:ignored(path),file:f};});
  const stop=()=>{if(signal?.aborted)throw Error('Auditoria cancelada');};
@@ -23,7 +23,7 @@ export async function auditGameFiles(input,{signal,onProgress=()=>{},services={}
  stop();const f=active[i];
  if(['JavaScript','TypeScript','C','C++','C/C++','C#','GDScript','GLSL','HLSL','WGSL','Python','Lua','JSON'].includes(language(f.path))){
  if(f.bytes>200000||code.length>=limits.code||codeBytes+f.bytes>limits.codeTotal)codeSkipped.push(f.path);
- else try{codeBytes+=f.bytes;const b=await f.file.arrayBuffer();if(b.byteLength!==f.bytes)throw Error('Tamanho divergente');const text=new TextDecoder('utf-8',{fatal:true}).decode(b);if(text.includes('\0'))throw Error('Binário');code.push({path:f.path,text});}catch{codeSkipped.push(f.path);}
+ else try{codeBytes+=f.bytes;const b=await f.file.arrayBuffer();if(b.byteLength!==f.bytes)throw Error('Tamanho divergente');const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:/\.(?:js|mjs|cjs)$/i.test(f.path)}).decode(b);if(text.includes('\0'))throw Error('Binário');code.push({path:f.path,text});}catch{codeSkipped.push(f.path);}
  }
  if(candidates.has(f.path)){
  if(f.bytes>limits.model||hashBytes+f.bytes>limits.hash)hashSkipped.push(f.path);
@@ -49,6 +49,7 @@ export async function auditGameFiles(input,{signal,onProgress=()=>{},services={}
  for(const f of frames.findings.slice(0,8))add('loop-'+recommendations.length,f.path+':'+f.line,f.proposal,f.check);
  for(const item of optimizationNotes({audit:focused}).items)add('code-'+recommendations.length,item.source,item.proposal,'Reproduzir cenário e medir uma alteração por vez; testar comportamento e qualidade.');
  for(const m of models)for(const proposal of (m.report.suggestions||[]).slice(0,3))add('model-'+recommendations.length,m.path,proposal,'Medir custo real e preservar aparência, animações e referências.');
+ onSources(code.filter(f=>/\.(?:js|mjs|cjs)$/i.test(f.path)));
  return {version:1,frames,inventory:{files:active.length,ignored:files.length-active.length,totalBytes,categories:totals,largest:active.map(({file,...f})=>f).sort((a,b)=>b.bytes-a.bytes).slice(0,20)},duplicates:{groups:duplicates,hashed:hashed.length,candidates:candidates.size,skipped:hashSkipped,redundantBytes,bytesProcessed:hashBytes},audit,codeSkipped,models,modelSkipped,recommendations,warning:'Auditoria local e parcial. Bytes em disco não são VRAM/RAM; duplicatas indicam economia potencial, não remoção segura. Nenhuma alteração aplicada nem FPS medido.'};
 }
 const metrics=['fps','frameP95Ms','loadMs','memoryMiB'];

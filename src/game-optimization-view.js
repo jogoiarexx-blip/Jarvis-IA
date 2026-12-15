@@ -1,11 +1,12 @@
+import {mountGameFixes} from './game-fixes-view.js';
 import {mountFrameReview} from './frame-review-view.js';
 import {auditGameFiles,compareGameRuns,formatGameAudit} from './game-optimization.js';
 export function mountGameOptimization(){
  const $=id=>document.getElementById(id),out=$('gameopt-result');let files=[],report=null,comparison=null,controller=null;
- const frames=mountFrameReview();
- function clear(){frames(null);report=null;$('gameopt-detail').textContent='';$('gameopt-export').disabled=!comparison;}
+ const frames=mountFrameReview(),fixes=mountGameFixes();
+ function clear(){fixes([]);frames(null);report=null;$('gameopt-detail').textContent='';$('gameopt-export').disabled=!comparison;}
  for(const id of ['gameopt-files','gameopt-folder'])$(id).onchange=()=>{if(controller)return;files=Array.from($(id).files);$(id).value='';clear();out.textContent=files.length+' arquivos selecionados.';};
- async function run(selected){if(controller)return;clear();if(!confirm('Analisar arquivos locais sem modificar o projeto?'))return;controller=new AbortController();for(const id of ['gameopt-files','gameopt-folder','gameopt-run','gameopt-snippet','gameopt-source'])$(id).disabled=true;$('gameopt-stop').disabled=false;try{report=await auditGameFiles(selected,{signal:controller.signal,onProgress:x=>out.textContent=x.processed+'/'+x.total+' arquivos'});frames(report.frames);out.textContent=formatGameAudit(report);$('gameopt-detail').textContent=JSON.stringify(report,null,2).slice(0,180000);$('gameopt-export').disabled=false;}catch(e){out.textContent=e.message;}finally{controller=null;for(const id of ['gameopt-files','gameopt-folder','gameopt-run','gameopt-snippet','gameopt-source'])$(id).disabled=false;$('gameopt-stop').disabled=true;}};
+ async function run(selected){if(controller)return;if(!confirm('Analisar arquivos locais sem modificar o projeto? A revisão anterior e suas edições pendentes serão descartadas.'))return;clear();controller=new AbortController();for(const id of ['gameopt-files','gameopt-folder','gameopt-run','gameopt-snippet','gameopt-source'])$(id).disabled=true;$('gameopt-stop').disabled=false;try{let sources=[];report=await auditGameFiles(selected,{onSources:value=>sources=value,signal:controller.signal,onProgress:x=>out.textContent=x.processed+'/'+x.total+' arquivos'});frames(report.frames);fixes(sources,report.frames.findings);out.textContent=formatGameAudit(report);$('gameopt-detail').textContent=JSON.stringify(report,null,2).slice(0,180000);$('gameopt-export').disabled=false;}catch(e){out.textContent=e.message;}finally{controller=null;for(const id of ['gameopt-files','gameopt-folder','gameopt-run','gameopt-snippet','gameopt-source'])$(id).disabled=false;$('gameopt-stop').disabled=true;}};
  $('gameopt-run').onclick=()=>run(files);
  $('gameopt-source').oninput=()=>{clear();out.textContent='Trecho alterado. Analise novamente para comparar.';};
  $('gameopt-snippet').onclick=()=>{

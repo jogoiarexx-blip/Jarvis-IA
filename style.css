@@ -120,3 +120,14 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
 #frame-findings details{padding:.8rem 0;border-top:1px solid #8196bf44}
 #frame-findings summary{cursor:pointer;line-height:1.5;font-weight:600}
 #gameopt-source{width:100%;font-family:monospace}
+
+#fix-panel{border-block:1px solid #8196bf55;padding-block:1rem;margin-block:1rem}
+#fix-panel [hidden],#fix-panel[hidden]{display:none}
+#fix-editor,#fix-file{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+#fix-editor{font:14px/1.55 monospace;tab-size:2}
+#fix-list article{padding:.8rem 0;border-bottom:1px solid #8196bf55}
+#fix-list article>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.6rem}
+#fix-list pre{min-width:0;border-left:3px solid #f59889;padding:.7rem;tab-size:2}
+#fix-list pre+pre{border-color:#54d9b1}
+#fix-panel label{display:block;padding:.6rem 0;cursor:pointer}
+#fix-panel input[type=checkbox]{width:1.2rem;height:1.2rem;vertical-align:middle}

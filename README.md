@@ -309,3 +309,14 @@ O painel de revisão usa a árvore de sintaxe dos arquivos JS, MJS e CJS. Distin
 Clique em **Usar como referência**, edite o código no seu projeto e analise novamente com os mesmos caminhos. A referência dura enquanto o painel estiver carregado. A comparação agrupa as ocorrências por caminho, função e regra. Exige os mesmos arquivos JavaScript e fica indisponível se houver erros, omissões de JS ou mais de 100 alertas. A comparação de medições A/B continua separada.
 
 Há limites de 64 arquivos de código, 200 mil bytes por arquivo, 2 milhões de bytes no total e 50 mil tokens por arquivo JS. Não há resolução completa de escopo, chamadas indiretas, empacotadores ou frequência real. Um alerta pode ser intencional. Confira as condições ao redor da linha antes de alterar o código. A redução de alertas por si só não comprova ganho de FPS.
+
+### CP08 — Corrigir uma cópia do jogo
+
+1. No chat, peça “Corrija o código do meu jogo” e abra a otimização. Escolha uma pasta ou arquivos e use **Auditar jogo**. Para um trecho colado, clique em **Analisar trecho**.
+2. Em **Preparar correções**, confira o caminho, a posição, o trecho original, a substituição e as condições de uso. Marque só as propostas desejadas.
+3. Para fazer sua própria correção, abra **Editar um arquivo manualmente**, escolha o arquivo e use **Propor edição manual**. Marque a diferença resultante. A proposta manual parte do original e substitui as sugestões automáticas daquele arquivo. **Restaurar original** recupera as sugestões.
+4. Use **Validar seleção**, confira o resultado, marque a aprovação e baixe o ZIP. Mudar qualquer seleção ou texto exige nova validação. A exportação confere novamente os arquivos. Extraia em uma cópia de teste com a mesma estrutura de pastas. O ZIP traz apenas os arquivos alterados.
+
+A análise de sintaxe local aceita JS, MJS e CJS dentro dos limites do CP07. Até 100 sugestões automáticas por auditoria. Exemplos incluem corrigir a grafia de imports relativos com extensão quando o módulo está na seleção, revisar nomes comuns como Math.pi e document.getElementByID, remover pausas debugger, silenciar logs constantes no loop e substituir uma cadeia específica de distância entre dois vetores THREE.Vector3. Confirme os tipos, os nomes locais e os efeitos na jogabilidade. O analisador não comprova equivalência, desempenho ou funcionamento do projeto.
+
+A revisão fica na memória da aba. Nova análise, troca de seleção de arquivos, mudança do trecho colado ou recarga descartam edições pendentes. A cópia manual requer quebras de linha uniformes. Os originais não são executados, gravados ou publicados pelo painel.

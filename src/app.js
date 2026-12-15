@@ -273,9 +273,46 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:buscar|procurar|pesquisar)\s/i.test(input)){
   const {lessonSearchReply}=await import('./lesson-search.js');
   const result=lessonSearchReply(input);
+  if(result?.text.startsWith('Não encontrei')){
+   const query=input.trim().replace(/^(?:(?:jarvis|jarves)[, ]+)?(?:buscar|buscar por|procurar|pesquisar) (?:aulas?|li[cç][oõ]es|li[cç][aã]o)(?: sobre| de)? /i,'');
+   const {studyAnswer}=await import('./study-service.js');
+   const better=await studyAnswer(query,null,true);
+   if(better){showStudyResult(better);return;}
+  }
   if(result){reply(result.text,result.topic);return;}
  }
+ if(/(?:fps|textura|par[aâ]metros)/i.test(input)&&input.length<=180&&/\d/.test(input)){
+  const {studyCalculation}=await import('./study-calculations.js');
+  const computed=studyCalculation(input);
+  if(computed){reply(computed.text,computed.topic);return;}
+ }
  const previousTurn=lastMeaningfulTurn(conversation.turns);
+ if(/^\s*(?:jarvis[, ]+)?(?:treinar (?:a )?busca neural|abrir (?:a )?rede de conhecimento|ensinar pergunta|painel de conhecimento)[.!?\s]*$/i.test(input)){
+  reply('Abra a rede de conhecimento para testar uma pergunta, ensinar uma associação ou treinar a busca no navegador.');
+  nextModule('study-lab','Abrir rede de conhecimento',()=>modules.get('intent-status'));
+  return;
+ }
+ function showStudyResult(result){
+  reply(result.text,result.topic);
+  if(!result.options?.length)return;
+  const root=$('chat-next');root.replaceChildren();
+  for(const title of result.options){
+   const b=document.createElement('button');
+   b.type='button';b.textContent=title;
+   b.onclick=()=>{
+    if(chatBusy)return;
+    $('message').value='Buscar aula sobre '+title;
+    $('chat').requestSubmit();
+   };
+   root.append(b);
+  }
+  root.hidden=false;
+ }
+ if(/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:busca neural|pesquisa neural|estudar|quero estudar|assuntos relacionados|compare|comparar|(?:qual )?(?:a )?diferen[cç]a entre)\b/i.test(input)){
+  const {studyAnswer}=await import('./study-service.js');
+  const result=await studyAnswer(input,previousTurn);
+  if(result){showStudyResult(result);return;}
+ }
  const guided=await dialogueSequence(input,previousTurn?.sequence);
  if(guided){reply(guided.text,guided.topic,guided.sequence);return;}
  if(input.length<=140&&!previousTurn?.sequence&&/\b(?:continua|continue|continuar|proxima|próxima|proximo|próximo|prox|procima|melhor|mais|aplico|aplicar|uso|usar|implemento|implementar|exemplo|em|no|na)\b/i.test(input)){
@@ -410,6 +447,14 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
   const {lessonSearchReply}=await import('./lesson-search.js');
   const result=lessonSearchReply(input);
   if(result){reply(result.text,result.topic);return;}
+ }
+ if(intent.kind!=='clarify'&&/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:como|por que|porque|me explica|quero aprender|quero entender|o que [eé]|oq [eé]|aula sobre|me ensine sobre)\s/i.test(input)){
+  const {studyAnswer}=await import('./study-service.js');
+  const query=first.query||input;
+  const {searchTechnical}=await import('./technical-library.js');
+  const preserve=(first.kind==='knowledge'&&searchTechnical(query).length)||retrieveFacts(data,query,1).length;
+  const suggestion=preserve?null:await studyAnswer(input,previousTurn);
+  if(suggestion){showStudyResult(suggestion);return;}
  }
  const {schoolQuestion}=await import('./question-school.js'),school=schoolQuestion(input);
  if(school&&(school.mode!=='normal'||first.kind==='none')){out.textContent=styleReply(await contextualAnswer(school.query,{mode:school.mode}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:school.query},out.textContent);showConversation();e.target.reset();return;}

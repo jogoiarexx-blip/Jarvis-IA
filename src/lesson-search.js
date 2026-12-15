@@ -1,3 +1,4 @@
+import {APPLIED_LESSONS} from './applied-lessons-data.js';
 import {validateLessons} from './programming-lessons.js';
 import {unsafeAction} from './portuguese.js';
 import {AI_LESSONS} from './ai-lessons-data.js';
@@ -14,6 +15,7 @@ import {RUST_LESSONS} from './rust-lessons-data.js';
 import {SERVICE_LESSONS} from './service-lessons-data.js';
 import {WEBDEV_LESSONS} from './webdev-lessons-data.js';
 const catalogs=[
+ APPLIED_LESSONS,
  AI_LESSONS,
  EMULATION_LESSONS,
  GAME_LESSONS,
@@ -128,4 +130,9 @@ export function lessonPath(start,end){
   }
  }
  return null;
+}
+export const curriculum=()=>index().rows.map(r=>r.lesson);
+export function neighbors(lesson){
+ const group=catalogs.find(rows=>rows.includes(lesson));
+ return group?.filter(r=>lesson.related.includes(r.id))||[];
 }

@@ -15,7 +15,13 @@ async function main(){
  $('slides-source').value='Primeiro\nSegundo';await $('slides-generate').onclick();verify($('slides-preview').textContent.includes('Primeiro'),'prévia de slides');$('files-clear').onclick();verify(!$('sheet-data').value&&!$('slides-source').value,'limpeza da sessão');
  await open('Auditoria de código e projetos');$('code-source').value='function animate(){\nnew THREE.Vector3();\n}';await $('code-one').onclick();verify($('code-result').textContent.includes('frame-allocation'),'auditoria de jogo');
  await open('Seleção inteligente de ferramentas');const dt=new w.DataTransfer();dt.items.add(new w.File(['Teste <ok>'],'teste.txt',{type:'text/plain'}));$('tool-file').files=dt.files;$('tool-command').value='converter para html';await $('tool-plan').onclick();verify(!$('tool-run').disabled,'plano compatível');await $('tool-run').onclick();verify($('tool-result').textContent.includes('"verified"')&&!$('tool-download').disabled,'conversão verificada');
- await open('Rede neural de linguagem');$('intent-train').onclick();await wait(()=>$('intent-train').disabled===false,60000);verify($('intent-result').textContent.includes('"accuracy"'),'treino neural em Worker');verify($('intent-deep-status').textContent.includes('26000 parâmetros')&&$('intent-deep-activate').disabled,'CP56 não treinada e inativa');
+ await open('Rede neural de linguagem');
+$('study-input').value='personagem atravessa a parede em alta velocidade';
+await $('study-test').onclick();
+verify($('study-status').textContent.includes('2203 exemplos')&&$('study-result').textContent.includes('Colisão contínua'),'Treino neural da busca em Worker e recuperação');
+$('study-stop').click();
+verify($('study-status').textContent.includes('primeira busca'),'Busca neural libera pesos');
+$('intent-train').onclick();await wait(()=>$('intent-train').disabled===false,60000);verify($('intent-result').textContent.includes('"accuracy"'),'treino neural em Worker');verify($('intent-deep-status').textContent.includes('26000 parâmetros')&&$('intent-deep-activate').disabled,'CP56 não treinada e inativa');
  verify($('intent-deep-cp03').checked,'CP03 selecionado por padrão');
  $('intent-deep-train').click();
  await wait(()=>!$('intent-deep-train').disabled,60000);
@@ -329,6 +335,18 @@ gd('repair-expected').value='{"hp":42}';gd('repair-expected').dispatchEvent(new 
 gd('repair-learn').click();for(let i=0;i<60&&!gd('repair-result').textContent.includes('Total: 1');i++)await new Promise(r=>setTimeout(r,50));verify(gd('repair-result').textContent.includes('Total: 1'),'CP programação 5 grava experiência');
 gd('message').value='Memória técnica: vírgula final';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('technical-memory-panel')?.open&&gd('technical-memory-result').textContent.includes('Experiências locais: 1'),'CP programação 5 recupera memória');
 gd('technical-memory-clear').click();verify(gd('technical-memory-result').textContent.includes('Experiências locais: 0'),'CP programação 5 limpa memória');
+for(const [prompt,expected] of [
+ ['Busca neural: personagem atravessa a parede em alta velocidade','Colisão contínua por varredura'],
+ ['Continua','Aplicação'],
+ ['Assuntos relacionados','Tolerância no salto'],
+ ['Compare LOD com InstancedMesh','Quando usar'],
+ ['Quanto pesa uma textura 4096x4096 com mipmaps?', '89.478.484'],
+ ['Quantos parâmetros tem uma rede densa 512 → 48 → 24 → 8?', '26.000']
+]){
+ gd('message').value=prompt;
+ await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
+ verify(gd('chat-result').textContent.includes(expected),'Conhecimento no chat · '+prompt);
+}
 // Studio runs on its own page. Inspect only the editor and sandbox attributes.
 verify(gd('studio-link').getAttribute('href')==='./studio.html','Estúdio no menu lateral');
 gd('message').value='Crie um GDD de plataforma chamado Salto Astral com 6 fases';

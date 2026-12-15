@@ -320,3 +320,31 @@ Há limites de 64 arquivos de código, 200 mil bytes por arquivo, 2 milhões de 
 A análise de sintaxe local aceita JS, MJS e CJS dentro dos limites do CP07. Até 100 sugestões automáticas por auditoria. Exemplos incluem corrigir a grafia de imports relativos com extensão quando o módulo está na seleção, revisar nomes comuns como Math.pi e document.getElementByID, remover pausas debugger, silenciar logs constantes no loop e substituir uma cadeia específica de distância entre dois vetores THREE.Vector3. Confirme os tipos, os nomes locais e os efeitos na jogabilidade. O analisador não comprova equivalência, desempenho ou funcionamento do projeto.
 
 A revisão fica na memória da aba. Nova análise, troca de seleção de arquivos, mudança do trecho colado ou recarga descartam edições pendentes. A cópia manual requer quebras de linha uniformes. Os originais não são executados, gravados ou publicados pelo painel.
+
+## Expansão de conhecimento após o CP08
+
+No chat, experimente “Busca neural: personagem atravessa a parede em alta velocidade”, “Continua”, “Assuntos relacionados” e “Compare LOD com InstancedMesh”. Uma pergunta ambígua pode trazer até três botões. Escolha a aula que corresponde à dúvida. A comparação coloca lado a lado a explicação, a aplicação e os cuidados de dois assuntos cadastrados.
+
+Digite **Treinar busca neural** e abra o painel para consultar a classificação ou ensinar uma pergunta. Revise a aula selecionada antes de confirmar. O painel aceita até 120 exemplos pessoais, guardados no navegador fora do backup geral. A exclusão descarta os pesos em uso. O próximo treino recomeça com os exemplos restantes. Para evitar compartilhar dados pessoais, use frases de estudo genéricas.
+
+A primeira busca neural treina em um Worker. A rede tem 8.192 entradas esparsas de palavras, pares e fragmentos, 80 unidades com ativação tanh e 354 saídas. São 683.680 pesos float32 sem vieses. O treino parte de uma semente fixa e usa dez épocas de descida estocástica com softmax amostrado. Os 2.203 exemplos-base vêm de títulos, nomes alternativos, descrições de situações, explicações e aplicações. Os pesos permanecem em memória na aba. Uma nova sessão treina outra vez. A CP56 e os exemplos pessoais de intenção continuam independentes.
+
+O catálogo passou de 314 para 354 aulas. As novas aulas cobrem desempenho, mecânicas de jogo, produção, web, avaliação de dados, treinamento neural, métodos de estudo e engenharia de software. A rede ordena temas com apoio de termos em comum. Nomes exatos e associações pessoais têm tratamento explícito. A pontuação serve para ordenar candidatos. A resposta vem do conteúdo cadastrado. Não há execução de tarefas por essa rede, busca em tempo real ou geração livre de respostas.
+
+Três formatos de cálculo mostram contas reproduzíveis, com premissas explícitas.
+
+- Calcule o orçamento para 60 FPS com 19,5 ms
+- Quanto pesa uma textura 4096x4096 RGBA8 com mipmaps?
+- Quantos parâmetros tem uma rede densa 512 → 48 → 24 → 8?
+
+### Avaliação de recuperação local
+
+Rode `node scripts/evaluate-study.mjs` e `npm test`. As colunas de posição contam consultas em que a aula esperada aparece na posição indicada. A coluna de respostas diretas conta acertos entre consultas que abriram uma aula. Em outras consultas a busca pode mostrar alternativas ou se abster.
+
+| Conjunto autoral | Busca por palavras em 1º | Híbrida em 1º | Híbrida entre as 3 | Diretas corretas / emitidas |
+| --- | ---: | ---: | ---: | ---: |
+| 30 perguntas usadas no desenvolvimento | 5 | 28 | 29 | 23 / 23 |
+| 24 perguntas adicionais após definir os limites | 5 | 22 | 23 | 12 / 12 |
+| 263 enunciados de exercícios fora do treino | 7 | 48 | 69 | 8 / 13 |
+
+As duas buscas usam as mesmas 354 aulas. A medição inicial com 314 aulas acertou quatro das 30 perguntas na primeira posição. A diferença após a expansão combina vocabulário, rede, busca textual e regras. O teste de desenvolvimento influenciou o vocabulário e os exercícios ajudaram a ajustar os limites. Os exercícios frequentemente dependem do enunciado anterior, como “Qual é o valor de same?”. Houve cinco indicações diretas incorretas nesse conjunto. Nas vinte consultas de controle sem tema, a busca não sugeriu aulas. Esses testes não medem inteligência geral, aprendizagem com usuários reais ou desempenho em um aparelho Android físico.

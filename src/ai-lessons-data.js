@@ -178,7 +178,7 @@ export const AI_LESSONS=[
       "avaliação de ia",
       "avaliação de modelos",
       "calibração",
-      "matriz de confusão",
+      "tabela de desempenho do classificador",
       "precision",
       "recall",
       "f1"

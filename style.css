@@ -131,3 +131,10 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
 #fix-list pre+pre{border-color:#54d9b1}
 #fix-panel label{display:block;padding:.6rem 0;cursor:pointer}
 #fix-panel input[type=checkbox]{width:1.2rem;height:1.2rem;vertical-align:middle}
+
+#study-lab{margin-block:1rem;padding:1rem;border:1px solid #67e8f954;border-radius:16px;overflow-wrap:anywhere}
+#study-lab :is(select,input){width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#study-lab label{display:block;margin-block:.7rem}
+#study-lab summary{cursor:pointer;font-weight:600}
+#study-lab button,#chat-next button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#study-result{white-space:pre-wrap}

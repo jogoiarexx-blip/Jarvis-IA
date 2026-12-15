@@ -1,3 +1,4 @@
+import {mountStudy} from './study-view.js';
 import {mountDeep,readDeep} from './intent-deep-view.js';
 import {safeDeepPrediction} from './intent-deep.js';
 import {routeIntent} from './intent-v2.js';
@@ -17,6 +18,6 @@ export function mountIntentNeural(){
  $('intent-test').onclick=()=>{try{const s=load();if(!s.weights)throw Error('Treine a rede primeiro');out.textContent=JSON.stringify({previsao:predictIntent(s,$('intent-input').value),roteamento:guardedIntent($('intent-input').value,s)},null,2);}catch(e){out.textContent=e.message;}};
  $('intent-evaluate').onclick=()=>{try{const s=load();if(!s.weights)throw Error('Treine a rede primeiro');out.textContent=JSON.stringify(evaluateIntent(s),null,2);}catch(e){out.textContent=e.message;}};
  $('intent-reset').onclick=()=>{if(!worker&&confirm('Apagar exemplos e pesos locais?'))try{localStorage.removeItem(INTENT_KEY);render();out.textContent='Rede reiniciada.';}catch(e){out.textContent=e.message;}};
- render();mountExpanded();mountDeep();
+ render();mountExpanded();mountDeep();mountStudy();
  return {resolve(command){const b=readDeep();return routeIntent(command,load(),readExpanded(),{experimentalPredict:b.enabled?text=>safeDeepPrediction(b.model,text):null});}};
 }

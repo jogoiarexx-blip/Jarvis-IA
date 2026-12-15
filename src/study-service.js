@@ -1,0 +1,82 @@
+import {WIDTH,HIDDEN} from './semantic-net.js';
+import {curriculum,lessonSearchReply} from './lesson-search.js';
+import {validatePersonal,buildIndex,rank,answerFor,safeQuestion,compareTopics,related} from './semantic-search.js';
+
+export const KEY='jarvis-study-examples-1';
+let active=null,busy=null;
+const listeners=new Set();
+const update=t=>{for(const fn of listeners)fn(t);};
+export function observe(fn){listeners.add(fn);fn(info());}
+export function examples(){
+ const raw=localStorage.getItem(KEY);
+ if(!raw)return [];
+ if(raw.length>90000)throw Error('Exemplos fora do limite.');
+ return validatePersonal(JSON.parse(raw));
+}
+export function info(){
+ const n=curriculum().length;
+ const count=HIDDEN*(WIDTH+n);
+ return n+' aulas · '+count.toLocaleString('pt-BR')+' pesos · '+WIDTH+' entradas → '+HIDDEN+' neurônios → '+n+' temas. '+
+ (busy?'Treinando…':active?active.model.examples+' exemplos de treino · '+active.model.epochs+' épocas.':'O treino começa na primeira busca neural ou pelo botão abaixo.');
+}
+export function reset(){
+ active=null;
+ busy?.cancel();
+ update(info());
+}
+export function ready(){
+ if(busy)return busy.promise;
+ let personal;
+ try{personal=examples();}catch{personal=[];}
+ const key=JSON.stringify(personal);
+ if(active?.key===key)return Promise.resolve(active);
+ const worker=new Worker(new URL('./study-worker.js',import.meta.url),{type:'module'});
+ let resolve,reject;
+ const promise=new Promise((a,b)=>{resolve=a;reject=b;});
+ const timer=setTimeout(()=>finish('Tempo de treino excedido.'),45000);
+ function finish(error,model){
+  if(busy?.promise!==promise)return;
+  clearTimeout(timer);worker.terminate();busy=null;
+  if(error){reject(Error(error));update(error);return;}
+  active={key,index:buildIndex(personal),model};resolve(active);update(info());
+ }
+ busy={promise,cancel:()=>finish('Treino interrompido.')};
+ worker.onerror=()=>finish('Falha no treino local. A busca por palavras segue disponível.');
+ worker.onmessage=({data})=>{
+  if(data.epoch){update('Treino local · época '+data.epoch+' de '+data.epochs);return;}
+  if(data.model?.a.length!==WIDTH*HIDDEN||data.model?.b.length!==curriculum().length*HIDDEN){
+   finish(data.error||'Modelo incompatível.');return;
+  }
+  finish(null,data.model);
+ };
+ worker.postMessage(personal);
+ update(info());
+ return promise;
+}
+export async function search(q){
+ if(!safeQuestion(q))return [];
+ const {index,model}=await ready();
+ return rank(q,index,model);
+}
+export async function studyAnswer(input,prior,explicit=false){
+ if(typeof input!=='string'||input.length>260)return null;
+ const q=input.trim().replace(/^(?:jarvis|jarves)[, ]+/i,'');
+ if(/^assuntos relacionados[.!?]?$/i.test(q))return related(prior);
+ const compared=compareTopics(q,prior);
+ if(compared)return compared;
+ const forced=q.match(/^(?:busca neural|pesquisa neural|estudar|quero estudar|aula sobre|me ensine sobre)\s*:?\s+(.{3,220})$/i);
+ const natural=q.match(/^(?:como|por que|porque|me explica|quero aprender|quero entender|o que [eé]|oq [eé])\s+(.{3,220})$/i);
+ if(!forced&&!explicit&&!natural)return null;
+ const query=forced?.[1]||natural?.[1]||q;
+ if(!safeQuestion(query))return null;
+ const exact=lessonSearchReply('Buscar aula sobre '+query);
+ if(forced&&exact?.topic&&exact.topic.toLowerCase()===query.toLowerCase())return exact;
+ try{
+  const list=await search(query);
+  const result=answerFor(list);
+  if(result&&(forced||explicit||list[0].personal||list[0].exact||list[0].coverage>=.5&&list[0].signal>=2.5))return result;
+ }catch{
+  if(forced)return {topic:exact?.topic||null,text:'Busca neural indisponível. Busca por palavras\n'+(exact?.text||'Tente outro assunto.')};
+ }
+ return forced?exact||{topic:null,text:'Preciso de mais detalhes sobre o assunto.'}:null;
+}

@@ -1,3 +1,4 @@
+import {mountFeature} from './game-feature-view.js';
 import {openGameZip} from './game-zip.js';
 import {gameStructure} from './game-structure.js';
 import {mountStructure} from './game-structure-view.js';
@@ -6,11 +7,11 @@ import {mountFrameReview} from './frame-review-view.js';
 import {auditGameFiles,compareGameRuns,formatGameAudit} from './game-optimization.js';
 export function mountGameOptimization(){
  const $=id=>document.getElementById(id),out=$('gameopt-result');let files=[],report=null,comparison=null,controller=null;
- const frames=mountFrameReview(),fixes=mountGameFixes();
+ const frames=mountFrameReview(),fixes=mountGameFixes(),features=mountFeature();
  const structure=mountStructure(path=>fixes.open(path));
  const inputs=['gameopt-files','gameopt-folder','gameopt-archive'];
  let archive=null;
- function clear(){fixes([]);frames(null);structure(null);report=null;$('gameopt-detail').textContent='';$('gameopt-export').disabled=!comparison;}
+ function clear(){features(null);fixes([]);frames(null);structure(null);report=null;$('gameopt-detail').textContent='';$('gameopt-export').disabled=!comparison;}
  for(const id of inputs)$(id).onchange=()=>{
   if(controller)return;
   const selected=Array.from($(id).files);
@@ -35,7 +36,7 @@ export function mountGameOptimization(){
    if(project){
     result.structure=await gameStructure(data,result.audit,signal);
     if(signal.aborted)throw Error('Importação cancelada.');
-    structure(result.structure,sources,project.files);
+    structure(result.structure,sources,project.files);features(project);
    }
    frames(result.frames);fixes(sources,result.frames.findings,project);
    out.textContent=(project?'ZIP · '+project.files.length+' arquivos preservados. Fora da auditoria · '+result.inventory.ignored+'\n':'')+formatGameAudit(result);

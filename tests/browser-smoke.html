@@ -61,10 +61,16 @@ fixBoxes[1].click();
 verify($('fix-zip').disabled&&!$('fix-approve').checked,'CP08 nova seleção revoga aprovação');
 {
  const {zipGeneratedFiles}=await import('../src/java-game-generator.js');
- const fixture=zipGeneratedFiles({'game/index.html':'<script src="main.js"><\/script>','game/main.js':'import "./lib.js";','game/lib.js':'const p=Math.pi;'});
+ const fixture=zipGeneratedFiles({'game/index.html':'<html><head></head><body><script src="main.js"><\/script></body></html>','game/main.js':'import "./lib.js";','game/lib.js':'const p=Math.pi;'});
  const dt=new w.DataTransfer();dt.items.add(new w.File([fixture],'game.zip'));
  $('gameopt-archive').files=dt.files;$('gameopt-archive').onchange();await $('gameopt-run').onclick();
  verify(!$('game-map').hidden&&$('game-structure').textContent.includes('2 ligações'),'CP09 importar projeto');
+ await $('feature-plan').onclick();
+ verify(!$('feature-review').hidden&&$('feature-diff').textContent.includes('game/jarvis-painel.js'),'CP10 integra painel no ZIP');
+ $('feature-approve').click();
+ verify(!$('feature-download').disabled,'CP10 aprovação necessária');
+ $('feature-timer').click();
+ verify($('feature-download').disabled&&$('feature-review').hidden,'CP10 mudança invalida revisão');
  $('game-path').value='game/lib.js';$('game-path').onchange();
  verify($('game-links').textContent.includes('game/index.html'),'CP09 impacto indireto');
  $('game-edit').click();

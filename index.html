@@ -28,6 +28,23 @@ Exemplo;2;10;=B2*C2</textarea></label><label><input id="sheet-header" type="chec
 <label>Projeto compactado<input id="gameopt-archive" type="file" accept=".zip,application/zip"></label>
 <p>Selecione o ZIP e clique em Auditar jogo. Limites de 64 MiB descompactados, 16 MiB por arquivo e 4.096 entradas. Os arquivos ficam nesta aba. Nenhum programa do pacote será executado.</p>
 </div><label>Arquivos do jogo<input id="gameopt-files" type="file" multiple></label><label>Pasta do jogo<input id="gameopt-folder" type="file" webkitdirectory multiple></label><details><summary>Ou cole um trecho JavaScript</summary><label>Código do jogo<textarea id="gameopt-source" maxlength="100000" rows="7" spellcheck="false" placeholder="function animate() { ... }"></textarea></label><button id="gameopt-snippet" type="button">Analisar trecho</button><p>A análise do trecho usa apenas este campo. A auditoria de arquivos usa a seleção acima.</p></details><button id="gameopt-run"  type="button">Auditar jogo</button><button id="gameopt-stop" type="button" disabled>Cancelar</button><pre id="gameopt-result" aria-live="polite"></pre><section id="game-map" hidden>
+<details id="feature-box" hidden>
+<summary>Planejar uma funcionalidade</summary>
+<p>Adicione um painel ao jogo web. Esta proposta parte do ZIP importado. Para incluir correções do editor, exporte o projeto corrigido e reimporte primeiro.</p>
+<label>Página do jogo<select id="feature-page"></select></label>
+<label>Posição<select id="feature-place"><option value="tr">Superior direito</option><option value="tl">Superior esquerdo</option><option value="br">Inferior direito</option><option value="bl">Inferior esquerdo</option></select></label>
+<label><input id="feature-fps" type="checkbox" checked> Contador de FPS da página</label>
+<label><input id="feature-timer" type="checkbox"> Cronômetro independente</label>
+<label><input id="feature-full" type="checkbox"> Tela cheia</label>
+<button type="button" id="feature-plan">Gerar plano e código</button>
+<p id="feature-status" role="status"></p>
+<div id="feature-review" hidden>
+<pre id="feature-diff"></pre>
+<details><summary>Conferir JavaScript e CSS gerados</summary><pre id="feature-code"></pre></details>
+<label><input type="checkbox" id="feature-approve"> Revisei e aprovo estas mudanças</label>
+<button type="button" id="feature-download" disabled>Baixar projeto com painel</button>
+</div>
+</details>
 <h3>Mapa do projeto</h3>
 <pre id="game-structure"></pre>
 <p>Este mapa usa referências estáticas de páginas HTML e da amostra de scripts. Caminhos construídos em tempo de execução podem faltar.</p>

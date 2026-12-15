@@ -370,3 +370,11 @@ O núcleo usa um único canvas na abertura e na conversa por voz. Em **Modo de v
 Em WebGL 2, um programa de vértices calcula cada ponto pelo identificador, sem baixar texturas ou uma lista de posições. Automático parte de 1.000.000 de pontos e ajusta a carga observando o intervalo entre quadros. O modo máximo fixa 1.000.000, com custo dependente da GPU. Econômico usa 62.500. Na ausência de WebGL 2, o desenho em Canvas 2D usa 4.600 pontos. A animação pausa fora de vista.
 
 Durante a leitura, a esfera reage ao início e às marcações de palavra que a voz do navegador fornece. Pulsos na velocidade de leitura mantêm a animação em vozes sem essas marcações. A escuta muda a cor e reage a eventos de transcrição. O efeito não lê nem grava o áudio e não pede outra permissão de microfone. O tamanho do código é independente da memória gráfica usada durante o desenho.
+
+### CP10 — Planejar uma funcionalidade em um jogo web
+
+Peça “Adicionar painel ao jogo” e importe um ZIP pelo painel de otimização. Clique em **Auditar jogo** e abra **Planejar uma funcionalidade**. Escolha o HTML de entrada e o canto que fica livre dos controles. Combine contador de quadros da página, cronômetro independente e tela cheia. Gere o plano, confira as inserções e os dois arquivos propostos, aprove e baixe a cópia completa.
+
+O planejador parte do ZIP original. Para aproveitar edições feitas no CP08, exporte a cópia corrigida e importe-a primeiro. Use um HTML UTF-8 de até 1 MB com fechamentos explícitos de head e body, sem base de URL personalizada. Nomes de arquivo ocupados bloqueiam a proposta. O código local é gerado por modelo e não executa o jogo importado. O empacotamento verifica a cópia. Extraia e teste a página escolhida. Restrições de conteúdo, scripts do jogo ou etapas de compilação podem interferir no painel.
+
+Os FPS estimam a frequência de callbacks de desenho do navegador enquanto o painel está aberto. A simulação interna pode ter frequência diferente. O relógio continua com o painel fechado até ser pausado ou zerado. Tela cheia depende de suporte do navegador.

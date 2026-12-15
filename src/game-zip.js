@@ -108,6 +108,11 @@ export async function rebuildGameZip(project,sources,edits,reviewed,approved,che
  const changes=validateFixes(sources,edits);
  const keys=Object.keys(changes);
  if(!reviewed||keys.length!==Object.keys(reviewed).length||keys.some(k=>changes[k]!==reviewed[k]))throw Error('Valide a seleção atual.');
+ return packProject(project,changes,[],check,sources);
+}
+
+export async function packProject(project,changes,added=[],check=()=>{},sources=null){
+ const keys=Object.keys(changes);
  const items=Object.create(null),utf8=new TextEncoder();
  for(const dir of project.dirs)items[dir]=new Uint8Array();
  let replaced=0,total=0;
@@ -116,18 +121,25 @@ export async function rebuildGameZip(project,sources,edits,reviewed,approved,che
   const path=file.webkitRelativePath;
   let bytes=new Uint8Array(await file.arrayBuffer());
   if(Object.hasOwn(changes,path)){
-   if(decode.decode(bytes)!==sources.find(s=>s.path===path)?.text)throw Error('O original mudou. Analise novamente.');
+   if(sources&&decode.decode(bytes)!==sources.find(s=>s.path===path)?.text)throw Error('O original mudou. Analise novamente.');
    bytes=utf8.encode(changes[path]);replaced++;
   }
   total+=bytes.length;
   if(total>LIMITS.createTotal)throw Error('A cópia ultrapassa 64 MiB descompactados.');
   items[path]=bytes;
  }
+ for(const path of added){
+  pathKey(path);
+  if(Object.hasOwn(items,path)||!Object.hasOwn(changes,path))bad();
+  items[path]=utf8.encode(changes[path]);
+  total+=items[path].length;replaced++;
+ }
+ if(total>LIMITS.createTotal||Object.keys(items).length>LIMITS.entries)throw Error('O projeto com os novos módulos excede o limite de tamanho ou entradas.');
  if(replaced!==keys.length)throw Error('Fonte ausente na cópia.');
  check();
  const blob=zipGeneratedFiles(items);
  const result=await openGameZip(blob,{onProgress:check});
- if(result.files.length!==project.files.length||result.dirs.length!==project.dirs.length)bad();
+ if(result.files.length!==project.files.length+added.length||result.dirs.length!==project.dirs.length)bad();
  for(const f of result.files){
   check();
   const expected=items[f.webkitRelativePath],bytes=new Uint8Array(await f.arrayBuffer());

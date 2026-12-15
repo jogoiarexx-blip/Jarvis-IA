@@ -21,6 +21,7 @@ import {audit,critique} from './audit.js';
 import {mountPerformance} from './performance-view.js';
 import {mountDashboard} from './dashboard.js';
 import {styleReply} from './personality.js';
+import {mountParticles} from './particles.js';
 import {mountVoice} from './voice-view.js';
 import {mountProgram} from './program-view.js';
 import {mountSkills} from './skills-view.js';
@@ -495,7 +496,9 @@ mountSkills(()=>data);
 
 mountProgram();
 
-voiceUI=mountVoice({isBusy:()=>chatBusy});
+let onPulse;
+try{onPulse=mountParticles();}catch{}
+voiceUI=mountVoice({isBusy:()=>chatBusy,onPulse});
 mountWorkspace({dashboard,isBusy:()=>chatBusy});
 
 mountPerformance(()=>modules.stats());

@@ -362,3 +362,11 @@ O fluxo aceita ZIP clássico de um volume, UTF-8, Store ou Deflate, sem criptogr
 O inventário cobre todo o ZIP. A análise de código segue a amostra do CP07. O mapa examina referências diretas de páginas HTML com até 200 mil bytes cada, um milhão de bytes no total, e limita o conjunto a 6.000 ligações locais ou pendências. Caminhos dinâmicos, redirecionamentos, pacotes e resoluções de build exigem conferência. A validação não executa nem recompila o jogo.
 
 A exportação completa mantém os caminhos, diretórios, binários e o conteúdo dos arquivos fora da análise. A saída usa Store e pode ser maior. Comentários do ZIP, permissões, datas e compactação original não são preservados. Antes de liberar a saída, o Jarvis relê o ZIP e compara os bytes de cada arquivo com o resultado esperado. Confira os dados privados antes de compartilhar qualquer cópia.
+
+### Núcleo de partículas do Jarvis
+
+O núcleo usa um único canvas na abertura e na conversa por voz. Em **Modo de voz → Partículas**, escolha Automático, 1 milhão, Econômico ou Sem movimento. O painel mostra a quantidade em uso. A preferência fica no navegador. A redução de movimento do sistema tem prioridade.
+
+Em WebGL 2, um programa de vértices calcula cada ponto pelo identificador, sem baixar texturas ou uma lista de posições. Automático parte de 1.000.000 de pontos e ajusta a carga observando o intervalo entre quadros. O modo máximo fixa 1.000.000, com custo dependente da GPU. Econômico usa 62.500. Na ausência de WebGL 2, o desenho em Canvas 2D usa 4.600 pontos. A animação pausa fora de vista.
+
+Durante a leitura, a esfera reage ao início e às marcações de palavra que a voz do navegador fornece. Pulsos na velocidade de leitura mantêm a animação em vozes sem essas marcações. A escuta muda a cor e reage a eventos de transcrição. O efeito não lê nem grava o áudio e não pede outra permissão de microfone. O tamanho do código é independente da memória gráfica usada durante o desenho.

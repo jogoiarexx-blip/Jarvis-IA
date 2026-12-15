@@ -1,6 +1,6 @@
 import {voiceOptions,speechChunks} from './voice.js';
 import {voiceSession,canListen,countVoiceTurn,collectRecognition} from './voice-session.js';
-export function mountVoice({isBusy=()=>false}={}){
+export function mountVoice({isBusy=()=>false,onPulse=()=>{}}={}){
  const $=id=>document.getElementById(id),status=s=>$('voice-status').textContent=s,Recognition=window.SpeechRecognition||window.webkitSpeechRecognition,synth=window.speechSynthesis;
  const section=$('chat').closest('section'),supported=!!synth&&!!window.SpeechSynthesisUtterance;
  let active=null,utterance=null,voices=[],consent=false,mode=false,generation=0,session=null,sessionTimer=null,listenTimer=null,reopenTimer=null,voiceSubmitting=false,suppressReply=false;
@@ -14,7 +14,7 @@ export function mountVoice({isBusy=()=>false}={}){
  function stop(){endSession('Microfone desligado.');}
  function scheduleListen(){if(!eligible()){if(session)endSession('Sessão encerrada. Toque no microfone para continuar.');return;}const gen=generation;reopenTimer=setTimeout(()=>{if(gen===generation&&eligible())listen(true);else if(session)endSession();},350);}
  function speak(text,continuation=false){if(!supported||active||!visible())return;const parts=speechChunks(text);if(!parts.length){if(session)endSession('Sem resposta falada.');else status('Nenhuma resposta para ler.');return;}cancelMedia();const gen=generation;
- const next=i=>{if(gen!==generation||active||!visible())return;if(i>=parts.length){utterance=null;status('Pronto. Toque no microfone para continuar.');controls();if(continuation&&session)scheduleListen();return;}const u=new SpeechSynthesisUtterance(parts[i]);utterance=u;u.lang='pt-BR';const v=voices.find(v=>v.voiceURI===$('voice-select').value);if(v)u.voice=v;u.rate=Number($('voice-rate').value);u.onstart=()=>{if(gen===generation&&utterance===u){status('Falando...');controls();}};u.onend=()=>{if(gen===generation&&utterance===u){utterance=null;next(i+1);}};u.onerror=()=>{if(gen===generation&&utterance===u)endSession('Leitura interrompida. Microfone desligado.');};try{synth.speak(u);controls();}catch(e){endSession('Falha de fala: '+e.message);}};next(0);}
+ const next=i=>{if(gen!==generation||active||!visible())return;if(i>=parts.length){utterance=null;status('Pronto. Toque no microfone para continuar.');controls();if(continuation&&session)scheduleListen();return;}const u=new SpeechSynthesisUtterance(parts[i]);utterance=u;u.lang='pt-BR';const v=voices.find(v=>v.voiceURI===$('voice-select').value);if(v)u.voice=v;u.rate=Number($('voice-rate').value);u.onboundary=()=>{if(gen===generation&&utterance===u)onPulse();};u.onstart=()=>{if(gen===generation&&utterance===u){status('Falando...');onPulse();controls();}};u.onend=()=>{if(gen===generation&&utterance===u){utterance=null;next(i+1);}};u.onerror=()=>{if(gen===generation&&utterance===u)endSession('Leitura interrompida. Microfone desligado.');};try{synth.speak(u);controls();}catch(e){endSession('Falha de fala: '+e.message);}};next(0);}
  function listen(automatic=false){
  if(active||isBusy()||!Recognition||!visible())return;
  if(automatic&&!eligible()){endSession();return;}
@@ -24,7 +24,7 @@ export function mountVoice({isBusy=()=>false}={}){
  cancelMedia();let r;try{r=new Recognition();}catch(e){endSession(e.message);return;}active=r;let segments=new Map(),captured='',failed=false;
  r.lang='pt-BR';r.continuous=false;r.interimResults=true;controls();status('Solicitando microfone...');
  r.onstart=()=>{if(active===r)status('Escutando...');};
- r.onresult=e=>{if(active!==r||failed)return;const t=collectRecognition(e,segments);segments=t.segments;captured=t.final;$('voice-interim').textContent=[t.final,t.interim].filter(Boolean).join(' ');};
+ r.onresult=e=>{if(active!==r||failed)return;onPulse();const t=collectRecognition(e,segments);segments=t.segments;captured=t.final;$('voice-interim').textContent=[t.final,t.interim].filter(Boolean).join(' ');};
  r.onerror=e=>{if(active===r){failed=true;captured='';endSession('Reconhecimento: '+e.error+'. Microfone desligado.');}};
  r.onend=()=>{if(active!==r)return;active=null;clearTimeout(listenTimer);listenTimer=null;$('voice-interim').textContent='';controls();
  if(!failed&&captured&&$('message').value===initial&&!isBusy()&&visible()&&!attachment()&&(!session||Date.now()<session.deadline)){

@@ -348,3 +348,17 @@ Rode `node scripts/evaluate-study.mjs` e `npm test`. As colunas de posição con
 | 263 enunciados de exercícios fora do treino | 7 | 48 | 69 | 8 / 13 |
 
 As duas buscas usam as mesmas 354 aulas. A medição inicial com 314 aulas acertou quatro das 30 perguntas na primeira posição. A diferença após a expansão combina vocabulário, rede, busca textual e regras. O teste de desenvolvimento influenciou o vocabulário e os exercícios ajudaram a ajustar os limites. Os exercícios frequentemente dependem do enunciado anterior, como “Qual é o valor de same?”. Houve cinco indicações diretas incorretas nesse conjunto. Nas vinte consultas de controle sem tema, a busca não sugeriu aulas. Esses testes não medem inteligência geral, aprendizagem com usuários reais ou desempenho em um aparelho Android físico.
+
+### CP09 — Continuar um jogo a partir de um ZIP
+
+1. No chat, escreva “Importar projeto ZIP” e abra a otimização de jogos.
+2. Selecione o ZIP e clique em **Auditar jogo**. A extração local analisa uma cópia em memória. O código importado não é executado pelo painel.
+3. No **Mapa do projeto**, filtre pelo caminho de um arquivo. Navegue entre as referências, examine quem pode depender dele e confira o texto original. O mapa indica possíveis pontos de entrada, pacotes, ciclos e caminhos ausentes.
+4. Use **Editar cópia deste arquivo** para abrir um JS, MJS ou CJS da amostra no editor do CP08. Proponha a edição, marque as mudanças e valide a seleção. Confira os avisos de dependências, aprove e escolha entre o ZIP de alterações e **Baixar projeto completo**.
+5. Reimporte a cópia para outra rodada. O ZIP original permanece intacto. Edições pendentes ficam apenas na aba. Para projetos do Estúdio, o ZIP do código-fonte inclui arquivos separados e uma versão offline. Reconstrua a versão offline depois das mudanças conforme o LEIA-ME do projeto. O editor visual do Estúdio continua lendo apenas projeto.json.
+
+O fluxo aceita ZIP clássico de um volume, UTF-8, Store ou Deflate, sem criptografia, até 128 MiB de arquivo, 64 MiB descompactados, 16 MiB por entrada e 4.096 entradas. Deflate depende de DecompressionStream com deflate-raw. Entradas especiais, nomes ambíguos, taxas de compressão extremas e falhas de integridade interrompem a importação. Arquivos grandes podem pressionar a memória em celulares.
+
+O inventário cobre todo o ZIP. A análise de código segue a amostra do CP07. O mapa examina referências diretas de páginas HTML com até 200 mil bytes cada, um milhão de bytes no total, e limita o conjunto a 6.000 ligações locais ou pendências. Caminhos dinâmicos, redirecionamentos, pacotes e resoluções de build exigem conferência. A validação não executa nem recompila o jogo.
+
+A exportação completa mantém os caminhos, diretórios, binários e o conteúdo dos arquivos fora da análise. A saída usa Store e pode ser maior. Comentários do ZIP, permissões, datas e compactação original não são preservados. Antes de liberar a saída, o Jarvis relê o ZIP e compara os bytes de cada arquivo com o resultado esperado. Confira os dados privados antes de compartilhar qualquer cópia.

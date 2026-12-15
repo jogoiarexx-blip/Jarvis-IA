@@ -27,7 +27,7 @@ export function zipJavaGame(result){
 export function zipGeneratedFiles(files){
  const locals=[],central=[];let offset=0,size=0;const u16=(d,i,v)=>d.setUint16(i,v,true),u32=(d,i,v)=>d.setUint32(i,v,true);
  for(const [path,text] of Object.entries(files)){
-  const name=enc.encode(path),bytes=enc.encode(text),crc=crc32(bytes),local=new Uint8Array(30+name.length),l=new DataView(local.buffer);
+  const name=enc.encode(path),bytes=text instanceof Uint8Array?text:enc.encode(text),crc=crc32(bytes),local=new Uint8Array(30+name.length),l=new DataView(local.buffer);
   u32(l,0,0x04034b50);u16(l,4,20);u16(l,6,0x800);u16(l,12,33);u32(l,14,crc);u32(l,18,bytes.length);u32(l,22,bytes.length);u16(l,26,name.length);local.set(name,30);
   const c=new Uint8Array(46+name.length),d=new DataView(c.buffer);u32(d,0,0x02014b50);u16(d,4,20);u16(d,6,20);u16(d,8,0x800);u16(d,14,33);u32(d,16,crc);u32(d,20,bytes.length);u32(d,24,bytes.length);u16(d,28,name.length);u32(d,42,offset);c.set(name,46);
   locals.push(local,bytes);central.push(c);offset+=local.length+bytes.length;size+=c.length;

@@ -138,3 +138,14 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
 #study-lab summary{cursor:pointer;font-weight:600}
 #study-lab button,#chat-next button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #study-result{white-space:pre-wrap}
+
+.game-import,#game-map{border:1px solid #67e8f954;background:#06142666;border-radius:16px;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}
+#game-map[hidden]{display:none}
+#game-map :is(input,select),.game-import input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#game-map pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:18rem;overflow:auto}
+#game-map label{display:block;margin-block:.6rem}
+#game-neighbors{display:flex;flex-wrap:wrap;gap:.5rem}
+#game-neighbors button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#game-read{margin:1rem 0}
+#game-read summary{cursor:pointer}
+#game-read[hidden],#fix-entire[hidden]{display:none}

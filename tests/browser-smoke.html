@@ -315,6 +315,17 @@ verify(gd('studio-link').getAttribute('href')==='./studio.html','Estúdio no men
 gd('message').value='Crie um GDD de plataforma chamado Salto Astral com 6 fases';
 await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
 verify(gd('chat-result').textContent.includes('GDD — Salto Astral')&&gd('openStudioProposal'),'Estúdio cria GDD no chat');
+for(const [prompt,expected] of [
+ ['Adicione duas fases','6 → 8'],
+ ['Fase 8: tema glacial e meta 9','Glacial, meta 9'],
+ ['Mais 9 fases','Proposta preservada'],
+ ['Desfaça o último ajuste','→ Aurora'],
+ ['Mostre o GDD','Fases: 8']
+]){
+ gd('message').value=prompt;
+ await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
+ verify(gd('chat-result').textContent.includes(expected)&&gd('openStudioProposal'),'CP06 · '+prompt);
+}
 const studio=document.createElement('iframe');
 studio.width='390';studio.height='780';document.body.append(studio);
 try{

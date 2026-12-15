@@ -132,12 +132,13 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(technicalQuery){const {readTechnicalMemory,recallTechnical,formatTechnical}=await import('./technical-experience.js');try{technicalPanel??=(await import('./technical-experience-view.js')).mountTechnicalExperience();technicalPanel.prepare(technicalQuery[1]||'todos');reply(technicalQuery[1]?formatTechnical(recallTechnical(readTechnicalMemory(localStorage),technicalQuery[1])):'Memória técnica aberta: sete receitas de laboratório e experiências locais de JSON revisadas.');}catch(e){reply('Memória técnica: '+e.message);}return;}
  const generative=generationRequest(input);
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}
- if(/^(?:jarvis[, ]+)?(?:crie|criar|gere|gerar|fa[cç]a|fazer|monte|montar|quero|vamos|pode|desenvolv[ae]|continue|continuar|retomar|editar|melhorar|reabrir|abrir|abra|est[uú]dio)\b/i.test(input.trim())||conversation.topic==='criação de jogo'){
+ if(/^(?:jarvis[, ]+)?(?:crie|criar|gere|gerar|fa[cç]a|fazer|monte|montar|quero|vamos|pode|desenvolv[ae]|continue|continuar|retomar|editar|melhorar|reabrir|abrir|abra|est[uú]dio)\b/i.test(input.trim())||conversation.topic==='criação de jogo'||lastMeaningfulTurn(conversation.turns)?.topic?.endsWith('do estúdio')){
   const {studioIntent,describeStudio,openStudio}=await import('./studio/chat.js');
   const intent=studioIntent(input,lastMeaningfulTurn(conversation.turns));
-  if(intent){
-   const request=describeStudio(intent);
-   reply(request.text,intent.mode==='new'?'criação de jogo':null);
+  const {proposalTopic,refine}=await import('./studio/refine.js');
+  const request=intent?describeStudio(intent):refine(input,conversation.turns);
+  if(request){
+   reply(request.text,request.mode==='new'?'criação de jogo':proposalTopic(request.mode));
    const root=$('chat-next'),button=document.createElement('button');
    button.type='button';button.textContent=request.label;button.id='openStudioProposal';
    button.onclick=()=>{try{openStudio(request);}catch(e){root.replaceChildren(button,document.createTextNode(e.message));}};

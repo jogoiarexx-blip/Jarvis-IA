@@ -57,6 +57,7 @@ export function describeStudio(intent){
    result.text=intent.mode==='document'&&isGame(s)?makeDocument(s):'Preparei “'+s.title+'” no modelo '+kinds[s.kind]+'. '+s.summary+
     (isGame(s)?'\n'+s.stages+' fase(s) · semente '+s.seed:'\nRevise o conteúdo de demonstração.')+
     '\nConfira a proposta no Estúdio. O pedido original fica nas anotações. A execução depende do botão Executar.';
+   result.text+=isGame(s)?'\nAjuste por aqui com “tema neon” ou “mostre o GDD”.':'\nExperimente “Slogan: Novas ideias” ou “mostre o briefing”.';
    result.label=intent.mode==='document'?'Editar documento':'Revisar projeto';
   }catch(err){result.mode='new';result.text=err.message+' Ajuste o pedido no Estúdio.';}
  }
@@ -69,7 +70,7 @@ export function openStudio(request){
  if(!tab)throw Error('O navegador bloqueou a nova aba. Abra Estúdio pelo menu lateral.');
  try{
   tab.opener=null;
-  tab.sessionStorage.setItem(TRANSFER,JSON.stringify({mode:request.mode,idea:request.idea||''}));
+  tab.sessionStorage.setItem(TRANSFER,JSON.stringify({mode:request.mode,idea:request.idea||'',document:request.document===true}));
   tab.location.replace(new URL('./studio.html',document.baseURI).href);
  }catch(e){tab.close();throw Error('Não foi possível transferir o pedido. Abra Estúdio pelo menu lateral.');}
 }

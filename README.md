@@ -282,3 +282,20 @@ Em uma aula, “continua” avança para aplicação, exercício e conferência.
 - **Montar um site** · Em Editar cartões e fotos, adicione, remova e ordene itens. Fotos de até 12 MB e 40 megapixels são convertidas localmente para WebP. O orçamento total é 850 mil caracteres de imagens codificadas por projeto. As versões locais reaproveitam fotos idênticas.
 - **Entregar um jogo** · Exportar → Site do jogo gera uma página de apresentação e jogar.html. Extraia ambos na mesma pasta. O pacote público não contém o histórico, o código de eventos original ou as notas de projeto. O navegador recebe o programa necessário para jogar.
 - **Continuar a programação** · No ZIP de projeto, rode `npm test` e `npm run build` com Node.js 20 ou superior. Não há dependências para instalar. A reconstrução usa os arquivos HTML, CSS e JS do pacote. O Estúdio reabre o ZIP original lendo apenas projeto.json, sem executar scripts do ZIP. Mudanças feitas diretamente no código exportado não retornam ao editor.
+
+### CP06 — Ajustar a proposta no chat
+
+Antes de abrir o Estúdio, envie uma linha por mensagem no mesmo chat.
+
+1. Crie um GDD de plataforma chamado Salto Astral com quatro fases
+2. Adicione duas fases
+3. Fase 6: tema glacial e meta 8
+4. Mostre o GDD
+
+Use **Revisar proposta** para conferir os valores, depois **Criar projeto**. Salvar e executar são ações separadas. Para voltar uma alteração no chat, diga “Desfaça o último ajuste”. Isso afeta só a proposta do chat. Para editar uma versão salva no navegador, use “Continue o jogo Salto Astral e adicione duas fases”.
+
+O chat aceita até seis ajustes de jogo por mensagem. Exemplo de corrida com “carro azul e chuva”. Nos jogos 2D, indique a fase para mudar tema, pressão de 1 a 10, semente ou meta. A meta usa metros na corrida, segundos na sobrevivência e cristais nos demais jogos 2D. Se uma alteração reconhecida exceder os limites, a proposta anterior fica intacta.
+
+Para sites, experimente “Crie um cardápio de pizzaria”, “Adicione item: Pudim | Doces | Pudim da casa | 9,90”, “Botão: Ver sabores” e “Mostre o briefing”. Use dados de demonstração quando compartilhar conversas.
+
+A proposta é reconstruída pelas mensagens consecutivas do Estúdio dentro dos últimos 30 turnos. Uma mudança de assunto ou a saída do pedido inicial dessa janela encerra a sequência. O reconhecimento usa regras locais. Pedidos fora dos formatos aceitos podem seguir para a conversa geral. A edição feita em outra aba não retorna ao chat.

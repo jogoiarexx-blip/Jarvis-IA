@@ -494,10 +494,10 @@ async function fromChat(){
  }
  if(request.mode==='new')return newStarter(request.idea);
  if(request.mode==='import')return documentEditor(request.idea,true);
- if(request.mode==='proposal'||request.mode==='document'){
-  const s=propose(request.idea);
+ if(['proposal','document','refine'].includes(request.mode)){
+  const s=request.mode==='refine'?deserialize(request.idea):propose(request.idea);
   review(s,'Proposta do chat. Revise os parâmetros antes de testar o projeto.',true);
-  if(request.mode==='document'){
+  if(request.mode==='document'||request.document===true){
    const b=content.lastElementChild,action=b.onclick;
    b.onclick=async e=>{await action(e);if(!modal.open)switchTab('doc');};
   }

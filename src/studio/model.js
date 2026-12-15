@@ -81,7 +81,7 @@ export function validate(data){
  if(!/^#[a-fA-F0-9]{6}$/.test(s.skin)||!['tema','neve','chuva','limpo'].includes(s.weather)||!['escolha','nenhuma'].includes(s.rewards))throw Error('Cor, clima ou bônus inválidos.');
  if(!s.title||!s.summary||!s.cta||!Object.hasOwn(palettes,s.theme)||!['auto','low','high'].includes(s.quality))throw Error('Revise título, apresentação, tema e qualidade.');
  for(const [k,[min,limit]] of Object.entries(limits)){
-  if(!Number.isInteger(s[k])||s[k]<min||s[k]>limit)throw Error(k+' deve ser inteiro de '+min+' a '+limit+'.');
+  if(!Number.isInteger(s[k])||s[k]<min||s[k]>limit)throw Error('Em “'+fields[k]+'”, use um número inteiro de '+min+' a '+limit+'.');
  }
  if(s.kind==='labirinto'&&(s.size%2===0||s.goal<2||s.goal>8))throw Error('Use uma dimensão ímpar e 2 a 8 cristais.');
  s.photos=cleanPhotos(data.photos===undefined?{}:data.photos,isGame(s)?0:siteItems(s).length);

@@ -299,3 +299,13 @@ O chat aceita até seis ajustes de jogo por mensagem. Exemplo de corrida com “
 Para sites, experimente “Crie um cardápio de pizzaria”, “Adicione item: Pudim | Doces | Pudim da casa | 9,90”, “Botão: Ver sabores” e “Mostre o briefing”. Use dados de demonstração quando compartilhar conversas.
 
 A proposta é reconstruída pelas mensagens consecutivas do Estúdio dentro dos últimos 30 turnos. Uma mudança de assunto ou a saída do pedido inicial dessa janela encerra a sequência. O reconhecimento usa regras locais. Pedidos fora dos formatos aceitos podem seguir para a conversa geral. A edição feita em outra aba não retorna ao chat.
+
+### CP07 — Revisão de jogos existentes
+
+Escreva “Analise meu jogo” no chat e abra a otimização de jogos. Selecione uma pasta ou arquivos e clique em **Auditar jogo**. Também é possível colar até 100 mil caracteres em **Ou cole um trecho JavaScript** e usar **Analisar trecho**. Cada ação analisa apenas a entrada indicada. O código fica no navegador e a análise não executa o projeto.
+
+O painel de revisão usa a árvore de sintaxe dos arquivos JS, MJS e CJS. Distingue callbacks diretos de animação e funções candidatas pelo nome. Confira arquivo, linha e coluna, prioridade, exemplo adaptável e teste recomendado. Também sinaliza erros de sintaxe e imports relativos explícitos de JavaScript ausentes na seleção ou com grafia diferente. Para guardar uma cópia do diagnóstico, use **Baixar revisão TXT**. O JSON geral inclui a auditoria heurística anterior, que pode produzir resultados diferentes.
+
+Clique em **Usar como referência**, edite o código no seu projeto e analise novamente com os mesmos caminhos. A referência dura enquanto o painel estiver carregado. A comparação agrupa as ocorrências por caminho, função e regra. Exige os mesmos arquivos JavaScript e fica indisponível se houver erros, omissões de JS ou mais de 100 alertas. A comparação de medições A/B continua separada.
+
+Há limites de 64 arquivos de código, 200 mil bytes por arquivo, 2 milhões de bytes no total e 50 mil tokens por arquivo JS. Não há resolução completa de escopo, chamadas indiretas, empacotadores ou frequência real. Um alerta pode ser intencional. Confira as condições ao redor da linha antes de alterar o código. A redução de alertas por si só não comprova ganho de FPS.

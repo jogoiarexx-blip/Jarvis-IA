@@ -1,4 +1,5 @@
 // CP80: local read-only game audit and declared A/B evidence.
+import {reviewFrames,moduleChecks} from './frame-review.js';
 import {category,duplicateGroups} from './archives.js';
 import {validPath,language,auditProject} from './code-audit.js';
 import {readModel} from './models-3d.js';
@@ -39,9 +40,16 @@ export async function auditGameFiles(input,{signal,onProgress=()=>{},services={}
  if(duplicates.length)add('reuse','SHA-256: '+duplicates.length+' grupos','Reaproveitar assets idênticos por referência/cache; não excluir arquivos automaticamente.','Confirmar referências, materiais, licenças e equivalência visual; testar carregamento.');
  if(totals['texturas/imagens'])add('textures','Inventário de imagens: '+totals['texturas/imagens'].bytes+' bytes em disco','Avaliar KTX2/Basis quando compatível, atlas por material e mipmaps; preservar resolução relevante.','Comparar capturas, transparência, normal maps, VRAM e carregamento; manter fallback.');
  if(totals['modelos 3D'])add('geometry','Inventário de modelos: '+totals['modelos 3D'].bytes+' bytes em disco','Avaliar meshopt/Draco, materiais compartilhados, LOD e instancing quando apropriados.','Preservar UV, rig, animações, silhueta e colisões; medir CPU/GPU e memória.');
- for(const item of optimizationNotes({audit}).items)add('code-'+recommendations.length,item.source,item.proposal,'Reproduzir cenário e medir uma alteração por vez; testar comportamento e qualidade.');
+ const frames=reviewFrames(code);
+ frames.imports=moduleChecks(audit?.unresolved||[],active);
+ frames.skipped.push(...codeSkipped.filter(path=>/\.(?:js|mjs|cjs)$/i.test(path)).map(path=>({path,reason:'Arquivo omitido na leitura'})));
+ // Keep the broad audit for inspection, but prefer syntax over proximity for frame advice.
+ const parsed=new Set(frames.paths);
+ const focused=audit&&{...audit,reports:audit.reports.map(f=>parsed.has(f.path)?{...f,findings:f.findings.filter(x=>!x.id.startsWith('frame-'))}:f)};
+ for(const f of frames.findings.slice(0,8))add('loop-'+recommendations.length,f.path+':'+f.line,f.proposal,f.check);
+ for(const item of optimizationNotes({audit:focused}).items)add('code-'+recommendations.length,item.source,item.proposal,'Reproduzir cenário e medir uma alteração por vez; testar comportamento e qualidade.');
  for(const m of models)for(const proposal of (m.report.suggestions||[]).slice(0,3))add('model-'+recommendations.length,m.path,proposal,'Medir custo real e preservar aparência, animações e referências.');
- return {version:1,inventory:{files:active.length,ignored:files.length-active.length,totalBytes,categories:totals,largest:active.map(({file,...f})=>f).sort((a,b)=>b.bytes-a.bytes).slice(0,20)},duplicates:{groups:duplicates,hashed:hashed.length,candidates:candidates.size,skipped:hashSkipped,redundantBytes,bytesProcessed:hashBytes},audit,codeSkipped,models,modelSkipped,recommendations,warning:'Auditoria local e parcial. Bytes em disco não são VRAM/RAM; duplicatas indicam economia potencial, não remoção segura. Nenhuma alteração aplicada nem FPS medido.'};
+ return {version:1,frames,inventory:{files:active.length,ignored:files.length-active.length,totalBytes,categories:totals,largest:active.map(({file,...f})=>f).sort((a,b)=>b.bytes-a.bytes).slice(0,20)},duplicates:{groups:duplicates,hashed:hashed.length,candidates:candidates.size,skipped:hashSkipped,redundantBytes,bytesProcessed:hashBytes},audit,codeSkipped,models,modelSkipped,recommendations,warning:'Auditoria local e parcial. Bytes em disco não são VRAM/RAM; duplicatas indicam economia potencial, não remoção segura. Nenhuma alteração aplicada nem FPS medido.'};
 }
 const metrics=['fps','frameP95Ms','loadMs','memoryMiB'];
 const median=a=>[...a].sort((x,y)=>x-y)[1];

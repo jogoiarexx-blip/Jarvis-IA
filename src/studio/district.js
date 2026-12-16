@@ -12,8 +12,22 @@ export function createDistrict(spec,create){
  Object.assign(s,{doors,car,panels,npc,traffic,room:null,driving:false,quest:0,line:'',until:0});
  const delivery=spec.mission==='entrega';
  const names=text=>text.replace(/Bia|Rui/g,name=>name==='Bia'?spec.mechanic:spec.tech);
- const tasks=['Visite a Oficina amarela e fale com Bia','Leve a bateria até Rui na Estação rosa','Ligue os dois painéis na Estação','Volte a falar com Rui','Rede ativa · turbo desbloqueado'];
- function say(line){s.line=names(line);s.until=s.time+3;}
+ const tasks=['Visite a Oficina amarela e fale com '+spec.mechanic,'Leve a carga “'+spec.cargo+'” até '+spec.tech+' na Estação rosa','Ligue os dois painéis na Estação','Volte a falar com '+spec.tech,'Recompensa ativa · '+spec.rewardName];
+ function firstPanel(){
+  if(spec.panelOrder==='livre'||panels.some(a=>a.on))return null;
+  return spec.panelOrder==='esquerda'?panels[0]:panels[1];
+ }
+ function task(){
+  if(s.time<s.until)return s.line;
+  if(!s.quest&&s.collected<spec.minimum)return 'Cristais para começar · '+s.collected+'/'+spec.minimum;
+  if(s.quest===2&&firstPanel())return 'Ative primeiro o painel à '+spec.panelOrder+' de quem entra.';
+  return tasks[s.quest];
+ }
+ function say(line){s.line=line;s.until=s.time+Math.max(3,line.length/16);}
+ function complete(){
+  s.quest=4;
+  say(spec.tech+' — '+spec.finishText);
+ }
  function target(){
   if(s.room===null)return doors.find(a=>near(a,p,2.1));
   if(near(npc,p,2.2))return npc;
@@ -33,7 +47,7 @@ export function createDistrict(spec,create){
    if(!a)return say('Aproxime-se da porta amarela ou rosa.');
    s.room=doors.indexOf(a);
    Object.assign(p,{x:5,z:1.5,yaw:0});
-   return say(a.name+' · fale com '+(s.room?'Rui':'Bia')+' ao fundo.');
+   return say(a.name+' · fale com '+(s.room?spec.tech:spec.mechanic)+' ao fundo.');
   }
   if(!a){
    const door=doors[s.room];
@@ -41,18 +55,19 @@ export function createDistrict(spec,create){
    s.room=null;s.until=0;return;
   }
   if(a!==npc){
+   if(firstPanel()&&a!==firstPanel())return say('Comece pelo painel à '+spec.panelOrder+' de quem entra.');
    a.on=true;
    if(panels.every(b=>b.on))s.quest=3;
-   return say(s.quest===3?'Energia restaurada! Avise Rui.':'Falta o painel do outro lado.');
+   return say(s.quest===3?'Energia restaurada! Avise '+spec.tech+'.':'Falta o painel do outro lado.');
   }
   if(!s.room){
+   if(s.collected<spec.minimum)return say(spec.mechanic+' — Colete os cristais antes de começar. Progresso · '+s.collected+'/'+spec.minimum);
    if(!s.quest)s.quest=1;
-   return say(s.quest===1?'Bia — Leve esta bateria ao Rui, na Estação rosa.':'Bia — Obrigada pela entrega!');
+   return say(spec.mechanic+' — '+(s.quest===1?spec.offerText:'Obrigada pela entrega!'));
   }
-  if(s.quest===1&&delivery){s.quest=4;return say('Rui — Bateria recebida! O turbo está liberado.');}
+  if(s.quest===1&&delivery||s.quest===3)return complete();
   if(s.quest===1)s.quest=2;
-  if(s.quest===3)s.quest=4;
-  say(['Rui — Busque a bateria na Oficina amarela.','','Rui — Ligue os painéis nas duas paredes laterais.','','Rui — A rede voltou! Instalei o turbo no seu carro.'][s.quest]);
+  say(spec.tech+' — '+(s.quest===0?'Busque a carga na Oficina amarela.':s.quest===2?spec.repairText:spec.finishText));
  }
  function ride(){
   if(s.status!=='playing'||s.room!==null)return;
@@ -96,7 +111,7 @@ export function createDistrict(spec,create){
   }
   if(!s.driving)return world.step(dt,input);
   const f=+!!input.forward-!!input.back,turn=+!!(input.right||input.turnRight)-!!(input.left||input.turnLeft);
-  const wanted=f>0?(s.quest===4?13:9):f*4;
+  const wanted=f>0?(s.quest===4&&spec.prize==='turbo'?13:9):f*4;
   const delta=dt*(car.speed*f>0?6:11);
   car.speed+=Math.max(-delta,Math.min(delta,wanted-car.speed));
   p.yaw+=turn*dt*1.95*(car.speed<0?-1:1);
@@ -107,5 +122,5 @@ export function createDistrict(spec,create){
   if(Math.hypot(p.x-car.x,p.z-car.z)<Math.abs(car.speed)*dt*.5)car.speed=0;
   Object.assign(car,{x:p.x,z:p.z,yaw:p.yaw});
  }
- return {state:s,step,ride,interact,label:()=>names(label()),task:()=>s.time<s.until?s.line:names(tasks[s.quest])};
+ return {state:s,step,ride,interact,label:()=>names(label()),task};
 }

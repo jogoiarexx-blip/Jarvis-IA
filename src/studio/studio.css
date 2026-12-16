@@ -222,3 +222,13 @@ input[type=color]{height:41px;padding:5px;cursor:pointer}
 #content:has(.urbanGrid) .help{margin:0}
 .urbanGrid button[data-tile=B]{background:#576a87;color:#dae8ff}
 .urbanGrid button[data-tile="."]{background:#202d41}
+#editMission{width:100%;margin-top:14px;color:var(--accent)}
+.missionForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.missionForm label{display:grid;gap:4px;font-size:13px;color:#c6dbeb}
+.missionForm label:has(textarea),.missionForm .help{grid-column:1/-1}
+.missionForm .help{margin:0}
+.missionForm textarea{min-height:56px;height:62px}
+.missionPreview{padding:14px;border:1px solid #395a6c;background:#0c1522;border-radius:12px;font-size:13px;overflow-wrap:anywhere}
+.missionPreview p{margin:6px 0}
+.missionPreview strong{color:var(--accent)}
+@media(max-width:470px){.missionForm{grid-template-columns:1fr}}

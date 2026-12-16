@@ -321,6 +321,7 @@ export function bootCity(spec,create){
   $('ride').textContent=s.driving?'Descer':'Dirigir';
   $('use').hidden=s.driving;
   $('use').textContent=game.label();
+  $('questName').textContent=spec.questTitle+' · '+(s.quest===4?spec.rewardName+' ativo':spec.mission==='opcional'?'Opcional':'Obrigatória');
   $('task').textContent=game.task();
   $('hud').textContent=(s.driving?Math.round(Math.abs(s.car.speed)*3.6)+' km/h · ':'')+'◆ '+s.collected+' / '+s.crystals.length+' · '+Math.floor(s.time)+' s';
   status.textContent=paused?'Pausado':s.status==='won'?'Vitória! '+spec.ending:indoors?s.doors[s.room].name+' · afaste-se dos objetos para sair':ready?'Farol liberado · siga o sinal verde':locked?'Missão obrigatória · '+s.collected+'/'+s.crystals.length+' cristais':'Colete os cristais e alcance o farol';

@@ -1,3 +1,4 @@
+import {missionLabels} from './mission.js';
 import {urbanLabels,applyUrban,cityDesign} from './urban.js';
 import {story,milestones} from './narrative.js';
 import {stagePlan,resizeChapters} from './campaign.js';
@@ -76,7 +77,7 @@ export function makeDocument(project){
  }
  if(s.kind==='cidade'){
   lines.push('Cor do jogador: '+s.skin,'Mapa urbano: '+(s.cityMap||'automático'));
-  for(const [key,label] of Object.entries(urbanLabels))lines.push(label+': '+s[key]);
+  for(const [key,label] of Object.entries({...urbanLabels,...missionLabels}))lines.push(label+': '+s[key]);
  }
  if(canvas)lines.push('Cor do jogador: '+s.skin,'Clima: '+s.weather,'Bônus: '+s.rewards,'Vidas: '+s.lives,'Dificuldade: '+s.difficulty,'Velocidade: '+s.speed);
  if(['plataforma','coleta','labirinto','cidade'].includes(s.kind))lines.push('Cristais: '+s.goal);
@@ -188,10 +189,10 @@ export function readDesign(raw,base){
  const text=raw.replace(/\r\n?/g,'\n');
  const parts=text.split(/^## Anotações[ \t]*$/m);
  const known={'mapa urbano':'cityMap','cor do jogador':'skin',clima:'weather',bonus:'rewards',protagonista:'hero',premissa:'premise',desfecho:'ending',titulo:'title',nome:'title',resumo:'summary',genero:'kind',tema:'theme',fases:'stages',vidas:'lives',dificuldade:'difficulty',velocidade:'speed',semente:'seed',cristais:'goal',objetivo:'objective',duracao:'duration',dimensao:'size',qualidade:'quality'};
- for(const [key,label] of Object.entries(urbanLabels))known[fold(label)]=key;
+ for(const [key,label] of Object.entries({...urbanLabels,...missionLabels}))known[fold(label)]=key;
  const attrs={},unknown=[];
  for(const line of parts[0].split('\n')){
-  const match=line.trim().replace(/\*\*/g,'').match(/^(?:[-*] )?([^:]{1,30}):\s*(.*)$/);
+  const match=line.trim().replace(/^([^:]+):/,(_,k)=>k.replace(/\*\*/g,'')+':').match(/^(?:[-*] )?([^:]{1,30}):\s*(.*)$/);
   const key=match&&Object.hasOwn(known,fold(match[1]))?known[fold(match[1])]:null;
   if(key&&match[2]){
    if(Object.hasOwn(attrs,key))throw Error('Campo repetido: '+match[1]);
@@ -215,7 +216,7 @@ export function readDesign(raw,base){
   }else if(key==='objective'){
    if(/^\d+$/.test(value))s[['corrida','sobrevivencia'].includes(kind)?'duration':'goal']=Number(value);
    else unknown.push('Objetivo: '+value);
-  }else if(Object.hasOwn(urbanLabels,key)||['title','summary','hero','premise','ending','skin','weather','rewards'].includes(key))s[key]=value;
+  }else if(key!=='minimum'&&Object.hasOwn(missionLabels,key)||Object.hasOwn(urbanLabels,key)||['title','summary','hero','premise','ending','skin','weather','rewards'].includes(key))s[key]=value;
   else{
    if(!/^\d+\s*%?$/.test(value))throw Error('Valor numérico inválido para '+key);
    s[key]=Number(value.replace('%',''));

@@ -1,3 +1,4 @@
+import {missionDefaults,missionLabels,textLimits,validateMission} from './mission.js';
 import {inspectMap} from './city-map.js';
 import {urbanDefaults,urbanLabels,checkUrban} from './urban.js';
 import {cleanPhotos} from './site-images.js';
@@ -37,10 +38,10 @@ const defaults={
 export function fresh(kind='corrida'){
  if(!Object.hasOwn(defaults,kind))throw Error('Modelo desconhecido.');
  const [title,summary,theme,items='']=defaults[kind];
- return {...urbanDefaults,cityMap:'',kind,title,summary,theme,items,notes:'',stages:['labirinto','cidade'].includes(kind)?1:3,goal:5,lives:3,difficulty:2,speed:100,duration:25,seed:71,size:13,
+ return {...missionDefaults,...urbanDefaults,cityMap:'',kind,title,summary,theme,items,notes:'',stages:['labirinto','cidade'].includes(kind)?1:3,goal:5,lives:3,difficulty:2,speed:100,duration:25,seed:71,size:13,
   skin:'#fb594a',weather:'tema',rewards:'escolha',hero:'',premise:'',ending:'',photos:{},chapters:{},logic:'',quality:'auto',rules:'',contact:'',cta:kind==='cardapio'?'Ver cardápio':kind==='produto'?'Conhecer recursos':'Ver projetos'};
 }
-const max={cityMap:289,hero:64,premise:360,ending:240,logic:4000,title:64,summary:480,notes:60000,items:6000,rules:1500,contact:120,cta:42};
+const max={...textLimits,cityMap:289,hero:64,premise:360,ending:240,logic:4000,title:64,summary:480,notes:60000,items:6000,rules:1500,contact:120,cta:42};
 export function siteItems(s){
  const rows=s.items.split('\n').filter(x=>x.trim());
  if(rows.length<1||rows.length>24)throw Error('Inclua entre 1 e 24 itens no site.');
@@ -73,7 +74,7 @@ export function validate(data){
  const s=fresh(data.kind);
  for(const k of Object.keys(data))if(!Object.hasOwn(s,k))throw Error('Campo desconhecido: '+k.slice(0,60));
  for(const k of Object.keys(s)){
-  if((k==='cityMap'||Object.hasOwn(urbanDefaults,k)||['skin','weather','rewards'].includes(k))&&data[k]===undefined)continue;
+  if((k==='cityMap'||Object.hasOwn(missionDefaults,k)||Object.hasOwn(urbanDefaults,k)||['skin','weather','rewards'].includes(k))&&data[k]===undefined)continue;
   if(k==='photos'||k==='chapters'||(['logic','hero','premise','ending'].includes(k)&&data[k]===undefined))continue;
   if(!Object.hasOwn(data,k)||typeof data[k]!==typeof s[k])throw Error('Campo obrigatório: '+k);
   if(typeof data[k]==='string'){
@@ -82,7 +83,7 @@ export function validate(data){
   }else s[k]=data[k];
  }
  if(!/^#[a-fA-F0-9]{6}$/.test(s.skin)||!['tema','neve','chuva','limpo'].includes(s.weather)||!['escolha','nenhuma'].includes(s.rewards))throw Error('Cor, clima ou bônus inválidos.');
- checkUrban(s);
+ checkUrban(s);validateMission(s);
  if(!s.title||!s.summary||!s.cta||!Object.hasOwn(palettes,s.theme)||!['auto','low','high'].includes(s.quality))throw Error('Revise título, apresentação, tema e qualidade.');
  for(const [k,[min,limit]] of Object.entries(limits)){
   if(!Number.isInteger(s[k])||s[k]<min||s[k]>limit)throw Error('Em “'+fields[k]+'”, use um número inteiro de '+min+' a '+limit+'.');
@@ -120,5 +121,5 @@ export function deserialize(text){
  if(obj?.format!=='jarvis-studio'||obj.version!==1)throw Error('Formato de projeto não reconhecido.');
  return validate(obj.project);
 }
-export const fields={...urbanLabels,cityMap:'Mapa urbano',kind:'Modelo',title:'Nome',skin:'Cor do jogador',weather:'Clima',rewards:'Bônus',hero:'Protagonista',premise:'Premissa',ending:'Desfecho',summary:'Apresentação',theme:'Tema',notes:'Anotações',goal:'Cristais',duration:'Duração',difficulty:'Dificuldade',stages:'Fases',seed:'Semente',lives:'Vidas',speed:'Velocidade',quality:'Qualidade',size:'Dimensão',items:'Conteúdo',cta:'Botão',contact:'Contato',photos:'Fotos',chapters:'Fases personalizadas',rules:'Regras',logic:'Lógica de eventos'};
+export const fields={...missionLabels,...urbanLabels,cityMap:'Mapa urbano',kind:'Modelo',title:'Nome',skin:'Cor do jogador',weather:'Clima',rewards:'Bônus',hero:'Protagonista',premise:'Premissa',ending:'Desfecho',summary:'Apresentação',theme:'Tema',notes:'Anotações',goal:'Cristais',duration:'Duração',difficulty:'Dificuldade',stages:'Fases',seed:'Semente',lives:'Vidas',speed:'Velocidade',quality:'Qualidade',size:'Dimensão',items:'Conteúdo',cta:'Botão',contact:'Contato',photos:'Fotos',chapters:'Fases personalizadas',rules:'Regras',logic:'Lógica de eventos'};
 export const changes=(prev,next)=>Object.keys(fields).filter(k=>JSON.stringify(prev[k])!==JSON.stringify(next[k])).map(k=>fields[k]);

@@ -1,3 +1,4 @@
+import {missionEditor} from './mission.js';
 import {cityEditor} from "./city-editor.js";
 import {scripts,parseLogic,runLogic} from './logic.js';
 import {buildLayout,symbols,verifyLayout} from './layout.js';
@@ -107,7 +108,7 @@ function updateFields(){
  $('ruleBox').hidden=$('logicPanel').hidden=!isCanvas(s);
  $('logic').value=s.logic;$('logicReport').textContent='';programChanged=false;
  $('editLevels').hidden=!isCanvas(s);
- $('editCity').hidden=s.kind!=='cidade';
+ $('editMission').hidden=$('editCity').hidden=s.kind!=='cidade';
  props.size.disabled=props.goal.disabled=s.kind==='cidade'&&!!s.cityMap;
  $('editSite').hidden=game;
  props.items.readOnly=Object.keys(s.photos).some(k=>k!=='hero');
@@ -671,5 +672,13 @@ on('editCity',()=>{
  if(current().kind!=='cidade')return;
  dialog('Mapa da cidade',...cityEditor(current(),{make,button,save:next=>{
   apply(validate(next));close();toast('Mapa atualizado. Use Executar para explorar.');
+ }}));
+});
+
+on('editMission',()=>{
+ commit();
+ if(current().kind!=='cidade')return;
+ dialog('Missão e diálogos',...missionEditor(current(),{make,button,save:next=>{
+  apply(validate(next));close();toast('Missão aplicada. Execute a cidade para testar.');
  }}));
 });

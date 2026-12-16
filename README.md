@@ -441,3 +441,17 @@ Em [Cidade 3D](studio.html?modelo=cidade), abra **Ajustes → Editar mapa da cid
 3. Clique em **Aplicar mapa** e depois em **Executar**. Salve uma versão para retomar mais tarde. O JSON, o GDD e a exportação do jogo incluem a planta.
 
 As praças são transitáveis. O início, os prédios de missão, as entradas, a vaga do carro e o circuito do trânsito têm restrições de edição. A validação verifica acesso a pé, sem simular manobras de carro. No mapa personalizado, altere a quantidade de cristais com os pincéis. Para redimensionar, aplique **Mapa automático** antes de mudar a dimensão.
+
+## CP16 — Missões, diálogos e recompensas
+
+Abra [Cidade 3D](studio.html?modelo=cidade) e, em **Ajustes**, escolha **Editar missão e diálogos**. Dê um título à missão, escolha a carga e defina quantos cristais o jogador precisa ter coletado para receber a tarefa. Os cristais permanecem no inventário. Confira as falas na prévia e use **Aplicar missão**. Salve uma versão do projeto para retomar a edição.
+
+A entrega termina quando o técnico recebe a carga. O reparo, opcional ou obrigatório, inclui os dois painéis e uma última conversa. A esquerda e a direita correspondem à visão de quem entra na Estação. As falas aceitam até 140 caracteres e os marcadores `{carga}`, `{tecnico}`, `{mecanica}` e `{premio}`.
+
+| Recompensa | Efeito após a conclusão |
+|---|---|
+| Turbo | A velocidade máxima do carro sobe de 9 para 13 m/s. |
+| Ímã de cristais | O raio de coleta passa de 0,65 para 2 m. |
+| Passo veloz | A velocidade a pé nas ruas aumenta 35%. |
+
+Cada cidade tem uma missão configurável. As falas são texto e a ordem das etapas segue o tipo escolhido. O projeto, o GDD e o jogo exportado guardam a configuração. Reiniciar a partida zera a missão e o benefício.

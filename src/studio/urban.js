@@ -1,4 +1,5 @@
 // Declarative city settings. Older projects receive CP13 defaults.
+import {benefits,prizes,orders} from './mission.js';
 export const urbanDefaults={paint:'#ff8126',buildings:'mistos',mission:'opcional',flow:'normal',mechanic:'Bia',tech:'Rui'};
 export const urbanLabels={paint:'Cor do carro',buildings:'Prédios',mission:'Missão',flow:'Trânsito',mechanic:'Mecânica',tech:'Técnico'};
 export function checkUrban(s){
@@ -36,7 +37,7 @@ export function cityDesign(s){
  const delivery=s.mission==='entrega';
  return {
   objective:'Colete os cristais e alcance o farol.'+(required?' Antes de vencer, conclua a missão de '+s.mission+'.':' A missão é opcional.'),
-  system:'Prédios '+s.buildings+' e trânsito '+s.flow+'. Receba a bateria de '+s.mechanic+' na Oficina amarela e leve a '+s.tech+' na Estação rosa.'+(delivery?' A entrega libera o turbo.':' Ligue os dois painéis e fale novamente com '+s.tech+' para liberar o turbo.'),
-  check:'Estacione, faça a entrega'+(delivery?'':' e religue a rede')+'. Verifique o turbo e o farol.'
+  system:'Prédios '+s.buildings+' e trânsito '+s.flow+'. '+(s.minimum?'Cristais necessários para iniciar — '+s.minimum+'. ':'')+'Receba a carga “'+s.cargo+'” de '+s.mechanic+' na Oficina amarela e leve a '+s.tech+' na Estação rosa.'+(delivery?'':' Ligue os dois painéis ('+orders[s.panelOrder]+') e fale novamente com '+s.tech+'.')+' Prêmio de missão — '+prizes[s.prize]+'. '+benefits[s.prize],
+  check:'Estacione, faça a entrega'+(delivery?'':' e religue a rede')+'. Verifique a recompensa e o farol.'
  };
 }

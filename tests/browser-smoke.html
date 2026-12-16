@@ -435,6 +435,11 @@ try{
  verify(cells.querySelectorAll('[data-mark=C]').length===6,'Pincel de cristal no editor de mapas');
  sid('dismiss').click();
  choose.value='cidade';await choose.onchange();
+ await sid('editMission').onclick();
+ const cargo=sid('content').querySelector('[data-mission=cargo]');
+ cargo.value='bobina';cargo.oninput();
+ verify(sid('content').querySelector('.missionPreview').textContent.includes('bobina'),'Diálogo de missão com carga editada');
+ await sid('content').querySelector('button.primary').onclick();
  await sid('editCity').onclick();
  const city=sid('content');
  await city.querySelector('[data-tool=P]').onclick();
@@ -442,6 +447,7 @@ try{
  verify(city.querySelector('[data-cell="4-4"]').dataset.tile==='P','Praça no mapa urbano');
  await city.querySelector('button.primary').onclick();
  await sid('run').onclick();
+ verify(sid('preview').srcdoc.includes('Leve a bobina'),'Missão personalizada na cidade exportada');
  verify(/"cityMap":\s*"[B.CFP]*P/.test(sid('preview').srcdoc),'Prévia recebe o mapa editado');
  await sid('stop').onclick();
  await sid('models').onclick();

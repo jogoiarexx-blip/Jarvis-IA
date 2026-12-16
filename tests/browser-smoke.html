@@ -447,6 +447,7 @@ try{
  verify(city.querySelector('[data-cell="4-4"]').dataset.tile==='P','Praça no mapa urbano');
  await city.querySelector('button.primary').onclick();
  await sid('run').onclick();
+ verify(sid('preview').srcdoc.includes('id="saveCity"')&&sid('preview').sandbox.value==='allow-scripts','Salvamento da cidade preserva isolamento');
  verify(sid('preview').srcdoc.includes('Leve a bobina'),'Missão personalizada na cidade exportada');
  verify(/"cityMap":\s*"[B.CFP]*P/.test(sid('preview').srcdoc),'Prévia recebe o mapa editado');
  await sid('stop').onclick();

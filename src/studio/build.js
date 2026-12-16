@@ -9,6 +9,7 @@ import {createSimulation} from './simulation.js';
 import {illustrator} from './art.js';
 import {playCSS,playBody,bootGame} from './player.js';
 import {siteBody,webCSS,bootSite} from './web.js';
+import {citySaves,cityStorage,mountCitySave} from './city-save.js';
 import {bootCity} from './city.js';
 import {createDistrict} from './district.js';
 import {createWorld3d,bootWorld3d} from '../world3d-engine.js';
@@ -41,8 +42,8 @@ export function runtimeConfig(s){
 function baseSources(s,config){
  if(isCanvas(s))return {body:playBody,css:playCSS,
   parts:{'logic.js':runLogic.toString(),'simulation.js':populateField.toString()+'\n'+createSimulation.toString(),'art.js':illustrator.toString(),'main.js':bootGame.toString()+'\nbootGame(config,createSimulation,illustrator);'}};
- if(s.kind==='cidade')return {body:worldBody(s).replace('Mapa do labirinto','Mapa da cidade').replace('<button id="pause">','<button id="ride">Dirigir</button><button id="use">Interagir</button><button id="camera">Câmera</button><button id="pause">').replace('<div role="status"','<div id="questName"></div><div id="task"></div><div role="status"').replace('Shift para correr','Shift para correr · F carro · G interagir · C câmera'),css:worldStyle+'#questName{font-size:13px;color:#82e8de;margin-top:6px}#questName,#task{overflow-wrap:anywhere}#task{color:#ffe09c;margin-top:7px;min-height:2.6em}#use,#ride{background:#145455}#status{font-size:13px;color:#89ebde}@media(max-width:520px){button{padding:5px;font-size:13px}#task{font-size:14px}#hud{font-size:12px}}',
-  parts:{'simulation.js':createWorld3d.toString(),'district.js':createDistrict.toString(),'main.js':bootCity.toString()+'\nbootCity(config,createWorld3d);'}};
+ if(s.kind==='cidade')return {body:worldBody(s).replace('Mapa do labirinto','Mapa da cidade').replace('<button id="pause">','<button id="ride">Dirigir</button><button id="use">Interagir</button><button id="camera">Câmera</button><button id="pause">').replace('<div role="status"','<div id="questName"></div><div id="task"></div><div role="status"').replace('</main>','<section id="citySlots" aria-label="Partidas locais"><button id="saveCity">Salvar partida</button><button id="loadCity" hidden>Retomar</button><button id="loadAuto" hidden>Auto</button><p role="status" id="saveInfo"></p></section></main>').replace('Shift para correr','Shift para correr · F carro · G interagir · C câmera'),css:worldStyle+'#citySlots{margin:9px auto 0;padding:6px 0;border-top:1px solid #304964}#citySlots button{font-size:13px;padding:7px;color:#aaf4dc}#citySlots p{display:block}#questName{font-size:13px;color:#82e8de;margin-top:6px}#questName,#task{overflow-wrap:anywhere}#task{color:#ffe09c;margin-top:7px;min-height:2.6em}#use,#ride{background:#145455}#status{font-size:13px;color:#89ebde}@media(max-width:520px){button{padding:5px;font-size:13px}#task{font-size:14px}#hud{font-size:12px}}',
+  parts:{'simulation.js':createWorld3d.toString(),'district.js':createDistrict.toString(),'save.js':[citySaves,cityStorage,mountCitySave].map(fn=>fn.toString()).join('\n'),'main.js':bootCity.toString()+'\nbootCity(config,createWorld3d);'}};
  if(isGame(s))return {body:worldBody(s),css:worldStyle,parts:{'simulation.js':createWorld3d.toString(),'main.js':bootWorld3d.toString()+'\nbootWorld3d(config,createWorld3d);'}};
  const [ink,shade,hot,sun,mint]=palettes[s.theme].slice(1);
  return {body:siteBody({...s,rows:config.rows},esc),
@@ -85,6 +86,7 @@ export function compile(project,{start=1}={}){
  '','Para editar fora do Estúdio, instale Node.js 20 ou superior. Não há dependências. Execute npm test na pasta do ZIP extraído para verificar a sintaxe e a inclusão de scripts. Depois, npm run build atualiza offline.html com o HTML, CSS e JavaScript editados. A ferramenta espera os nomes, os links e a ordem dos scripts originais.',
  '','Reabra projeto.json no Estúdio do Jarvis para continuar a edição por parâmetros. O projeto JSON guarda dados, não alterações externas em HTML, CSS ou JavaScript.',
  '','O arquivo de configuração é carregado antes dos outros scripts. Valide os arquivos de código com node --check antes de distribuir.',
+ ...(s.kind==='cidade'?['Use Salvar partida e Retomar no mesmo navegador, origem e configuração. Auto recupera o último progresso automático. A retomada começa em pausa e com o carro parado. O ZIP não inclui partidas locais.']:[]),
  isGame(s)?design[s.kind].controls:'Revise o conteúdo de demonstração e confirme seus canais de contato antes de divulgar.'].join('\n');
  return {files,standalone,reports,bytes:new TextEncoder().encode(standalone).length};
 }

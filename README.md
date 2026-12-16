@@ -455,3 +455,13 @@ A entrega termina quando o técnico recebe a carga. O reparo, opcional ou obriga
 | Passo veloz | A velocidade a pé nas ruas aumenta 35%. |
 
 Cada cidade tem uma missão configurável. As falas são texto e a ordem das etapas segue o tipo escolhido. O projeto, o GDD e o jogo exportado guardam a configuração. Reiniciar a partida zera a missão e o benefício.
+
+## CP17 — Retomar uma partida de Cidade 3D
+
+Em [Cidade 3D](studio.html?modelo=cidade), escolha **Executar** e depois **Salvar partida**. Na próxima vez, execute a mesma configuração, escolha **Retomar** ou **Auto** e toque em **Continuar**. O jogo volta em pausa, com o carro parado. Você pode dirigir, entrar nos prédios ou concluir a missão a partir do ponto salvo.
+
+- **Retomar** usa o último salvamento manual. **Auto** usa um espaço separado. Cada botão mostra os cristais coletados e o tempo de partida.
+- A coleta de cristais, o avanço da missão e a ativação de painéis acionam o salvamento automático. Depois do primeiro progresso, salvamento manual ou retomada, o jogo também salva na pausa e a cada 30 segundos de jogo. Para garantir a posição exata antes de fechar, use **Salvar partida**. Reiniciar não apaga os espaços.
+- São guardados a posição, a câmera, o veículo, o trânsito, o interior atual, o tempo, os cristais, os painéis e a etapa da missão. O jogo recupera a recompensa pela etapa concluída. O diálogo temporário é substituído pelo objetivo atual.
+- O salvamento é local ao navegador, origem e configuração. Projetos com configuração de jogo idêntica na mesma origem compartilham os espaços. Uma alteração no mapa ou na missão pode exigir reabrir a versão anterior. Limpar dados do site remove as partidas. O navegador pode limitar o armazenamento de arquivos locais ou sessões privadas.
+- O ZIP, o GDD e o JSON do projeto não incluem partidas. O Estúdio mantém a prévia isolada e atende apenas aos dois espaços da configuração em execução.

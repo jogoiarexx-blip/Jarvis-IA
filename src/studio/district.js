@@ -122,5 +122,9 @@ export function createDistrict(spec,create){
   if(Math.hypot(p.x-car.x,p.z-car.z)<Math.abs(car.speed)*dt*.5)car.speed=0;
   Object.assign(car,{x:p.x,z:p.z,yaw:p.yaw});
  }
- return {state:s,step,ride,interact,label:()=>names(label()),task};
+ function restoreTraffic(offsets){
+  traffic.forEach((v,i)=>v.offset=offsets[i]);
+  circulate(0);
+ }
+ return {state:s,step,ride,interact,restoreTraffic,label:()=>names(label()),task};
 }

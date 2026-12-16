@@ -7,7 +7,8 @@ import {stagePlan,targetRange,resizeChapters} from './campaign.js';
 import {fresh,kinds,limits,isCanvas,palettes,isGame,fields,validate,changes,switchKind,deserialize} from './model.js';
 import {makeDocument,readDesign,propose,detectKind} from './documents.js';
 import {historyStack,loadShelf,saveRevision,removeProject,readDraft,stageDraft,DRAFT} from './store.js';
-import {compile,downloadPackage} from './build.js';
+import {connectCity} from './city-bridge.js';
+import {runtimeConfig,compile,downloadPackage} from './build.js';
 import {cover} from './cover.js';
 
 const $=id=>document.getElementById(id),all=selector=>[...document.querySelectorAll(selector)];
@@ -62,7 +63,9 @@ function download(name,body,type='text/plain'){
  link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
 }
 function getBuild(){return build??=compile(current());}
+let disconnectCity;
 function stop(){
+ disconnectCity?.();disconnectCity=null;$('preview').onload=null;
  const f=$('preview');if(!f.hidden)f.removeAttribute('srcdoc');
  f.hidden=true;$('poster').hidden=false;$('stop').hidden=true;$('mode').hidden=false;
  frame.classList.remove('running','expanded');
@@ -215,11 +218,17 @@ function runPreview(start=1){
  switchTab('visual');
  const result=start===1?getBuild():compile(current(),{start}),f=$('preview');
  $('poster').hidden=true;f.hidden=false;
+ const spec=current().kind==='cidade'?runtimeConfig(current()):null;
+ f.onload=()=>{
+  if(f.hidden)return;
+  disconnectCity?.();disconnectCity=spec?connectCity(f,spec):null;
+  f.focus();
+ };
  f.srcdoc=result.standalone;
  $('run').disabled=true;
  $('stop').hidden=false;$('mode').hidden=true;
  $('frameStatus').textContent='Prévia isolada';frame.classList.add('running');
- f.onload=()=>{if(!f.hidden)f.focus();};
+
  if(innerWidth<700)frame.classList.add('expanded');
 }
 on('run',()=>runPreview());

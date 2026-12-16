@@ -220,9 +220,16 @@ export function bootCity(spec,create){
  let game=start(),paused=false,third=true,then=0,won=false;
  const keys={},mapping={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',KeyD:'right',KeyQ:'turnLeft',KeyE:'turnRight',ArrowLeft:'turnLeft',ArrowRight:'turnRight',ShiftLeft:'sprint'};
  function clear(){for(const k in keys)keys[k]=false;}
+ const saves=mountCitySave(spec,start,{
+  read:()=>({state:game.state,third}),
+  restore:loaded=>{
+   game=loaded.game;third=loaded.third;won=false;paused=dirty=true;clear();
+   $('pause').textContent='Continuar';
+  }
+ });
  $('camera').onclick=()=>{dirty=true;third=!third;};
  $('pause').onclick=()=>{dirty=true;paused=!paused;clear();$('pause').textContent=paused?'Continuar':'Pausar';};
- $('restart').onclick=()=>{game=start();dirty=true;paused=won=false;clear();$('pause').textContent='Pausar';};
+ $('restart').onclick=()=>{game=start();saves.reset();dirty=true;paused=won=false;clear();$('pause').textContent='Pausar';};
  $('ride').onclick=()=>{if(!paused)game.ride();};
  $('use').onclick=()=>{if(!paused)game.interact();};
  addEventListener('keydown',e=>{
@@ -247,6 +254,7 @@ export function bootCity(spec,create){
   if((paused||won)&&!dirty){requestAnimationFrame(frame);return;}
   dirty=false;
   if(!paused)game.step(dt,keys);
+  saves.tick(s,paused);
   indoors=s.room!==null;
   const dx=sin(p.yaw),dz=cos(p.yaw);
   let d=0;

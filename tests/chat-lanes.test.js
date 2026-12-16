@@ -52,4 +52,5 @@ test('cumprimento e pedido incompleto não consultam memória',async()=>{
  const storage={getItem:()=>null};
  assert.equal(await answerMemory('ola bom dia',{storage,turns:[]}),null);
  assert.equal(await answerMemory('memória:',{storage,turns:[]}),null);
+ assert.equal(await answerMemory('memória híbrida:',{storage,turns:[]}),null);
 });

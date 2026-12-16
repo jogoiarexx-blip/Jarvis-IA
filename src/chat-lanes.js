@@ -24,6 +24,8 @@ export async function answerCurriculum(input){
 }
 export async function answerMemory(input,{storage,turns}={}){
  if(typeof input!=='string'||!/^\s*(?:jarvis[, ]+)?mem[oó]ria(?:\s|:)/i.test(input))return null;
+ const mixed=(await import('./hybrid-memory.js')).recallHybrid(input,{storage,turns});
+ if(mixed)return mixed;
  const m=await import('./long-memory.js');
  if(/^\s*(?:jarvis[, ]+)?mem[oó]ria sem[aâ]ntica\b/i.test(input)){
   const s=await import('./semantic-memory.js'),req=s.semanticRequest(input);

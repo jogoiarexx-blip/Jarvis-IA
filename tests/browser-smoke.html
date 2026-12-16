@@ -366,6 +366,10 @@ for(const [question,expected] of [['Currículo de linguagens especializadas','22
 }
 gd('message').value='Planejar programação: Otimizar FPS; sem publicar main';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('programming-planner')?.open&&gd('programming-result').textContent.includes('REVIEW_ONLY'),'CP programação 1 painel e rascunho');
 verify(gd('programming-result').textContent.includes('restrição a revisar'),'CP programação 1 restrição preservada');
+verify(gd('chat-result').textContent.includes('Qual linguagem')&&gd('chat-result').textContent.includes('publicação excluída'),'CP21 identifica dados ausentes no chat');
+gd('message').value='Completar plano de programação: Three.js para Android com meta de 60 FPS';
+await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});
+verify(gd('programming-summary').textContent.includes('Alvo 60 FPS')&&!gd('programming-summary').textContent.includes('Qual linguagem')&&gd('programming-input').value.includes('sem publicar main'),'CP21 complementa sem perder restrições');
 gd('programming-input').value='Criar jogo Rust';gd('programming-input').dispatchEvent(new (gd('programming-input').ownerDocument.defaultView.Event)('input'));verify(gd('programming-export').disabled,'CP programação 1 plano anterior invalidado');
 gd('programming-analyze').click();verify(gd('programming-result').textContent.includes('native-rust')&&!gd('programming-export').disabled,'CP programação 1 Rust identificado');
 gd('message').value='Criar jogo modular';await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});verify(gd('modular-panel')?.open,'CP programação 2 painel modular');

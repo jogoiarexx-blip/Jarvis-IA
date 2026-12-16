@@ -72,7 +72,7 @@ $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').valu
 let chatBusy=false;
 let routine={city:'',tasks:[]};try{const p=JSON.parse(localStorage.getItem('jarvis-daily-v1')||'{}');routine={city:typeof p.city==='string'?p.city.slice(0,100):'',tasks:Array.isArray(p.tasks)?p.tasks.filter(x=>typeof x==='string').slice(0,30):[]};}catch{}
 $('daily-city').value=routine.city;$('daily-tasks').value=routine.tasks.join('\n');$('daily-save').onclick=()=>{try{const p={city:$('daily-city').value.trim().slice(0,100),tasks:$('daily-tasks').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30)};localStorage.setItem('jarvis-daily-v1',JSON.stringify(p));routine=p;$('daily-status').textContent='Rotina salva. A cidade será enviada ao Open-Meteo ao consultar o clima.';}catch(e){$('daily-status').textContent=e.message;}};
-const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{clearNext();reviewedReplies.clearReview();voiceUI?.stop();chatFiles.reset();localGeneration.resetContext();},isBusy:()=>chatBusy});
+const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{clearNext();programmingPanel?.reset();reviewedReplies.clearReview();voiceUI?.stop();chatFiles.reset();localGeneration.resetContext();},isBusy:()=>chatBusy});
 let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
@@ -121,8 +121,29 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  developmentPanel??=(await import('./development-engine-view.js')).mountDevelopmentEngine();developmentPanel.prepare();reply(applyChatTrace(localStorage,input,'painel','Build Engine supervisionado aberto. Cole o GDD, escolha o destino, revise o plano e exporte o protótipo. Logs e revisão GameForge ficam no painel.'));return;
  }
  if(toolCommand==='programming'){
- const {programmingRequest}=await import('./programming-planner.js');const request=programmingRequest(input);
- if(request){programmingPanel??=(await import('./programming-planner-view.js')).mountProgrammingPlanner();const draft=programmingPanel.prepare(request.text);reply(applyChatTrace(localStorage,input,'painel',draft?'Rascunho de programação: '+draft.clauses.length+' trechos, '+draft.subjects.length+' temas e '+draft.conflicts.length+' pontos de escopo a revisar. Nenhuma ação executada. Consulte o painel.':'Planejador de programação aberto. Cole o pedido para analisar requisitos, restrições e critérios de teste.'));return;}
+  const {programmingRequest}=await import('./programming-planner.js');
+  const {describeScope}=await import('./programming-scope.js');
+  const request=programmingRequest(input);
+  programmingPanel??=(await import('./programming-planner-view.js')).mountProgrammingPlanner(async draft=>{
+   const {readPlan,formatTaskDraft}=await import('./dynamic-plan.js');
+   await modules.get('dynamic-create');
+   if(readPlan(localStorage))throw Error('Já existe um plano aprovado. O rascunho não alterou esse plano.');
+   if(!confirm('Preencher o planejamento dinâmico com '+draft.tasks.length+' etapas? Isso substitui o texto em edição. Você ainda poderá revisar antes de aprovar.'))return;
+   if(readPlan(localStorage))throw Error('O plano mudou em outra aba. Revise antes de continuar.');
+   $('dynamic-scope').value='geral';
+   $('dynamic-goal').value=draft.goal;
+   $('dynamic-revision').value='';
+   $('dynamic-tasks').value=formatTaskDraft(draft.tasks);
+   if($('jarvis-sidebar').inert===false&&document.body.classList.contains('drawer-open'))$('sidebar-toggle').click();
+   await dashboard.open('dynamic-create');
+  });
+  try{
+   const draft=programmingPanel.prepare(request.text,request.append);
+   const text=draft?describeScope(draft,true):'Planejador de programação aberto. Cole o pedido para analisar requisitos, restrições e critérios de teste.';
+   reply(applyChatTrace(localStorage,input,'painel',text));
+  }catch(error){reply(error.message);}
+  nextModule('message','Revisar plano de programação',()=>programmingPanel.reveal());
+  return;
  }
  if(toolCommand==='modular'){
  modularPanel??=(await import('./modular-game-view.js')).mountModularGame();modularPanel.prepare();reply(applyChatTrace(localStorage,input,'painel','Gerador modular aberto. Selecione sistemas e revise dependências; exporte fontes e testes de uma arena 2D.'));return;

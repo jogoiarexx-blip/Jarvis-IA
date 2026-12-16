@@ -493,3 +493,18 @@ Em **Configurações → Ensinar e corrigir respostas**, registre uma pergunta c
 - A continuidade considera até 30 turnos da conversa atual. A pesquisa explícita alcança o histórico disponível neste navegador. A memória de respostas revisadas é local, separada do histórico e compartilhada entre conversas nesse navegador. Limpar uma conversa não apaga correções salvas separadamente.
 
 Esta etapa recupera conteúdo revisado. Ela não treina pesos com o histórico, não confirma a veracidade das fontes e não autoriza ações externas.
+
+## CP21 — Planejamento de pedidos compostos
+
+No chat, experimente estas duas mensagens na mesma conversa.
+
+1. “Planejar programação: melhorar o HUD e otimizar FPS sem publicar”
+2. “Completar plano de programação: Three.js para Android com meta de 60 FPS”
+
+O Jarvis atualiza as perguntas pendentes e conserva as restrições. Também aceita “Planeje o desenvolvimento de um jogo de corrida em Godot para Android”. Para substituir uma meta, escolha **Revisar plano de programação**, edite o pedido e clique em **Analisar pedido**. O complemento acrescenta texto. Ao trocar de conversa ou recarregar, o rascunho em edição é descartado.
+
+O painel separa ações, alternativas, restrições, metas declaradas, ordem de trabalho e critérios de teste. O texto “hoje roda a 24 FPS” é uma menção. “Meta de 60 FPS” é um objetivo. “Mínimo de 60 FPS e no máximo 30 FPS” pede revisão. O analisador compara valores na mesma unidade e pode sinalizar metas que pertencem a cenas diferentes. Os identificadores como L1-2 indicam a linha e o trecho de origem.
+
+**Preparar acompanhamento** preenche o editor de planejamento dinâmico após confirmação. As pendências entram antes das tarefas de implementação. O plano pode ter até 30 etapas nessa transferência. Um plano aprovado existente fica intacto. O JSON completo continua disponível em **Exportar rascunho JSON**.
+
+A interpretação usa regras locais de português e vocabulário técnico. Condições extensas, negações encadeadas e dependências implícitas podem exigir edição. O recurso não inspeciona o repositório, executa código ou publica alterações.

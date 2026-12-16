@@ -157,3 +157,6 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
 #review-context article{padding:10px;border:1px solid #365971;border-radius:10px;background:#122635;margin:8px 0}
 #review-context article p{margin:0 0 10px}
 #review-context article button{width:100%}
+#programming-planner pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.5;padding:10px;border-radius:9px;background:#0c1923;max-height:45vh;overflow:auto}
+#programming-summary{border-left:3px solid #66dad2;color:#ddf3fa}
+#programming-planner button{margin-bottom:6px}

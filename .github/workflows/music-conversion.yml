@@ -1,0 +1,26 @@
+name: Music conversion
+on:
+  push:
+    paths:
+      - 'src/music-compressor*.js'
+      - 'tests/music-*'
+      - 'vendor/ffmpeg/**'
+      - '.github/workflows/music-conversion.yml'
+  pull_request:
+    paths:
+      - 'src/music-compressor*.js'
+      - 'tests/music-*'
+      - 'vendor/ffmpeg/**'
+      - '.github/workflows/music-conversion.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/music-compressor.test.js tests/music-browser.test.js

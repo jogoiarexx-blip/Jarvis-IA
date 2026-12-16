@@ -116,12 +116,20 @@ export function bootWorld3d(spec,create){
  }
  const gemMesh=buffer(gem);
  const map=$('radar'),ctx=map?.getContext('2d');
+ const floorMap=ctx?document.createElement('canvas'):null;
+ function paintFloor(s){
+  if(!ctx)return;
+  floorMap.width=map.width;floorMap.height=map.height;
+  const bg=floorMap.getContext('2d'),k=map.width/s.grid.length;
+  bg.fillStyle='#09162ae6';bg.fillRect(0,0,map.width,map.height);
+  bg.fillStyle='#668399';
+  for(let z=0;z<s.grid.length;z++)for(let x=0;x<s.grid.length;x++)if(!s.grid[z][x])bg.fillRect(x*k,z*k,k+.5,k+.5);
+ }
  function radar(s){
   if(!ctx)return;
-  const k=map.width/s.grid.length,scale=k/s.cell;
-  ctx.fillStyle='#09162ae6';ctx.fillRect(0,0,map.width,map.height);
-  ctx.fillStyle='#668399';
-  for(let z=0;z<s.grid.length;z++)for(let x=0;x<s.grid.length;x++)if(!s.grid[z][x])ctx.fillRect(x*k,z*k,k+.5,k+.5);
+  const scale=map.width/s.grid.length/s.cell;
+  ctx.clearRect(0,0,map.width,map.height);
+  ctx.drawImage(floorMap,0,0);
   const dot=(pos,r,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(pos.x*scale,pos.z*scale,r,0,Math.PI*2);ctx.fill();};
   for(const c of s.crystals)if(!c.collected)dot(c,3.5,'#69fff1');
   dot(s.exit,4,s.collected===s.crystals.length?'#63ff75':'#fa815b');
@@ -136,23 +144,27 @@ export function bootWorld3d(spec,create){
   box(a,0,2.5,0,n*cell,.1,n*cell,[.15,.19,.26]);
   for(let z=0;z<n;z++)for(let x=0;x<n;x++)if(s.grid[z][x])box(a,x*cell,0,z*cell,cell,2.5,cell,(x+z)%2?[.32,.41,.57]:[.23,.31,.48]);
   staticMesh=buffer(a);
-  radar(s);
+  paintFloor(s);
  }
  rebuild();
  function draw(mesh,x,y,z,scale,r,g,b){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);attrs.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12);});gl.uniform3f(u.uOffset,x,y,z);gl.uniform1f(u.uScale,scale);gl.uniform3f(u.uTint,r,g,b);gl.drawArrays(gl.TRIANGLES,0,mesh.count);}
  const keys=Object.create(null),mapping={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',KeyD:'right',ArrowLeft:'turnLeft',ArrowRight:'turnRight',KeyQ:'turnLeft',KeyE:'turnRight',ShiftLeft:'sprint'};
  const clear=()=>{for(const k of Object.keys(keys))keys[k]=false;};let paused=false,stopped=false,last=0,acc=0,announced=false;
  addEventListener('keydown',e=>{if(mapping[e.code]){keys[mapping[e.code]]=true;e.preventDefault();}});addEventListener('keyup',e=>{if(mapping[e.code])keys[mapping[e.code]]=false;});addEventListener('blur',clear);
- document.addEventListener('visibilitychange',()=>{clear();last=acc=0;if(document.hidden){paused=true;$('pause').textContent='Continuar';}});
+ let pending=false;
+ function schedule(){
+  if(!pending&&!stopped){pending=true;requestAnimationFrame(frame);}
+ }
+ document.addEventListener('visibilitychange',()=>{clear();last=acc=0;schedule();if(document.hidden){paused=true;$('pause').textContent='Continuar';}});
  for(const b of document.querySelectorAll('[data-key]')){const k=b.dataset.key;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=true;};for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys[k]=false);}
- $('pause').onclick=()=>{paused=!paused;clear();acc=0;$('pause').textContent=paused?'Continuar':'Pausar';};$('restart').onclick=()=>{game=create(spec);rebuild();clear();paused=false;acc=0;$('pause').textContent='Pausar';};
+ $('pause').onclick=()=>{paused=!paused;clear();last=acc=0;schedule();$('pause').textContent=paused?'Continuar':'Pausar';};$('restart').onclick=()=>{game=create(spec);rebuild();clear();paused=false;last=acc=0;schedule();$('pause').textContent='Pausar';};
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stopped=true;status.textContent='Contexto WebGL perdido; recarregue o jogo.';notify('error');});
- function frame(t){if(stopped)return;try{if(!last)last=t;const dt=Math.min(.1,(t-last)/1000);last=t;if(!paused){acc+=dt;let count=0;while(acc>=1/60&&count++<6){game.step(1/60,keys);acc-=1/60;}}
+ function frame(t){pending=false;if(stopped)return;try{if(!last)last=t;const dt=Math.min(.1,(t-last)/1000);last=t;if(!paused){acc+=dt;let count=0;while(acc>=1/60&&count++<6){game.step(1/60,keys);acc-=1/60;}}
  const s=game.state,p=s.player;gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(u.uEye,p.x,1.35,p.z);gl.uniform2f(u.uYaw,Math.sin(p.yaw),Math.cos(p.yaw));gl.uniform1f(u.uAspect,canvas.width/canvas.height);draw(staticMesh,0,0,0,1,1,1,1);
  for(const c of s.crystals)if(!c.collected)draw(gemMesh,c.x,1.07+Math.sin(s.time*3)*.12,c.z,.61,.1,.9,2);
  draw(cubeMesh,s.exit.x,.65,s.exit.z,1.05,s.collected===s.crystals.length?.25:2,s.collected===s.crystals.length?2:.25,.2);radar(s);
  const text='Cristais '+s.collected+'/'+s.crystals.length+' | '+Math.floor(s.time)+' s';if(hud.textContent!==text)hud.textContent=text;const msg=s.status==='won'?'Vitória! '+(spec.ending||''):paused?'Pausado':s.collected===s.crystals.length?'Saída liberada: encontre o portal verde.':'Explore e encontre os cristais.';if(status.textContent!==msg)status.textContent=msg;
- if(!announced){if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL no primeiro quadro');announced=true;notify('ready');}requestAnimationFrame(frame);}catch(e){stopped=true;status.textContent='Falha de renderização: '+e.message;notify('error');}}
+ if(!announced){if(gl.getError()!==gl.NO_ERROR)throw Error('Falha WebGL no primeiro quadro');announced=true;notify('ready');}if(!paused&&s.status!=='won')schedule();}catch(e){stopped=true;status.textContent='Falha de renderização: '+e.message;notify('error');}}
  // Render the first frame synchronously: hidden or offscreen iframes may throttle RAF.
  frame(performance.now());
 }

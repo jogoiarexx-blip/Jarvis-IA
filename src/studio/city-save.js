@@ -127,7 +127,8 @@ export function mountCitySave(spec,start,controls){
  };
  reset();
  function tick(s,paused){
-  save.disabled=!send||s.status!=='playing';
+  const disabled=!send||s.status!=='playing';
+  if(save.disabled!==disabled)save.disabled=disabled;
   if(save.disabled)return;
   const next=stamp(s);
   if(next!==signature)enabled=true;

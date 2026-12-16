@@ -27,10 +27,29 @@ button{background:#1a2b46;border:1px solid #425175;color:#fff;padding:10px;margi
 button:active{background:#236659}#pause,#restart{background:#29394e}p{font-size:.85rem;color:#c2cfdd;margin:6px}
 @media(max-height:440px){header,p{display:none}canvas{width:min(100%,115vh)}button{font-size:12px;padding:5px}main{padding:0}}
 `;
+const landscapeStyle=`
+@media (orientation:landscape) and (max-height:480px) and (min-width:560px){
+ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,34vw,300px);gap:4px 9px;padding:5px;align-content:start}
+ header{grid-column:1;grid-row:1;display:flex;font-size:12px;padding:0}
+ header strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scene{grid-column:1;grid-row:2;width:min(100%,125dvh)}
+ .controls{grid-column:2;grid-row:1/4;align-self:center;display:grid;grid-template-columns:repeat(3,1fr)}
+ .controls button{padding:3px;min-width:0;min-height:42px;font-size:12px}
+ .controls #use{grid-column:span 2}
+ #questName,#task,#status{grid-column:1;margin:0;line-height:1.25}
+ .cidade #task{min-height:0;font-size:13px;margin:0}
+ .cidade #questName{margin:0}
+ #status{font-size:12px}
+ .cidade #citySlots{grid-column:1/-1;margin:0;padding:3px 0}
+ .cidade #citySlots button{min-height:35px;font-size:12px}
+ .cidade #saveInfo{margin:0;font-size:11px}
+ main>p{display:none}
+}
+`;
 function worldBody(s){
  const width=s.quality==='low'?480:s.quality==='high'?960:640;
  return '<main><header><strong>'+esc(s.title)+'</strong><span id="hud"></span></header><div class="scene"><canvas id="screen" width="'+width+'" height="'+width*9/16+'"></canvas><canvas id="radar" width="180" height="180" aria-label="Mapa do labirinto"></canvas></div>'+
-  '<div role="status" id="status"></div><div>'+['turnLeft','left','forward','back','right','turnRight'].map((key,i)=>'<button data-key="'+key+'">'+['Girar ↶','←','↑','↓','→','Girar ↷'][i]+'</button>').join('')+
+  '<div role="status" id="status"></div><div class="controls">'+['turnLeft','left','forward','back','right','turnRight'].map((key,i)=>'<button data-key="'+key+'">'+['Girar ↶','←','↑','↓','→','Girar ↷'][i]+'</button>').join('')+
   '<button id="pause">Pausar</button><button id="restart">Reiniciar</button></div><p>WASD para andar · Q/E para girar · Shift para correr</p></main>';
 }
 export function runtimeConfig(s){
@@ -42,9 +61,9 @@ export function runtimeConfig(s){
 function baseSources(s,config){
  if(isCanvas(s))return {body:playBody,css:playCSS,
   parts:{'logic.js':runLogic.toString(),'simulation.js':populateField.toString()+'\n'+createSimulation.toString(),'art.js':illustrator.toString(),'main.js':bootGame.toString()+'\nbootGame(config,createSimulation,illustrator);'}};
- if(s.kind==='cidade')return {body:worldBody(s).replace('Mapa do labirinto','Mapa da cidade').replace('<button id="pause">','<button id="ride">Dirigir</button><button id="use">Interagir</button><button id="camera">Câmera</button><button id="pause">').replace('<div role="status"','<div id="questName"></div><div id="task"></div><div role="status"').replace('</main>','<section id="citySlots" aria-label="Partidas locais"><button id="saveCity">Salvar partida</button><button id="loadCity" hidden>Retomar</button><button id="loadAuto" hidden>Auto</button><p role="status" id="saveInfo"></p></section></main>').replace('Shift para correr','Shift para correr · F carro · G interagir · C câmera'),css:worldStyle+'#citySlots{margin:9px auto 0;padding:6px 0;border-top:1px solid #304964}#citySlots button{font-size:13px;padding:7px;color:#aaf4dc}#citySlots p{display:block}#questName{font-size:13px;color:#82e8de;margin-top:6px}#questName,#task{overflow-wrap:anywhere}#task{color:#ffe09c;margin-top:7px;min-height:2.6em}#use,#ride{background:#145455}#status{font-size:13px;color:#89ebde}@media(max-width:520px){button{padding:5px;font-size:13px}#task{font-size:14px}#hud{font-size:12px}}',
+ if(s.kind==='cidade')return {body:worldBody(s).replace('Mapa do labirinto','Mapa da cidade').replace('<button id="pause">','<button id="ride">Dirigir</button><button id="use">Interagir</button><button id="camera">Câmera</button><button id="pause">').replace('<div role="status"','<div id="questName"></div><div id="task"></div><div role="status"').replace('</main>','<section id="citySlots" aria-label="Partidas locais"><button id="saveCity">Salvar partida</button><button id="loadCity" hidden>Retomar</button><button id="loadAuto" hidden>Auto</button><p role="status" id="saveInfo"></p></section></main>').replace('Shift para correr','Shift para correr · F carro · G interagir · C câmera'),css:worldStyle+landscapeStyle+'#citySlots{margin:9px auto 0;padding:6px 0;border-top:1px solid #304964}#citySlots button{font-size:13px;padding:7px;color:#aaf4dc}#citySlots p{display:block}#questName{font-size:13px;color:#82e8de;margin-top:6px}#questName,#task{overflow-wrap:anywhere}#task{color:#ffe09c;margin-top:7px;min-height:2.6em}#use,#ride{background:#145455}#status{font-size:13px;color:#89ebde}@media(max-width:520px){button{padding:5px;font-size:13px}#task{font-size:14px}#hud{font-size:12px}}',
   parts:{'simulation.js':createWorld3d.toString(),'district.js':createDistrict.toString(),'save.js':[citySaves,cityStorage,mountCitySave].map(fn=>fn.toString()).join('\n'),'main.js':bootCity.toString()+'\nbootCity(config,createWorld3d);'}};
- if(isGame(s))return {body:worldBody(s),css:worldStyle,parts:{'simulation.js':createWorld3d.toString(),'main.js':bootWorld3d.toString()+'\nbootWorld3d(config,createWorld3d);'}};
+ if(isGame(s))return {body:worldBody(s),css:worldStyle+landscapeStyle,parts:{'simulation.js':createWorld3d.toString(),'main.js':bootWorld3d.toString()+'\nbootWorld3d(config,createWorld3d);'}};
  const [ink,shade,hot,sun,mint]=palettes[s.theme].slice(1);
  return {body:siteBody({...s,rows:config.rows},esc),
   css:':root{--ink:'+ink+';--shade:'+shade+';--a:'+mint+';--b:'+sun+';--c:'+hot+'}\n'+webCSS,

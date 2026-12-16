@@ -465,3 +465,9 @@ Em [Cidade 3D](studio.html?modelo=cidade), escolha **Executar** e depois **Salva
 - São guardados a posição, a câmera, o veículo, o trânsito, o interior atual, o tempo, os cristais, os painéis e a etapa da missão. O jogo recupera a recompensa pela etapa concluída. O diálogo temporário é substituído pelo objetivo atual.
 - O salvamento é local ao navegador, origem e configuração. Projetos com configuração de jogo idêntica na mesma origem compartilham os espaços. Uma alteração no mapa ou na missão pode exigir reabrir a versão anterior. Limpar dados do site remove as partidas. O navegador pode limitar o armazenamento de arquivos locais ou sessões privadas.
 - O ZIP, o GDD e o JSON do projeto não incluem partidas. O Estúdio mantém a prévia isolada e atende apenas aos dois espaços da configuração em execução.
+
+## CP18 — Desempenho e auditoria do Estúdio
+
+A [auditoria dos nove modelos](AUDITORIA-ESTUDIO-CP18.md) registra as medições, os limites das exportações e as próximas verificações em hardware físico. Os dois modelos 3D têm controles laterais em telas baixas e largas, radar com base reutilizável e pausa do desenho. A Cidade 3D também usa vértices compactados e seleção de setores visíveis.
+
+Para testar pelo navegador, abra [a verificação de renderização 3D](tests/studio-render.html) pelo GitHub Pages ou em um servidor HTTP local com WebGL habilitado.

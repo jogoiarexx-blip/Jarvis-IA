@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio · verificação de renderização 3D</title>
+<style>body{background:#101828;color:white;font:16px system-ui}iframe{display:block;width:min(100%,740px);height:540px;border:none}pre{white-space:pre-wrap}</style>
+<h1>Teste de renderização 3D</h1>
+<pre id="result">Verificando os dois modelos…</pre>
+<iframe title="Jogo em teste" sandbox="allow-scripts"></iframe>
+<script type="module">
+import {fresh} from '../src/studio/model.js';
+import {compile} from '../src/studio/build.js';
+
+// Instrument only the two built-in fixtures. No project input or saved data.
+function probe(){
+ const m={staticBytes:0,dynamicBytes:0,calls:0,vertices:0,changes:0,rectangles:0};
+ const gl=WebGLRenderingContext.prototype,ctx=CanvasRenderingContext2D.prototype;
+ const upload=gl.bufferData,draw=gl.drawArrays,fill=ctx.fillRect;
+ gl.bufferData=function(target,data,usage){
+  m[usage===this.STATIC_DRAW?'staticBytes':'dynamicBytes']+=data.byteLength||0;
+  return upload.apply(this,arguments);
+ };
+ gl.drawArrays=function(mode,first,count){
+  m.calls++;m.vertices+=count;
+  return draw.apply(this,arguments);
+ };
+ ctx.fillRect=function(){m.rectangles++;return fill.apply(this,arguments);};
+ let t=0,next;
+ performance.now=()=>0;
+ window.requestAnimationFrame=cb=>{next=cb;};
+ const key=(type,code)=>dispatchEvent(new KeyboardEvent(type,{code}));
+ function tick(){
+  if(!next)throw Error('Quadro ausente. Confira se WebGL está ativo.');
+  const cb=next;next=null;cb(t+=1000/30);
+ }
+ addEventListener('load',async()=>{
+  try{
+   const observer=new MutationObserver(entries=>m.changes+=entries.length);
+   observer.observe(document.body,{attributes:true,childList:true,subtree:true});
+   for(let i=0;i<120;i++){
+    if(i===0)key('keydown','KeyW');
+    if(i===55)key('keyup','KeyW');
+    if(i===60)key('keydown','KeyE');
+    tick();
+    if(i%8===0)await new Promise(resolve=>setTimeout(resolve,0));
+   }
+   await Promise.resolve();observer.disconnect();
+   const stats={...m},pause=document.querySelector('#pause');
+   pause.click();tick();
+   if(next||document.querySelector('#status').textContent!=='Pausado')throw Error('Pausa não interrompeu os quadros.');
+   pause.click();tick();tick();
+   if(!next||!stats.vertices||document.querySelector('#screen').getContext('webgl').getError())throw Error('Falha ao retomar WebGL.');
+   parent.postMessage({test:'render',stats},'*');
+  }catch(e){parent.postMessage({test:'render',error:e.message},'*');}
+ });
+}
+const frame=document.querySelector('iframe'),report=document.querySelector('#result');
+function run(kind){
+ return new Promise((resolve,reject)=>{
+  const end=()=>{clearTimeout(timer);removeEventListener('message',receive);};
+  const timer=setTimeout(()=>{end();reject(Error('Tempo esgotado'));},30000);
+  function receive(e){
+   if(e.source!==frame.contentWindow||e.data?.test!=='render')return;
+   end();
+   if(e.data.error)reject(Error(e.data.error));else resolve(e.data.stats);
+  }
+  addEventListener('message',receive);
+  frame.srcdoc=compile(fresh(kind)).standalone.replace('<script>',()=>'<script>('+probe.toString()+')()<\/script><script>');
+ });
+}
+try{
+ const results={};
+ for(const kind of ['labirinto','cidade'])results[kind]=await run(kind);
+ report.textContent=JSON.stringify(results,null,2);report.dataset.status='ok';
+}catch(e){report.textContent=e.message;report.dataset.status='erro';}
+</script>
+</html>

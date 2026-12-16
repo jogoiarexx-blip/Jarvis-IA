@@ -25,7 +25,7 @@ export function bootCity(spec,create){
   float x=d.x*rot.y-d.z*rot.x;
   float y=d.y*rot.w+h*rot.z;
   gl_Position=vec4(x*.91,y*1.618,z*1.002-.14,z);
-  color=rgb;dist=length(d);
+  color=rgb*1.5;dist=length(d);
  }`);
  shader(gl.FRAGMENT_SHADER,`
  precision mediump float;
@@ -50,8 +50,27 @@ export function bootCity(spec,create){
  const height=(x,z)=>indoors?0:.7*sin(x*.19+spec.seed)*cos(z*.14)+.45*sin(z*.21);
  const hue=(hex,k=1)=>[(hex>>16)/255*k,((hex>>8)&255)/255*k,(hex&255)/255*k];
  const tint=(c,k)=>c.map(x=>x*k);
- let out=[];
- function tri(a,b,c,color){for(const p of [a,b,c])out.push(...p,...color);}
+ // 16 bytes per vertex: float XYZ and normalized RGB, with room for highlights.
+ class Stream{
+  constructor(capacity=512){
+   this.length=0;
+   this.resize(capacity);
+  }
+  resize(capacity){
+   const f=new Float32Array(capacity*4);
+   if(this.bytes)new Uint8Array(f.buffer).set(this.bytes);
+   this.f=f;this.bytes=new Uint8Array(f.buffer);
+  }
+  vertex(p,col){
+   if(this.length*4===this.f.length)this.resize(this.length*2);
+   const i=this.length++*4;
+   this.f[i]=p[0];this.f[i+1]=p[1];this.f[i+2]=p[2];
+   for(let k=0;k<3;k++)this.bytes[4*i+12+k]=Math.min(255,Math.round(col[k]*170));
+  }
+  view(){return this.bytes.subarray(0,this.length*16);}
+ }
+ let out=new Stream();
+ function tri(a,b,c,color){out.vertex(a,color);out.vertex(b,color);out.vertex(c,color);}
  function quad(a,b,c,d,color){tri(a,b,c,color);tri(a,c,d,color);}
  function box(x,y,z,w,h,d,col){
   const l=x-w/2,r=x+w/2,a=z-d/2,b=z+d/2,t=y+h;
@@ -64,9 +83,10 @@ export function bootCity(spec,create){
   for(let i=0;i<sides;i++)tri(pt(i),pt(i+1),[x,y+h,z],tint(col,.82+.22*cos(i*2*PI/sides)));
  }
  function mesh(data=out){
+  const vertices=data.length;
   const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
-  out=[];return {buffer,count:data.length/6};
+  gl.bufferData(gl.ARRAY_BUFFER,data.view(),gl.STATIC_DRAW);
+  if(data===out)out.length=0;return {buffer,count:vertices};
  }
  const ground=(x,z,dy=0)=>[x,height(x,z)+dy,z];
  const road=hue(night?0x2e3154:0x59647a),grass=hue(snow?0xddefff:night?0x234555:0x75a66a);
@@ -76,8 +96,9 @@ export function bootCity(spec,create){
  // Permanent terrain. Individual facades are grouped into 16 m sectors.
  for(let z=0;z<n;z++)for(let x=0;x<n;x++){
   const u=x*4,v=z*4,border=x*z===0||x===n-1||z===n-1;
-  for(let i=u;i<u+4;i++)for(let j=v;j<v+4;j++)
-   quad(ground(i,j),ground(i+1,j),ground(i+1,j+1),ground(i,j+1),border||cell(x,z)==='P'?grass:road);
+  // Two-metre spacing keeps adjacent streets on a shared grid.
+  for(let i=u;i<u+4;i+=2)for(let j=v;j<v+4;j+=2)
+   quad(ground(i,j),ground(i+2,j),ground(i+2,j+2),ground(i,j+2),border||cell(x,z)==='P'?grass:road);
   if(border){
    cone(u+2,-1,v+2,2,2+rand()*4,grass);
    cone(u+2+(x===0?-6:x===n-1?6:0),-1,v+2+(z===0?-6:z===n-1?6:0),7,6+rand()*9,hue(night?0x353055:0x9ba2b7));
@@ -89,12 +110,12 @@ export function bootCity(spec,create){
    }
   }else if(cell(x,z)!=='B'&&x%2!==z%2){
    const a=u+2,b=v+2,dx=x%2?.045:.82,dz=x%2?.82:.045;
-   quad(ground(a-dx,b-dz,.04),ground(a+dx,b-dz,.04),ground(a+dx,b+dz,.04),ground(a-dx,b+dz,.04),hue(0xffdf95));
+   quad(ground(a-dx,b-dz,.06),ground(a+dx,b-dz,.06),ground(a+dx,b+dz,.06),ground(a-dx,b+dz,.06),hue(0xffdf95));
   }
  }
  const land=mesh();
  for(let i=0;i<n;i+=4)for(let j=0;j<n;j+=4){
-  const detail=[];
+  const detail=new Stream();
   for(let a=Math.max(1,i);a<Math.min(n-1,i+4);a++)for(let b=Math.max(1,j);b<Math.min(n-1,j+4);b++){
    if(cell(a,b)!=='B')continue;
    const x=a*4+2,z=b*4+2,y=height(x,z),levels=spec.buildings==='baixos'?1+Math.floor(rand()*2):spec.buildings==='altos'?4+Math.floor(rand()*3):1+Math.floor(rand()*4),h=levels*1.4+.45;
@@ -125,10 +146,15 @@ export function bootCity(spec,create){
   }
   if(out.length)tiles.push({x:i*4+8,z:j*4+8,base:mesh(),detail:mesh(detail)});
  }
+ // Keep the CPU scratch space across frames. Stream only the active range.
+ out=new Stream(4096);
  const dynamic=gl.createBuffer();
+
+ for(const id of attr)gl.enableVertexAttribArray(id);
  function draw(m){
   gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);
-  attr.forEach((id,i)=>{gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,3,gl.FLOAT,false,24,i*12);});
+  gl.vertexAttribPointer(attr[0],3,gl.FLOAT,false,16,0);
+  gl.vertexAttribPointer(attr[1],4,gl.UNSIGNED_BYTE,true,16,12);
   gl.drawArrays(gl.TRIANGLES,0,m.count);
  }
  function person(x,z,angle,step,coat){
@@ -148,9 +174,10 @@ export function bootCity(spec,create){
   function part(x,h,z,w,t,l,col){
    const start=out.length;
    box(x,h,z,w,t,l,hue(col));
-   for(let i=start;i<out.length;i+=6){
-    const u=out[i],a=out[i+2];
-    out[i]=v.x+c*u+b*a;out[i+1]+=y;out[i+2]=v.z+c*a-b*u;
+   const data=out.f;
+   for(let i=start*4;i<out.length*4;i+=4){
+    const u=data[i],a=data[i+2];
+    data[i]=v.x+c*u+b*a;data[i+1]+=y;data[i+2]=v.z+c*a-b*u;
    }
   }
   part(0,.19,0,1.18,.42,1.98,color);
@@ -212,7 +239,11 @@ export function bootCity(spec,create){
   world.state.player.yaw=.38;
   return world;
  }
- let dirty=true,lost=false;
+ let dirty=true,lost=false,pending=false;
+ function schedule(){
+  if(!pending&&!lost){pending=true;requestAnimationFrame(frame);}
+ }
+ function refresh(){dirty=true;schedule();}
  canvas.addEventListener('webglcontextlost',()=>{
   lost=true;
   status.textContent='Gráficos interrompidos. Abra o jogo novamente.';
@@ -223,13 +254,13 @@ export function bootCity(spec,create){
  const saves=mountCitySave(spec,start,{
   read:()=>({state:game.state,third}),
   restore:loaded=>{
-   game=loaded.game;third=loaded.third;won=false;paused=dirty=true;clear();
+   game=loaded.game;third=loaded.third;won=false;paused=true;refresh();clear();
    $('pause').textContent='Continuar';
   }
  });
- $('camera').onclick=()=>{dirty=true;third=!third;};
- $('pause').onclick=()=>{dirty=true;paused=!paused;clear();$('pause').textContent=paused?'Continuar':'Pausar';};
- $('restart').onclick=()=>{game=start();saves.reset();dirty=true;paused=won=false;clear();$('pause').textContent='Pausar';};
+ $('camera').onclick=()=>{refresh();third=!third;};
+ $('pause').onclick=()=>{refresh();paused=!paused;clear();$('pause').textContent=paused?'Continuar':'Pausar';};
+ $('restart').onclick=()=>{game=start();saves.reset();refresh();paused=won=false;clear();$('pause').textContent='Pausar';};
  $('ride').onclick=()=>{if(!paused)game.ride();};
  $('use').onclick=()=>{if(!paused)game.interact();};
  addEventListener('keydown',e=>{
@@ -247,13 +278,31 @@ export function bootCity(spec,create){
   btn.onpointercancel=btn.onpointerup=btn.onlostpointercapture=()=>keys[k]=false;
  }
  const map=$('radar').getContext('2d'),scale=180/width;
+ const streets=document.createElement('canvas');
+ streets.width=streets.height=180;
+ const base=streets.getContext('2d');
+ {
+  base.fillStyle='#112330';base.fillRect(0,0,180,180);
+  base.fillStyle='#455c73';
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!game.state.grid[j][i])base.fillRect(i*4*scale,j*4*scale,4*scale+.4,4*scale+.4);
+  if(spec.cityMap){
+   base.fillStyle='#288465';
+   for(let i=0;i<n*n;i++)if(spec.cityMap[i]==='P')base.fillRect(i%n*4*scale,Math.floor(i/n)*4*scale,4*scale,4*scale);
+  }
+ }
+ map.canvas.style.background='url('+streets.toDataURL()+') center / 100% 100%';
+ function label(id,text){
+  const el=$(id);
+  if(el.textContent!==text)el.textContent=text;
+ }
  function frame(now){
-  const dt=Math.min(.08,(now-then)/1000);then=now;
+  pending=false;
+  const dt=dirty?0:Math.min(.08,(now-then)/1000);then=now;
   const s=game.state,p=s.player,ox=p.x,oz=p.z;
   if(lost)return;
-  if((paused||won)&&!dirty){requestAnimationFrame(frame);return;}
+  if((paused||won)&&!dirty)return;
   dirty=false;
-  if(!paused)game.step(dt,keys);
+  if(!paused&&dt>0)game.step(dt,keys);
   saves.tick(s,paused);
   indoors=s.room!==null;
   const dx=sin(p.yaw),dz=cos(p.yaw);
@@ -280,7 +329,10 @@ export function bootCity(spec,create){
   if(s.driving?d>1.35:Math.hypot(p.x-d*dx-s.car.x,p.z-d*dz-s.car.z)>1.15)vehicle(s.car,parseInt(spec.paint.slice(1),16));
   s.traffic.forEach((v,i)=>{if(Math.hypot(p.x-v.x,p.z-v.z)<range)vehicle(v,[0x32babb,0xeee6d3,0xba4354,0x738bed][i]);});
   for(const tile of tiles){
-   const dist=Math.hypot(tile.x-p.x,tile.z-p.z);
+   // Bound the 16 m sector with a conservative margin for roofs and camera pitch.
+   const rx=tile.x-p.x,rz=tile.z-p.z,depth=rx*dx+rz*dz+d;
+   if(depth< -15||Math.abs(rx*dz-rz*dx)*.91>depth+21)continue;
+   const dist=Math.hypot(rx,rz);
    if(dist<range+16)draw(tile.base);
    if(dist<(low?15:24))draw(tile.detail);
   }
@@ -300,20 +352,10 @@ export function bootCity(spec,create){
   }
   }
   gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(out),gl.DYNAMIC_DRAW);
-  draw({buffer:dynamic,count:out.length/6});out.length=0;
-  map.fillStyle='#112330';map.fillRect(0,0,180,180);
-  map.fillStyle='#455c73';
-  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!s.grid[j][i])map.fillRect(i*4*scale,j*4*scale,4*scale+.4,4*scale+.4);
-  if(spec.cityMap){
-   map.fillStyle='#288465';
-   for(let i=0;i<n*n;i++)if(spec.cityMap[i]==='P')map.fillRect(i%n*4*scale,Math.floor(i/n)*4*scale,4*scale,4*scale);
-  }
+  gl.bufferData(gl.ARRAY_BUFFER,out.view(),gl.STREAM_DRAW);
+  draw({buffer:dynamic,count:out.length});out.length=0;
+  if(!indoors)map.clearRect(0,0,180,180);
   function dot(c,color,r){map.fillStyle=color;map.beginPath();map.arc(c.x*scale,c.z*scale,r,0,7);map.fill();}
-  for(const c of s.crystals)if(!c.collected)dot(c,'#56edff',4);
-  dot(s.exit,ready?'#76ff87':'#ff845b',5);
-  dot(s.doors[0],'#ffc43c',5);dot(s.doors[1],'#ff689b',5);
-  if(!s.driving)dot(s.car,spec.paint,4);
   if(indoors){
    map.fillStyle='#243451';map.fillRect(0,0,180,180);
    const local=a=>({x:a.x*width/10,z:a.z*width/10});
@@ -322,19 +364,23 @@ export function bootCity(spec,create){
    dot(local(p),'white',5);
    map.strokeStyle='white';map.beginPath();map.moveTo(p.x*18,p.z*18);map.lineTo(p.x*18+dx*12,p.z*18+dz*12);map.stroke();
   }else{
+  for(const c of s.crystals)if(!c.collected)dot(c,'#56edff',4);
+  dot(s.exit,ready?'#76ff87':'#ff845b',5);
+  dot(s.doors[0],'#ffc43c',5);dot(s.doors[1],'#ff689b',5);
+  if(!s.driving)dot(s.car,spec.paint,4);
   dot(p,'white',4);map.strokeStyle='white';map.beginPath();map.moveTo(p.x*scale,p.z*scale);map.lineTo(p.x*scale+dx*10,p.z*scale+dz*10);map.stroke();
   }
-  $('ride').hidden=indoors;
-  $('camera').hidden=indoors;
-  $('ride').textContent=s.driving?'Descer':'Dirigir';
-  $('use').hidden=s.driving;
-  $('use').textContent=game.label();
-  $('questName').textContent=spec.questTitle+' · '+(s.quest===4?spec.rewardName+' ativo':spec.mission==='opcional'?'Opcional':'Obrigatória');
-  $('task').textContent=game.task();
-  $('hud').textContent=(s.driving?Math.round(Math.abs(s.car.speed)*3.6)+' km/h · ':'')+'◆ '+s.collected+' / '+s.crystals.length+' · '+Math.floor(s.time)+' s';
-  status.textContent=paused?'Pausado':s.status==='won'?'Vitória! '+spec.ending:indoors?s.doors[s.room].name+' · afaste-se dos objetos para sair':ready?'Farol liberado · siga o sinal verde':locked?'Missão obrigatória · '+s.collected+'/'+s.crystals.length+' cristais':'Colete os cristais e alcance o farol';
+  if($('ride').hidden!==indoors)$('ride').hidden=indoors;
+  if($('camera').hidden!==indoors)$('camera').hidden=indoors;
+  label('ride',s.driving?'Descer':'Dirigir');
+  if($('use').hidden!==s.driving)$('use').hidden=s.driving;
+  label('use',game.label());
+  label('questName',spec.questTitle+' · '+(s.quest===4?spec.rewardName+' ativo':spec.mission==='opcional'?'Opcional':'Obrigatória'));
+  label('task',game.task());
+  label('hud',(s.driving?Math.round(Math.abs(s.car.speed)*3.6)+' km/h · ':'')+'◆ '+s.collected+' / '+s.crystals.length+' · '+Math.floor(s.time)+' s');
+  label('status',paused?'Pausado':s.status==='won'?'Vitória! '+spec.ending:indoors?s.doors[s.room].name+' · afaste-se dos objetos para sair':ready?'Farol liberado · siga o sinal verde':locked?'Missão obrigatória · '+s.collected+'/'+s.crystals.length+' cristais':'Colete os cristais e alcance o farol');
   if(s.status==='won'&&!won){won=true;dispatchEvent(new CustomEvent('jarvis:fase',{detail:{fase:1,final:true}}));}
-  requestAnimationFrame(frame);
+  if(!won&&!paused)schedule();
  }
  frame(performance.now());
 }

@@ -9,12 +9,14 @@ import {validatePatch} from './patch-validation.js';
 import {planPrototype,generatePrototype} from './prototype-generator.js';
 import {gddRequest,looksLikeGdd,planGddAttachment,executeGddAttachment} from './gdd-chat.js';
 import {validateProjects} from './project-memory.js';
+import {compressMusicBatch,validateMusicFiles} from './music-compressor.js';
 export const CHAT_FILE_LIMIT=32*1024*1024;
 function requireFile(file){if(!file||typeof file.name!=='string'||!file.name||file.name.length>240||!Number.isSafeInteger(file.size)||file.size<1||file.size>CHAT_FILE_LIMIT)throw Error('Anexe um arquivo de até 32 MiB, não vazio.');}
 export function attachmentRequest(input){
  if(typeof input!=='string'||!input.trim()||input.length>1000)throw Error('Informe a tarefa em até 1000 caracteres.');
  const raw=input.trim().replace(/^jarvis[, ]+/i,'');
  const n=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.!?]+$/,'').trim();
+ if(/^(?:(?:por favor|jarvis)[, ]+)?(?:(?:converter|converta)\s+)?(?:reduzir|reduza|diminuir|diminua|compactar|compacte|comprimir|comprima)\s+(?:(?:o\s+)?tamanho\s+d[ao]\s+)?(?:(?:a|o|esta|este)\s+)?(?:musica|audio|arquivo de audio)(?:\s+para\s+(?:radio hits|m4a))?$/.test(n)||/^(?:converter|converta)\s+(?:(?:a|o)\s+)?(?:musica|audio|arquivo de audio)\s+para\s+m4a$/.test(n))return {kind:'music-compress',bitrate:96};
  if(/^(?:criar prototipo|crie um prototipo|gerar prototipo|criar jogo a partir do gdd)$/.test(n))return {kind:'prototype'};
  if(/^(?:propor correcoes|proponha correcoes|proponha correcoes no codigo|corrigir codigo|corrija o codigo|gerar patch|propor patch)$/.test(n))return {kind:'patch'};
  if(/^(?:gameforge\s*:\s*analisar|analise o backup do gameforge|analisar backup gameforge)$/.test(n))return {kind:'forge'};
@@ -32,6 +34,10 @@ export function attachmentRequest(input){
 export async function prepareAttachment(file,input,{history=[],projectState=null,delimiter=';'}={}){
  requireFile(file);if(![';',','].includes(delimiter))throw Error('Separador inválido');
  let request=attachmentRequest(input);const meta={name:file.name,bytes:file.size,lastModified:file.lastModified};
+ if(request.kind==='music-compress'){
+ validateMusicFiles([file],request.bitrate);
+ return {request,meta,delimiter,plan:{title:'Reduzir música para Radio Hits',steps:['Converter para M4A/AAC estéreo a 96 kbps','Mostrar tamanho e disponibilizar cópia para download'],warning:'O conversor será baixado na primeira utilização. O arquivo original não é alterado. A conversão tem perdas e pode gerar arquivo maior.'}};
+ }
  if(request.kind==='contextual-analysis'){
  if(/\.(?:txt|md)$/i.test(file.name)&&file.size<=120000){const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());if(looksLikeGdd(file.name,raw))request={kind:'gdd',create:false,genre:null};}
  if(request.kind==='contextual-analysis')request={kind:'workflow',command:'analisar arquivo',parsed:parseWorkflow('analisar arquivo')};
@@ -66,6 +72,14 @@ export async function executeAttachment(file,input,expected,{approved=false,sign
  const check=await prepareAttachment(file,input,{history:expected?.history||[],projectState,delimiter:expected?.delimiter});
  if(JSON.stringify(check)!==JSON.stringify(expected))throw Error('Plano ou projeto mudou; prepare novamente.');
  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+ if(check.request.kind==='music-compress'){
+ onProgress('Carregando conversor e processando música; aguarde.');
+ const result=await compressMusicBatch([file],check.request.bitrate,{signal});
+ if(result.cancelled||signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+ const row=result.rows[0];if(!row?.blob)throw Error(row?.error||'Conversão não concluída.');
+ const change=(100*(1-row.outputBytes/row.inputBytes)).toFixed(1),description=Number(change)>=0?change+'% menor':Math.abs(change)+'% maior';
+ return {ok:true,outputs:[{kind:'file',name:row.outputName,blob:row.blob,integrity:{status:'contêiner M4A reconhecido',warnings:['Conversão com perdas; confira o áudio.']}}],summary:'Música convertida para M4A/AAC a 96 kbps: '+row.inputBytes+' → '+row.outputBytes+' bytes ('+description+'). Baixe o resultado abaixo.'};
+ }
  if(check.request.kind==='gdd'){
  onProgress('Analisando requisitos do GDD');const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());const result=await executeGddAttachment(raw,file.name,check.request,check.plan);
  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};return result;

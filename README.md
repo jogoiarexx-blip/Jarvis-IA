@@ -431,3 +431,13 @@ Os próximos quatro checkpoints são uma proposta de planejamento, separada do r
 - CP16 — Editor de missões, diálogos e recompensas.
 - CP17 — Salvamento de partida e retomada do progresso.
 - CP18 — Testes de desempenho, compatibilidade e revisão dos jogos exportados.
+
+## CP15 — Editor de mapa urbano
+
+Em [Cidade 3D](studio.html?modelo=cidade), abra **Ajustes → Editar mapa da cidade**. No computador, o botão também aparece na lateral. O editor começa com o mapa gerado pela semente do projeto.
+
+1. Escolha Rua, Prédio, Praça, Cristal ou Farol. Toque nas casas para pintar. Rua apaga uma peça e Farol transfere a saída.
+2. Use **Ver rotas** para destacar caminhos a pé do início até os objetivos. Se um destino ficar isolado, abra uma passagem na coluna e linha indicadas. A contagem começa em 1 no canto superior esquerdo.
+3. Clique em **Aplicar mapa** e depois em **Executar**. Salve uma versão para retomar mais tarde. O JSON, o GDD e a exportação do jogo incluem a planta.
+
+As praças são transitáveis. O início, os prédios de missão, as entradas, a vaga do carro e o circuito do trânsito têm restrições de edição. A validação verifica acesso a pé, sem simular manobras de carro. No mapa personalizado, altere a quantidade de cristais com os pincéis. Para redimensionar, aplique **Mapa automático** antes de mudar a dimensão.

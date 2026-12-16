@@ -72,15 +72,22 @@ export function bootCity(spec,create){
  const road=hue(night?0x2e3154:0x59647a),grass=hue(snow?0xddefff:night?0x234555:0x75a66a);
  const walls=[0xe49467,0xf2cf94,0x78b5ba,0xd47869,0xa5a6c1];
  const tiles=[];
+ const cell=(x,z)=>spec.cityMap?spec.cityMap[z*n+x]:(x%2===0&&z%2===0?'B':'.');
  // Permanent terrain. Individual facades are grouped into 16 m sectors.
  for(let z=0;z<n;z++)for(let x=0;x<n;x++){
   const u=x*4,v=z*4,border=x*z===0||x===n-1||z===n-1;
   for(let i=u;i<u+4;i++)for(let j=v;j<v+4;j++)
-   quad(ground(i,j),ground(i+1,j),ground(i+1,j+1),ground(i,j+1),border?grass:road);
+   quad(ground(i,j),ground(i+1,j),ground(i+1,j+1),ground(i,j+1),border||cell(x,z)==='P'?grass:road);
   if(border){
    cone(u+2,-1,v+2,2,2+rand()*4,grass);
    cone(u+2+(x===0?-6:x===n-1?6:0),-1,v+2+(z===0?-6:z===n-1?6:0),7,6+rand()*9,hue(night?0x353055:0x9ba2b7));
-  }else if(x%2!==z%2){
+  }else if(cell(x,z)==='P'){
+   for(const k of [.5,3.5]){
+    const h=height(u+k,v+k);
+    box(u+k,h-.07,v+k,.19,1.26,.19,hue(0x744632));
+    cone(u+k,h+.78,v+k,.78,1.7,hue(snow?0xddefff:0x268266));
+   }
+  }else if(cell(x,z)!=='B'&&x%2!==z%2){
    const a=u+2,b=v+2,dx=x%2?.045:.82,dz=x%2?.82:.045;
    quad(ground(a-dx,b-dz,.04),ground(a+dx,b-dz,.04),ground(a+dx,b+dz,.04),ground(a-dx,b+dz,.04),hue(0xffdf95));
   }
@@ -88,7 +95,8 @@ export function bootCity(spec,create){
  const land=mesh();
  for(let i=0;i<n;i+=4)for(let j=0;j<n;j+=4){
   const detail=[];
-  for(let a=Math.max(2,i);a<Math.min(n-1,i+4);a+=2)for(let b=Math.max(2,j);b<Math.min(n-1,j+4);b+=2){
+  for(let a=Math.max(1,i);a<Math.min(n-1,i+4);a++)for(let b=Math.max(1,j);b<Math.min(n-1,j+4);b++){
+   if(cell(a,b)!=='B')continue;
    const x=a*4+2,z=b*4+2,y=height(x,z),levels=spec.buildings==='baixos'?1+Math.floor(rand()*2):spec.buildings==='altos'?4+Math.floor(rand()*3):1+Math.floor(rand()*4),h=levels*1.4+.45;
    box(x,y-.7,z,4,.92,4,hue(0xb8b0aa,night?.46:1));
    const facade=hue(walls[Math.floor(rand()*walls.length)],night?.43:1);
@@ -280,7 +288,7 @@ export function bootCity(spec,create){
   if(!s.driving&&d>.85)person(p.x,p.z,p.yaw,ox===p.x&&oz===p.z?0:.16*sin(s.time*12),hue(parseInt(spec.skin.slice(1),16)));
   for(let i=1;i<n-1;i+=2){
    const x=4*i+.8,z=width/2+(width/2-6)*sin(i+s.time*.27);
-   if(Math.hypot(p.x-x,p.z-z)<19)person(x,z,cos(i+s.time*.27)>0?0:PI,.1*sin(s.time*7),spec.accent);
+   if(!s.grid[Math.floor(z/4)][i]&&Math.hypot(p.x-x,p.z-z)<19)person(x,z,cos(i+s.time*.27)>0?0:PI,.1*sin(s.time*7),spec.accent);
   }
   }
   gl.bindBuffer(gl.ARRAY_BUFFER,dynamic);
@@ -289,6 +297,10 @@ export function bootCity(spec,create){
   map.fillStyle='#112330';map.fillRect(0,0,180,180);
   map.fillStyle='#455c73';
   for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!s.grid[j][i])map.fillRect(i*4*scale,j*4*scale,4*scale+.4,4*scale+.4);
+  if(spec.cityMap){
+   map.fillStyle='#288465';
+   for(let i=0;i<n*n;i++)if(spec.cityMap[i]==='P')map.fillRect(i%n*4*scale,Math.floor(i/n)*4*scale,4*scale,4*scale);
+  }
   function dot(c,color,r){map.fillStyle=color;map.beginPath();map.arc(c.x*scale,c.z*scale,r,0,7);map.fill();}
   for(const c of s.crystals)if(!c.collected)dot(c,'#56edff',4);
   dot(s.exit,ready?'#76ff87':'#ff845b',5);

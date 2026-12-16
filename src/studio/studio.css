@@ -120,7 +120,7 @@ dialog>.line{margin-bottom:14px}
 .listItem div{flex:1;min-width:145px;overflow-wrap:anywhere}
 .listItem small{color:var(--dim);display:block;margin-top:6px}
 .listItem button{padding:8px 11px}
-#toast{position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;background:#e4fff8;color:#081622;padding:12px 18px;box-shadow:0 8px 38px #0008;font-weight:600;font-size:13px;overflow-wrap:anywhere;border-radius:11px}
+#toast{pointer-events:none;position:fixed;z-index:60;bottom:18px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;background:#e4fff8;color:#081622;padding:12px 18px;box-shadow:0 8px 38px #0008;font-weight:600;font-size:13px;overflow-wrap:anywhere;border-radius:11px}
 @media(max-width:900px){
  .top{height:60px;padding:0 16px}
  .work{display:flex;flex-direction:column}
@@ -203,3 +203,22 @@ dialog>.line{margin-bottom:14px}
 .thumbnail .siteCover{pointer-events:none}
 @media(max-width:550px){.templates{grid-template-columns:repeat(2,minmax(0,1fr))}#mode{display:none}}
 input[type=color]{height:41px;padding:5px;cursor:pointer}
+
+#editCity{width:100%;margin-top:14px;color:var(--accent)}
+.urbanTools{display:flex;flex-wrap:wrap;gap:6px}
+.urbanTools button[aria-pressed=true]{background:#13494b;color:#9dffe4;border-color:#4de7c4}
+.urbanGrid{display:grid;gap:2px;width:min(100%,48vh,460px);margin:auto}
+.urbanGrid button{min-height:0;width:100%;min-width:0;aspect-ratio:1;padding:0;border-radius:4px;font-size:clamp(11px,3.4vw,16px);background:#30435d;border:0;color:#ecf7ff;touch-action:manipulation}
+
+.urbanGrid button[data-tile=P]{background:#185947;color:#adf9b5}
+.urbanGrid button[data-tile=C]{color:#71f7ff;background:#145274}
+.urbanGrid button[data-tile=F]{background:#ab572d;color:white}
+.urbanGrid button.path{box-shadow:inset 0 0 0 2px #64eab9}
+.urbanGrid button:hover,.urbanGrid button:focus-visible{outline:2px solid white;z-index:1}
+.urbanStatus{font-size:13px;color:#87efd2}
+.urbanStatus.blocked{color:#ffbd92}
+@media(max-height:500px){.urbanGrid{width:min(100%,390px)}}
+#content:has(.urbanGrid){gap:10px}
+#content:has(.urbanGrid) .help{margin:0}
+.urbanGrid button[data-tile=B]{background:#576a87;color:#dae8ff}
+.urbanGrid button[data-tile="."]{background:#202d41}

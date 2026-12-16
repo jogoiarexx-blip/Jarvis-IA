@@ -434,6 +434,16 @@ try{
  await cells.querySelector('[data-mark="."]').onclick();
  verify(cells.querySelectorAll('[data-mark=C]').length===6,'Pincel de cristal no editor de mapas');
  sid('dismiss').click();
+ choose.value='cidade';await choose.onchange();
+ await sid('editCity').onclick();
+ const city=sid('content');
+ await city.querySelector('[data-tool=P]').onclick();
+ await city.querySelector('[data-cell="4-4"]').onclick();
+ verify(city.querySelector('[data-cell="4-4"]').dataset.tile==='P','Praça no mapa urbano');
+ await city.querySelector('button.primary').onclick();
+ await sid('run').onclick();
+ verify(/"cityMap":\s*"[B.CFP]*P/.test(sid('preview').srcdoc),'Prévia recebe o mapa editado');
+ await sid('stop').onclick();
  await sid('models').onclick();
  verify(sid('content').querySelectorAll('[data-kind]').length===9&&sid('content').querySelector('[data-kind=cidade]'),'Galeria de modelos do Estúdio');
 }finally{studio.remove();}

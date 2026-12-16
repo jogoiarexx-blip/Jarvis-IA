@@ -8,6 +8,15 @@ export function createWorld3d(spec){
  const queue=[[1,1,0]],seen=new Set(['1,1']);for(let i=0;i<queue.length;i++){const [x,z,d]=queue[i];for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=z+dz,k=a+','+b;if(grid[b]?.[a]===0&&!seen.has(k)){seen.add(k);queue.push([a,b,d+1]);}}}
  const center=(x,z)=>({x:(x+.5)*cell,z:(z+.5)*cell}),end=queue.at(-1),exit=center(end[0],end[1]),available=queue.slice(2,-1);
  const crystals=[];for(let i=0;i<spec.crystals;i++){const j=Math.floor(rnd()*available.length),[x,z]=available.splice(j,1)[0];crystals.push({...center(x,z),collected:false});}
+ if(city&&spec.cityMap){
+  crystals.length=0;
+  for(let z=1;z<n-1;z++)for(let x=1;x<n-1;x++){
+   const v=spec.cityMap[z*n+x];
+   grid[z][x]=Number(v==='B');
+   if(v==='C')crystals.push({...center(x,z),collected:false});
+   if(v==='F')Object.assign(exit,center(x,z));
+  }
+ }
  const player={...center(1,1),yaw:0,r:.27};const state={grid,cell,player,exit,crystals,collected:0,status:'playing',time:0};
  function blocked(x,z){for(const dx of [-player.r,player.r])for(const dz of [-player.r,player.r])if(grid[Math.floor((z+dz)/cell)]?.[Math.floor((x+dx)/cell)]!==0)return true;return false;}
  function step(dt,input={},driveSpeed){if(state.status!=='playing'||!Number.isFinite(dt)||dt<=0||dt>.1)return;state.time+=dt;

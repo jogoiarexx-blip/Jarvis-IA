@@ -1,3 +1,4 @@
+import {cityEditor} from "./city-editor.js";
 import {scripts,parseLogic,runLogic} from './logic.js';
 import {buildLayout,symbols,verifyLayout} from './layout.js';
 import {story} from './narrative.js';
@@ -106,6 +107,8 @@ function updateFields(){
  $('ruleBox').hidden=$('logicPanel').hidden=!isCanvas(s);
  $('logic').value=s.logic;$('logicReport').textContent='';programChanged=false;
  $('editLevels').hidden=!isCanvas(s);
+ $('editCity').hidden=s.kind!=='cidade';
+ props.size.disabled=props.goal.disabled=s.kind==='cidade'&&!!s.cityMap;
  $('editSite').hidden=game;
  props.items.readOnly=Object.keys(s.photos).some(k=>k!=='hero');
  if(props.items.readOnly)$('format').textContent='Edite os cartões pelo botão de conteúdo para manter as fotos na ordem correta.';
@@ -207,6 +210,7 @@ on('undo',()=>restoreInput('undo'));
 on('redo',()=>restoreInput('redo'));
 window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});
 function runPreview(start=1){
+ $('toast').hidden=true;
  switchTab('visual');
  const result=start===1?getBuild():compile(current(),{start}),f=$('preview');
  $('poster').hidden=true;f.hidden=false;
@@ -661,3 +665,11 @@ on('useLogic',()=>{
  toast('Programa aplicado. Execute uma prévia para jogar.');
 });
 on('discardLogic',()=>{$('logic').value=current().logic;logicChanged();});
+
+on('editCity',()=>{
+ commit();
+ if(current().kind!=='cidade')return;
+ dialog('Mapa da cidade',...cityEditor(current(),{make,button,save:next=>{
+  apply(validate(next));close();toast('Mapa atualizado. Use Executar para explorar.');
+ }}));
+});

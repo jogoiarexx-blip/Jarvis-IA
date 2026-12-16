@@ -75,7 +75,7 @@ export function makeDocument(project){
   if(s[key])lines.push(field+': '+s[key]);
  }
  if(s.kind==='cidade'){
-  lines.push('Cor do jogador: '+s.skin);
+  lines.push('Cor do jogador: '+s.skin,'Mapa urbano: '+(s.cityMap||'automático'));
   for(const [key,label] of Object.entries(urbanLabels))lines.push(label+': '+s[key]);
  }
  if(canvas)lines.push('Cor do jogador: '+s.skin,'Clima: '+s.weather,'Bônus: '+s.rewards,'Vidas: '+s.lives,'Dificuldade: '+s.difficulty,'Velocidade: '+s.speed);
@@ -187,7 +187,7 @@ export function readDesign(raw,base){
  if(typeof raw!=='string'||!raw.trim()||raw.length>90000)throw Error('Use texto ou Markdown de até 90 mil caracteres.');
  const text=raw.replace(/\r\n?/g,'\n');
  const parts=text.split(/^## Anotações[ \t]*$/m);
- const known={'cor do jogador':'skin',clima:'weather',bonus:'rewards',protagonista:'hero',premissa:'premise',desfecho:'ending',titulo:'title',nome:'title',resumo:'summary',genero:'kind',tema:'theme',fases:'stages',vidas:'lives',dificuldade:'difficulty',velocidade:'speed',semente:'seed',cristais:'goal',objetivo:'objective',duracao:'duration',dimensao:'size',qualidade:'quality'};
+ const known={'mapa urbano':'cityMap','cor do jogador':'skin',clima:'weather',bonus:'rewards',protagonista:'hero',premissa:'premise',desfecho:'ending',titulo:'title',nome:'title',resumo:'summary',genero:'kind',tema:'theme',fases:'stages',vidas:'lives',dificuldade:'difficulty',velocidade:'speed',semente:'seed',cristais:'goal',objetivo:'objective',duracao:'duration',dimensao:'size',qualidade:'quality'};
  for(const [key,label] of Object.entries(urbanLabels))known[fold(label)]=key;
  const attrs={},unknown=[];
  for(const line of parts[0].split('\n')){
@@ -203,6 +203,7 @@ export function readDesign(raw,base){
  const s=switchKind(base,kind);
  for(const [key,value] of Object.entries(attrs)){
   if(key==='kind')continue;
+  if(key==='cityMap'){s.cityMap=fold(value)==='automatico'?'':value;continue;}
   if(key==='theme'){
    const theme=themeFrom(fold(value));
    if(!theme)throw Error('Tema desconhecido.');

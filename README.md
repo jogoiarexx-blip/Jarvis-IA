@@ -401,3 +401,14 @@ Abra [Cidade 3D](studio.html?modelo=cidade) e clique em **Executar**. Também é
 Use WASD para andar, Q/E para girar, Shift para correr e C para trocar de câmera. No toque, use os botões da tela. Recolha os pontos azuis do radar e alcance o farol quando ele ficar verde.
 
 O modelo exige WebGL e gera um bairro estilizado com relevo, iluminação por face e neblina. A qualidade baixa reduz a resolução e a distância dos detalhes. A colisão segue os quarteirões. Prédios não têm interiores e pedestres são decorativos.
+
+## CP13 — Direção e missões urbanas
+
+Peça “Crie um jogo de cidade 3D com carros e trânsito” ou abra [Cidade 3D](studio.html?modelo=cidade). O HTML exportado e o pacote de fontes incluem a simulação de trânsito e a missão.
+
+- Use **Dirigir** ou F junto ao carro laranja. W acelera, S freia e dá ré, A/D viram. No celular use as setas. Pare para descer.
+- A pé, use **G** ou o botão de ação junto à porta amarela da Oficina. Aproxime-se do balcão e fale com Bia. Para sair, afaste-se do balcão e use a ação novamente.
+- Leve a bateria a Rui na Estação rosa. Ative os dois painéis laterais e fale novamente com Rui para elevar o limite de 9 para 13 m/s.
+- A missão é opcional. A vitória continua exigindo coletar os cristais e chegar ao farol. Reiniciar apaga o progresso da missão.
+
+Há um carro dirigível e dois interiores em primeira pessoa. Os demais veículos circulam em um circuito fixo, com parada por proximidade. Os pedestres da rua são decorativos. O modo econômico usa dois veículos de trânsito em vez de quatro.

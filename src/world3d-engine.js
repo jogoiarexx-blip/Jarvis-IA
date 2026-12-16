@@ -10,9 +10,9 @@ export function createWorld3d(spec){
  const crystals=[];for(let i=0;i<spec.crystals;i++){const j=Math.floor(rnd()*available.length),[x,z]=available.splice(j,1)[0];crystals.push({...center(x,z),collected:false});}
  const player={...center(1,1),yaw:0,r:.27};const state={grid,cell,player,exit,crystals,collected:0,status:'playing',time:0};
  function blocked(x,z){for(const dx of [-player.r,player.r])for(const dz of [-player.r,player.r])if(grid[Math.floor((z+dz)/cell)]?.[Math.floor((x+dx)/cell)]!==0)return true;return false;}
- function step(dt,input={}){if(state.status!=='playing'||!Number.isFinite(dt)||dt<=0||dt>.1)return;state.time+=dt;
+ function step(dt,input={},driveSpeed){if(state.status!=='playing'||!Number.isFinite(dt)||dt<=0||dt>.1)return;state.time+=dt;
  player.yaw=(player.yaw+(Number(!!input.turnRight)-Number(!!input.turnLeft))*2.2*dt)%(Math.PI*2);
- const f=Number(!!input.forward)-Number(!!input.back),r=Number(!!input.right)-Number(!!input.left),length=Math.hypot(f,r)||1,speed=(input.sprint?3.6:2.5)*(city?1.65:1)*dt/length,dx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*r)*speed,dz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*r)*speed;
+ const f=Number(!!input.forward)-Number(!!input.back),r=Number(!!input.right)-Number(!!input.left),length=Math.hypot(f,r)||1,speed=(city&&Number.isFinite(driveSpeed)?driveSpeed:(input.sprint?3.6:2.5)*(city?1.65:1))*dt/length,dx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*r)*speed,dz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*r)*speed;
  if(!blocked(player.x+dx,player.z))player.x+=dx;if(!blocked(player.x,player.z+dz))player.z+=dz;
  for(const c of crystals)if(!c.collected&&(c.x-player.x)**2+(c.z-player.z)**2<.65**2){c.collected=true;state.collected++;}
  if(state.collected===crystals.length&&(exit.x-player.x)**2+(exit.z-player.z)**2<.7**2)state.status='won';

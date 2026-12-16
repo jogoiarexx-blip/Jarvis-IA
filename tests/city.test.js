@@ -48,3 +48,51 @@ test('Cidade 3D mantém parâmetros do GDD e integra o pacote com a carreira',as
  assert.ok(plan.config.city)
  assert.match(plan.test[0],/Cidade 3D/)
 })
+
+import {createDistrict} from '../src/studio/district.js'
+const district=()=>createDistrict(runtimeConfig(fresh('cidade')),createWorld3d)
+
+test('Trânsito, direção, frenagem, desembarque e limite da rua',()=>{
+ const game=district(),s=game.state
+ const first=s.traffic[0].z
+ game.ride()
+ assert.ok(s.driving)
+ for(let i=0;i<20;i++)game.step(.1,{forward:true})
+ assert.equal(s.car.speed,9)
+ assert.ok(s.traffic[0].z>first)
+ game.ride()
+ assert.ok(s.driving)
+ for(let i=0;i<80;i++)game.step(.1,{forward:true})
+ assert.ok(s.player.z<48&&s.player.z>46)
+ game.ride()
+ assert.ok(!s.driving)
+ assert.equal(s.player.r,.27)
+ assert.equal(s.car.speed,0)
+})
+
+test('Bateria, dois painéis distintos, entrega e turbo sem alterar a coleta',()=>{
+ const g=district(),s=g.state
+ const walk=(key,n)=>{for(let i=0;i<n;i++)g.step(.1,{[key]:true})}
+ const enter=i=>{Object.assign(s.player,s.doors[i]);g.interact();assert.equal(s.room,i);walk('forward',12);g.interact()}
+ const leave=()=>{walk('back',10);g.interact();assert.equal(s.room,null)}
+ enter(1);assert.equal(s.quest,0);leave()
+ enter(0);assert.equal(s.quest,1);leave()
+ enter(1);assert.equal(s.quest,2)
+ walk('left',11);g.interact();assert.ok(s.panels[0].on)
+ assert.equal(s.quest,2)
+ walk('right',22);g.interact();assert.equal(s.quest,3)
+ walk('left',11);g.interact();assert.equal(s.quest,4)
+ leave()
+ assert.equal(s.collected,0)
+ Object.assign(s.player,{x:6,z:6})
+ g.ride();walk('forward',23)
+ assert.equal(s.car.speed,13)
+ assert.equal(district().state.quest,0)
+})
+
+test('Um pedido de cidade com carros gera o motor urbano e o GDD da missão',()=>{
+ const project=propose('Crie um jogo de cidade 3D com carros e trânsito')
+ assert.equal(project.kind,'cidade')
+ assert.match(makeDocument(project),/turbo/)
+ assert.match(compile(project).files['src/district.js'],/function createDistrict/)
+})

@@ -35,9 +35,9 @@ export const design={
  cidade:{
   pitch:'Cidade de montanha em 3D com câmera de acompanhamento.',
   objective:'Encontre os cristais azuis e alcance o farol quando estiver verde.',
-  controls:'WASD ou botões para andar, Q/E para girar, Shift para correr e C para mudar a câmera.',
-  system:'Ruas em grade com relevo, prédios, árvores, pedestres e minimapa. Blocos sólidos delimitam a circulação.',
-  check:'Explore as ruas, alterne a câmera perto das paredes e chegue ao farol depois da coleta.'
+  controls:'WASD ou toque para andar, Q/E para girar, Shift para correr e C para mudar a câmera na rua. F entra e sai do carro parado. W/S aceleram e freiam ou dão ré, A/D viram. G interage com portas, pessoas e painéis.',
+  system:'Ruas em grade com relevo, prédios, árvores, pedestres e minimapa. O carro laranja é dirigível. O trânsito segue um circuito. Na Oficina amarela, receba a bateria de Bia. Entregue a Rui na Estação rosa, ligue os dois painéis e fale com ele para liberar o turbo. A missão é opcional.',
+  check:'Dirija e estacione. Visite os dois interiores, ative o turbo e alcance o farol depois da coleta.'
  },
  labirinto:{
   pitch:'Exploração WebGL em primeira pessoa.',
@@ -101,6 +101,7 @@ export function detectKind(text){
  if(/\b(cardapio|menu digital|restaurante|pizzaria|confeitaria|doceria|lanchonete)\b/.test(s))return 'cardapio';
  if(/\bportfolio\b/.test(s))return 'portfolio';
  if(/\b(landing page|produto|site|pagina de vendas|website)\b/.test(s))return 'produto';
+ if(/\b(cidade|urbano|urbana|vila)\b/.test(s)&&/\bcarros?\b/.test(s)&&!s.includes('corrida'))return 'cidade';
  if(/\b(corrida|carros?|rally|automobilismo)\b/.test(s))return 'corrida';
  if(/\b(plataforma[s]?|pular|saltos?)\b/.test(s))return 'plataforma';
  if(/\bsobrevivencia\b/.test(s))return 'sobrevivencia';

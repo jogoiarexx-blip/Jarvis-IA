@@ -1,4 +1,4 @@
-import {prepareAttachment,executeAttachment,previewAttachment,CHAT_FILE_LIMIT} from './chat-attachments.js';
+import {prepareAttachment,executeAttachment,previewAttachment,CHAT_FILE_LIMIT} from './chat-attachments.js?v=anexos-20261216';
 import {PROJECT_KEY,emptyProjects,validateProjects,recordProject} from './project-memory.js';
 import {PATCH_FEEDBACK_KEY,validateFeedback,recordFeedback,summarizeFeedback} from './patch-feedback.js';
 import {TOOL_HISTORY,validateToolHistory,recordTool} from './tool-router.js';

@@ -1,6 +1,6 @@
 import {FFmpeg} from '../vendor/ffmpeg/index.js';
 
-const CORE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+const CORE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
 export const MUSIC_LIMITS={count:16,file:32*1024*1024,total:128*1024*1024,output:64*1024*1024};
 export function validateMusicFiles(files, bitrate){
  if(![64,96,128].includes(Number(bitrate)))throw Error('Qualidade inválida');

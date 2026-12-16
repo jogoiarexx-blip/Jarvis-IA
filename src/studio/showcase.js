@@ -51,7 +51,7 @@ export function publicPage(project,photo,preview=false){
   '<article><small>Como jogar</small><h2>'+esc(d.objective)+'</h2><p>'+esc(d.controls)+'</p></article></section>',
   '<section class="grid"><article><small>Campanha</small><h2>Conheça as fases</h2><ol>',
   ...stages.map(row=>'<li class="row"><b>'+String(row.level).padStart(2,'0')+'</b><strong>'+esc(row.name)+'</strong><span>'+targetLabel(s.kind,row.target)+'</span></li>'),
-  '</ol></article></section></main><footer><span>Para computador e celular · '+(s.kind==='labirinto'?'Requer WebGL':'Disponível offline')+'</span>'+play+'</footer></body></html>'
+  '</ol></article></section></main><footer><span>Para computador e celular · '+(['cidade','labirinto'].includes(s.kind)?'Requer WebGL':'Disponível offline')+'</span>'+play+'</footer></body></html>'
  ].join('\n');
 }
 export function publicPackage(project,photo){

@@ -4,7 +4,7 @@ import {cleanChapters} from './campaign.js';
 // Only declarative data crosses the project and preview boundaries.
 export const kinds={
  corrida:'Corrida arcade',plataforma:'Plataforma',coleta:'Exploração 2D',
- sobrevivencia:'Sobrevivência',labirinto:'Labirinto 3D',
+ sobrevivencia:'Sobrevivência',labirinto:'Labirinto 3D',cidade:'Cidade 3D',
  portfolio:'Portfólio',cardapio:'Cardápio',produto:'Página de produto'
 };
 export const palettes={
@@ -13,9 +13,9 @@ export const palettes={
  aurora:['Aurora','#101431','#34236c','#db68bf','#faad79','#51e8ff','#f9edff'],
  glacial:['Glacial','#112139','#2a537c','#54a7cb','#ffca87','#80f8ea','#edfaff']
 };
-export const games=['corrida','plataforma','coleta','sobrevivencia','labirinto'];
+export const games=['corrida','plataforma','coleta','sobrevivencia','labirinto','cidade'];
 export const isGame=s=>games.includes(s.kind);
-export const isCanvas=s=>isGame(s)&&s.kind!=='labirinto';
+export const isCanvas=s=>isGame(s)&&!['cidade','labirinto'].includes(s.kind);
 export const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 export const limits={stages:[1,12],goal:[1,12],difficulty:[1,5],lives:[1,9],speed:[70,140],duration:[10,120],seed:[1,999999],size:[9,17]};
 const defaults={
@@ -23,6 +23,7 @@ const defaults={
  plataforma:['Salto Lunar','Salte entre ilhas suspensas e atravesse o portal antes que suas vidas acabem.','aurora'],
  coleta:['Vale das Luzes','Recupere os fragmentos que iluminam o vale e encontre o portal.','floresta'],
  sobrevivencia:['Noite Polar','Sobreviva à aproximação das sentinelas na última estação do norte.','glacial'],
+ cidade:['Alto da Serra','Atravesse a cidade, recupere os cristais e volte ao farol.','litoral'],
  labirinto:['Arquivo Zero','Procure os cristais no labirinto e desbloqueie a saída.','glacial'],
  portfolio:['Estúdio Orla','Design para ideias que merecem sair do papel.','aurora',
  'Identidade visual | Marca | Sistemas de cor, símbolos e tipografia.\nInterfaces digitais | Digital | Produtos fáceis de usar, do celular ao computador.\nCampanhas | Marca | Conceitos e peças para lançamentos.\nSites responsivos | Digital | Da arquitetura de informação à publicação.'],
@@ -34,7 +35,7 @@ const defaults={
 export function fresh(kind='corrida'){
  if(!Object.hasOwn(defaults,kind))throw Error('Modelo desconhecido.');
  const [title,summary,theme,items='']=defaults[kind];
- return {kind,title,summary,theme,items,notes:'',stages:kind==='labirinto'?1:3,goal:5,lives:3,difficulty:2,speed:100,duration:25,seed:71,size:13,
+ return {kind,title,summary,theme,items,notes:'',stages:['labirinto','cidade'].includes(kind)?1:3,goal:5,lives:3,difficulty:2,speed:100,duration:25,seed:71,size:13,
   skin:'#fb594a',weather:'tema',rewards:'escolha',hero:'',premise:'',ending:'',photos:{},chapters:{},logic:'',quality:'auto',rules:'',contact:'',cta:kind==='cardapio'?'Ver cardápio':kind==='produto'?'Conhecer recursos':'Ver projetos'};
 }
 const max={hero:64,premise:360,ending:240,logic:4000,title:64,summary:480,notes:60000,items:6000,rules:1500,contact:120,cta:42};
@@ -83,7 +84,7 @@ export function validate(data){
  for(const [k,[min,limit]] of Object.entries(limits)){
   if(!Number.isInteger(s[k])||s[k]<min||s[k]>limit)throw Error('Em “'+fields[k]+'”, use um número inteiro de '+min+' a '+limit+'.');
  }
- if(s.kind==='labirinto'&&(s.size%2===0||s.goal<2||s.goal>8))throw Error('Use uma dimensão ímpar e 2 a 8 cristais.');
+ if(['cidade','labirinto'].includes(s.kind)&&(s.size%2===0||s.goal<2||s.goal>8))throw Error('Use uma dimensão ímpar e 2 a 8 cristais.');
  s.photos=cleanPhotos(data.photos===undefined?{}:data.photos,isGame(s)?0:siteItems(s).length);
  if(!isGame(s)){
   if(s.contact&&!/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(s.contact)&&!/^\+?\d{10,15}$/.test(s.contact))throw Error('Use e-mail ou telefone com DDI e DDD, somente números.');
@@ -101,8 +102,8 @@ export function switchKind(s,kind){
   next.cta=base.cta;
   next.items=base.items;
  }
- if(kind==='labirinto')next.stages=1;
- if(kind==='labirinto')next.goal=Math.min(8,Math.max(2,s.goal));
+ if(['labirinto','cidade'].includes(kind))next.stages=1;
+ if(['labirinto','cidade'].includes(kind))next.goal=Math.min(8,Math.max(2,s.goal));
  return next;
 }
 export function serialize(s){
@@ -114,5 +115,5 @@ export function deserialize(text){
  if(obj?.format!=='jarvis-studio'||obj.version!==1)throw Error('Formato de projeto não reconhecido.');
  return validate(obj.project);
 }
-export const fields={kind:'Modelo',title:'Nome',skin:'Cor do jogador',weather:'Clima',rewards:'Bônus',hero:'Protagonista',premise:'Premissa',ending:'Desfecho',summary:'Apresentação',theme:'Tema',notes:'Anotações',goal:'Cristais',duration:'Duração',difficulty:'Dificuldade',stages:'Fases',seed:'Semente',lives:'Vidas',speed:'Velocidade',quality:'Qualidade',size:'Labirinto',items:'Conteúdo',cta:'Botão',contact:'Contato',photos:'Fotos',chapters:'Fases personalizadas',rules:'Regras',logic:'Lógica de eventos'};
+export const fields={kind:'Modelo',title:'Nome',skin:'Cor do jogador',weather:'Clima',rewards:'Bônus',hero:'Protagonista',premise:'Premissa',ending:'Desfecho',summary:'Apresentação',theme:'Tema',notes:'Anotações',goal:'Cristais',duration:'Duração',difficulty:'Dificuldade',stages:'Fases',seed:'Semente',lives:'Vidas',speed:'Velocidade',quality:'Qualidade',size:'Dimensão',items:'Conteúdo',cta:'Botão',contact:'Contato',photos:'Fotos',chapters:'Fases personalizadas',rules:'Regras',logic:'Lógica de eventos'};
 export const changes=(prev,next)=>Object.keys(fields).filter(k=>JSON.stringify(prev[k])!==JSON.stringify(next[k])).map(k=>fields[k]);

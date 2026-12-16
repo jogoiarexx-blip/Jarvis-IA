@@ -1,9 +1,10 @@
 // CP78: deterministic 3D exploration simulation. All coordinates are in world units.
 export function createWorld3d(spec){
- const n=spec.size,cell=2,grid=Array.from({length:n},()=>Array(n).fill(1));let seed=spec.seed>>>0;
+ const n=spec.size,city=spec.kind==='cidade',cell=city?4:2,grid=Array.from({length:n},()=>Array(n).fill(1));let seed=spec.seed>>>0;
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const stack=[[1,1]];grid[1][1]=0;
  while(stack.length){const [x,z]=stack.at(-1),options=[[2,0],[-2,0],[0,2],[0,-2]].map(([dx,dz])=>[x+dx,z+dz,dx,dz]).filter(([a,b])=>a>0&&a<n-1&&b>0&&b<n-1&&grid[b][a]===1);if(!options.length){stack.pop();continue;}const [a,b,dx,dz]=options[Math.floor(rnd()*options.length)];grid[z+dz/2][x+dx/2]=grid[b][a]=0;stack.push([a,b]);}
+ if(city)for(let z=1;z<n-1;z++)for(let x=1;x<n-1;x++)grid[z][x]=Number(x%2===0&&z%2===0);
  const queue=[[1,1,0]],seen=new Set(['1,1']);for(let i=0;i<queue.length;i++){const [x,z,d]=queue[i];for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=z+dz,k=a+','+b;if(grid[b]?.[a]===0&&!seen.has(k)){seen.add(k);queue.push([a,b,d+1]);}}}
  const center=(x,z)=>({x:(x+.5)*cell,z:(z+.5)*cell}),end=queue.at(-1),exit=center(end[0],end[1]),available=queue.slice(2,-1);
  const crystals=[];for(let i=0;i<spec.crystals;i++){const j=Math.floor(rnd()*available.length),[x,z]=available.splice(j,1)[0];crystals.push({...center(x,z),collected:false});}
@@ -11,7 +12,7 @@ export function createWorld3d(spec){
  function blocked(x,z){for(const dx of [-player.r,player.r])for(const dz of [-player.r,player.r])if(grid[Math.floor((z+dz)/cell)]?.[Math.floor((x+dx)/cell)]!==0)return true;return false;}
  function step(dt,input={}){if(state.status!=='playing'||!Number.isFinite(dt)||dt<=0||dt>.1)return;state.time+=dt;
  player.yaw=(player.yaw+(Number(!!input.turnRight)-Number(!!input.turnLeft))*2.2*dt)%(Math.PI*2);
- const f=Number(!!input.forward)-Number(!!input.back),r=Number(!!input.right)-Number(!!input.left),length=Math.hypot(f,r)||1,speed=(input.sprint?3.6:2.5)*dt/length,dx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*r)*speed,dz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*r)*speed;
+ const f=Number(!!input.forward)-Number(!!input.back),r=Number(!!input.right)-Number(!!input.left),length=Math.hypot(f,r)||1,speed=(input.sprint?3.6:2.5)*(city?1.65:1)*dt/length,dx=(Math.sin(player.yaw)*f+Math.cos(player.yaw)*r)*speed,dz=(Math.cos(player.yaw)*f-Math.sin(player.yaw)*r)*speed;
  if(!blocked(player.x+dx,player.z))player.x+=dx;if(!blocked(player.x,player.z+dz))player.z+=dz;
  for(const c of crystals)if(!c.collected&&(c.x-player.x)**2+(c.z-player.z)**2<.65**2){c.collected=true;state.collected++;}
  if(state.collected===crystals.length&&(exit.x-player.x)**2+(exit.z-player.z)**2<.7**2)state.status='won';

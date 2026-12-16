@@ -73,7 +73,7 @@ function refreshCap(){
  $('runHelp').textContent=help;
  $('viewport').classList.toggle('site',!isGame(s));
  $('mode').textContent=isGame(s)?(isCanvas(s)?'Canvas 2D':'WebGL'):'Responsivo';
- $('idea').placeholder=s.kind==='labirinto'?'Ex.: 6 cristais, tema neon e semente 218':isGame(s)?'Ex.: adicione 2 fases, tema neon e 5 vidas':s.kind==='cardapio'?'Ex.: adicione item Trufa | Doces | Chocolate | 5,90':'Ex.: renomear para Estúdio Horizonte, tema azul';
+ $('idea').placeholder=['cidade','labirinto'].includes(s.kind)?'Ex.: 6 cristais, tema neon e semente 218':isGame(s)?'Ex.: adicione 2 fases, tema neon e 5 vidas':s.kind==='cardapio'?'Ex.: adicione item Trufa | Doces | Chocolate | 5,90':'Ex.: renomear para Estúdio Horizonte, tema azul';
 }
 function status(){
  $('projectStatus').textContent=session?'Versão '+session.number+(dirty()?' · Em edição':' · Salva'):'Rascunho local';
@@ -93,8 +93,8 @@ function updateFields(){
   const modes=label.dataset.for.split(' ');
   label.hidden=!modes.includes(s.kind)&&!modes.includes(game?'game':'site')&&!(isCanvas(s)&&modes.includes('canvas'));
  }
- props.goal.min=String(s.kind==='labirinto'?2:1);
- props.goal.max=String(s.kind==='labirinto'?8:12);
+ props.goal.min=String(['cidade','labirinto'].includes(s.kind)?2:1);
+ props.goal.max=String(['cidade','labirinto'].includes(s.kind)?8:12);
  $('durationLabel').firstElementChild.textContent=s.kind==='corrida'?'Trecho (s base)':'Duração (s)';
  $('format').textContent='Uma linha por item. Nome | Categoria | Descrição'+(s.kind==='cardapio'?' | Preço':'');
  $('narrative').hidden=!game;
@@ -297,10 +297,10 @@ function newStarter(initial=''){
     next={...chosen,...Object.fromEntries(Object.entries(next).filter(([k,v])=>k!=='kind'&&v!==before[k]))};
    }
   }
-  if(next.kind==='labirinto')next.stages=1;
+  if(['cidade','labirinto'].includes(next.kind))next.stages=1;
   review(next,'O modelo interpreta os parâmetros disponíveis. Confira os dados e ajuste o conteúdo de exemplo.',true);
  },'primary');
- dialog('Novo projeto',make('p','Descreva a ideia ou escolha um dos oito modelos.','help'),idea,gallery,kind,next,
+ dialog('Novo projeto',make('p','Descreva a ideia ou escolha um dos nove modelos.','help'),idea,gallery,kind,next,
   option('A partir de um GDD','Carregar .md ou .txt e conferir os campos reconhecidos.',()=>pick('design',true)),
   option('Continuar de um arquivo','Reabrir o ZIP ou JSON exportado pelo Estúdio.',()=>pick('json')));
 }

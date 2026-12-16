@@ -276,7 +276,7 @@ Em uma aula, “continua” avança para aplicação, exercício e conferência.
 
 ### Retomar, testar e distribuir
 
-- **Começar** · [Galeria de oito modelos](./studio.html#novo) ou [projetos do navegador](./studio.html#projetos). No chat, experimente “Continue o jogo Costa Turbo e adicione duas fases”. A busca usa o nome salvo. Se dois projetos tiverem o mesmo nome, escolha qual editar. A alteração é uma proposta até ser aplicada e salva.
+- **Começar** · [Galeria de nove modelos](./studio.html#novo) ou [projetos do navegador](./studio.html#projetos). No chat, experimente “Continue o jogo Costa Turbo e adicione duas fases”. A busca usa o nome salvo. Se dois projetos tiverem o mesmo nome, escolha qual editar. A alteração é uma proposta até ser aplicada e salva.
 - **Personalizar a campanha** · Nos jogos 2D, escolha clima, cor do personagem ou carro e recompensas. Em coleta e sobrevivência, abra Editar fases para pintar cristais, guardas, pilares e início no mapa. O editor verifica caminhos entre casas, sem garantir que a dificuldade escolhida seja adequada.
 - **Testar** · A tecla F ou um toque no indicador da meta revela o FPS. A qualidade automática reduz a resolução interna após dois intervalos lentos, sem alterar o passo da simulação. No HTML independente de um jogo 2D, pause para salvar a fase ou salve o próximo trecho após vencer. O retorno acontece no início da fase salva, no mesmo navegador, quando o armazenamento está disponível. A prévia isolada não grava partidas.
 - **Montar um site** · Em Editar cartões e fotos, adicione, remova e ordene itens. Fotos de até 12 MB e 40 megapixels são convertidas localmente para WebP. O orçamento total é 850 mil caracteres de imagens codificadas por projeto. As versões locais reaproveitam fotos idênticas.
@@ -393,3 +393,11 @@ window.dispatchEvent(new CustomEvent('jarvis:fase', {detail: {fase: 1, final: fa
 ```
 
 O progresso depende do armazenamento local do mesmo navegador e origem. Mudanças na configuração ou no caminho podem iniciar outra carreira. O painel avisa quando só consegue manter os dados na sessão. O estado local é editável e não serve para uma economia competitiva.
+
+## CP12 — Cidade 3D no Estúdio
+
+Abra [Cidade 3D](studio.html?modelo=cidade) e clique em **Executar**. Também é possível pedir “Crie um jogo de cidade 3D com 6 cristais e semente 218”. Ajuste a dimensão ímpar de 9 a 17, escolha de 2 a 8 cristais e mude o tema. Exporte o GDD, o HTML independente ou o pacote com fontes. Para adicionar a carreira, use o pacote com fontes no painel de recursos. A vitória emite o evento de conclusão da fase única.
+
+Use WASD para andar, Q/E para girar, Shift para correr e C para trocar de câmera. No toque, use os botões da tela. Recolha os pontos azuis do radar e alcance o farol quando ele ficar verde.
+
+O modelo exige WebGL e gera um bairro estilizado com relevo, iluminação por face e neblina. A qualidade baixa reduz a resolução e a distância dos detalhes. A colisão segue os quarteirões. Prédios não têm interiores e pedestres são decorativos.

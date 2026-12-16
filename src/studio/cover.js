@@ -36,7 +36,7 @@ export function cover(s,poster){
  }else{
   const c=canvas.getContext('2d');
   c.setTransform(canvas.width/960,0,0,canvas.height/540,0,0);
-  const {grid,crystals,exit}=createWorld3d(cfg).state;
+  const {grid,crystals,exit,cell}=createWorld3d(cfg).state;
   const unit=382/grid.length;
   const g=c.createLinearGradient(0,0,930,530);
   g.addColorStop(0,ink);g.addColorStop(1,shade);
@@ -48,7 +48,7 @@ export function cover(s,poster){
   }
   c.fillStyle=sun;
   for(const q of [...crystals,exit]){
-   c.beginPath();c.arc(q.x/2*unit+13,q.z/2*unit-13,unit*.31,0,Math.PI*2);c.fill();
+   c.beginPath();c.arc(q.x/cell*unit+13,q.z/cell*unit-13,unit*.31,0,Math.PI*2);c.fill();
   }
   c.restore();
  }

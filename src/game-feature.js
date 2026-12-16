@@ -86,6 +86,7 @@ export async function planFeature(project,page,options){
  config.place=['tr','tl','br','bl'].includes(options.place)?options.place:'tr';
  let layout=css.replaceAll('right',config.place[1]==='r'?'right':'left').replaceAll('bottom',config.place[0]==='t'?'top':'bottom');
  if(config.career){
+  config.city=html.includes('id="camera"')&&html.includes('<body class="cidade">')&&html.includes('id="radar"');
   config.studio=['stage','level','saveRun','resume','goal','play','bonus','hint'].every(id=>html.includes('id="'+id+'"'));
   const sourceConfig=project.files.find(f=>f.webkitRelativePath===page.slice(0,page.lastIndexOf('/')+1)+'src/config.js');
   const identity=sourceConfig&&sourceConfig.size<=200000?await sourceConfig.text():html;
@@ -127,7 +128,7 @@ export async function planFeature(project,page,options){
  if(config.timer)test.push('Inicie, pause e zere o relógio. Ele é independente da pausa do jogo.');
  if(config.full)test.push('Entre e saia da tela cheia em um navegador compatível.');
  if(config.career){
-  test.push(config.studio?'Estúdio 2D identificado. Ao passar de fase, o painel ativa Salvar para retomar no início da próxima fase.':'Integração manual necessária. Ao concluir uma fase, o jogo deve emitir window.dispatchEvent(new CustomEvent("jarvis:fase",{detail:{fase:1,final:false}})). Troque o número a cada fase e use final:true na última. Só a carreira é salva pelo painel.');
+  test.push(config.city?'Cidade 3D identificada. Colete os cristais e chegue ao farol para concluir a fase única e registrar a vitória na carreira.':config.studio?'Estúdio 2D identificado. Ao passar de fase, o painel ativa Salvar para retomar no início da próxima fase.':'Integração manual necessária. Ao concluir uma fase, o jogo deve emitir window.dispatchEvent(new CustomEvent("jarvis:fase",{detail:{fase:1,final:false}})). Troque o número a cada fase e use final:true na última. Só a carreira é salva pelo painel.');
   test.push('Cada fase inédita rende 25 moedas e 60 XP. Resgate as missões, equipe uma cor e reabra o jogo para conferir o save local.');
  }
  return {page,config,features:selected.map(k=>features[k]),test,js,style,changes:{[page]:next,[js]:code,[style]:layout},insertions:[link,script]};

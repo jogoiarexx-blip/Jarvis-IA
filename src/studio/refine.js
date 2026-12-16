@@ -51,7 +51,7 @@ function update(s,c){
   }
   if(['target','pressure'].includes(key)||(!isGame(s)&&key!=='theme')||
    (!isCanvas(s)&&!['theme','goal','seed','quality'].includes(key))||
-   (key==='goal'&&!['plataforma','coleta','labirinto'].includes(s.kind))||
+   (key==='goal'&&!['plataforma','coleta','labirinto','cidade'].includes(s.kind))||
    (key==='duration'&&!['corrida','sobrevivencia'].includes(s.kind)))throw Error('Esse ajuste não se aplica ao modelo. Para uma meta específica, indique a fase.');
   const next=propose(p,s);
   s=validate({...s,[key]:next[key],chapters:next.chapters});

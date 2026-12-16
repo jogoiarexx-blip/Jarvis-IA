@@ -435,7 +435,7 @@ try{
  verify(cells.querySelectorAll('[data-mark=C]').length===6,'Pincel de cristal no editor de mapas');
  sid('dismiss').click();
  await sid('models').onclick();
- verify(sid('content').querySelectorAll('[data-kind]').length===8,'Galeria de modelos do Estúdio');
+ verify(sid('content').querySelectorAll('[data-kind]').length===9&&sid('content').querySelector('[data-kind=cidade]'),'Galeria de modelos do Estúdio');
 }finally{studio.remove();}
 verify(!errors.length,'sem erros JS capturados: '+errors.join('; '));
 }

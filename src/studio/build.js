@@ -8,6 +8,7 @@ import {createSimulation} from './simulation.js';
 import {illustrator} from './art.js';
 import {playCSS,playBody,bootGame} from './player.js';
 import {siteBody,webCSS,bootSite} from './web.js';
+import {bootCity} from './city.js';
 import {createWorld3d,bootWorld3d} from '../world3d-engine.js';
 import {inspectSyntax} from '../ast-analysis.js';
 import {zipGeneratedFiles} from '../java-game-generator.js';
@@ -32,12 +33,14 @@ function worldBody(s){
 export function runtimeConfig(s){
  const {kind,title,seed,speed,lives,quality,theme}=s;
  if(isCanvas(s))return {kind,title,skin:s.skin,weather:s.weather,rewards:s.rewards,story:story(s),seed,speed,lives,quality,theme,colors:palettes[theme].slice(1),rules:compileRules(s.rules),logic:parseLogic(s.logic),levels:stagePlan(s).map(stage=>({...stage,colors:palettes[stage.theme].slice(1)})),label:kinds[kind],objective:design[kind].objective};
- if(isGame(s))return {title,seed,ending:story(s).ending,accent:palettes[theme][5].slice(1).match(/../g).map(h=>parseInt(h,16)/255),quality:quality==='low'?'low':'medium',size:s.size,crystals:s.goal};
+ if(isGame(s))return {title,seed,kind,theme,ending:story(s).ending,accent:palettes[theme][5].slice(1).match(/../g).map(h=>parseInt(h,16)/255),quality:quality==='low'?'low':'medium',size:s.size,crystals:s.goal};
  return {title,kind,contact:s.contact,rows:siteItems(s)};
 }
 function baseSources(s,config){
  if(isCanvas(s))return {body:playBody,css:playCSS,
   parts:{'logic.js':runLogic.toString(),'simulation.js':populateField.toString()+'\n'+createSimulation.toString(),'art.js':illustrator.toString(),'main.js':bootGame.toString()+'\nbootGame(config,createSimulation,illustrator);'}};
+ if(s.kind==='cidade')return {body:worldBody(s).replace('Mapa do labirinto','Mapa da cidade').replace('<button id="pause">','<button id="camera">Câmera</button><button id="pause">'),css:worldStyle,
+  parts:{'simulation.js':createWorld3d.toString(),'main.js':bootCity.toString()+'\nbootCity(config,createWorld3d);'}};
  if(isGame(s))return {body:worldBody(s),css:worldStyle,parts:{'simulation.js':createWorld3d.toString(),'main.js':bootWorld3d.toString()+'\nbootWorld3d(config,createWorld3d);'}};
  const [ink,shade,hot,sun,mint]=palettes[s.theme].slice(1);
  return {body:siteBody({...s,rows:config.rows},esc),

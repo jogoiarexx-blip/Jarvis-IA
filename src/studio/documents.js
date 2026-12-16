@@ -32,6 +32,13 @@ export const design={
   system:'Desvie dos guardiões, use os pilares para mudar de direção e recolha os cristais opcionais para ganhar pontos e recarregar o impulso.',
   check:'Compare o dano com e sem impulso. Confira a conclusão com o tempo esgotado e a derrota ao perder a última vida.'
  },
+ cidade:{
+  pitch:'Cidade de montanha em 3D com câmera de acompanhamento.',
+  objective:'Encontre os cristais azuis e alcance o farol quando estiver verde.',
+  controls:'WASD ou botões para andar, Q/E para girar, Shift para correr e C para mudar a câmera.',
+  system:'Ruas em grade com relevo, prédios, árvores, pedestres e minimapa. Blocos sólidos delimitam a circulação.',
+  check:'Explore as ruas, alterne a câmera perto das paredes e chegue ao farol depois da coleta.'
+ },
  labirinto:{
   pitch:'Exploração WebGL em primeira pessoa.',
   objective:'Encontre os cristais e chegue à saída liberada.',
@@ -46,7 +53,7 @@ export function targetLabel(kind,n){
  if(kind==='sobrevivencia')return n+' s';
  return n+(n===1?' cristal':' cristais');
 }
-const headings={corrida:'Traçado',coleta:'Expedição',plataforma:'Travessia',sobrevivencia:'Resistência',labirinto:'Exploração'};
+const headings={corrida:'Traçado',coleta:'Expedição',plataforma:'Travessia',sobrevivencia:'Resistência',labirinto:'Exploração',cidade:'Bairro'};
 export function makeDocument(project){
  const s=validate(project);
  const general=['Título: '+s.title,'Gênero: '+kinds[s.kind],'Tema: '+palettes[s.theme][0],'Semente: '+s.seed,'Resumo: '+s.summary];
@@ -67,7 +74,7 @@ export function makeDocument(project){
   if(s[key])lines.push(field+': '+s[key]);
  }
  if(canvas)lines.push('Cor do jogador: '+s.skin,'Clima: '+s.weather,'Bônus: '+s.rewards,'Vidas: '+s.lives,'Dificuldade: '+s.difficulty,'Velocidade: '+s.speed);
- if(['plataforma','coleta','labirinto'].includes(s.kind))lines.push('Cristais: '+s.goal);
+ if(['plataforma','coleta','labirinto','cidade'].includes(s.kind))lines.push('Cristais: '+s.goal);
  if(['corrida','sobrevivencia'].includes(s.kind))lines.push('Duração: '+s.duration);
  if(!canvas)lines.push('Dimensão: '+s.size);
  lines.push('','## 01 · Visão e público',d.pitch,'Para uma pessoa, em sessões curtas no celular ou computador.',
@@ -82,7 +89,7 @@ export function makeDocument(project){
  for(const stage of stagePlan(s))lines.push('| '+stage.level+'. '+stage.name+' | '+palettes[stage.theme][0]+' | '+targetLabel(s.kind,stage.target)+' | '+stage.seed+' | '+(canvas?stage.pressure:s.size+' × '+s.size)+' |');
  if(Object.keys(s.chapters).length)lines.push('','Ajustes individuais: '+JSON.stringify(s.chapters));
  if(s.kind==='corrida')lines.push('A duração configura a extensão da pista. O tempo de chegada depende do ritmo.');
- lines.push('','## 06 · Direção visual e desempenho',canvas?'Ilustração vetorial em camadas. Paleta '+palettes[s.theme][0]+' com cores '+palettes[s.theme].slice(1).join(', ')+'. Simulação em passos fixos e resolução interna limitada.':'WebGL com neblina e geometria compartilhada. Minimapa e faixas de luz com a cor de destaque do tema.',
+ lines.push('','## 06 · Direção visual e desempenho',canvas?'Ilustração vetorial em camadas. Paleta '+palettes[s.theme][0]+' com cores '+palettes[s.theme].slice(1).join(', ')+'. Simulação em passos fixos e resolução interna limitada.':s.kind==='cidade'?'WebGL com relevo, fachadas e vegetação por setor. Detalhes próximos, luz direcional e neblina à distância.':'WebGL com neblina e geometria compartilhada. Minimapa e faixas de luz com a cor de destaque do tema.',
   'Qualidade: '+({auto:'automática',low:'econômica',high:'alta'})[s.quality],
   '','## 07 · Teste de aceitação',d.check,'Confirme pausa, reinício, controles por toque e teclado. Meça a fluidez no dispositivo de destino.',
   '',...milestones(s),'','## 08 · Escopo','Modelo local jogável. O resumo e as anotações orientam a direção do projeto. Recursos descritos apenas em texto não são implementados automaticamente.',
@@ -97,6 +104,7 @@ export function detectKind(text){
  if(/\b(corrida|carros?|rally|automobilismo)\b/.test(s))return 'corrida';
  if(/\b(plataforma[s]?|pular|saltos?)\b/.test(s))return 'plataforma';
  if(/\bsobrevivencia\b/.test(s))return 'sobrevivencia';
+ if(/\b(cidade|urbano|urbana|vila)\b/.test(s))return 'cidade';
  if(/\b(labirinto|3d)\b/.test(s))return 'labirinto';
  if(/\b(coleta|exploracao|aventura|cristais)\b/.test(s))return 'coleta';
  return null;
@@ -147,7 +155,7 @@ export function propose(text,current=null){
  if(/\bmais rapido\b/.test(n))s.speed+=10;
  if(/\bmais lento\b/.test(n))s.speed-=10;
  if(/\b(economico|leve|celular fraco)\b/.test(n))s.quality='low';
- if(s.kind==='labirinto')s.stages=1;
+ if(['cidade','labirinto'].includes(s.kind))s.stages=1;
  s.chapters=resizeChapters(s.chapters,s.stages);
  if(!current){
   s.notes='Pedido original\n'+text.trim();

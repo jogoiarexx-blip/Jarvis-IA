@@ -5,11 +5,12 @@ export const chapterNames={
  plataforma:['Primeiro salto','Jardim no céu','Pinheiros de vidro','Terra dividida','Alto das nuvens','Portões de luz','Mirante do norte','Cristas da serra','Caminho do luar','Jardim invertido','Salto das estrelas','Última ilha'],
  coleta:['Ruínas do vale','Pátio perdido','Santuário','Labirinto de pedra','Praça da Lua','Estação antiga','Colunas do tempo','Arco central','Minas do sul','Passo do vento','Ponte de luz','Fim da busca'],
  sobrevivencia:['Primeira noite','Rastro no gelo','Silêncio','Visita inesperada','Ponto cego','Vigília','Cerco polar','Alerta','Escuridão','Limiar','Aurora boreal','Amanhecer'],
+ cidade:['Alto da Serra'],
  labirinto:['Arquivo central']
 };
 export function stagePlan(s){
  if(!Object.hasOwn(chapterNames,s.kind))return [];
- const count=s.kind==='labirinto'?1:s.stages;
+ const count=['cidade','labirinto'].includes(s.kind)?1:s.stages;
  return Array.from({length:count},(_,i)=>{
   const base=s.kind==='corrida'?Math.round(s.duration*50*(1+i*.1)):s.kind==='sobrevivencia'?s.duration+2*i:s.goal;
   const row={level:i+1,name:chapterNames[s.kind][i],seed:(s.seed+i*7919)>>>0,theme:s.theme,

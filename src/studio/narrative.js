@@ -16,6 +16,10 @@ const ideas={
   ['Maya, técnica da estação','A estação isolada espera a próxima janela de comunicação. Atravesse cada período de vigília até o sinal retornar.','Um sinal rompe o silêncio. A estação volta a se comunicar com a base.'],
   ['Tom, guia da reserva','A neblina fecha as trilhas e as sentinelas se aproximam. Mantenha-se em movimento até o amanhecer.','A neblina se dissipa e revela a rota de volta para casa.']
  ],
+ cidade:[
+  ['Lia, guia da serra','A cidade perdeu o sinal do farol. Recupere os cristais nos bairros da colina.','O farol volta a iluminar a serra.'],
+  ['Caio, mensageiro','As ruas guardam os fragmentos de energia da cidade. Encontre todos antes de voltar ao farol.','A cidade recebe o sinal de volta.']
+ ],
  labirinto:[
   ['Ari, explorador do arquivo','Os corredores do arquivo mudaram de posição. Recolha os cristais para reativar a saída.','O portal revela o céu pela primeira vez em anos.'],
   ['Sol, piloto da missão','Uma falha isolou o módulo central. Os cristais de emergência estão nos corredores laterais.','O anel de saída brilha em verde. O módulo volta a funcionar.']
@@ -27,7 +31,7 @@ export function story(s){
 }
 export function milestones(s){
  const tests=s.kind==='corrida'?'freio, tráfego, turbo e danos':s.kind==='plataforma'?'saltos, quedas e pontos de retorno':
-  s.kind==='labirinto'?'câmera, cristais e a saída':s.kind==='coleta'?'cristais, obstáculos e portal':'impulso, dano e cronômetro';
+  ['cidade','labirinto'].includes(s.kind)?'câmera, cristais e a saída':s.kind==='coleta'?'cristais, obstáculos e portal':'impulso, dano e cronômetro';
  return [
   '## Plano de produção',
   '1. Validar o controle. Testar '+tests+' com teclado e toque.',

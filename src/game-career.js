@@ -46,7 +46,7 @@ export function careerState(raw=null,stages=3){
 export function mountCareer(box,toggle,add,model,options){
  const key='jarvis.career.1.'+options.identity;
  const stage=options.studio&&document.getElementById('stage');
- const count=stage?Number(document.getElementById('level')?.textContent.split('/')[1]):3;
+ const count=stage?Number(document.getElementById('level')?.textContent.split('/')[1]):options.city?1:3;
  const stages=Number.isInteger(count)&&count>0&&count<=999?count:3;
  const create=raw=>model(raw,stages);
  let game=create(),saved=null,blocked=false,notice='Salvamento local automático';

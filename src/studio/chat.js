@@ -13,12 +13,12 @@ export function studioIntent(input,prior){
  if(edit)return {mode:'edit',idea:input};
  if(gameConversation(input))return {mode:'new'};
  const create=/^(?:(?:quero|vamos|pode) )?(?:crie|criar|gere|gerar|faca|fazer|monte|montar|desenvolva|desenvolver|quero) (?:pra mim |para mim )?(?:(?:um|uma|o|a|meu|minha) )?(gdd|jogo|game|site|website|portfolio|landing page|cardapio|pagina de vendas)\b/.exec(q);
- const continuation=prior?.topic==='criação de jogo'&&/^(?:(?:um |de |quero |jogo |game |com )*)(?:corrida|coleta|plataforma|sobrevivencia|exploracao|labirinto|3d)/.test(q);
+ const continuation=prior?.topic==='criação de jogo'&&/^(?:(?:um |de |quero |jogo |game |com )*)(?:corrida|coleta|plataforma|sobrevivencia|exploracao|labirinto|cidade|3d)/.test(q);
  if(!create&&!continuation)return null;
  if(/\b(?:em java|em c\+\+|em python|em rust|em c#|modular|pelo gdd|a partir do gdd|gdd anexado)\b/.test(q))return null;
  const kind=detectKind(q);
  if(!kind)return {mode:'new',idea:input};
- if(/\b3d\b/.test(q)&&kind!=='labirinto')return {mode:'new',idea:input,unsupported:true};
+ if(/\b3d\b/.test(q)&&!['labirinto','cidade'].includes(kind))return {mode:'new',idea:input,unsupported:true};
  return {mode:create?.[1]==='gdd'?'document':'proposal',idea:input};
 }
 
@@ -47,7 +47,7 @@ export function describeStudio(intent){
  }
  if(intent.mode==='resume')return {...result,text:'Abra os projetos salvos neste navegador ou importe o arquivo projeto.json. Você pode restaurar versões sem substituir o original.',label:'Continuar projeto'};
  if(intent.mode==='new'){
-  result.text=intent.unsupported?'O modelo 3D disponível é um labirinto. A corrida e a plataforma são 2D. Escolha o modelo para começar.':
+  result.text=intent.unsupported?'Os modelos 3D disponíveis são cidade e labirinto. A corrida e a plataforma são 2D. Escolha o modelo para começar.':
    'Vamos criar um jogo! Você já tem um GDD? Anexe o arquivo TXT ou Markdown ou descreva a ideia. Experimente “corrida com 4 fases, 5 vidas e tema neon”. O Estúdio também cria sites e guarda versões.';
   result.label='Escolher modelo';
  }

@@ -10,6 +10,7 @@ import {planPrototype,generatePrototype} from './prototype-generator.js';
 import {gddRequest,looksLikeGdd,planGddAttachment,executeGddAttachment} from './gdd-chat.js';
 import {validateProjects} from './project-memory.js';
 import {compressMusicBatch,validateMusicFiles} from './music-compressor.js';
+import {processImage} from './image-processing.js';
 export const CHAT_FILE_LIMIT=32*1024*1024;
 function requireFile(file){if(!file||typeof file.name!=='string'||!file.name||file.name.length>240||!Number.isSafeInteger(file.size)||file.size<1||file.size>CHAT_FILE_LIMIT)throw Error('Anexe um arquivo de até 32 MiB, não vazio.');}
 export function attachmentRequest(input){
@@ -17,6 +18,10 @@ export function attachmentRequest(input){
  const raw=input.trim().replace(/^jarvis[, ]+/i,'');
  const n=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.!?]+$/,'').trim();
  if(/^(?:(?:por favor|jarvis)[, ]+)?(?:(?:converter|converta)\s+)?(?:reduzir|reduza|diminuir|diminua|compactar|compacte|comprimir|comprima)\s+(?:(?:o\s+)?tamanho\s+d[ao]\s+)?(?:(?:a|o|esta|este)\s+)?(?:musica|audio|arquivo de audio)(?:\s+para\s+(?:radio hits|m4a))?$/.test(n)||/^(?:converter|converta)\s+(?:(?:a|o)\s+)?(?:musica|audio|arquivo de audio)\s+para\s+m4a$/.test(n))return {kind:'music-compress',bitrate:96};
+ const reduction=/^(?:(?:por favor|pode|quero|preciso|gostaria de)\s+)*(?:reduzir|reduza|diminuir|diminua|compactar|compacte|comprimir|comprima|otimizar|otimize)\s+(?:(?:o\s+)?tamanho\s+d[ao]\s+)?(?:(?:a|o|esta|este|minha|meu)\s+)?(imagem|foto|figura|arquivo|anexo|musica|audio|arquivo de audio)(?:\s+(?:anexad[ao]|para (?:radio hits|webp|m4a)))?$/.exec(n);
+ if(reduction){const subject=reduction[1];if(['imagem','foto','figura'].includes(subject))return {kind:'image-compress'};if(['musica','audio','arquivo de audio'].includes(subject))return {kind:'music-compress',bitrate:96};return {kind:'compress-auto'};}
+ const imageConvert=/^(?:(?:por favor|pode|quero|preciso)\s+)*(?:converter|converta|transformar|transforme|mudar|mude|salvar|salve)\s+(?:(?:a|o|esta|este|minha|meu)\s+)?(?:imagem|foto|figura|arquivo)\s+(?:para|em|como)\s+(webp|png|jpe?g)$/.exec(n);
+ if(imageConvert){const to=imageConvert[1]==='jpg'?'jpeg':imageConvert[1];const command='converter imagem para '+to;return {kind:'workflow',command,parsed:parseWorkflow(command)};}
  if(/^(?:criar prototipo|crie um prototipo|gerar prototipo|criar jogo a partir do gdd)$/.test(n))return {kind:'prototype'};
  if(/^(?:propor correcoes|proponha correcoes|proponha correcoes no codigo|corrigir codigo|corrija o codigo|gerar patch|propor patch)$/.test(n))return {kind:'patch'};
  if(/^(?:gameforge\s*:\s*analisar|analise o backup do gameforge|analisar backup gameforge)$/.test(n))return {kind:'forge'};
@@ -28,12 +33,21 @@ export function attachmentRequest(input){
  let command=raw.replace(/^(?:tarefa|plano)\s*:\s*/i,'');
  let parsed=parseWorkflow(command);
  if(!parsed.ok){const candidate=conversationalRoute(raw,{parseWorkflow});if(candidate.kind==='draft'&&candidate.module==='flow-command'){command=candidate.command;parsed=parseWorkflow(command);}}
- if(!parsed.ok)throw Error('Não reconheci uma operação de anexo segura. Exemplos: extrair texto, converter para WebP, auditar código, analisar modelo, analisar meu jogo. '+parsed.reason);
+ if(!parsed.ok)throw Error('Não reconheci uma operação de anexo segura. Exemplos: reduzir música, reduzir imagem, converter foto para WebP, extrair texto, auditar código. '+parsed.reason);
  return {kind:'workflow',command,parsed};
 }
 export async function prepareAttachment(file,input,{history=[],projectState=null,delimiter=';'}={}){
  requireFile(file);if(![';',','].includes(delimiter))throw Error('Separador inválido');
  let request=attachmentRequest(input);const meta={name:file.name,bytes:file.size,lastModified:file.lastModified};
+ if(request.kind==='compress-auto'){
+ if(/\.(?:mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name))request={kind:'music-compress',bitrate:96};
+ else if(/\.(?:png|jpe?g|webp|bmp|gif)$/i.test(file.name))request={kind:'image-compress'};
+ else throw Error('Para reduzir tamanho, anexe uma música ou imagem compatível. Para documentos, informe a conversão desejada, como converter para PDF.');
+ }
+ if(request.kind==='image-compress'){
+ const info=await inspectInput(file);if(!['png','jpeg','webp','bmp','gif'].includes(info.type))throw Error('Anexe uma imagem PNG, JPEG, WebP, BMP ou GIF válida.');
+ return {request,meta,delimiter,plan:{title:'Reduzir imagem',steps:['Gerar cópia em WebP, qualidade 85%, até 2048 pixels por lado','Mostrar tamanhos e disponibilizar download'],warning:'Transparência pode ser preservada; animações, metadados e detalhes podem ser perdidos. O resultado pode ficar maior. Original preservado.'}};
+ }
  if(request.kind==='music-compress'){
  validateMusicFiles([file],request.bitrate);
  return {request,meta,delimiter,plan:{title:'Reduzir música para Radio Hits',steps:['Converter para M4A/AAC estéreo a 96 kbps','Mostrar tamanho e disponibilizar cópia para download'],warning:'O conversor será baixado na primeira utilização. O arquivo original não é alterado. A conversão tem perdas e pode gerar arquivo maior.'}};
@@ -72,6 +86,13 @@ export async function executeAttachment(file,input,expected,{approved=false,sign
  const check=await prepareAttachment(file,input,{history:expected?.history||[],projectState,delimiter:expected?.delimiter});
  if(JSON.stringify(check)!==JSON.stringify(expected))throw Error('Plano ou projeto mudou; prepare novamente.');
  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+ if(check.request.kind==='image-compress'){
+ onProgress('Reduzindo imagem no navegador.');const image=await processImage(file,{to:'webp',max:2048,quality:.85});
+ if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+ const change=100*(1-image.blob.size/file.size),description=change>=0?change.toFixed(1)+'% menor':Math.abs(change).toFixed(1)+'% maior';
+ const name=(file.name.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,100)||'imagem')+'-otimizada.webp';
+ return {ok:true,outputs:[{kind:'file',name,blob:image.blob,integrity:{status:'formato WebP verificado',warnings:['Confira a imagem; animação e metadados não são preservados.']}}],summary:'Imagem convertida para WebP: '+file.size+' → '+image.blob.size+' bytes ('+description+'). Baixe o resultado abaixo.'};
+ }
  if(check.request.kind==='music-compress'){
  onProgress('Carregando conversor e processando música; aguarde.');
  const result=await compressMusicBatch([file],check.request.bitrate,{signal});

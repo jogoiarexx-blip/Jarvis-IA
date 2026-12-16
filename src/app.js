@@ -11,7 +11,7 @@ import {dailyPlan,dailyCombined,localWeather} from './daily.js';
 import {conversationalRoute,keywords,retrieveFacts} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
 import {neuralSuggestion,correctionRequest,questionFrame} from './chat-replies.js';
-import {mountAttachments} from './chat-attachments-view.js';
+import {mountAttachments} from './chat-attachments-view.js?v=anexos-20261216';
 import {mountChat} from './chat-view.js';
 import {createLazyRegistry} from './runtime-cache.js';
 import {assess} from './cognition.js';

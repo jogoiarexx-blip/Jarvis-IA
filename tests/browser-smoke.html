@@ -71,6 +71,9 @@ verify($('fix-zip').disabled&&!$('fix-approve').checked,'CP08 nova seleção rev
  verify(!$('feature-download').disabled,'CP10 aprovação necessária');
  $('feature-timer').click();
  verify($('feature-download').disabled&&$('feature-review').hidden,'CP10 mudança invalida revisão');
+ $('feature-career').click();
+ await $('feature-plan').onclick();
+ verify($('feature-diff').textContent.includes('jarvis:fase')&&$('feature-code').textContent.includes('careerState'),'CP11 plano de carreira no projeto externo');
  $('game-path').value='game/lib.js';$('game-path').onchange();
  verify($('game-links').textContent.includes('game/index.html'),'CP09 impacto indireto');
  $('game-edit').click();

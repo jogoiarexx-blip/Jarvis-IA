@@ -1,7 +1,8 @@
+import {careerState,mountCareer} from './game-career.js';
 import {parseGameJS} from './frame-review.js';
 import {packProject} from './game-zip.js';
 
-const features={fps:'FPS da página',timer:'Cronômetro de sessão',full:'Tela cheia'};
+const features={fps:'FPS da página',timer:'Cronômetro de sessão',full:'Tela cheia',career:'Carreira, missões e loja'};
 const css=`#jv-tools{position:fixed;z-index:9999;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));font:600 14px system-ui;color:#dffaff;text-align:right;pointer-events:none}
 #jv-tools button{display:inline-block;min-height:42px;min-width:42px;margin:3px;padding:8px;border:1px solid #62c3d5;border-radius:12px;color:inherit;background:#071623ec;font:inherit;cursor:pointer;pointer-events:auto}
 #jv-tools div{max-width:min(280px,90vw);padding:6px;border-radius:12px;background:#071623ec;pointer-events:auto}
@@ -9,7 +10,7 @@ const css=`#jv-tools{position:fixed;z-index:9999;right:max(8px,env(safe-area-ins
 #jv-tools [hidden]{display:none}
 #jv-tools button:focus-visible{outline:3px solid white}`;
 
-function run(options){
+function run(options,career,state){
  const root=document.createElement('aside');
  root.id='jv-tools';
  root.setAttribute('aria-label','Ferramentas da partida');
@@ -70,6 +71,7 @@ function run(options){
    }catch{button.textContent='Indisponível';}
   };
  }
+ if(options.career)career(box,toggle,add,state,options);
  document.addEventListener('visibilitychange',refresh);
 }
 
@@ -82,7 +84,31 @@ export async function planFeature(project,page,options){
  const html=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await source.arrayBuffer());
  if(/<base\b|jv-tools|jarvis-painel\./i.test(html))throw Error('A página já referencia o painel ou usa uma base de URL própria. Escolha outra página.');
  config.place=['tr','tl','br','bl'].includes(options.place)?options.place:'tr';
- const layout=css.replaceAll('right',config.place[1]==='r'?'right':'left').replaceAll('bottom',config.place[0]==='t'?'top':'bottom');
+ let layout=css.replaceAll('right',config.place[1]==='r'?'right':'left').replaceAll('bottom',config.place[0]==='t'?'top':'bottom');
+ if(config.career){
+  config.studio=['stage','level','saveRun','resume','goal','play','bonus','hint'].every(id=>html.includes('id="'+id+'"'));
+  const sourceConfig=project.files.find(f=>f.webkitRelativePath===page.slice(0,page.lastIndexOf('/')+1)+'src/config.js');
+  const identity=sourceConfig&&sourceConfig.size<=200000?await sourceConfig.text():html;
+  let hash=2166136261;
+  for(const c of page+'|'+identity)hash=Math.imul(hash^c.charCodeAt(0),16777619);
+  config.identity=String(hash>>>0);
+  layout+=`
+#jv-tools{--accent:#77f5ff}
+#jv-tools[data-playing=true]{top:50%;bottom:auto;transform:translateY(-50%)}
+#jv-tools[data-playing=true]>button{opacity:.78}
+#jv-tools[data-theme="1"]{--accent:#ffd169}
+#jv-tools[data-theme="2"]{--accent:#e2a2ff}
+#jv-tools[data-theme="3"]{--accent:#71ffc0}
+#jv-tools>div{max-height:65dvh;overflow:auto;text-align:left;border:1px solid var(--accent)}
+#jv-tools .jv-career{margin:6px 2px;display:grid;gap:6px;color:#eafaff}
+#jv-tools .jv-career div{background:#173046;padding:10px}
+#jv-tools .jv-career p{margin:7px 0;font:14px system-ui}
+#jv-tools strong,#jv-tools>button{display:block;color:var(--accent)}
+#jv-tools button{border-color:var(--accent)}
+#jv-tools button:disabled{opacity:.58}
+#jv-tools progress{width:100%;accent-color:var(--accent)}
+#jv-tools small{font-size:12px;color:#c6dbe7}`;
+ }
  const dir=page.slice(0,page.lastIndexOf('/')+1);
  const js=dir+'jarvis-painel.js',style=dir+'jarvis-painel.css';
  for(const f of [...project.files.map(f=>f.webkitRelativePath),...project.dirs]){
@@ -94,12 +120,16 @@ export async function planFeature(project,page,options){
  const script='<script src="./jarvis-painel.js"></script>';
  const nl=html.includes('\r\n')?'\r\n':'\n';
  const next=html.slice(0,heads[0].index)+link+nl+html.slice(heads[0].index,bodies[0].index)+script+nl+html.slice(bodies[0].index);
- const code='('+run.toString()+')('+JSON.stringify(config)+');';
+ const code='('+run.toString()+')('+JSON.stringify(config)+(config.career?','+mountCareer.toString()+','+careerState.toString():'')+');';
  if(!parseGameJS({path:js,text:code}).ast)throw Error('Erro no JavaScript gerado.');
  const test=[];
  if(config.fps)test.push('Abra o painel e espere um segundo para conferir a taxa de quadros da página.');
  if(config.timer)test.push('Inicie, pause e zere o relógio. Ele é independente da pausa do jogo.');
  if(config.full)test.push('Entre e saia da tela cheia em um navegador compatível.');
+ if(config.career){
+  test.push(config.studio?'Estúdio 2D identificado. Ao passar de fase, o painel ativa Salvar para retomar no início da próxima fase.':'Integração manual necessária. Ao concluir uma fase, o jogo deve emitir window.dispatchEvent(new CustomEvent("jarvis:fase",{detail:{fase:1,final:false}})). Troque o número a cada fase e use final:true na última. Só a carreira é salva pelo painel.');
+  test.push('Cada fase inédita rende 25 moedas e 60 XP. Resgate as missões, equipe uma cor e reabra o jogo para conferir o save local.');
+ }
  return {page,config,features:selected.map(k=>features[k]),test,js,style,changes:{[page]:next,[js]:code,[style]:layout},insertions:[link,script]};
 }
 export async function exportFeature(project,plan,approved,check){

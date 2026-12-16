@@ -5,6 +5,7 @@ export function mountFeature(){
  const box=$('feature-box'),page=$('feature-page'),status=$('feature-status');
  const approve=$('feature-approve'),download=$('feature-download'),review=$('feature-review');
  const place=$('feature-place');
+ const career=$('feature-career');
  const fps=$('feature-fps'),timer=$('feature-timer'),full=$('feature-full');
  let project=null,plan=null,version=0;
  function reset(){
@@ -12,12 +13,12 @@ export function mountFeature(){
   review.hidden=true;status.textContent='';
   $('feature-code').textContent='';$('feature-diff').textContent='';
  }
- for(const field of [page,place,fps,timer,full])field.onchange=reset;
+ for(const field of [page,place,fps,timer,full,career])field.onchange=reset;
  $('feature-plan').onclick=async()=>{
   reset();
   const ticket=version;
   try{
-   const result=await planFeature(project,page.value,{fps:fps.checked,timer:timer.checked,full:full.checked,place:place.value});
+   const result=await planFeature(project,page.value,{fps:fps.checked,timer:timer.checked,full:full.checked,career:career.checked,place:place.value});
    if(version!==ticket)return;
    plan=result;
    status.textContent='Sintaxe do novo módulo validada. Confira a integração em uma cópia do jogo.';

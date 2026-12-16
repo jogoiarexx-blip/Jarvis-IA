@@ -378,3 +378,18 @@ Peça “Adicionar painel ao jogo” e importe um ZIP pelo painel de otimizaçã
 O planejador parte do ZIP original. Para aproveitar edições feitas no CP08, exporte a cópia corrigida e importe-a primeiro. Use um HTML UTF-8 de até 1 MB com fechamentos explícitos de head e body, sem base de URL personalizada. Nomes de arquivo ocupados bloqueiam a proposta. O código local é gerado por modelo e não executa o jogo importado. O empacotamento verifica a cópia. Extraia e teste a página escolhida. Restrições de conteúdo, scripts do jogo ou etapas de compilação podem interferir no painel.
 
 Os FPS estimam a frequência de callbacks de desenho do navegador enquanto o painel está aberto. A simulação interna pode ter frequência diferente. O relógio continua com o painel fechado até ser pausado ou zerado. Tela cheia depende de suporte do navegador.
+
+### CP11 — Carreira no jogo exportado
+
+No chat use “Adicionar carreira ao jogo”. Importe um ZIP web sem o painel do CP10, escolha **Auditar jogo → Planejar uma funcionalidade → Carreira** e selecione a página de entrada. Revise o código gerado, aprove e extraia a cópia. Abra a página escolhida. O painel pode combinar a carreira com as ferramentas do CP10.
+
+- Cada fase inédita rende 60 XP e 25 moedas. Cada 100 XP aumenta o nível. A primeira vitória de fase, o marco de três fases e a vitória final permitem resgates únicos. Em campanhas curtas do Estúdio, o marco acompanha a quantidade de fases.
+- A loja vende cores para o painel. O inventário permite trocar as cores adquiridas sem pagar novamente. São moedas fictícias.
+- Nos jogos 2D do Estúdio com a estrutura reconhecida, a passagem de fase aciona o salvamento da próxima fase e atualiza o bônus escolhido. O ponto anterior é substituído. A retomada começa no início da fase. Zerar a carreira mantém o ponto de retomada.
+- Nos demais jogos, inclusive o labirinto 3D, integre a chamada abaixo ao evento de conclusão. Use um identificador inteiro estável de 1 a 999 e indique a última fase com `final: true`. O jogo externo continua responsável por salvar a partida.
+
+```js
+window.dispatchEvent(new CustomEvent('jarvis:fase', {detail: {fase: 1, final: false}}))
+```
+
+O progresso depende do armazenamento local do mesmo navegador e origem. Mudanças na configuração ou no caminho podem iniciar outra carreira. O painel avisa quando só consegue manter os dados na sessão. O estado local é editável e não serve para uma economia competitiva.

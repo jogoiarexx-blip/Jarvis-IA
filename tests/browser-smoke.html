@@ -30,7 +30,8 @@ verify($('chat').getBoundingClientRect().bottom<=w.innerHeight+1,'composer visí
  await open('Rede neural de linguagem');
 $('study-input').value='personagem atravessa a parede em alta velocidade';
 await $('study-test').onclick();
-verify($('study-status').textContent.includes('2203 exemplos')&&$('study-result').textContent.includes('Colisão contínua'),'Treino neural da busca em Worker e recuperação');
+verify($('study-status').textContent.includes('2915 exemplos')&&$('study-result').textContent.includes('Colisão contínua'),'Treino neural da busca em Worker e recuperação');
+verify($('study-status').textContent.includes('112 neurônios')&&$('study-status').textContent.includes('MiB de pesos'),'Capacidade e memória da busca local');
 $('study-stop').click();
 verify($('study-status').textContent.includes('primeira busca'),'Busca neural libera pesos');
 $('intent-train').onclick();await wait(()=>$('intent-train').disabled===false,60000);verify($('intent-result').textContent.includes('"accuracy"'),'treino neural em Worker');verify($('intent-deep-status').textContent.includes('26000 parâmetros')&&$('intent-deep-activate').disabled,'CP56 não treinada e inativa');

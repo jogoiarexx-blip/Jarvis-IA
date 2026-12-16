@@ -1,7 +1,7 @@
 // Short descriptions of symptoms, in addition to formal lesson names.
 export const situations=new Map([
- ['Generalização e overfitting',['modelo memoriza os dados vistos','rede falha em exemplos novos','erro de validação sobe e perda de treino cai']],
- ['MLP e funções de ativação',['ativação nas camadas ocultas','rede multicamadas não linear']],
+ ['Generalização e overfitting',['acerta as amostras conhecidas mas erra fora da distribuição','modelo memoriza os dados vistos','rede falha em exemplos novos','erro de validação sobe e perda de treino cai']],
+ ['MLP e funções de ativação',['arquitetura de rede neural com várias transformações não lineares','ativação nas camadas ocultas','rede multicamadas não linear']],
  ['Embeddings e busca vetorial',['palavras com significado parecido','vetores para termos próximos']],
  ['LOD',['trocar modelo 3D conforme a distância','reduzir polígonos de objetos longe']],
  ['InstancedMesh',['malha repetida na cidade','desenhar postes iguais em lote','centenas de árvores iguais']],
@@ -19,10 +19,10 @@ export const situations=new Map([
  ['Foco em diálogos',['navegar por teclado no menu sobreposto','tabulação dentro de um modal']],
  ['Idempotência de pedidos',['pedido enviado duas vezes','compras iguais após clique duplo']],
  ['Vazamento entre treino e teste',['exemplos de avaliação repetidos','amostras compartilhadas entre conjuntos']],
- ['Desbalanceamento de classes',['previsões ignoram a minoria','modelo falha na classe menos frequente']],
+ ['Desbalanceamento de classes',['categoria rara com poucos exemplos positivos','previsões ignoram a minoria','modelo falha na classe menos frequente']],
  ['Revisão espaçada',['reter o conteúdo na memória','relembrar assuntos de estudo']],
  ['Hipóteses testáveis',['testar uma explicação','formular hipótese para experimento']],
- ['Culling',['descartar prédios fora da visão','objetos escondidos pela câmera']],
+ ['Culling',['não desenhar objetos invisíveis atrás do jogador','descartar prédios fora da visão','objetos escondidos pela câmera']],
  ['Atlas de texturas',['juntar várias imagens em uma textura','vazamento de cor nas bordas dos sprites']],
  ['Física e passo fixo',['velocidade muda com os fps','mesma física em computadores diferentes']],
  ['Animação esquelética',['personagem parado em pose t','ossos deformam malha']],

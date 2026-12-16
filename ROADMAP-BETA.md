@@ -65,3 +65,7 @@ Relato de usuário Android: “Vamos criar um jogo”, “Analise” e “Analis
 
 ## GDD longo — cobertura da análise
 PR #41 aprovado e integrado à main 8847576 (569 testes, 265 verificações Chromium); três frases do relato reproduzidas com fixture longa. Android e documento original ainda não verificados. Próxima correção: examinar todas as linhas elegíveis e contar categorias, sinalizações e seções, mantendo até 180 trechos detalhados com amostra da abertura, categorias, restrições e final do documento. Até 120 seções resumidas; excedentes contabilizados. Referências originais preservadas, sem execução de código ou promessa de compreensão integral. CI pendente; versão permanece 0.8.2-beta.1.
+
+## CP19 da sequência de expansões — busca de aulas
+
+A busca local agora treina 957.152 pesos e oferece alternativas quando falta evidência para escolher uma aula. A [avaliação de recuperação](README.md#avaliação-de-recuperação-local) detalha acertos, erros, abstenções e custos. A mudança está restrita à busca de aulas. O classificador de intenções e os critérios de promoção da Beta permanecem os mesmos. A meta 0.8.3 continua pendente de validação independente.

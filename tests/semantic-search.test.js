@@ -1,3 +1,4 @@
+import {transfer} from './knowledge-transfer.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {train,infer,tokens,WIDTH,HIDDEN} from '../src/semantic-net.js';
@@ -11,7 +12,7 @@ const model=train(index.rows);
 test('Busca treinada em 354 temas e pesos finitos',()=>{
  assert.equal(index.rows.length,354);
  assert.equal(model.epochs,10);
- assert.equal(model.examples,2203);
+ assert.equal(model.examples,2915);
  assert.equal(model.a.length+model.b.length,(WIDTH+354)*HIDDEN);
  assert.ok(model.a.every(Number.isFinite)&&model.b.every(Number.isFinite));
  for(const title of situations.keys())assert.ok(index.rows.some(x=>x.title===title),title);
@@ -19,8 +20,8 @@ test('Busca treinada em 354 temas e pesos finitos',()=>{
  assert.deepEqual(infer(model,t,354),infer(model,t,354));
 });
 test('Formas de estudo distintas das frases de treino e opções conservadoras',()=>{
- const known=new Set(index.rows.flatMap(r=>[r.title,...r.aliases,...(situations.get(r.title)||[]),r.explanation,r.practice]).map(s=>tokens(s).join(' ')));
- for(const [group,minimum] of [[questions,27],[extra,21]]){
+ const known=new Set(index.rows.flatMap(r=>[r.title,...r.aliases,...(situations.get(r.title)||[]),r.explanation,r.practice,r.example,r.pitfalls]).map(s=>tokens(s).join(' ')));
+ for(const [group,minimum] of [[questions,29],[extra,24],[transfer,12]]){
   let hits=0;
   for(const [text,title] of group){
    assert.ok(!known.has(tokens(text).join(' ')),text);
@@ -67,4 +68,28 @@ test('Contas verificáveis de tempo, textura e rede densa',()=>{
  assert.match(ask('Parâmetros da rede densa 8192 -> 80 -> 354 sem viés'),/683\.680 parâmetros/);
  assert.match(ask('Quantos parâmetros tem uma rede densa 512 → 48 → 24 → 8?'),/26\.000 parâmetros/);
  for(const q of ['não calcule o orçamento para 60 fps','quanto pesa uma textura 256x256 comprimida?','parâmetros da rede 1x2 e salve','calcule a memória da textura 8x8; rode'])assert.equal(ask(q),undefined);
+});
+
+test('Exercícios separados do treino e limite de indicações diretas incorretas',()=>{
+ const used=new Set(index.rows.flatMap(r=>[r.title,...r.aliases,...(situations.get(r.title)||[]),r.explanation,r.practice,r.example,r.pitfalls]).map(s=>tokens(s).join(' ')));
+ let cases=0,first=0,three=0,wrong=0,correct=0;
+ for(const r of index.rows){
+  if(!safeQuestion(r.exercise))continue;
+  assert.ok(!used.has(tokens(r.exercise).join(' ')),r.title);
+  cases++;
+  const hits=rank(r.exercise,index,model),answer=answerFor(hits);
+  if(hits[0]?.lesson.title===r.title)first++;
+  if(hits.some(h=>h.lesson.title===r.title))three++;
+  if(answer?.topic){if(answer.topic===r.title)correct++;else wrong++;}
+ }
+ assert.equal(cases,263);
+ assert.ok(first>=69&&three>=96);
+ assert.ok(wrong<=3&&correct>=7);
+});
+
+test('Identificador sozinho não conta como duas pistas e não decide uma aula',()=>{
+ const results=rank('Mova um unique_ptr.',index,model);
+ assert.equal(results[0].identifierOnly,true);
+ assert.ok(answerFor(results).options.length>=2);
+ assert.equal(answerFor(rank('Mova um unique_ptr para outro proprietário.',index,model)).topic,'RAII e smart pointers');
 });

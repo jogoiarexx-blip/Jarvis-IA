@@ -1,5 +1,5 @@
 import {curriculum} from './lesson-search.js';
-import {validatePersonal} from './semantic-search.js';
+import {answerFor,validatePersonal} from './semantic-search.js';
 import {examples,KEY,reset,ready,search,observe} from './study-service.js';
 
 export function mountStudy(){
@@ -24,7 +24,15 @@ export function mountStudy(){
   const text=input.value.trim();
   const hits=await search(text);
   if(text!==input.value.trim())return;
-  result.textContent=hits.length?hits.map((x,i)=>(i+1)+'. '+x.lesson.title+'\n'+(x.exact?'Título ou nome alternativo':x.personal?'Exemplo ensinado':'Nota de ordenação '+x.score.toFixed(2)+' · palavras em comum '+x.terms.join(', '))).join('\n\n'):'Use uma pergunta de estudo com termos mais específicos, sem comandos.';
+  const decision=answerFor(hits);
+  const heading=decision?.topic?'Aula sugerida · '+decision.topic:
+   hits.length?'Confira as opções antes de escolher uma aula.':'Use uma pergunta de estudo com termos mais específicos, sem comandos.';
+  const details=hits.map((x,i)=>{
+   const reason=x.exact?'Título ou nome alternativo':x.personal?'Exemplo ensinado':
+    'Termos em comum · '+x.terms.join(', ')+'\nPontuação de ordenação · '+x.score.toFixed(2)+' · sinal neural · '+x.signal.toFixed(2);
+   return (i+1)+'. '+x.lesson.title+'\n'+reason;
+  });
+  result.textContent=[heading,...details].join('\n\n');
   if(hits.length)target.value=String(rows.indexOf(hits[0].lesson));
  });
  $('study-add').onclick=run(async()=>{

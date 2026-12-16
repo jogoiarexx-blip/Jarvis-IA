@@ -327,7 +327,7 @@ No chat, experimente “Busca neural: personagem atravessa a parede em alta velo
 
 Digite **Treinar busca neural** e abra o painel para consultar a classificação ou ensinar uma pergunta. Revise a aula selecionada antes de confirmar. O painel aceita até 120 exemplos pessoais, guardados no navegador fora do backup geral. A exclusão descarta os pesos em uso. O próximo treino recomeça com os exemplos restantes. Para evitar compartilhar dados pessoais, use frases de estudo genéricas.
 
-A primeira busca neural treina em um Worker. A rede tem 8.192 entradas esparsas de palavras, pares e fragmentos, 80 unidades com ativação tanh e 354 saídas. São 683.680 pesos float32 sem vieses. O treino parte de uma semente fixa e usa dez épocas de descida estocástica com softmax amostrado. Os 2.203 exemplos-base vêm de títulos, nomes alternativos, descrições de situações, explicações e aplicações. Os pesos permanecem em memória na aba. Uma nova sessão treina outra vez. A CP56 e os exemplos pessoais de intenção continuam independentes.
+A primeira busca neural treina em um Worker. A rede tem 8.192 entradas esparsas de palavras, pares e fragmentos, 112 unidades com ativação tanh e 354 saídas. São 957.152 pesos float32 sem vieses. O treino parte de uma semente fixa e usa dez épocas de descida estocástica com softmax amostrado. Os 2.915 exemplos-base vêm de títulos, nomes alternativos, descrições de situações, explicações, aplicações, exemplos resolvidos e cuidados. Os pesos permanecem em memória na aba. Uma nova sessão treina outra vez. A CP56 e os exemplos pessoais de intenção continuam independentes.
 
 O catálogo passou de 314 para 354 aulas. As novas aulas cobrem desempenho, mecânicas de jogo, produção, web, avaliação de dados, treinamento neural, métodos de estudo e engenharia de software. A rede ordena temas com apoio de termos em comum. Nomes exatos e associações pessoais têm tratamento explícito. A pontuação serve para ordenar candidatos. A resposta vem do conteúdo cadastrado. Não há execução de tarefas por essa rede, busca em tempo real ou geração livre de respostas.
 
@@ -343,11 +343,20 @@ Rode `node scripts/evaluate-study.mjs` e `npm test`. As colunas de posição con
 
 | Conjunto autoral | Busca por palavras em 1º | Híbrida em 1º | Híbrida entre as 3 | Diretas corretas / emitidas |
 | --- | ---: | ---: | ---: | ---: |
-| 30 perguntas usadas no desenvolvimento | 5 | 28 | 29 | 23 / 23 |
-| 24 perguntas adicionais após definir os limites | 5 | 22 | 23 | 12 / 12 |
-| 263 enunciados de exercícios fora do treino | 7 | 48 | 69 | 8 / 13 |
+| 30 perguntas usadas no desenvolvimento | 5 | 29 | 29 | 22 / 22 |
+| 24 perguntas adicionais revisadas no desenvolvimento | 5 | 23 | 24 | 12 / 12 |
+| 263 enunciados de exercícios fora do treino | 7 | 69 | 96 | 7 / 10 |
+| 20 novas perguntas autorais reservadas | 1 | 11 | 12 | 6 / 6 |
 
-As duas buscas usam as mesmas 354 aulas. A medição inicial com 314 aulas acertou quatro das 30 perguntas na primeira posição. A diferença após a expansão combina vocabulário, rede, busca textual e regras. O teste de desenvolvimento influenciou o vocabulário e os exercícios ajudaram a ajustar os limites. Os exercícios frequentemente dependem do enunciado anterior, como “Qual é o valor de same?”. Houve cinco indicações diretas incorretas nesse conjunto. Nas vinte consultas de controle sem tema, a busca não sugeriu aulas. Esses testes não medem inteligência geral, aprendizagem com usuários reais ou desempenho em um aparelho Android físico.
+### CP19 — Busca neural de aulas
+
+O painel mostra o tempo de preparação, o espaço dos pesos, os termos em comum e o sinal neural. As pontuações ordenam as aulas e não são probabilidades. Experimente “Busca neural: apertar e soltar botão no intervalo entre quadros”. Quando as pistas apontam para mais de uma aula, o chat pode pedir uma escolha.
+
+Na comparação com o [CP18](https://github.com/jogoiarexx-blip/Jarvis-IA/commit/513096112a4ab0dc8768d959f234d44cf05ecec6), os exercícios passaram de 48 para 69 acertos na primeira posição e de 69 para 96 nas três primeiras. As respostas diretas passaram de oito corretas e cinco incorretas para sete corretas e três incorretas. Das demais consultas desse conjunto, 205 receberam opções e 48 ficaram sem sugestão. Alguns enunciados dependem de contexto ausente. Nas 20 novas perguntas, a primeira posição permaneceu em 11 acertos, as três primeiras passaram de 11 para 12 e as seis respostas diretas foram corretas nas duas versões. Em outro grupo de 20 controles sem tema, nenhuma aula foi sugerida.
+
+As frases de teste não integram o treino. Os dois primeiros grupos e os exercícios orientaram ajustes de vocabulário e critérios. O novo grupo foi escrito antes da decisão final e medido depois. Todos são autorais. Os resultados combinam rede, termos e regras, sem demonstrar generalização independente. O catálogo continua com 354 aulas.
+
+Medições em Node.js 24.24.0 no ambiente de desenvolvimento, mediana de três execuções de cada versão com o mesmo script. O treino passou de 639 para 1.046 ms. O tempo mediano por consulta passou de 0,20 para 0,23 ms e o percentil 95 passou de 0,38 para 0,42 ms. A consulta inclui a ordenação e a seleção da resposta, sem interface ou treino. Os pesos passaram de 2,61 para 3,65 MiB. No navegador o painel mede também a preparação do Worker e do índice. Falta validar em Android físico.
 
 ### CP09 — Continuar um jogo a partir de um ZIP
 

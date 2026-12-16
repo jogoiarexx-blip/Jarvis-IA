@@ -1,7 +1,7 @@
 import {situations} from './study-vocabulary.js';
 // Independent sparse-input neural classifier. Weights start locally from a fixed seed.
 // One hidden tanh layer, sampled softmax SGD. No queries, tests or conversations in the base train set.
-export const WIDTH=8192,HIDDEN=80;
+export const WIDTH=8192,HIDDEN=112;
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const stop=new Set('a o e um os as uma uns umas eu da das de do dos na no nos nas por que como qual quais sobre pra para quando onde muito saber quero posso fazer tem acho isso me voce vc pelo pela porque pode mais entender ajuda tipo ao com em meu minha esse essa sao entre um jogo jogos oque oq na tela uma mas faz ta ficam fica está esta ja foi'.split(' '));
 const replacements={vetores:'vetor',jogadores:'jogador',desistiu:'desistencia',tremendo:'treme',seguir:'seguimento',cliquei:'clique',clico:'clique',previsoes:'previsao',proprietario:'dono',comparar:'comparacao',repetir:'repetida',js:'javascript',ts:'typescript',cpp:'c++',exe:'executavel',win:'windows',treinamento:'treino',game:'jogo',games:'jogo',fps:'fps',frames:'quadro',frame:'quadro',imagem:'imagem',imagens:'imagem',pular:'salto',pulo:'salto',objetos:'objeto',camera:'camera',boneco:'personagem',grana:'dinheiro',lag:'travada',engasgo:'travada',travadinha:'travada',travando:'travada',reusar:'reutilizar',reaproveitar:'reutilizar',fotos:'foto',fotografia:'foto',cel:'celular',diminuir:'reduzir',npcs:'npc',dados:'dados'};
@@ -42,6 +42,8 @@ export function train(rows,personal=[],progress=()=>{}){
   for(const s of [r.title,...r.aliases,...(situations.get(r.title)||[])])include(s,y,1);
   include(r.explanation,y,.7);
   include(r.practice,y,.5);
+  include(r.example,y,.6);
+  include(r.pitfalls,y,.45);
  });
  for(const e of personal){
   const id=rows.findIndex(x=>x.id===e.id&&x.title===e.title);
@@ -58,6 +60,9 @@ export function train(rows,personal=[],progress=()=>{}){
   for(let j=0,k=id*HIDDEN;j<HIDDEN;j++)z+=h[j]*b[k+j];
   return z;
  }
+ // Sample each class at most once per update without creating a subarray per draw.
+ const drawn=new Uint32Array(n);
+ let round=0;
  const epochs=10;
  for(let epoch=0;epoch<epochs;epoch++){
   const lr=.29-.15*epoch/epochs;
@@ -66,12 +71,13 @@ export function train(rows,personal=[],progress=()=>{}){
    [entries[i],entries[j]]=[entries[j],entries[i]];
   }
   for(const {x,y,weight} of entries){
-   forward(x);delta.fill(0);ids[0]=y;
+   forward(x);delta.fill(0);ids[0]=y;drawn[y]=++round;
    let peak=-Infinity;
    for(let i=0;i<ids.length;i++){
     if(i){
      let k;
-     do{k=Math.floor(rand()*n);}while(ids.subarray(0,i).includes(k));
+     do{k=Math.floor(rand()*n);}while(drawn[k]===round);
+     drawn[k]=round;
      ids[i]=k;
     }
     prob[i]=score(ids[i]);peak=Math.max(peak,prob[i]);

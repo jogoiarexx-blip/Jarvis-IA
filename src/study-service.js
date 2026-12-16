@@ -17,7 +17,7 @@ export function info(){
  const n=curriculum().length;
  const count=HIDDEN*(WIDTH+n);
  return n+' aulas · '+count.toLocaleString('pt-BR')+' pesos · '+WIDTH+' entradas → '+HIDDEN+' neurônios → '+n+' temas. '+
- (busy?'Treinando…':active?active.model.examples+' exemplos de treino · '+active.model.epochs+' épocas.':'O treino começa na primeira busca neural ou pelo botão abaixo.');
+ (busy?'Treinando…':active?active.model.examples+' exemplos de treino · '+active.model.epochs+' épocas · '+active.elapsed+' ms de preparação · '+(count*4/1048576).toFixed(2).replace('.',',')+' MiB de pesos.':'O treino começa na primeira busca neural ou pelo botão abaixo.');
 }
 export function reset(){
  active=null;
@@ -30,6 +30,7 @@ export function ready(){
  try{personal=examples();}catch{personal=[];}
  const key=JSON.stringify(personal);
  if(active?.key===key)return Promise.resolve(active);
+ const started=performance.now();
  const worker=new Worker(new URL('./study-worker.js',import.meta.url),{type:'module'});
  let resolve,reject;
  const promise=new Promise((a,b)=>{resolve=a;reject=b;});
@@ -38,7 +39,7 @@ export function ready(){
   if(busy?.promise!==promise)return;
   clearTimeout(timer);worker.terminate();busy=null;
   if(error){reject(Error(error));update(error);return;}
-  active={key,index:buildIndex(personal),model};resolve(active);update(info());
+  active={key,index:buildIndex(personal),model,elapsed:Math.round(performance.now()-started)};resolve(active);update(info());
  }
  busy={promise,cancel:()=>finish('Treino interrompido.')};
  worker.onerror=()=>finish('Falha no treino local. A busca por palavras segue disponível.');

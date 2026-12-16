@@ -29,7 +29,9 @@ export function buildIndex(examples=[]){
   const title=new Set(aliases.flatMap(tokens));
   const body=new Set([...title,...tokens(r.explanation),...tokens(r.practice),...tokens(r.pitfalls)]);
   for(const t of body)df.set(t,(df.get(t)||0)+1);
-  return {r,i,title,body};
+  const sample=new Set(tokens(r.example));
+  for(const t of sample)if(!body.has(t))df.set(t,(df.get(t)||0)+1);
+  return {r,i,title,body,sample};
  });
  return {rows,data,df,examples};
 }
@@ -45,15 +47,18 @@ export function rank(input,index,model){
  const known=ts.filter(t=>df.has(t));
  if(known.length<2||known.length/n<.5)return [];
  const logits=infer(model,ts,rows.length);
+ // A single compound identifier is not two independent clues.
+ const identifiers=fold(input).match(/[a-z0-9]+(?:_[a-z0-9]+)+/g)?.map(tokens)||[];
  const results=[];
- for(const {r,i,title,body} of data){
+ for(const {r,i,title,body,sample} of data){
   if(ts.some(t=>langs.has(t)&&!title.has(t)))continue;
-  const hits=known.filter(t=>body.has(t));
+  const hits=known.filter(t=>body.has(t)||sample.has(t));
   if(hits.length<2||hits.length/known.length<.36||!hits.some(t=>df.get(t)<48&&!langs.has(t)))continue;
-  const evidence=hits.reduce((sum,t)=>sum+Math.log(1+rows.length/df.get(t))*(title.has(t)?1.35:1),0);
+  // Worked examples can surface options, but cannot alone authorize a direct lesson.
+  const evidence=hits.reduce((sum,t)=>sum+Math.log(1+rows.length/df.get(t))*(title.has(t)?1.45:body.has(t)?1:.78),0);
   const score=evidence+logits[i]*1.2;
   if(score<7.5)continue;
-  results.push({lesson:r,score,terms:hits,signal:logits[i],coverage:hits.length/n,anchors:hits.filter(t=>title.has(t)).length});
+  results.push({lesson:r,score,terms:hits,signal:logits[i],coverage:hits.filter(t=>body.has(t)).length/n,identifierOnly:identifiers.some(parts=>hits.every(t=>parts.includes(t))),anchors:hits.filter(t=>title.has(t)).length});
  }
  return results.sort((a,b)=>b.score-a.score).slice(0,3);
 }
@@ -61,7 +66,11 @@ export function answerFor(list){
  if(!list.length)return null;
  const [best,next]=list;
  const r=best.lesson;
- if(!best.personal&&!best.exact&&((next&&next.score>best.score*.84)||best.coverage<.5||best.signal<3.5||best.score<16||best.anchors<2)){
+ // Closeness in either ranking and identical evidence require a human choice.
+ const ambiguous=next&&(next.score>best.score*.84||
+  next.signal>=best.signal*.92&&next.score>best.score*.65||
+  best.terms.length>=3&&best.terms.every(t=>next.terms.includes(t)));
+ if(!best.personal&&!best.exact&&(ambiguous||best.identifierOnly||best.coverage<.5||best.signal<3.5||best.score<16||best.anchors<2)){
   return {topic:null,options:list.map(x=>x.lesson.title),text:'Encontrei temas próximos. Qual você quer explorar?\n'+list.map(x=>'• '+x.lesson.title+'  ·  '+x.terms.join(', ')).join('\n')};
  }
  return {topic:r.title,text:[(best.personal?'Associação pessoal':best.exact?'Aula':'Aula sugerida pela busca neural')+' — '+r.title,

@@ -7,10 +7,13 @@ export function createDistrict(spec,create){
  const panels=[{x:1,z:5,on:false},{x:9,z:5,on:false}];
  const car={x:6,z:8.4,yaw:0,speed:0};
  const npc={x:5,z:7.6};
- const traffic=Array.from({length:spec.quality==='low'?2:4},(_,i)=>({offset:i,x:0,z:0,yaw:0}));
+ const count=spec.flow==='leve'?1:spec.flow==='intenso'?(spec.quality==='low'?4:6):spec.quality==='low'?2:4;
+ const traffic=Array.from({length:count},(_,i)=>({offset:i*4/count,x:0,z:0,yaw:0}));
  Object.assign(s,{doors,car,panels,npc,traffic,room:null,driving:false,quest:0,line:'',until:0});
+ const delivery=spec.mission==='entrega';
+ const names=text=>text.replace(/Bia|Rui/g,name=>name==='Bia'?spec.mechanic:spec.tech);
  const tasks=['Visite a Oficina amarela e fale com Bia','Leve a bateria até Rui na Estação rosa','Ligue os dois painéis na Estação','Volte a falar com Rui','Rede ativa · turbo desbloqueado'];
- function say(line){s.line=line;s.until=s.time+3;}
+ function say(line){s.line=names(line);s.until=s.time+3;}
  function target(){
   if(s.room===null)return doors.find(a=>near(a,p,2.1));
   if(near(npc,p,2.2))return npc;
@@ -46,6 +49,7 @@ export function createDistrict(spec,create){
    if(!s.quest)s.quest=1;
    return say(s.quest===1?'Bia — Leve esta bateria ao Rui, na Estação rosa.':'Bia — Obrigada pela entrega!');
   }
+  if(s.quest===1&&delivery){s.quest=4;return say('Rui — Bateria recebida! O turbo está liberado.');}
   if(s.quest===1)s.quest=2;
   if(s.quest===3)s.quest=4;
   say(['Rui — Busque a bateria na Oficina amarela.','','Rui — Ligue os painéis nas duas paredes laterais.','','Rui — A rede voltou! Instalei o turbo no seu carro.'][s.quest]);
@@ -64,7 +68,7 @@ export function createDistrict(spec,create){
   }else if(near(p,car,2.8)){
    Object.assign(p,{x:car.x,z:car.z,yaw:car.yaw,r:1.12});
    s.driving=true;say('Acelere com ↑ e vire com ← ou →. Use ↓ para frear e dar ré.');
-  }else say('Procure o carro laranja no radar.');
+  }else say('Procure seu carro no radar.');
  }
  function circulate(dt){
   const span=w-28;
@@ -103,5 +107,5 @@ export function createDistrict(spec,create){
   if(Math.hypot(p.x-car.x,p.z-car.z)<Math.abs(car.speed)*dt*.5)car.speed=0;
   Object.assign(car,{x:p.x,z:p.z,yaw:p.yaw});
  }
- return {state:s,step,ride,interact,label,task:()=>s.time<s.until?s.line:tasks[s.quest]};
+ return {state:s,step,ride,interact,label:()=>names(label()),task:()=>s.time<s.until?s.line:names(tasks[s.quest])};
 }

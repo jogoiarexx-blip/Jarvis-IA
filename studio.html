@@ -49,7 +49,13 @@
      <label data-for="labirinto cidade">Dimensão ímpar<input name="size" type="number" step="2"></label>
      <label data-for="game">Semente<input name="seed" type="number"></label>
     </div>
-    <label data-for="canvas">Cor do jogador<input type="color" name="skin"></label>
+    <label data-for="cidade">Missão<select name="mission"><option value="opcional">Reparo opcional</option><option value="entrega">Entrega obrigatória</option><option value="reparo">Reparo obrigatório</option></select></label>
+    <label data-for="cidade">Trânsito<select name="flow"><option>leve</option><option>normal</option><option>intenso</option></select></label>
+    <label data-for="cidade">Prédios<select name="buildings"><option>baixos</option><option>mistos</option><option>altos</option></select></label>
+    <label data-for="cidade">Mecânica<input name="mechanic" maxlength="20"></label>
+    <label data-for="cidade">Técnico<input name="tech" maxlength="20"></label>
+    <label data-for="cidade">Cor do carro<input type="color" name="paint"></label>
+    <label data-for="canvas cidade">Cor do jogador<input type="color" name="skin"></label>
     <label data-for="canvas">Clima<select name="weather"><option value="tema">Pelo tema</option><option value="limpo">Céu limpo</option><option value="neve">Neve</option><option value="chuva">Chuva</option></select></label>
     <label data-for="canvas">Bônus entre fases<select name="rewards"><option value="escolha">Escolher um bônus</option><option value="nenhuma">Desligado</option></select></label>
     <label data-for="game">Qualidade<select name="quality"><option value="auto">Automática</option><option value="low">Econômica</option><option value="high">Alta</option></select></label>

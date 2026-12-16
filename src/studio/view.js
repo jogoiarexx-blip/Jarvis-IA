@@ -73,7 +73,7 @@ function refreshCap(){
  $('runHelp').textContent=help;
  $('viewport').classList.toggle('site',!isGame(s));
  $('mode').textContent=isGame(s)?(isCanvas(s)?'Canvas 2D':'WebGL'):'Responsivo';
- $('idea').placeholder=['cidade','labirinto'].includes(s.kind)?'Ex.: 6 cristais, tema neon e semente 218':isGame(s)?'Ex.: adicione 2 fases, tema neon e 5 vidas':s.kind==='cardapio'?'Ex.: adicione item Trufa | Doces | Chocolate | 5,90':'Ex.: renomear para Estúdio Horizonte, tema azul';
+ $('idea').placeholder=s.kind==='cidade'?'Ex.: carro azul, prédios altos, missão de entrega e 6 cristais':s.kind==='labirinto'?'Ex.: 6 cristais, tema neon e semente 218':isGame(s)?'Ex.: adicione 2 fases, tema neon e 5 vidas':s.kind==='cardapio'?'Ex.: adicione item Trufa | Doces | Chocolate | 5,90':'Ex.: renomear para Estúdio Horizonte, tema azul';
 }
 function status(){
  $('projectStatus').textContent=session?'Versão '+session.number+(dirty()?' · Em edição':' · Salva'):'Rascunho local';

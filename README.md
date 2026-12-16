@@ -412,3 +412,22 @@ Peça “Crie um jogo de cidade 3D com carros e trânsito” ou abra [Cidade 3D]
 - A missão é opcional. A vitória continua exigindo coletar os cristais e chegar ao farol. Reiniciar apaga o progresso da missão.
 
 Há um carro dirigível e dois interiores em primeira pessoa. Os demais veículos circulam em um circuito fixo, com parada por proximidade. Os pedestres da rua são decorativos. O modo econômico usa dois veículos de trânsito em vez de quatro.
+
+## CP14 — Personalização de Cidade 3D em português
+
+No campo **O que vamos mudar?**, digite “carro azul, personagem verde, prédios altos, trânsito leve, missão de entrega e 6 cristais”. Clique em **Ver alterações**, confira os campos e aplique. Outra mensagem pode ajustar “mecânica Júlia e técnico André”. Use **Executar** para testar.
+
+- Escolha prédios baixos, mistos ou altos. O trânsito leve usa um carro, o normal usa quatro e o intenso usa seis. No modo econômico, os dois últimos usam dois e quatro.
+- A missão opcional mantém a rota original. A missão de entrega exige levar a bateria à Estação. A missão de reparo também exige religar os painéis e falar com o técnico. Em todos os casos, recolha os cristais e alcance o farol.
+- As configurações acompanham o JSON, o GDD e os jogos exportados. Projetos anteriores recebem valores padrão quando faltam campos. O salvamento guarda o projeto, não uma partida em andamento.
+
+Os comandos ajustam parâmetros existentes. Para cores fora do vocabulário e nomes de até vinte letras, use os campos do editor. As regras atuais não criam novos tipos de missão.
+
+### Proposta de encerramento desta sequência do Estúdio
+
+Os próximos quatro checkpoints são uma proposta de planejamento, separada do roteiro de versões da Beta.
+
+- CP15 — Editor de mapa urbano com validação das rotas.
+- CP16 — Editor de missões, diálogos e recompensas.
+- CP17 — Salvamento de partida e retomada do progresso.
+- CP18 — Testes de desempenho, compatibilidade e revisão dos jogos exportados.

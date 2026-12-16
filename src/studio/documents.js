@@ -1,3 +1,4 @@
+import {urbanLabels,applyUrban,cityDesign} from './urban.js';
 import {story,milestones} from './narrative.js';
 import {stagePlan,resizeChapters} from './campaign.js';
 export {stagePlan} from './campaign.js';
@@ -67,11 +68,15 @@ export function makeDocument(project){
    '','## Conteúdo',...s.items.split('\n').map(x=>'- '+x),'','## Conferência','Revisar os textos, preços e contato. Testar a navegação por teclado e por toque. Conferir o site em tela estreita.',
    'Site estático, sem banco de dados, autenticação ou processamento de pagamentos.','','## Anotações',s.notes].join('\n');
  }
- const d=design[s.kind],canvas=isCanvas(s);
+ const d=s.kind==='cidade'?{...design.cidade,...cityDesign(s)}:design[s.kind],canvas=isCanvas(s);
  const narrative=story(s);
  const lines=['# GDD — '+s.title,...general,'Fases: '+(canvas?s.stages:1)];
  for(const [field,key] of [['Protagonista','hero'],['Premissa','premise'],['Desfecho','ending']]){
   if(s[key])lines.push(field+': '+s[key]);
+ }
+ if(s.kind==='cidade'){
+  lines.push('Cor do jogador: '+s.skin);
+  for(const [key,label] of Object.entries(urbanLabels))lines.push(label+': '+s[key]);
  }
  if(canvas)lines.push('Cor do jogador: '+s.skin,'Clima: '+s.weather,'Bônus: '+s.rewards,'Vidas: '+s.lives,'Dificuldade: '+s.difficulty,'Velocidade: '+s.speed);
  if(['plataforma','coleta','labirinto','cidade'].includes(s.kind))lines.push('Cristais: '+s.goal);
@@ -120,17 +125,18 @@ export function propose(text,current=null){
  if(/\b(nao|nunca|exceto|sem|nem|apagar|publique|executar)\b/.test(n))throw Error('Separe mudanças positivas e específicas. Publicar e executar exigem ações próprias.');
  const kind=!current||/\b(?:modelo|genero|transformar em|transforme em)\b/.test(n)?detectKind(n):null;
  const s=current?(kind?switchKind(current,kind):{...current}):fresh(kind||'coleta');
+ if(s.kind==='cidade')applyUrban(s,n,text);
  const actor=text.match(/(?:protagonista|personagem chamado|personagem chamada)\s+(?:chamad[oa] )?([^,;.\n]{2,64}?)(?=,|;|\.|\s+com\s+|$)/i);
  if(actor&&isGame(s))s.hero=actor[1].trim();
- const title=text.replace(/(?:protagonista|personagem) chamad[oa] [^,;.]+/ig,'').trim().match(/(?:chamad[oa]|nome(?:ado)?|t[ií]tulo|batizad[oa]|renomear para)\s*[:=]?\s*["“]?([^",;\n”]+?)(?=["”,;\n]|\s+com\s+|\s+de\s+\d+\s+fases|[.!?]*$)/i);
+ const title=text.replace(/(?:mec[aâ]nica|t[eé]cnico) chamad[oa] \S+/ig,'').replace(/(?:protagonista|personagem) chamad[oa] [^,;.]+/ig,'').trim().match(/(?:chamad[oa]|nome(?:ado)?|t[ií]tulo|batizad[oa]|renomear para)\s*[:=]?\s*["“]?([^",;\n”]+?)(?=["”,;\n]|\s+com\s+|\s+de\s+\d+\s+fases|[.!?]*$)/i);
  if(title)s.title=title[1].trim();
- const theme=themeFrom(n.replace(/\b(?:carro|personagem|jogador|cor) (?:na cor |cor )?(?:azul|verde|roxo|roxa)\b/g,''));
+ const theme=themeFrom(n.replace(/\b(?:carro|personagem|jogador|cor) (?:para |na cor |cor )?(?:azul|verde|roxo|roxa)\b/g,''));
  if(theme)s.theme=theme;
  if(isCanvas(s)){
   if(/\b(chuva|chuvoso)\b/.test(n))s.weather='chuva';
   if(/\b(neve|nevando)\b/.test(n))s.weather='neve';
   if(/\bceu limpo\b/.test(n))s.weather='limpo';
-  const color=n.match(/(?:carro|personagem|jogador|cor) (?:na cor |cor )?(azul|amarel[oa]|branc[oa]|verd[ea]|vermelh[oa]|rox[oa]|rosa|laranja)\b/);
+  const color=n.match(/(?:carro|personagem|jogador|cor) (?:para |na cor |cor )?(azul|amarel[oa]|branc[oa]|verd[ea]|vermelh[oa]|rox[oa]|rosa|laranja)\b/);
   if(color)s.skin=({azul:'#4e9aff',amarelo:'#ffcf34',amarela:'#ffcf34',branco:'#e9f0ff',branca:'#e9f0ff',verde:'#63f4a0',vermelho:'#fb594a',vermelha:'#fb594a',roxo:'#b579ff',roxa:'#b579ff',rosa:'#fc74bc',laranja:'#ff942e'})[color[1]]||s.skin;
  }
  const summary=text.match(/(?:resumo|apresenta[cç][aã]o|slogan)\s*(?:para|:|=)\s*(.{1,480})$/i);
@@ -155,7 +161,7 @@ export function propose(text,current=null){
  if(/\bdificil\b/.test(n))s.difficulty=4;
  if(/\bmais rapido\b/.test(n))s.speed+=10;
  if(/\bmais lento\b/.test(n))s.speed-=10;
- if(/\b(economico|leve|celular fraco)\b/.test(n))s.quality='low';
+ if(/\b(economico|leve|celular fraco)\b/.test(n.replace(/transito (?:para )?leve/g,'')))s.quality='low';
  if(['cidade','labirinto'].includes(s.kind))s.stages=1;
  s.chapters=resizeChapters(s.chapters,s.stages);
  if(!current){
@@ -182,6 +188,7 @@ export function readDesign(raw,base){
  const text=raw.replace(/\r\n?/g,'\n');
  const parts=text.split(/^## Anotações[ \t]*$/m);
  const known={'cor do jogador':'skin',clima:'weather',bonus:'rewards',protagonista:'hero',premissa:'premise',desfecho:'ending',titulo:'title',nome:'title',resumo:'summary',genero:'kind',tema:'theme',fases:'stages',vidas:'lives',dificuldade:'difficulty',velocidade:'speed',semente:'seed',cristais:'goal',objetivo:'objective',duracao:'duration',dimensao:'size',qualidade:'quality'};
+ for(const [key,label] of Object.entries(urbanLabels))known[fold(label)]=key;
  const attrs={},unknown=[];
  for(const line of parts[0].split('\n')){
   const match=line.trim().replace(/\*\*/g,'').match(/^(?:[-*] )?([^:]{1,30}):\s*(.*)$/);
@@ -207,7 +214,7 @@ export function readDesign(raw,base){
   }else if(key==='objective'){
    if(/^\d+$/.test(value))s[['corrida','sobrevivencia'].includes(kind)?'duration':'goal']=Number(value);
    else unknown.push('Objetivo: '+value);
-  }else if(['title','summary','hero','premise','ending','skin','weather','rewards'].includes(key))s[key]=value;
+  }else if(Object.hasOwn(urbanLabels,key)||['title','summary','hero','premise','ending','skin','weather','rewards'].includes(key))s[key]=value;
   else{
    if(!/^\d+\s*%?$/.test(value))throw Error('Valor numérico inválido para '+key);
    s[key]=Number(value.replace('%',''));

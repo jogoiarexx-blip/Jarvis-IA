@@ -1,3 +1,4 @@
+import {cityDesign} from './urban.js';
 import {validate,isGame,kinds,palettes} from './model.js';
 import {esc,compile} from './build.js';
 import {design,stagePlan,targetLabel} from './documents.js';
@@ -36,7 +37,7 @@ footer{border-top:1px solid #fff3;font-size:.86rem;color:#e0e6f2}
 export function publicPage(project,photo,preview=false){
  const s=validate(project);
  if(!isGame(s)||!/^data:image\/(?:webp|png);base64,[a-zA-Z0-9+/]+=*$/.test(photo)||photo.length>4000000)throw Error('Capa inválida.');
- const [,bg,base,,,accent,white]=palettes[s.theme],d=design[s.kind],stages=stagePlan(s),narrative=story(s);
+ const [,bg,base,,,accent,white]=palettes[s.theme],d=s.kind==='cidade'?{...design.cidade,...cityDesign(s)}:design[s.kind],stages=stagePlan(s),narrative=story(s);
  const play=preview?'<span class="play">▶ Jogar agora</span>':'<a class="play" href="jogar.html">▶ Jogar agora</a>';
  const link=preview?'<span>Baixar jogo ↓</span>':'<a href="jogar.html" download>Baixar jogo ↓</a>';
  return [

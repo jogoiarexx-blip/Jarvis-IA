@@ -89,7 +89,7 @@ export function bootCity(spec,create){
  for(let i=0;i<n;i+=4)for(let j=0;j<n;j+=4){
   const detail=[];
   for(let a=Math.max(2,i);a<Math.min(n-1,i+4);a+=2)for(let b=Math.max(2,j);b<Math.min(n-1,j+4);b+=2){
-   const x=a*4+2,z=b*4+2,y=height(x,z),levels=1+Math.floor(rand()*4),h=levels*1.4+.45;
+   const x=a*4+2,z=b*4+2,y=height(x,z),levels=spec.buildings==='baixos'?1+Math.floor(rand()*2):spec.buildings==='altos'?4+Math.floor(rand()*3):1+Math.floor(rand()*4),h=levels*1.4+.45;
    box(x,y-.7,z,4,.92,4,hue(0xb8b0aa,night?.46:1));
    const facade=hue(walls[Math.floor(rand()*walls.length)],night?.43:1);
    box(x,y+.21,z,3,h,2.9,facade);
@@ -175,13 +175,13 @@ export function bootCity(spec,create){
   for(const a of s.panels){
    const x=a.x<5?.35:9.65;
    box(x,0,5,.5,2.1,1.6,dark);
-   box(x<5?.62:9.38,1,5,.08,.68,1.2,s.room?hue(a.on?0x45ffa9:0xff793e):accent);
+   box(x<5?.62:9.38,1,5,.08,.68,1.2,s.room?hue(a.on||s.quest===4?0x45ffa9:0xff793e):accent);
   }
   if(s.room){
    // Central control board, with a separate light for each circuit.
    box(5,1.55,8.86,4.5,1.15,.13,dark);
    for(let i=0;i<2;i++){
-    const lit=s.panels[i].on;
+    const lit=s.panels[i].on||s.quest===4;
     for(let k=0;k<8;k++)box(3.05+i*2.12+k*.23,1.67,8.77,.16,lit?.78:.14+.23*(1+sin(s.time*3+k)),.09,hue(lit?0x45ffa9:0xff793e));
    }
   }else{
@@ -250,6 +250,8 @@ export function bootCity(spec,create){
   gl.uniform4f(rot,dx,dz,sin(pitch),cos(pitch));
   gl.uniform3f(eye,p.x-d*dx,height(p.x,p.z)+1.26+d*.32,p.z-d*dz);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const locked=spec.mission!=='opcional'&&s.quest!==4;
+  const ready=!locked&&s.collected===s.crystals.length;
   if(indoors)room(s);
   else{
   draw(land);
@@ -259,7 +261,7 @@ export function bootCity(spec,create){
    box(a.x,height(a.x,z),z,1,1.65,.1,color);
    cone(a.x,height(a.x,z)+2.42+.1*sin(s.time*3),a.z,.31,-.48,color);
   }
-  if(s.driving?d>1.35:Math.hypot(p.x-d*dx-s.car.x,p.z-d*dz-s.car.z)>1.15)vehicle(s.car,0xff8126);
+  if(s.driving?d>1.35:Math.hypot(p.x-d*dx-s.car.x,p.z-d*dz-s.car.z)>1.15)vehicle(s.car,parseInt(spec.paint.slice(1),16));
   s.traffic.forEach((v,i)=>{if(Math.hypot(p.x-v.x,p.z-v.z)<range)vehicle(v,[0x32babb,0xeee6d3,0xba4354,0x738bed][i]);});
   for(const tile of tiles){
    const dist=Math.hypot(tile.x-p.x,tile.z-p.z);
@@ -267,7 +269,7 @@ export function bootCity(spec,create){
    if(dist<(low?15:24))draw(tile.detail);
   }
   const y=height(s.exit.x,s.exit.z);
-  const portal=hue(s.collected===s.crystals.length?0x52ff86:0xff7957);
+  const portal=hue(ready?0x52ff86:0xff7957);
   for(const k of [-1,1])box(s.exit.x+k,y-.25,s.exit.z,.22,3,.22,portal);
   box(s.exit.x,y+2.6,s.exit.z,2.3,.26,.26,portal);
   for(const c of s.crystals)if(!c.collected){
@@ -275,7 +277,7 @@ export function bootCity(spec,create){
    cone(c.x,v,c.z,.36,.65,hue(0x64faff),5);
    cone(c.x,v,c.z,.36,-.54,hue(0x238dff),5);
   }
-  if(!s.driving&&d>.85)person(p.x,p.z,p.yaw,ox===p.x&&oz===p.z?0:.16*sin(s.time*12),hue(0xe34c38));
+  if(!s.driving&&d>.85)person(p.x,p.z,p.yaw,ox===p.x&&oz===p.z?0:.16*sin(s.time*12),hue(parseInt(spec.skin.slice(1),16)));
   for(let i=1;i<n-1;i+=2){
    const x=4*i+.8,z=width/2+(width/2-6)*sin(i+s.time*.27);
    if(Math.hypot(p.x-x,p.z-z)<19)person(x,z,cos(i+s.time*.27)>0?0:PI,.1*sin(s.time*7),spec.accent);
@@ -289,14 +291,14 @@ export function bootCity(spec,create){
   for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!s.grid[j][i])map.fillRect(i*4*scale,j*4*scale,4*scale+.4,4*scale+.4);
   function dot(c,color,r){map.fillStyle=color;map.beginPath();map.arc(c.x*scale,c.z*scale,r,0,7);map.fill();}
   for(const c of s.crystals)if(!c.collected)dot(c,'#56edff',4);
-  dot(s.exit,s.collected===s.crystals.length?'#76ff87':'#ff845b',5);
+  dot(s.exit,ready?'#76ff87':'#ff845b',5);
   dot(s.doors[0],'#ffc43c',5);dot(s.doors[1],'#ff689b',5);
-  if(!s.driving)dot(s.car,'#ff8126',4);
+  if(!s.driving)dot(s.car,spec.paint,4);
   if(indoors){
    map.fillStyle='#243451';map.fillRect(0,0,180,180);
    const local=a=>({x:a.x*width/10,z:a.z*width/10});
    dot(local(s.npc),'#ffd782',7);
-   if(s.room)for(const a of s.panels)dot(local(a),a.on?'#45ffa9':'#ff793e',6);
+   if(s.room&&spec.mission!=='entrega')for(const a of s.panels)dot(local(a),a.on?'#45ffa9':'#ff793e',6);
    dot(local(p),'white',5);
    map.strokeStyle='white';map.beginPath();map.moveTo(p.x*18,p.z*18);map.lineTo(p.x*18+dx*12,p.z*18+dz*12);map.stroke();
   }else{
@@ -309,7 +311,7 @@ export function bootCity(spec,create){
   $('use').textContent=game.label();
   $('task').textContent=game.task();
   $('hud').textContent=(s.driving?Math.round(Math.abs(s.car.speed)*3.6)+' km/h · ':'')+'◆ '+s.collected+' / '+s.crystals.length+' · '+Math.floor(s.time)+' s';
-  status.textContent=paused?'Pausado':s.status==='won'?'Vitória! '+spec.ending:indoors?s.doors[s.room].name+' · afaste-se dos objetos para sair':s.collected===s.crystals.length?'Farol liberado · siga o sinal verde':'Colete os cristais e alcance o farol';
+  status.textContent=paused?'Pausado':s.status==='won'?'Vitória! '+spec.ending:indoors?s.doors[s.room].name+' · afaste-se dos objetos para sair':ready?'Farol liberado · siga o sinal verde':locked?'Missão obrigatória · '+s.collected+'/'+s.crystals.length+' cristais':'Colete os cristais e alcance o farol';
   if(s.status==='won'&&!won){won=true;dispatchEvent(new CustomEvent('jarvis:fase',{detail:{fase:1,final:true}}));}
   requestAnimationFrame(frame);
  }

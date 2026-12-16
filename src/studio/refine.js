@@ -1,3 +1,4 @@
+import {urbanChange} from './urban.js';
 import {lastMeaningfulTurn} from '../social-dialogue.js';
 import {fields,fold,isCanvas,isGame,kinds,palettes,serialize,validate} from './model.js';
 import {makeDocument,propose,stagePlan} from './documents.js';
@@ -18,10 +19,10 @@ function command(raw){
  if(/^(?:slogan|resumo|botao|contato|titulo)\s*:\s*\S/.test(q)||/^(?:adicione|inclua) (?:um )?(?:item|cartao|produto)\s*:? .+\|.+/.test(q))return {literal:text};
  const phase=q.match(/^(?:na )?fase (\d{1,2})[:,]? (.+)$/);
  const parts=(phase?phase[2]:q).split(/\s*,\s*| e /);
- if(parts.length>6||!parts.every(p=>amount.test(p)||/^(?:(?:mude|troque|altere|coloque) (?:o )?)?tema (?:para )?(?:neon|aurora|glacial|floresta|litoral|praia|selva|noturno)$/.test(p)||
+ if(parts.length>6||!parts.every(p=>urbanChange(p)||amount.test(p)||/^(?:(?:mude|troque|altere|coloque) (?:o )?)?tema (?:para )?(?:neon|aurora|glacial|floresta|litoral|praia|selva|noturno)$/.test(p)||
  /^(?:velocidade|dificuldade|semente|pressao|meta) (?:para )?\d{1,7}%?$/.test(p)||
  /^(?:mais rapido|mais lento|facil|dificil|modo economico|chuva|neve|ceu limpo|(?:carro|jogador|personagem) (?:azul|verde|vermelho|roxo|amarelo|branco|laranja|rosa))$/.test(p)))return null;
- return {parts,level:phase?Number(phase[1]):null};
+ return {parts,rawParts:text.split(/\s*,\s*| e /i),level:phase?Number(phase[1]):null};
 }
 function update(s,c){
  if(c.literal){
@@ -38,6 +39,15 @@ function update(s,c){
  const row={...s.chapters[c.level]};
  const used=new Set();
  for(const p of c.parts){
+  const change=urbanChange(p);
+  if(change&&s.kind!=='cidade'&&!['paint','skin'].includes(change[0]))throw Error('Esse ajuste exige o modelo Cidade 3D.');
+  const urban=s.kind==='cidade'&&!local&&change;
+  if(urban){
+   const [k,value]=urban;
+   if(used.has(k))throw Error('Informe só um valor por ajuste.');
+   used.add(k);
+   s=['mechanic','tech'].includes(k)?propose(c.rawParts[c.parts.indexOf(p)],s):validate({...s,[k]:value});continue;
+  }
   const key=/\btema /.test(p)?'theme':/fases?$/.test(p)?'stages':/vidas?$/.test(p)?'lives':/cristais$/.test(p)?'goal':/segundos?$/.test(p)?'duration':
    /^semente/.test(p)?'seed':/^meta/.test(p)?'target':/^pressao/.test(p)?'pressure':/^(velocidade|mais rapido|mais lento)/.test(p)?'speed':
    /^(facil|dificil|dificuldade)/.test(p)?'difficulty':/^(chuva|neve|ceu limpo)/.test(p)?'weather':p==='modo economico'?'quality':'skin';

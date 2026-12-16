@@ -34,7 +34,7 @@ function worldBody(s){
 export function runtimeConfig(s){
  const {kind,title,seed,speed,lives,quality,theme}=s;
  if(isCanvas(s))return {kind,title,skin:s.skin,weather:s.weather,rewards:s.rewards,story:story(s),seed,speed,lives,quality,theme,colors:palettes[theme].slice(1),rules:compileRules(s.rules),logic:parseLogic(s.logic),levels:stagePlan(s).map(stage=>({...stage,colors:palettes[stage.theme].slice(1)})),label:kinds[kind],objective:design[kind].objective};
- if(isGame(s))return {title,seed,kind,theme,ending:story(s).ending,accent:palettes[theme][5].slice(1).match(/../g).map(h=>parseInt(h,16)/255),quality:quality==='low'?'low':'medium',size:s.size,crystals:s.goal};
+ if(isGame(s))return {...(kind==='cidade'?{paint:s.paint,skin:s.skin,mission:s.mission,flow:s.flow,buildings:s.buildings,mechanic:s.mechanic,tech:s.tech}:{}),title,seed,kind,theme,ending:story(s).ending,accent:palettes[theme][5].slice(1).match(/../g).map(h=>parseInt(h,16)/255),quality:quality==='low'?'low':'medium',size:s.size,crystals:s.goal};
  return {title,kind,contact:s.contact,rows:siteItems(s)};
 }
 function baseSources(s,config){

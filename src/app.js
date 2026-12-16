@@ -1,4 +1,5 @@
 import {fileLane,gameLane} from './chat-lanes.js';
+import {classifyChatToolCommand} from './chat-tool-commands.js';
 import {mountLocalGeneration} from './local-generation-view.js';
 import {generationRequest} from './local-generation.js';
 import {mountLearningGaps} from './learning-gaps-view.js';
@@ -12,7 +13,7 @@ import {dailyPlan,dailyCombined,localWeather} from './daily.js';
 import {conversationalRoute,keywords,retrieveFacts} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
 import {neuralSuggestion,correctionRequest,questionFrame} from './chat-replies.js';
-import {mountAttachments} from './chat-attachments-view.js';
+import {mountAttachments} from './chat-attachments-view.js?v=anexos-20261216';
 import {mountChat} from './chat-view.js';
 import {createLazyRegistry} from './runtime-cache.js';
 import {assess} from './cognition.js';
@@ -104,29 +105,30 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
   reply(formatRetrieved(result,{generated,unavailable}),result.topic);
   return;
  }
- if(/^\s*(?:jarvis[, ]+)?(?:criar jogo em java|criar jogo java|gerar jogo em java|gerar jogo java|criador de jogos java)[.!?\s]*$/i.test(input)){
+ const toolCommand=classifyChatToolCommand(input);
+ if(toolCommand==='java'){
   await openJavaGame();reply('Criador de jogos Java aberto. Escolha exploração, sobrevivência, corrida ou plataforma; revise e baixe o projeto ZIP. O ZIP inclui script Windows e link para compilação externa; o navegador não gera EXE diretamente.');return;
  }
- if(/^\s*(?:jarvis[, ]+)?(?:empacotar jogo web|exportar jogo web em exe|criar exe de jogo web|transformar jogo web em exe)[.!?\s]*$/i.test(input)){
+ if(toolCommand==='web-desktop'){
   webDesktopPanel??=(await import('./web-desktop-view.js')).mountWebDesktop();webDesktopPanel.prepare();reply('Build Engine web desktop aberto. Consulte o piloto Carga Pesada ou prepare seu próprio build Windows com o script local.');return;
  }
- if(/^\s*(?:jarvis[, ]+)?(?:criar jogo em c\+\+|gerar jogo em c\+\+|criar jogo nativo|gerar jogo nativo)[.!?\s]*$/i.test(input)){
+ if(toolCommand==='native'){
  nativeGamePanel??=(await import('./native-game-view.js')).mountNativeGame();nativeGamePanel.prepare();reply('Criador C++ nativo aberto. Configure, revise e exporte fontes; compile externamente para Windows x64.');return;
  }
- if(/^\s*(?:jarvis[, ]+)?(?:build engine|planejar desenvolvimento|criar jogo pelo gdd|desenvolver jogo pelo gdd)[.!?\s]*$/i.test(input)){
+ if(toolCommand==='development'){
  developmentPanel??=(await import('./development-engine-view.js')).mountDevelopmentEngine();developmentPanel.prepare();reply('Build Engine supervisionado aberto. Cole o GDD, escolha o destino, revise o plano e exporte o protótipo. Logs e revisão GameForge ficam no painel.');return;
  }
- if(/^\s*(?:jarvis[, ]+)?(?:planejar programa[cç][aã]o|analisar pedido de programa[cç][aã]o)(?:\s*:|[.!?\s]*$)/i.test(input)){
+ if(toolCommand==='programming'){
  const {programmingRequest}=await import('./programming-planner.js');const request=programmingRequest(input);
  if(request){programmingPanel??=(await import('./programming-planner-view.js')).mountProgrammingPlanner();const draft=programmingPanel.prepare(request.text);reply(draft?'Rascunho de programação: '+draft.clauses.length+' trechos, '+draft.subjects.length+' temas e '+draft.conflicts.length+' pontos de escopo a revisar. Nenhuma ação executada. Consulte o painel.':'Planejador de programação aberto. Cole o pedido para analisar requisitos, restrições e critérios de teste.');return;}
  }
- if(/^\s*(?:jarvis[, ]+)?(?:criar jogo modular|gerar jogo modular|gerador modular)[.!?\s]*$/i.test(input)){
+ if(toolCommand==='modular'){
  modularPanel??=(await import('./modular-game-view.js')).mountModularGame();modularPanel.prepare();reply('Gerador modular aberto. Selecione sistemas e revise dependências; exporte fontes e testes de uma arena 2D.');return;
  }
- if(/^\s*(?:jarvis[, ]+)?(?:autocorre[cç][aã]o supervisionada|laborat[oó]rio de corre[cç][aã]o|validar corre[cç][aã]o)[.!?\s]*$/i.test(input)){
+ if(toolCommand==='repair'){
  repairPanel??=(await import('./repair-cycle-view.js')).mountRepairCycle();repairPanel.prepare();reply('Autocorreção supervisionada aberta. Cole o código, revise a proposta e valide a cópia. JSON admite teste de contrato; JavaScript não é executado no painel.');return;
  }
- if(/^\s*(?:jarvis[, ]+)?(?:criar jogo em (?:rust|c#|python)|gerar jogo em (?:rust|c#|python)|gerador multilinguagem)[.!?\s]*$/i.test(input)){
+ if(toolCommand==='poly'){
  const lang=/rust/i.test(input)?'rust':/c#/i.test(input)?'csharp':/python/i.test(input)?'python':null;
  polyPanel??=(await import('./poly-game-view.js')).mountPolyGame();polyPanel.prepare(lang);reply('Gerador Rust, C# e Python aberto. Protótipo de coleta no console, com fontes e testes; build Windows externo.');return;
  }

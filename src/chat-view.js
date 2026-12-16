@@ -64,7 +64,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  const current={id,title:archive.chats.find(chat=>chat.id===id)?.title||'Conversa atual',turns:conversation.transcript};
  return searchConversations([current,...archive.chats.filter(chat=>chat.id!==id)],query,4);
  }
- function showRecall(hits){
+ function showRecall(hits,onReview){
  if(!hits.length)return;
  const target=$('chat-next'),list=document.createElement('div');
  list.className='chat-history-matches';
@@ -74,7 +74,22 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
   assistant.textContent='Jarvis na conversa: '+hit.answer;
   button.type='button';button.textContent='Abrir trecho de '+hit.title;
   button.onclick=()=>openChat(hit.id,hit.index);
-  entry.append(user,assistant,button);list.append(entry);
+  entry.append(user,assistant,button);
+  if(onReview){
+   const review=document.createElement('button');
+   review.type='button';review.textContent='Revisar resposta antiga';
+   review.onclick=async()=>{
+    if(isBusy())return;
+    try{
+     if(enabled)assertCurrent();
+     const turns=hit.id===id?conversation.transcript:archive.chats.find(c=>c.id===hit.id)?.turns;
+     if(!turns?.[hit.index])throw Error('Trecho indisponível. Repita a busca.');
+     await onReview(turns.slice(Math.max(0,hit.index-29),hit.index+1));
+    }catch(e){status(e.message);}
+   };
+   entry.append(review);
+  }
+  list.append(entry);
  }
  target.append(list);target.hidden=false;
  $('chat-scroll').scrollTop=$('chat-scroll').scrollHeight;

@@ -13,6 +13,7 @@ import {mountWorkspace} from './workspace-view.js';
 import {dailyPlan,dailyCombined,localWeather} from './daily.js';
 import {conversationalRoute,keywords,retrieveFacts} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
+import {correctionTurn,followupPrefix} from './review-context.js';
 import {neuralSuggestion,correctionRequest,questionFrame} from './chat-replies.js';
 import {mountAttachments} from './chat-attachments-view.js?v=anexos-20261216';
 import {mountChat} from './chat-view.js';
@@ -71,7 +72,7 @@ $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').valu
 let chatBusy=false;
 let routine={city:'',tasks:[]};try{const p=JSON.parse(localStorage.getItem('jarvis-daily-v1')||'{}');routine={city:typeof p.city==='string'?p.city.slice(0,100):'',tasks:Array.isArray(p.tasks)?p.tasks.filter(x=>typeof x==='string').slice(0,30):[]};}catch{}
 $('daily-city').value=routine.city;$('daily-tasks').value=routine.tasks.join('\n');$('daily-save').onclick=()=>{try{const p={city:$('daily-city').value.trim().slice(0,100),tasks:$('daily-tasks').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30)};localStorage.setItem('jarvis-daily-v1',JSON.stringify(p));routine=p;$('daily-status').textContent='Rotina salva. A cidade será enviada ao Open-Meteo ao consultar o clima.';}catch(e){$('daily-status').textContent=e.message;}};
-const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{clearNext();voiceUI?.stop();chatFiles.reset();localGeneration.resetContext();},isBusy:()=>chatBusy});
+const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{clearNext();reviewedReplies.clearReview();voiceUI?.stop();chatFiles.reset();localGeneration.resetContext();},isBusy:()=>chatBusy});
 let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
@@ -216,8 +217,8 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  }
  if(/^\s*(?:jarvis[, ]+)?(?:o que falta aprender|quais (?:são|sao) suas lacunas|escola de aprendizado cont[ií]nuo)[.!?\s]*$/i.test(input)){reply(learningGaps.report());return;}
  if(correctionRequest(input)){
- const previous=conversation.turns.at(-1);
- if(!previous){reply('Ainda não há uma pergunta anterior para corrigir.');return;}
+ const previous=correctionTurn(conversation.turns);
+ if(!previous){reply('Não encontrei uma pergunta anterior com assunto claro. Escreva a pergunta completa antes de corrigir.');return;}
  nextModule('message','Revisar e ensinar resposta',()=>{reviewedReplies.prepareCorrection(previous);});
  reply('Preparei a pergunta anterior para revisão. Abra o editor, escreva a resposta correta e confirme o salvamento. Ainda não aprendi nem alterei a memória.');return;
  }
@@ -230,8 +231,19 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(historyQuery){
  const hits=chatUI.recall(historyQuery);
  reply(summarizeHistoryMatches(hits.length));
- chatUI.showRecall(hits);
+ chatUI.showRecall(hits,async turns=>{
+  await dashboard.open('message');
+  reviewedReplies.prepareCorrection(correctionTurn(turns),true);
+ });
  return;
+ }
+ function showReviewed(result,topic){
+  reply(styleReply('Sobre '+topic+'\n\n'+result.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),topic);
+  if(result.conflict||result.repeated)nextModule('message',result.conflict?'Comparar correções':'Ver resposta e fontes',()=>reviewedReplies.compare(result.question));
+ }
+ if(followupPrefix(input)){
+  const context=reviewedReplies.context(input,conversation.turns);
+  if(context){showReviewed(context,lastMeaningfulTurn(conversation.turns).topic);return;}
  }
  const voice=voiceCommand(input);
  if(voice==='mute'){voiceUI?.mute();reply('A leitura em voz alta foi desativada. Podemos continuar por texto.');return;}
@@ -367,7 +379,12 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  const first=conversationalRoute(input,{topic:conversation.topic});
  const eligibleReview=['knowledge','none'].includes(first.kind)&&intent.kind!=='clarify'&&!unsafeAction(input)&&!/[;:\r\n]/.test(input)
   &&(input.trim().endsWith('?')||!!questionFrame(input)||/^\s*(?:oq|o que|qual|quem|como|quanto)\b/i.test(input));
- const reviewed=eligibleReview&&reviewedReplies.match(input);
+ const memoryMatch=eligibleReview&&reviewedReplies.context(input,conversation.turns);
+ if(memoryMatch){
+  const topic=simple?.topic||first.query||memoryMatch.subject;
+  showReviewed(memoryMatch,topic);return;
+ }
+ const reviewed=eligibleReview&&!followupPrefix(input)&&reviewedReplies.match(input);
  if(reviewed){
  const topic=simple?.topic||first.query||questionFrame(input)?.subject||input.trim();
  reply(styleReply('Sobre '+topic+'\n\n'+reviewed,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),topic);

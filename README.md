@@ -482,3 +482,14 @@ Em [Cidade 3D](studio.html?modelo=cidade), escolha **Executar** e depois **Salva
 A [auditoria dos nove modelos](AUDITORIA-ESTUDIO-CP18.md) registra as medições, os limites das exportações e as próximas verificações em hardware físico. Os dois modelos 3D têm controles laterais em telas baixas e largas, radar com base reutilizável e pausa do desenho. A Cidade 3D também usa vértices compactados e seleção de setores visíveis.
 
 Para testar pelo navegador, abra [a verificação de renderização 3D](tests/studio-render.html) pelo GitHub Pages ou em um servidor HTTP local com WebGL habilitado.
+
+## CP20 — Memória de correções e continuidade
+
+Em **Configurações → Ensinar e corrigir respostas**, registre uma pergunta completa, a resposta e a fonte. Confira o texto e confirme o salvamento. Para revisar algo anterior, digite “Busque no histórico por LOD” e escolha **Revisar resposta antiga**. O editor exibe a resposta antiga como referência e deixa o campo da correção vazio.
+
+- Depois de “O que é LOD?”, pergunte “E como uso isso?”. Se houver uma correção aprovada para “Como aplicar LOD?”, o Jarvis pode recuperar essa explicação e a fonte. Uma pergunta sobre riscos, limites, finalidade, exemplos ou fontes procura a categoria correspondente.
+- “Corrigir a última resposta” abre a revisão com o assunto da continuação quando a referência é clara. O salvamento exige confirmação. É possível desfazer a última correção salva na sessão.
+- Versões equivalentes com texto igual são agrupadas. Quando os textos divergem, use **Comparar correções** para consultar as versões e suas fontes. Escrever exatamente uma das perguntas registradas continua selecionando a resposta daquela pergunta.
+- A continuidade considera até 30 turnos da conversa atual. A pesquisa explícita alcança o histórico disponível neste navegador. A memória de respostas revisadas é local, separada do histórico e compartilhada entre conversas nesse navegador. Limpar uma conversa não apaga correções salvas separadamente.
+
+Esta etapa recupera conteúdo revisado. Ela não treina pesos com o histórico, não confirma a veracidade das fontes e não autoriza ações externas.

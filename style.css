@@ -153,3 +153,7 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
 #particle-quality{max-width:100%;width:auto}
 #particle-count{display:block;color:var(--muted)}
 @media(max-height:520px){#core{width:min(100px,25vh)}#voice-light #core{width:16vh}}
+#review-context{font-size:.86rem;overflow-wrap:anywhere;white-space:pre-wrap;margin:12px 0;line-height:1.5}
+#review-context article{padding:10px;border:1px solid #365971;border-radius:10px;background:#122635;margin:8px 0}
+#review-context article p{margin:0 0 10px}
+#review-context article button{width:100%}

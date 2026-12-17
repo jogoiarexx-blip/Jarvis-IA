@@ -520,3 +520,11 @@ Para analisar seu projeto, carregue a pasta e selecione **Diagnosticar arquivos*
 - A comparação usa caminhos relativos exatos e nomes importados ou reexportados em módulos ECMAScript. Detecta exportações padrão ausentes e segue reexportações por estrela. Uma pendência anterior aparece separada das regressões novas.
 - Novos nomes ausentes ou inconclusivos impedem a exportação da candidata. Uma sugestão exige a retirada de um único nome e a inclusão de outro no mesmo módulo, com trecho identificável. Essa correspondência não comprova que as funções tenham comportamento equivalente.
 - A análise é parcial para CommonJS, módulos externos, carregamento dinâmico, leitura de propriedades de namespaces e reexportações ambíguas. Não verifica tipos, assinaturas ou execução em tempo real. O painel não executa o código carregado nem escreve nos arquivos originais.
+
+## CP23 — Cópia ZIP revisada
+
+Digite **Corrigir múltiplos arquivos** e abra **Projeto ZIP**. Confira os caminhos, inclusive a pasta raiz do ZIP. Em **Substituir trecho sem escrever JSON**, selecione um módulo, informe um trecho único e a substituição. Adicione ao rascunho. Revise a comparação, avalie eventuais ajustes de importação e selecione **Revisar e baixar cópia ZIP**.
+
+O painel lê módulos UTF-8 com extensão .js, .mjs ou .cjs em minúsculas. Aceita até 24 módulos, 100 mil bytes por módulo e 500 mil bytes de fontes no total. Exclui node_modules, .git, vendor, build e dist da análise. A cópia aceita até 64 MiB descompactados. Ao aprovar, o Jarvis relê as fontes, revalida a proposta e confere os bytes de cada entrada após reabrir o ZIP. A compactação, as permissões e as datas originais podem mudar.
+
+Os demais arquivos mantêm seu conteúdo. O Jarvis não executa o projeto nem regenera páginas HTML ou builds derivados. Revise as mudanças e teste uma cópia de confiança antes de integrar.

@@ -120,7 +120,8 @@ function themeFrom(n){
  for(const [name,pattern] of Object.entries({aurora:/\b(aurora|neon|noturn[ao]|roxo|noite)\b/,glacial:/\b(glacial|neve|gelo|azul)\b/,floresta:/\b(floresta|verde|selva|mata|reserva)\b/,litoral:/\b(litoral|por do sol|praia|costa)\b/}))if(pattern.test(n))return name;
 }
 export function propose(text,current=null){
- if(typeof text!=='string'||!text.trim()||text.length>2000)throw Error('Descreva sua ideia em até 2.000 caracteres.');
+ if(typeof text!=='string'||!text.trim()||text.length>8000)throw Error('Descreva sua ideia em até 8.000 caracteres.');
+ text=text.replace(/\r\n?/g,'\n');
  const numbers={uma:1,um:1,duas:2,dois:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12};
  const n=fold(text).replace(/\b(uma|um|duas|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze)(?= (?:fases?|vidas?|niveis|cristais|segundos?)\b)/g,x=>String(numbers[x]));
  if(/\b(nao|nunca|exceto|sem|nem|apagar|publique|executar)\b/.test(n))throw Error('Separe mudanças positivas e específicas. Publicar e executar exigem ações próprias.');
@@ -165,6 +166,15 @@ export function propose(text,current=null){
  if(/\b(economico|leve|celular fraco)\b/.test(n.replace(/transito (?:para )?leve/g,'')))s.quality='low';
  if(['cidade','labirinto'].includes(s.kind))s.stages=1;
  s.chapters=resizeChapters(s.chapters,s.stages);
+ if(!current&&isCanvas(s)&&s.stages>=1&&s.stages<=12){
+  const varied=/\b(?:temas|cenarios|ambientes|biomas) (?:variados|diferentes)|alternar cenarios/.test(n);
+  const ramp=/\b(?:dificuldade (?:crescente|progressiva)|cada vez mais dificil|dificuldade aumentando)\b/.test(n);
+  const themes=[...new Set([s.theme,'floresta','litoral','glacial','aurora'])];
+  if(varied||ramp)for(let i=0;i<s.stages;i++){
+   const pressure=ramp?s.difficulty+Math.round((9-s.difficulty)*i/Math.max(1,s.stages-1)):Math.min(10,s.difficulty+i);
+   s.chapters[i+1]={theme:varied?themes[i%themes.length]:s.theme,pressure};
+  }
+ }
  if(!current){
   s.notes='Pedido original\n'+text.trim();
   if(!isGame(s)&&!summary){

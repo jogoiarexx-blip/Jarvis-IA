@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {practicalChat} from '../src/practical-chat.js';
+import {cardRequest,shift} from '../src/time-card.js';
+import {Conversation} from '../src/context.js';
+import {emptyArchive,saveConversation} from '../src/chat-archive.js';
+import {studioIntent,describeStudio} from '../src/studio/chat.js';
+import {propose,stagePlan} from '../src/studio/documents.js';
+import {refine} from '../src/studio/refine.js';
+import {deserialize} from '../src/studio/model.js';
+const turn=(r,input)=>({topic:r.topic,input,answer:r.text});
+test('cartão de ponto, turno noturno, virada de mês e pausas',()=>{
+ assert.equal(shift(['22:00','01:00','02:00','06:00']),420);
+ assert.equal(shift(['09:00','','','17:00']),480);
+ assert.throws(()=>shift(['09:00','13:00','12:00','18:00']));
+ assert.throws(()=>shift(['12:00','','','12:00']));
+ assert.throws(()=>shift(['08:00','12:00','','17:00']));
+ const a=cardRequest('preciso de uma folha de ponto de dezembro de 2027 das 22h as 06h',[]);
+ const b=cardRequest('proximo mes',[turn(a,'')]);
+ assert.equal(b.card.year,2028);
+ assert.deepEqual(b.card.rows[0].slice(1),['','','','']);
+ const c=cardRequest('e fevereiro?',[turn(b,'')]);
+ assert.equal(c.card.rows.length,29);
+ assert.deepEqual(c.card.rows[0].slice(1),['22:00','','','06:00']);
+ assert.ok(!cardRequest('cartao ponto das 08h as 17h com 30 minutos de intervalo',[]).card);
+ assert.equal(cardRequest('nao crie cartao ponto',[]),null);
+});
+test('campo real, emergência, pergunta seguinte e troca de assunto',async()=>{
+ const a=await practicalChat('me ensine técnicas de sobrevivência e construção de abrigo na mata',[]);
+ assert.match(a.text,/tirantes/);
+ const history=[turn(a,'abrigo')];
+ assert.match((await practicalChat('e se tiver raios?',history)).text,/trovão/);
+ assert.match((await practicalChat('e a água?',history)).text,/5 minutos/);
+ assert.match((await practicalChat('me perdi na trilha',history)).text,/193/);
+ assert.equal(await practicalChat('Crie um jogo de corrida',history),null);
+ assert.equal(await practicalChat('tema floresta',[]),null);
+ assert.equal(await practicalChat('e a água?',[]),null);
+});
+test('resposta anterior recuperável pelo assunto e por ordem',async()=>{
+ const history=[{input:'rota',answer:'1. Praia\n2. Vale'},{input:'outra pergunta',answer:'Outra resposta'}];
+ assert.match((await practicalChat('oq vc falou sobre a praia?',history)).text,/Vale/);
+ assert.match((await practicalChat('O que você disse antes?',history)).text,/Outra resposta/);
+ assert.equal((await practicalChat('e a segunda?',history.slice(0,1))).text,'2. Vale');
+ assert.doesNotMatch((await practicalChat('oq vc falou?',[])).text,/Praia/);
+});
+test('frase longa, temas compostos, histórico e continuidade de jogo',async()=>{
+ const input='Estou estudando '+('um projeto muito grande. '.repeat(110))+' preciso entender object pooling e colisão.';
+ const response=await practicalChat(input,[]);
+ assert.match(response.text,/Object pooling/);assert.match(response.text,/Colisão/);
+ const c=new Conversation();
+ c.remember(input,{kind:'knowledge',goal:response.topic},response.text);
+ assert.equal(saveConversation(emptyArchive(),{id:'cp24',at:new Date().toISOString(),turns:c.turns,topic:c.topic}).chats[0].turns[0].input,input);
+ const request='Gostaria que vc fizesse um jogo de corrida chamado Brisa,\n'+('estrada costeira. '.repeat(140))+'4 fases, cenários variados e dificuldade crescente';
+ const p=describeStudio(studioIntent(request));
+ assert.equal(p.mode,'proposal');
+ const stages=stagePlan(propose(p.idea));
+ assert.equal(new Set(stages.map(s=>s.theme)).size,4);
+ assert.ok(stages.at(-1).pressure>stages[0].pressure);
+ const edit=refine('5 vidas',[{topic:'proposta do estúdio',input:request,answer:p.text}]);
+ assert.equal(deserialize(edit.idea).lives,5);
+ assert.equal(studioIntent('não quero que crie um jogo de corrida'),null);
+});
+test('lições de jogos com aplicação prática',async()=>{
+ const a=await practicalChat('Como equilibrar moedas e missões no meu jogo?',[]);
+ assert.match(a.text,/vitória/);
+ const b=await practicalChat('me dá um exemplo',[turn(a,'')]);
+ assert.match(b.text,/10 partidas/);assert.match(b.text,/saldo/);
+});

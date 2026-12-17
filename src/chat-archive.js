@@ -11,7 +11,7 @@ export function validateArchive(s){
  ids.add(c.id);const title=bounded(c.title,80),topic=c.topic===null?null:bounded(c.topic,2000);
  const turns=c.turns.map(t=>{
   if(!t)throw Error('Turno inválido');
-  const turn={input:bounded(t.input,2000),answer:bounded(t.answer,4000)};
+  const turn={input:bounded(t.input,8000),answer:bounded(t.answer,4000)};
   if(t.topic!==undefined)turn.topic=bounded(t.topic,2000);
   if(t.sequence!==undefined)turn.sequence=validateSequence(t.sequence);
   total+=turn.input.length+turn.answer.length+(turn.topic?.length||0)
@@ -24,7 +24,7 @@ export function validateArchive(s){
 }
 export function saveConversation(archive,{id,turns,topic,at}){
  archive=validateArchive(archive);if(!turns.length)return archive;
- const c={id,title:bounded(turns[0]?.input,2000).replace(/\s+/g,' ').trim().slice(0,80)||'Conversa',turns,topic,at};
+ const c={id,title:bounded(turns[0]?.input,8000).replace(/\s+/g,' ').trim().slice(0,80)||'Conversa',turns,topic,at};
  // Never silently evict old conversations. User can delete before saving.
  return validateArchive({version:1,active:id,chats:[c,...archive.chats.filter(x=>x.id!==id)]});
 }

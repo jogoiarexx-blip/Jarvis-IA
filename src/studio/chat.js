@@ -4,9 +4,12 @@ import {gameConversation} from '../gdd-chat.js';
 export const TRANSFER='jarvis.studio.transfer.1';
 
 export function studioIntent(input,prior){
- if(typeof input!=='string'||input.length>2000||/[\r\n;]/.test(input))return null;
- const q=fold(input).replace(/^jarvis[, ]+/,'').replace(/[.!?]+$/,'');
+ if(typeof input!=='string'||input.length>8000)return null;
+ const q=fold(input).replace(/\s+/g,' ').replace(/^jarvis[, ]+/,'').replace(/[.!?]+$/,'');
  if(/\b(nao|nunca|deletar|apague|publique|publicar|execute|executar|automaticamente|sem|ou)\b/.test(q))return null;
+ if(/\b(n|nem|exceto|apagar|excluir|enviar|instalar|salvar)\b/.test(q))return null;
+ const flexible=/\b(?:(?:crie|cria|criasse|monte|montasse|fizesse|faca|gere|desenvolva|criar|montar|fazer|desenvolver|gerar)\b.{0,80}?|(?:gostaria de|queria|quero|preciso de|bora) (?:um |outro |novo |mais um ){0,2})\b(jogo|game|gdd)\b/.exec(q);
+ if(/[\r\n;]/.test(input)&&!flexible)return null;
  if(/^(?:abrir |abra )?(?:o )?estudio(?: de criacao| de jogos| jarvis)?$/.test(q))return {mode:'open'};
  if(/^(?:continuar|continue|retomar|editar|melhorar|reabrir|abrir) (?:a |o |um |meu |nosso |ultimo )?(?:jogo|game|site|projeto salvo)(?: salvo)?$/.test(q))return {mode:'resume'};
  const edit=resumeCommand(input);
@@ -14,12 +17,12 @@ export function studioIntent(input,prior){
  if(gameConversation(input))return {mode:'new'};
  const create=/^(?:(?:quero|vamos|pode) )?(?:crie|criar|gere|gerar|faca|fazer|monte|montar|desenvolva|desenvolver|quero) (?:pra mim |para mim )?(?:(?:um|uma|o|a|meu|minha) )?(gdd|jogo|game|site|website|portfolio|landing page|cardapio|pagina de vendas)\b/.exec(q);
  const continuation=prior?.topic==='criação de jogo'&&/^(?:(?:um |de |quero |jogo |game |com )*)(?:corrida|coleta|plataforma|sobrevivencia|exploracao|labirinto|cidade|3d)/.test(q);
- if(!create&&!continuation)return null;
+ if(!create&&!continuation&&(!flexible||/^(?:como |explique|me ensine|quero aprender|quero saber)|\b(?:analise|audite|corrija|otimize|melhore|melhorar|otimizar|continuar|editar|retomar|importar|zip|aula|ensinar|aprender|ensine)\b/.test(q)))return null;
  if(/\b(?:em java|em c\+\+|em python|em rust|em c#|modular|pelo gdd|a partir do gdd|gdd anexado)\b/.test(q))return null;
  const kind=detectKind(q);
  if(!kind)return {mode:'new',idea:input};
  if(/\b3d\b/.test(q)&&!['labirinto','cidade'].includes(kind))return {mode:'new',idea:input,unsupported:true};
- return {mode:create?.[1]==='gdd'?'document':'proposal',idea:input};
+ return {mode:(create||flexible)?.[1]==='gdd'?'document':'proposal',idea:input};
 }
 
 export function resumeCommand(input){
@@ -58,6 +61,7 @@ export function describeStudio(intent){
     (isGame(s)?'\n'+s.stages+' fase(s) · semente '+s.seed:'\nRevise o conteúdo de demonstração.')+
     '\nConfira a proposta no Estúdio. O pedido original fica nas anotações. A execução depende do botão Executar.';
    result.text+=isGame(s)?'\nAjuste por aqui com “tema neon” ou “mostre o GDD”.':'\nExperimente “Slogan: Novas ideias” ou “mostre o briefing”.';
+   if(isGame(s)&&s.chapters?.[1]&&intent.mode==='proposal')result.text+='\nCampanha gerada · '+Object.entries(s.chapters).map(([i,c])=>'Fase '+i+' — '+c.theme+', pressão '+c.pressure).join(' · ');
    result.label=intent.mode==='document'?'Editar documento':'Revisar projeto';
   }catch(err){result.mode='new';result.text=err.message+' Ajuste o pedido no Estúdio.';}
  }

@@ -94,3 +94,25 @@ export function formatRetrieved(result,{generated=null,unavailable=false,memory=
  const footer=(unavailable?'\nModelo local indisponível; usei recuperação determinística.':'')+(result.conflicts?'\nAfirmações explicitamente conflitantes foram excluídas.':'')+(memory?'\nRegistros pessoais não são fatos confirmados.':'\nReferências são indicações para estudo, não páginas consultadas ao vivo. Relações são condicionais; não comprovam diagnóstico.');
  return [prefix,body+snippets+sources+footer].join('\n\n').slice(0,3900);
 }
+
+// Recognize unique lesson names anywhere in a long question, preserving mention order.
+export function lessonMentions(input){
+ if(typeof input!=='string'||input.length>8000)return [];
+ const words=' '+fold(input).replace(/[^a-z0-9+#*]+/g,' ')+' ';
+ const hits=[];
+ for(const row of lessons){
+  for(const term of row.terms){
+   if(term.length<4&&!['lod','css','sql','gpu','cpu','dom'].includes(term))continue;
+   const i=words.indexOf(' '+term+' ');
+   if(i<0||exact(term)!==row)continue;
+   hits.push({i,end:i+term.length,row});
+  }
+ }
+ const chosen=[];
+ for(const hit of hits.sort((a,b)=>a.i-b.i||b.end-a.end)){
+  if(chosen.some(h=>h.row===hit.row||hit.i<h.end))continue;
+  chosen.push(hit);
+  if(chosen.length===3)break;
+ }
+ return chosen.map(h=>source(h.row,'normal'));
+}

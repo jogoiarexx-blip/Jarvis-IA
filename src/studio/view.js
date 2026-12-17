@@ -279,7 +279,7 @@ on('suggest',()=>{
 function newStarter(initial=''){
  const idea=make('textarea');
  idea.placeholder='Ex.: um jogo de plataforma chamado Lua com 4 fases, 5 vidas e tema neon';
- idea.value=initial;idea.rows=4;idea.maxLength=2000;
+ idea.value=initial;idea.rows=4;idea.maxLength=8000;
  const kind=make('select');
  kind.setAttribute('aria-label','Modelo do novo projeto');
  kind.add(new Option('Identificar pelo pedido',''));

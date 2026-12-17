@@ -107,6 +107,19 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
   reply(formatRetrieved(result,{generated,unavailable}),result.topic);
   return;
  }
+ const {practicalChat}=await import('./practical-chat.js');
+ const practical=await practicalChat(input,conversation.turns);
+ if(practical){
+  reply(practical.text,practical.topic);
+  if(practical.card){
+   const {showCard}=await import('./time-card.js');
+   const root=$('chat-next'),button=document.createElement('button');
+   button.type='button';button.textContent='Editar cartão de ponto';
+   button.onclick=()=>showCard(practical.card);
+   root.replaceChildren(button);root.hidden=false;
+  }
+  return;
+ }
  const toolCommand=classifyChatToolCommand(input);
  if(toolCommand==='java'){
   await openJavaGame();reply(applyChatTrace(localStorage,input,'painel','Criador de jogos Java aberto. Escolha exploração, sobrevivência, corrida ou plataforma; revise e baixe o projeto ZIP. O ZIP inclui script Windows e link para compilação externa; o navegador não gera EXE diretamente.'));return;
@@ -160,11 +173,12 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  const generative=generationRequest(input);
  if(/^\s*(?:jarvis[, ]+)?(?:(?:importar|abrir|continuar|analisar|importe|abra|continue|analise) (?:o |um |meu )?(?:projeto|jogo)(?: em)? zip|(?:planejar funcionalidade|adicionar painel|adicionar carreira|adicionar missoes|adicionar missões) (?:ao|no|para o) jogo|otimizar jogo existente|auditar desempenho do jogo|(?:anali[sz](?:e|ar)|revi(?:se|sar)|auditar|corrija|corrigir|conserte|consertar) (?:o )?(?:c[oó]digo d[eo] )?(?:meu |um )?jogo(?: existente)?)[.!?\s]*$/i.test(input)){out.textContent='Auditoria de otimização preparada. Selecione um projeto ZIP, pasta, arquivos ou cole um trecho JavaScript. Clique em Auditar jogo. Em ZIPs com HTML, use Planejar uma funcionalidade para adicionar um painel ou uma carreira. Confira os alertas por linha. Use Preparar correções para revisar, validar e baixar um ZIP dos arquivos alterados. Nenhuma alteração será aplicada automaticamente.';nextModule('gameopt-run','Abrir otimização de jogos',async()=>{(await modules.get('gameopt-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}
- if(/^(?:jarvis[, ]+)?(?:crie|criar|gere|gerar|fa[cç]a|fazer|monte|montar|quero|vamos|pode|desenvolv[ae]|continue|continuar|retomar|editar|melhorar|reabrir|abrir|abra|est[uú]dio)\b/i.test(input.trim())||conversation.topic==='criação de jogo'||lastMeaningfulTurn(conversation.turns)?.topic?.endsWith('do estúdio')){
+ const studioTurns=conversation.turns.filter(t=>t.topic!=='retomada');
+ if(/\b(?:jogo|game|gdd)\b/i.test(input)||/^(?:jarvis[, ]+)?(?:crie|criar|gere|gerar|fa[cç]a|fazer|monte|montar|quero|vamos|pode|desenvolv[ae]|continue|continuar|retomar|editar|melhorar|reabrir|abrir|abra|est[uú]dio)\b/i.test(input.trim())||conversation.topic==='criação de jogo'||lastMeaningfulTurn(studioTurns)?.topic?.endsWith('do estúdio')){
   const {studioIntent,describeStudio,openStudio}=await import('./studio/chat.js');
-  const intent=studioIntent(input,lastMeaningfulTurn(conversation.turns));
+  const intent=studioIntent(input,lastMeaningfulTurn(studioTurns));
   const {proposalTopic,refine}=await import('./studio/refine.js');
-  const request=intent?describeStudio(intent):refine(input,conversation.turns);
+  const request=intent?describeStudio(intent):refine(input,studioTurns);
   if(request){
    reply(request.text,request.mode==='new'?'criação de jogo':proposalTopic(request.mode));
    const root=$('chat-next'),button=document.createElement('button');

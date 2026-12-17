@@ -528,3 +528,23 @@ Digite **Corrigir múltiplos arquivos** e abra **Projeto ZIP**. Confira os camin
 O painel lê módulos UTF-8 com extensão .js, .mjs ou .cjs em minúsculas. Aceita até 24 módulos, 100 mil bytes por módulo e 500 mil bytes de fontes no total. Exclui node_modules, .git, vendor, build e dist da análise. A cópia aceita até 64 MiB descompactados. Ao aprovar, o Jarvis relê as fontes, revalida a proposta e confere os bytes de cada entrada após reabrir o ZIP. A compactação, as permissões e as datas originais podem mudar.
 
 Os demais arquivos mantêm seu conteúdo. O Jarvis não executa o projeto nem regenera páginas HTML ou builds derivados. Revise as mudanças e teste uma cópia de confiança antes de integrar.
+
+## CP24 — Conversa, cartão de ponto, vida ao ar livre e criação de jogos
+
+O chat aceita 8.000 caracteres e usa até 30 trocas da conversa aberta. O histórico local continua opcional. Experimente “O que você falou sobre abrigo?”, “Resuma nossa conversa” ou “E o segundo item?”. A recuperação mostra trechos do histórico. Mensagens técnicas longas podem reunir até três aulas por títulos e sinônimos reconhecidos. Ferramentas específicas mantêm limites próprios. É uma interpretação local por regras e busca, sujeita a ambiguidades.
+
+### Cartão de ponto
+
+Peça “Faça uma folha de ponto de fevereiro de 2028, de segunda a sexta, 08:00, 12:00, 13:00 e 17:00”. Depois, “E março?”. Com dois horários o modelo calcula o período inteiro. Para uma pausa, passe os quatro horários na ordem. Sem horários, o cartão começa em branco.
+
+Use **Editar cartão de ponto**. Confira cada dia, informe nome e empresa se desejar e exporte CSV ou imprima. Alterações manuais duram até fechar o editor. O chat retoma a escala solicitada. O modelo usa segunda a sexta por padrão e admite sábado ou todos os dias. Saída mais cedo que a entrada indica virada de dia. Cada turno deve ter menos de 24 horas. Não desconta feriados, não calcula adicionais e não certifica frequência.
+
+### Sobrevivência na vida real
+
+Pergunte “Como montar uma cobertura de lona no acampamento?” e depois “E se tiver raios?”. O guia apresenta referências públicas por assunto, incluindo Bombeiros, Ministério da Saúde, Defesa Civil, NPS e Scouts. Cobre preparação, orientação, abrigo temporário, água, tempestades, enchentes, riscos de combustão e resgate. Não acompanha alertas em tempo real nem dimensiona edificações. Em risco imediato no Brasil, acione os bombeiros pelo 193.
+
+### Jogos
+
+Experimente “Como equilibrar moedas e missões no meu jogo?” e depois “Me dê um exemplo”. Há seis tópicos adicionais de design e testes integrados à consulta de aulas de jogos.
+
+Peça “Queria que você fizesse um jogo de corrida chamado Brisa com quatro fases, cenários variados e dificuldade crescente”. Em modelos 2D do Estúdio, a proposta alterna as paletas disponíveis e ajusta a pressão por fase. Confira a campanha, peça ajustes como “5 vidas” e abra o Estúdio para revisar, executar e salvar. A criação usa os modelos existentes e não implementa automaticamente toda mecânica citada em texto livre.

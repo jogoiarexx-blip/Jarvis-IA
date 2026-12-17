@@ -548,3 +548,11 @@ Pergunte “Como montar uma cobertura de lona no acampamento?” e depois “E s
 Experimente “Como equilibrar moedas e missões no meu jogo?” e depois “Me dê um exemplo”. Há seis tópicos adicionais de design e testes integrados à consulta de aulas de jogos.
 
 Peça “Queria que você fizesse um jogo de corrida chamado Brisa com quatro fases, cenários variados e dificuldade crescente”. Em modelos 2D do Estúdio, a proposta alterna as paletas disponíveis e ajusta a pressão por fase. Confira a campanha, peça ajustes como “5 vidas” e abra o Estúdio para revisar, executar e salvar. A criação usa os modelos existentes e não implementa automaticamente toda mecânica citada em texto livre.
+
+## CP25 — Retomar um assunto e continuar
+
+Experimente “Como montar uma barraca na trilha?”, mude de assunto e depois escreva “Volte ao refúgio”. A resposta cita a troca localizada. Peça “Continua” para aprofundar o assunto recuperado e “Próxima” para avançar no roteiro de campo.
+
+A seleção usa grupos de termos relacionados e dá mais peso ao tema e à pergunta do que a palavras ocasionais da resposta. O alcance é de 30 trocas no chat aberto. Se a conversa foi salva, a retomada pode ser reconstruída enquanto o trecho de origem ainda estiver nessa janela. Os termos cobertos são limitados e podem ser ambíguos. A citação não executa ações. Para pesquisar conversas salvas, use “O que conversamos sobre iluminação volumétrica?”.
+
+O guia de campo acrescenta condensação, fixação, reparos provisórios de tecido e varetas e armazenamento de comida e resíduos. As respostas incluem as fontes consultadas. Em situações reconhecidas de resgate, enxurrada, trovoada ou risco de combustão, o guia prioriza os alertas e omite instruções de montagem. Não faz inspeção física, consulta meteorológica ou avaliação estrutural.

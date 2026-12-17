@@ -508,3 +508,15 @@ O painel separa ações, alternativas, restrições, metas declaradas, ordem de 
 **Preparar acompanhamento** preenche o editor de planejamento dinâmico após confirmação. As pendências entram antes das tarefas de implementação. O plano pode ter até 30 etapas nessa transferência. Um plano aprovado existente fica intacto. O JSON completo continua disponível em **Exportar rascunho JSON**.
 
 A interpretação usa regras locais de português e vocabulário técnico. Condições extensas, negações encadeadas e dependências implícitas podem exigir edição. O recurso não inspeciona o repositório, executa código ou publica alterações.
+
+## CP22 — Diagnóstico entre módulos JavaScript
+
+Digite **Corrigir múltiplos arquivos** no chat e abra o painel. Para testar sem enviar código, selecione **Testar exemplo de renomeação**. O exemplo troca a exportação de `fps` por `frameRate` em `config.js`. A primeira validação identifica a quebra em `hud.js` e indica que `game.js` depende da interface indiretamente.
+
+Escolha **Revisar e incluir ajustes de importação** depois de conferir a proposta. O ajuste usa `import {frameRate as fps} from "./config.js"` para manter o nome usado no HUD. A validação é repetida antes de liberar a exportação. O pacote JSON inclui as alterações e sugestões de testes por arquivo. A aplicação e os testes do comportamento ficam para revisão humana.
+
+Para analisar seu projeto, carregue a pasta e selecione **Diagnosticar arquivos**. A análise aceita até 24 arquivos JavaScript, 100 mil caracteres por arquivo, 500 mil no total e 12 operações por proposta. O painel também limita o carregamento por tamanho em bytes. Revise os arquivos ignorados.
+
+- A comparação usa caminhos relativos exatos e nomes importados ou reexportados em módulos ECMAScript. Detecta exportações padrão ausentes e segue reexportações por estrela. Uma pendência anterior aparece separada das regressões novas.
+- Novos nomes ausentes ou inconclusivos impedem a exportação da candidata. Uma sugestão exige a retirada de um único nome e a inclusão de outro no mesmo módulo, com trecho identificável. Essa correspondência não comprova que as funções tenham comportamento equivalente.
+- A análise é parcial para CommonJS, módulos externos, carregamento dinâmico, leitura de propriedades de namespaces e reexportações ambíguas. Não verifica tipos, assinaturas ou execução em tempo real. O painel não executa o código carregado nem escreve nos arquivos originais.

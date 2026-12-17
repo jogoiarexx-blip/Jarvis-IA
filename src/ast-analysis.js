@@ -7,7 +7,7 @@ const functions=new Set(['FunctionDeclaration','FunctionExpression','ArrowFuncti
 const loops=new Set(['ForStatement','ForInStatement','ForOfStatement','WhileStatement','DoWhileStatement']);
 const name=n=>!n?'(anônimo)':n.type==='Identifier'||n.type==='PrivateIdentifier'?n.name:n.type==='Literal'?String(n.value).slice(0,120):'(expressão)';
 const callee=n=>n?.type==='MemberExpression'?name(n.object)+'.'+name(n.property):name(n);
-export function inspectSyntax(path,source,{mode='auto'}={}){
+export function inspectSyntax(path,source,{mode='auto',onModule}={}){
  if(typeof path!=='string'||path.length>240||!allowed.test(path))throw Error('CP71 aceita apenas arquivos .js, .mjs e .cjs (sem JSX/TypeScript)');
  if(typeof source!=='string'||source.length>MAX_SOURCE||source.includes('\0'))throw Error('Código inválido ou acima de 100 mil caracteres');
  if(!['auto','module','script'].includes(mode))throw Error('Modo inválido');
@@ -41,6 +41,7 @@ export function inspectSyntax(path,source,{mode='auto'}={}){
  const children=[];for(const key of Object.keys(n)){if(['loc','start','end'].includes(key))continue;const v=n[key];if(Array.isArray(v)){for(const child of v)if(child&&typeof child.type==='string')children.push(child);}else if(v&&typeof v.type==='string')children.push(v);}
  for(let i=children.length-1;i>=0;i--)stack.push({n:children[i],parent:n,depth:depth+1,loop:insideLoop,owner:nextOwner});
  }
+ if(!limited&&chosen==='module'&&onModule)onModule(ast.body);
  return {path,parser:'Acorn '+version,ok:true,mode:chosen,counts,maxDepth,limited,omitted:Object.fromEntries(Object.keys(rows).map(k=>[k,Math.max(0,counts[k]-rows[k].length)])),...rows,warning};
 }
 export function formatSyntax(r){if(!r.ok)return 'Análise não concluída — '+r.errors.map(e=>e.mode+': '+e.message).join('\n')+'\n'+r.warning;

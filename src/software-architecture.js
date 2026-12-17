@@ -1,3 +1,4 @@
+import {readInterface,checkInterfaces} from './module-contracts.js';
 // CP72: static architecture map of a bounded JavaScript sample. No source execution.
 import {inspectSyntax} from './ast-analysis.js';
 import {validPath} from './code-audit.js';
@@ -6,7 +7,10 @@ export function architectureMap(input){
  if(!Array.isArray(input)||!input.length||input.length>MAX_FILES)throw Error('Selecione de 1 a 24 arquivos JavaScript');
  const known=new Set();let total=0;
  const files=input.map(f=>{const path=validPath(f?.path);if(!/\.(js|mjs|cjs)$/i.test(path)||known.has(path)||typeof f.text!=='string'||f.text.length>100000||(total+=f.text.length)>MAX_TOTAL)throw Error('Arquivo repetido, não suportado ou acima do limite');known.add(path);return {path,text:f.text};});
- const reports=files.map(f=>inspectSyntax(f.path,f.text));
+ const interfaces=new Map();
+ const reports=files.map(f=>inspectSyntax(f.path,f.text,{onModule:body=>{
+  interfaces.set(f.path,readInterface(f.path,body,f.text));
+ }}));
  const edges=[],unresolved=[],external=[],dynamic=[],partial=[];
  const seen=new Set();
  function resolve(path,ref){
@@ -18,7 +22,7 @@ export function architectureMap(input){
  return {status:candidates.length===1?'candidato por extensão':candidates.length>1?'ambíguo':'ausente na amostra',candidates};
  }
  for(const r of reports){
- if(!r.ok||r.limited||r.omitted?.imports>0)partial.push(r.path);
+ if(!r.ok||r.limited||r.omitted?.imports>0||interfaces.get(r.path)?.incomplete)partial.push(r.path);
  if(!r.ok)continue;
  for(const i of r.imports){
  const row={from:r.path,specifier:i.specifier,line:i.line,type:i.type};
@@ -39,7 +43,8 @@ export function architectureMap(input){
  if(low.get(v)===indices.get(v)){const component=[];let w;do{w=stack.pop();onStack.delete(w);component.push(w);}while(w!==v);if(component.length>1||graph.get(v).includes(v))cycles.push(component.sort());}}
  for(const v of graph.keys())if(!indices.has(v))strong(v);
  const modules=reports.map(r=>({path:r.path,syntax:r.ok?'válida':'não analisada',functions:r.ok?r.counts.functions:null,classes:r.ok?r.counts.classes:null,imports:r.ok?r.counts.imports:null,dependencies:graph.get(r.path).length,dependents:reverse.get(r.path).length,partial:partial.includes(r.path),errors:r.ok?[]:r.errors}));
- return {files:files.length,modules,edges,cycles,unresolved,external,dynamic,partial,entryCandidates:modules.filter(m=>!m.partial&&!m.dependents).map(m=>m.path),warning:'Mapa de imports literais relativos exatos da amostra, não grafo de execução. Imports externos, dinâmicos, aliases e caminhos inferidos não são resolvidos. Ciclos não comprovam bugs; candidatos de entrada não são pontos de entrada confirmados.'};
+ const contracts=checkInterfaces(interfaces,resolve,partial);
+ return {files:files.length,contracts,modules,edges,cycles,unresolved,external,dynamic,partial,entryCandidates:modules.filter(m=>!m.partial&&!m.dependents).map(m=>m.path),warning:'Mapa de imports literais relativos exatos da amostra, não grafo de execução. Imports externos, dinâmicos, aliases e caminhos inferidos não são resolvidos. Ciclos não comprovam bugs; candidatos de entrada não são pontos de entrada confirmados.'};
 }
 export function impactMap(report,path){
  if(!report.modules.some(m=>m.path===path))throw Error('Arquivo fora do mapa');
@@ -47,4 +52,7 @@ export function impactMap(report,path){
  for(let i=0;i<queue.length;i++){const current=queue[i];for(const e of report.edges){if(e.to!==current.path||visited.has(e.from))continue;visited.add(e.from);const r={path:e.from,distance:current.distance+1};queue.push(r);impacted.push(r);}}
  return {target:path,direct:impacted.filter(x=>x.distance===1).map(x=>x.path),indirect:impacted.filter(x=>x.distance>1),review:[path,...impacted.map(x=>x.path)],warning:'Possível alcance de revisão por imports conhecidos; não prova impacto em runtime nem ausência de outros dependentes.'};
 }
-export function formatArchitecture(r){return ['Arquivos: '+r.files+' | Dependências exatas: '+r.edges.length+' | Grupos cíclicos: '+r.cycles.length,'Pendências: '+r.unresolved.length+' | Externas: '+r.external.length+' | Dinâmicas: '+r.dynamic.length+' | Análise parcial: '+r.partial.length,...r.modules.map(m=>m.path+' — '+m.syntax+' | '+m.dependencies+' dependências / '+m.dependents+' dependentes'),...r.cycles.map(c=>'Ciclo: '+c.join(' ↔ ')),r.warning].join('\n');}
+export function formatArchitecture(r){return ['Arquivos: '+r.files+' | Dependências exatas: '+r.edges.length+' | Grupos cíclicos: '+r.cycles.length,'Pendências: '+r.unresolved.length+' | Externas: '+r.external.length+' | Dinâmicas: '+r.dynamic.length+' | Análise parcial: '+r.partial.length,'Nomes conferidos: '+r.contracts.checked+' | Ausentes: '+r.contracts.missing.length+' | Inconclusivos: '+r.contracts.unverified.length,
+ ...r.modules.filter(m=>m.errors.length).map(m=>m.path+':'+(m.errors[0].line??'?')+' — '+m.errors[0].message),
+ ...r.contracts.missing.slice(0,30).map(m=>m.from+':'+m.line+' — '+m.to+' não exporta '+m.symbol),
+ ...r.modules.map(m=>m.path+' — '+m.syntax+' | '+m.dependencies+' dependências / '+m.dependents+' dependentes'),...r.cycles.map(c=>'Ciclo: '+c.join(' ↔ ')),r.warning].join('\n');}

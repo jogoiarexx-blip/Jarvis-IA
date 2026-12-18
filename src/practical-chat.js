@@ -1,3 +1,4 @@
+import {workHours} from './work-hours.js';
 import {historySearchRequest} from './chat-history-search.js';
 import {recall,focusedTurns} from './conversation-recall.js';
 import {cardRequest} from './time-card.js';
@@ -34,6 +35,11 @@ export async function practicalChat(input,turns){
   const emergency=fieldGuide(q,turns);
   if(emergency)return emergency;
  }
+ if(/^se\s/.test(q)||turns.at(-1)?.topic==='Dedução na conversa'){
+  const {deduction}=await import('./chat-deduction.js');
+  const answer=deduction(input,turns);
+  if(answer)return answer;
+ }
  const result=recall(q,turns);
  if(result)return result;
  const recent=focusedTurns(turns);
@@ -41,11 +47,18 @@ export async function practicalChat(input,turns){
  if(/^(?:tema |fase \d|titulo:|mostre o gdd|slogan:)/.test(q)&&prev?.topic?.endsWith('do estúdio'))return null;
  const guide=fieldGuide(q,recent);
  if(guide&&/\b(me perdi|estou perdid[oa]|to perdid[oa]|rio subindo|enxurrada)\b/.test(q))return guide;
+ const hours=workHours(input,recent);
+ if(hours)return hours;
  const card=cardRequest(q,recent);
  if(card)return card;
  if(guide)return guide;
 
  if(/\b(jogos?|games?|gdd)\b/.test(q)&&/\b(cri[ea]|criar|monte|montar|gere|gerar|desenvolva|desenvolver|faca|fazer)\b/.test(q)&&!/^como /.test(q))return null;
+ if(prev?.topic?.startsWith('Relações · ')||/\b(pq|por que|sera|oq|tem a ver|melhoram?|aumentam?|ajudam?|influenciam|impactam|muda|pesam?|afetam|ganho|ganhar|aumentar|subir|baixar)\b/.test(q)){
+  const {connections}=await import('./chat-connections.js');
+  const answer=connections(q,prev);
+  if(answer)return answer;
+ }
  const game=await gameHelp(q,prev);
  if(game)return game;
  if(q.length>=100&&/\b(como|entender|explica|explique|duvida|aprender|ensina|ensine|saber|entendi|estudando)\b/.test(q)&&!/\b(execute|publique|apague|instale|envie|exclua|altere|crie)\b/.test(q)){

@@ -227,6 +227,13 @@ verify(/tirantes/.test(await restoredAsk('Continua')),'CP25 segue o assunto recu
 verify(/Cobertura de lona/.test(await restoredAsk('Próxima')),'CP25 avança no guia');
 verify(/Cartão de ponto/.test(await restoredAsk('O que você disse sobre meu expediente?')),'CP25 encontra por sinônimo');
 verify(/04\/2028/.test(await restoredAsk('E abril?')),'CP25 retoma parâmetros locais');
+verify(/8h30.*intervalo/.test(await restoredAsk('Trampei das 13:15 às 21:45, qts horas?')),'CP26 pede duração de pausa');
+verify(/8h00 trabalhadas/.test(await restoredAsk('30 min')),'CP26 calcula horas');
+verify(/176h00/.test(await restoredAsk('e em 22 dias?')),'CP26 projeta dias iguais');
+verify(/confirma.*energia/.test(await restoredAsk('Se tenho chave e tenho energia então abro. Tenho chave. Abro?')),'CP26 solicita premissa');
+verify(/Sim, pelas condições/.test(await restoredAsk('sim')),'CP26 resolve condição');
+verify(/VRAM → FPS/.test(await restoredAsk('pq LOD e KTX2 ajudam no FPS?')),'CP26 combina técnicas');
+verify(/Draw calls → CPU/.test(await restoredAsk('e instancing?')),'CP26 mantém objetivo');
 verify(/Fase 4/.test(await restoredAsk('Queria que vc fizesse um jogo de corrida chamado Brisa, '+ 'estrada costeira. '.repeat(140)+'4 fases e cenários variados')),'CP24 faz campanha com pedido longo');
 verify(/Vamos criar um jogo/.test(await restoredAsk('Vamos criar um jogo')),'GDD intenção natural de criação sem anexo');
 const gd=id=>restoredDoc.getElementById(id),attachGdd=()=>{const dt=new restoredWindow.DataTransfer();dt.items.add(new restoredWindow.File(['# Brinquedos vs Pesadelos\nGênero: sobrevivência\n## Gameplay\n'+('- Mecânicas de exploração e combate.\n'.repeat(1200))],'BRINQUEDOS_VS_PESADELOS_GDD_COMPLETO_v1_0.md'));gd('chat-file').files=dt.files;gd('chat-file').onchange();};

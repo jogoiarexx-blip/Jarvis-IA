@@ -106,6 +106,7 @@ test('passos das contas vêm das operações realmente avaliadas',()=>{
  assert.match(ask('mostre a conta'),/3 × 4 = 12\n2\. 2 \+ 12 = 14/);
  assert.match(ask('e se eu tirar 10%?'),/12,6/);
  assert.match(ask('como faço essa conta?'),/14 − 1,4 = 12,6/);
+ assert.match(ask('mostre o cálculo'),/14 − 1,4 = 12,6/);
  assert.equal(dialog()('mostre a conta'),undefined);
 });
 test('resumo local mantém trechos literais e não dispara ações',()=>{
@@ -143,4 +144,6 @@ test('exemplo, prática e resumo de uma aula sem carregar o treino neural',()=>{
  assert.match(directStudy('na prática, como faço?',last).text,/tarefa/);
  assert.equal(directStudy('pode me dar um exemplo?',{...last,sequence:{}}),null);
  assert.match(guideChat('não entendi',last).text,/gatos/);
+ assert.match(guideChat('Como isso aprende?',{topic:'uma rede neural'}).text,/pesos/);
+ assert.match(directStudy('pode me dar um exemplo?',{topic:'uma rede neural'}).text,/neuron/);
 });

@@ -107,7 +107,7 @@ function parse(input,prior){
 function result(n){
  return (n.label?n.label+' = ':'O resultado é ')+format.format(n.value||0)+(n.unit||'')+'.';
 }
-const explain=s=>/^(?:(?:me )?(?:mostra|mostre|explica|explique) (?:a |essa )?(?:conta|calculo|passo a passo)|como (?:eu )?fa[cç]o essa conta|como (?:voc[eê] |vc )?(?:calculou|chegou (?:a|nesse|neste) (?:esse )?resultado)|passo a passo)[?!.]*$/i.test(s.trim());
+const explain=s=>/^(?:(?:me )?(?:mostra|mostre|explica|explique) (?:a |o |essa |esse )?(?:conta|c[aá]lculo|passo a passo)|como (?:eu )?fa[cç]o essa conta|como (?:voc[eê] |vc )?(?:calculou|chegou (?:a|nesse|neste) (?:esse )?resultado)|passo a passo)[?!.]*$/i.test(s.trim());
 const explanation=n=>'Para chegar ao resultado, segui esta ordem\n'+n.steps.map((s,i)=>(i+1)+'. '+s).join('\n');
 export function conversationMath(input,turns=[]){
  if(typeof input!=='string'||input.length>180||(!/\d/.test(input)&&!explain(input)))return null;

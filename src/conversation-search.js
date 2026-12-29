@@ -43,9 +43,10 @@ export function directStudy(input,last){
  const mode=followupMode(input);
  if(mode){
   if(!last?.topic||last.sequence)return null;
-  const hits=searchLessons(last.topic).filter(x=>x.exact);
+  const topic=clean(last.topic).replace(/^(?:o|a|os|as|um|uma) /,'');
+  const hits=searchLessons(topic).filter(x=>x.exact);
   const r=hits.length===1?hits[0].lesson:null;
-  const note=listTechnical().find(x=>[x.title,...x.aliases].some(a=>clean(a)===clean(last.topic)));
+  const note=listTechnical().find(x=>[x.title,...x.aliases].some(a=>clean(a)===topic));
   if(!r&&!note)return null;
   const main=(r?.explanation||note.definition).split(/(?<=[.!?])\s+/)[0];
   const practice=r?.practice||note.practice;

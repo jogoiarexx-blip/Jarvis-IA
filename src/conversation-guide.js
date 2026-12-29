@@ -76,7 +76,7 @@ function section(card,mode,prior){
 export function guideChat(input,prior){
  if(typeof input!=='string'||input.length>230||/[\r\n;:<>]/.test(input))return null;
  const q=fold(withoutHello(input)).replace(/,? (?:por favor|pfv)$/,'');
- const last=prior?.topic&&!prior.sequence?fold(prior.topic):'';
+ const last=prior?.topic&&!prior.sequence?subject(fold(prior.topic)):'';
  const card=lookup.get(last);
  if(last==='html e css'&&followupMode(input)==='practice')
   return {topic:prior.topic,text:'Para montar um menu, crie os links em HTML e use CSS para controlar o espaçamento, as cores e a disposição dos links no celular.'};

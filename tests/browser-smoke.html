@@ -207,6 +207,12 @@ verify(/^Tempo atmosférico/.test(await ask('me explica o segundo')),'segunda de
 verify(/Escolha pelo número/.test(await ask('explorar português')),'busca por área');
 const secondLesson=$('chat-result').textContent.split('\n')[3].slice(3);
 verify((await ask('a segunda')).startsWith(secondLesson),'escolhe o segundo resultado da busca');
+verify(/Página 1 de 5/.test(await ask('Explorar receitas')),'catálogo de cozinha paginado');
+const moreLessons=Array.from(d.querySelectorAll('.chat-followups button')).find(b=>b.textContent==='Mais opções');
+verify(!!moreLessons,'controle de página nas sugestões');moreLessons.click();
+await wait(()=>!$('chat-send').disabled&&$('chat-result').textContent.includes('Página 2 de 5'));
+const chosenRecipe=$('chat-result').textContent.split('\n')[2].slice(3);
+verify((await ask('a primeira')).startsWith(chosenRecipe),'abre receita da página certa');
 verify(/Exercício · JavaScript/.test(await ask('me faça uma pergunta sobre JavaScript')),'exercício do catálogo existente');
 verify(/Gabarito · JavaScript/.test(await ask('mostrar resposta')),'gabarito do catálogo existente');
 verify(/256/.test(await ask('quanto é 2 elevado a 8?')),'potência escrita por extenso');

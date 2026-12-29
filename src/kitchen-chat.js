@@ -109,3 +109,5 @@ export function kitchen(q,history){
  const extra=!named&&pantry.length?'\nSugestão do catálogo. '+(missing.length?'Confira os itens adicionais na lista.':'Confira também os temperos e as quantidades.'):'';
  return render(d,count?Number(count[1]):d.serves,false,extra);
 }
+
+export const recipeOptions=()=>dishes.map(d=>({title:d.title,open:()=>render(d,d.serves,false)}));

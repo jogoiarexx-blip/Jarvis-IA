@@ -1,3 +1,6 @@
+import {recipeOptions} from './kitchen-chat.js';
+import {repairOptions} from './house-repairs.js';
+import {everydayChat} from './everyday-chat.js';
 import {cards} from './learning-cards.js';
 import {lastMeaningfulTurn} from './social-dialogue.js';
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
@@ -32,8 +35,22 @@ async function lookup(name){
  const {titles,aliases}=await index();
  return titles.get(q)||aliases.get(q)||titles.get(subject(q))||aliases.get(subject(q));
 }
-export async function searchLibrary(query){
- const q=fold(query),words=terms(q);
+const practical=rows=>rows.map(([title,question])=>({title,open:()=>everydayChat(question)}));
+async function matches(query){
+ let q=fold(query);
+ if(/^(?:cozinha|culinaria|receitas?)$/.test(q))return recipeOptions();
+ if(/^(?:consertos?|manutencao domestica|reparos?)$/.test(q))return repairOptions();
+ if(/^(?:construcao|casa|obra|reforma)$/.test(q))return practical([
+  ['Planejar uma casa','Quero construir uma casa'],['Orçamento da obra','Quanto custa construir uma casa?'],
+  ['Piso e caixas','Preciso calcular piso'],['Pintura da parede','Quanto de tinta preciso para pintar a parede?'],
+  ['Etapas da obra','Etapas da obra']
+ ]);
+ if(/^(?:arquivos?|conversoes|formatos)$/.test(q))return practical([
+  ['Foto para PDF','foto para pdf'],['PDF para Word','pdf para word'],['Planilha para CSV','xlsx para csv'],
+  ['Tabela HTML','csv para html'],['Escolher formato de imagem','webp ou png']
+ ]);
+ if(q==='inteligencia artificial')q='ia';
+ const words=terms(q);
  if(!words.length||words.length>12)return [];
  const hits=[];
  for(const {r,labels,name,body} of (await index()).entries){
@@ -43,7 +60,37 @@ export async function searchLibrary(query){
   if(!exact&&(!n||n/words.length<.6||(!a&&words.length>1&&n<2)))continue;
   hits.push({r,score:100*Number(labels[0]===q)+50*Number(exact)+a*5+n});
  }
- return hits.sort((a,b)=>b.score-a.score).slice(0,5).map(x=>x.r);
+ return hits.sort((a,b)=>b.score-a.score).map(x=>x.r);
+}
+export async function searchLibrary(query){
+ return (await matches(query)).slice(0,5);
+}
+function menu(rows,page){
+ const pages=Math.ceil(rows.length/5);
+ const items=rows.slice(page*5,page*5+5).map((r,i)=>(i+1)+'. '+r.title);
+ const note=pages>1?'\n\nPágina '+(page+1)+' de '+pages+(page+1<pages?' · Diga “mais opções” para avançar.':''):'';
+ return {topic:searchTopic,text:'Escolha pelo número ou diga “a primeira”.\n\n'+items.join('\n')+note};
+}
+const shift=q=>/^(?:mais opcoes|mais resultados|proxima pagina)$/.test(q)?1:/^(?:pagina anterior|voltar pagina)$/.test(q)?-1:0;
+async function previousMenu(turns){
+ const steps=[];
+ let end=turns.length;
+ while(end>0&&steps.length<30){
+  const t=lastMeaningfulTurn(turns.slice(0,end));
+  if(t?.topic!==searchTopic)break;
+  const q=clean(t.input),original=q.match(search);
+  if(original){
+   const rows=await matches(original[1]);
+   if(!rows.length)return null;
+   const move=(p,s)=>Math.max(0,Math.min(Math.ceil(rows.length/5)-1,p+s));
+   return {rows,move,page:steps.reverse().reduce(move,0)};
+  }
+  const delta=shift(q);
+  if(!delta)break;
+  steps.push(delta);
+  end=turns.lastIndexOf(t,end-1);
+ }
+ return null;
 }
 const open=r=>({topic:studyTopic+r.title,text:r.title+'\n\n'+r.explanation+'\n\nExemplo\n'+r.example+(r.reference?'\n\n'+r.reference:'')});
 const task=r=>({topic:practiceTopic+r.title,text:'Exercício · '+r.title+'\n\n'+r.exercise+'\n\nTente resolver. Peça uma dica ou o gabarito para conferir.'});
@@ -55,18 +102,24 @@ export async function learningChat(input,turns=[]){
  if(!q||/^(?:aprenda|registre|publique|apague|salve|resuma|tarefa|execute|rode|envie|nao quero)\b/.test(q))return null;
  const query=q.match(search);
  if(query){
-  const rows=await searchLibrary(query[1]);
+  const rows=await matches(query[1]);
   if(!rows.length)return {text:'Não encontrei uma aula para essa busca. Tente palavras mais específicas, como “explorar colisão” ou “explorar português”.'};
-  return {topic:searchTopic,text:'Escolha pelo número ou diga “a primeira”.\n\n'+rows.map((r,i)=>(i+1)+'. '+r.title).join('\n')};
+  return menu(rows,0);
+ }
+ if(topic===searchTopic&&shift(q)){
+  const state=await previousMenu(turns);
+  if(!state)return {text:'Repita a busca para recuperar as opções.'};
+  return menu(state.rows,state.move(state.page,shift(q)));
  }
  const pick=q.match(/^(?:(?:quero|abrir|abra|explique|me explica|escolho) )?(?:a |o )?(primeir[oa]|segund[oa]|terceir[oa]|quart[oa]|quint[oa]|[1-5])(?: opcao| aula)?$/);
  if(topic===searchTopic&&pick){
-  const original=clean(last.input).match(search);
-  if(!original)return null;
-  const rows=await searchLibrary(original[1]);
+  const state=await previousMenu(turns);
+  if(!state)return null;
+  const rows=state.rows.slice(state.page*5,state.page*5+5);
   const n=Number(pick[1])||1+['primeir','segund','terceir','quart','quint'].indexOf(pick[1].slice(0,-1));
   if(!rows[n-1])return {text:'Essa opção não apareceu. Repita a busca e escolha um dos números da lista.'};
-  return open(rows[n-1]);
+  const selected=rows[n-1];
+  return selected.open?selected.open():open(selected);
  }
  const pair=q.match(/^(?:e )?(?:qual (?:e )?(?:a )?diferenca entre|compare) (.+?) (?:e|com|vs) (.+)$/);
  if(pair){

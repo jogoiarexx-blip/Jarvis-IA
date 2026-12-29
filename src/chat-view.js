@@ -119,6 +119,9 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    for(const [i,line] of t.answer.split('\n').slice(2,7).entries()){
     if(line.startsWith((i+1)+'. '))offer('Opção '+(i+1),String(i+1));
    }
+   const page=t.answer.match(/Página (\d+) de (\d+)/);
+   if(page&&Number(page[1])>1)offer('Voltar','Página anterior');
+   if(page&&Number(page[1])<Number(page[2]))offer('Mais opções','Mais opções');
   }else if(t.topic?.startsWith('Estudo · ')){
    offer('Ver exemplo','Ver exemplo');
    offer('Praticar','Me faça uma pergunta');

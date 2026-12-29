@@ -69,7 +69,7 @@ Revisão a partir de 1fd1060. As duas perguntas reproduzidas foram “consegue m
 
 ## Conhecimento e prática pelo chat
 
-Revisão sobre 75642e9. A busca de aulas combina 354 lições existentes com 42 tópicos complementares. O catálogo e o treinamento originais permanecem compatíveis. A busca por palavras apresenta até cinco sugestões. É possível selecionar por número ou posição. Conteúdo relacionado pode aparecer na busca mesmo quando não há um título idêntico.
+Revisão sobre 75642e9. A busca de aulas combina 354 lições existentes com 42 tópicos complementares. O catálogo e o treinamento originais permanecem compatíveis. A busca por palavras apresenta até cinco sugestões por página. Peça “mais opções” ou “página anterior”. Também é possível explorar receitas, construção, consertos e arquivos. É possível selecionar por número ou posição. Conteúdo relacionado pode aparecer na busca mesmo quando não há um título idêntico.
 
 | Objetivo | Frases para testar em sequência |
 | --- | --- |

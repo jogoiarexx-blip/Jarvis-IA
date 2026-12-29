@@ -97,3 +97,20 @@ test('ajuda por par de formatos e conversão de dados para HTML escapado',async(
   assert.match(html,/<table>/);assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>/);
  }
 });
+test('busca inclui áreas práticas, seleção por página e nomes equivalentes',async()=>{
+ const ask=thread(learningChat);
+ assert.equal(await ask('explorar ia'),await ask('explorar inteligência artificial'));
+ const first=await ask('explorar receitas');
+ const second=await ask('mais opções');
+ assert.notEqual(first,second);
+ assert.equal(first,await ask('página anterior'));
+ await ask('próxima página');
+ assert.ok((await ask('a segunda')).startsWith(second.split('\n')[3].slice(3)));
+ for(const q of ['construção','arquivos','cozinha','consertos']){
+  const rows=await searchLibrary(q);
+  assert.ok(rows.length);
+  for(const r of rows)assert.ok(r.open()?.text?.length>20,r.title);
+ }
+ await ask('explorar consertos');
+ assert.match(await ask('a primeira'),/Torneira/);
+});

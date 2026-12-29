@@ -144,7 +144,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  if(input.length<=450&&!reviewedReplies.match(input)){
   const {everydayChat}=await import('./everyday-chat.js');
   const {learningChat}=await import('./learning-chat.js');
-  const daily=everydayChat(input,conversation.turns)||await learningChat(input,conversation.turns);
+  const daily=await learningChat(input,conversation.turns)||everydayChat(input,conversation.turns);
   if(daily){reply(daily.text,daily.topic);return;}
  }
  const quick=chatHelp(input)||personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);

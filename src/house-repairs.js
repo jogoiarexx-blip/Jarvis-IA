@@ -60,3 +60,7 @@ export function repairChat(q,last){
  }
  return {topic:'Conserto · '+title,text:title+'\n\n'+(back&&title!=='Torneira'?'':start+'\n\n')+detail};
 }
+
+export const repairOptions=()=>cases.map(([title,,start,next])=>({
+ title,open:()=>({topic:'Conserto · '+title,text:title+'\n\n'+start+'\n\n'+next})
+}));

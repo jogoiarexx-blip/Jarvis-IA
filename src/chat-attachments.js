@@ -25,7 +25,7 @@ export function attachmentRequest(input){
  if(converted){
   const {from,to}=converted;
   if(from==='json'||to==='json')return {kind:'extra',from,to};
-  const command='converter '+from+' para '+to;
+  const command=from==='arquivo'?'converter para '+to:'converter '+from+' para '+to;
   return {kind:'workflow',command,parsed:parseWorkflow(command)};
  }
  if(/^(?:criar prototipo|crie um prototipo|gerar prototipo|criar jogo a partir do gdd)$/.test(n))return {kind:'prototype'};

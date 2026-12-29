@@ -14,6 +14,7 @@ function chat(){
 }
 test('perguntas dos prints e planejamento em etapas',()=>{
  const ask=chat();
+ assert.match(ask('Poderia converter essa foto?'),/^Para qual formato/);
  assert.match(ask('oq vc consegue me ajudar a fazer'),/Construção[\s\S]*Consertos[\s\S]*Cozinha[\s\S]*Arquivos/);
  assert.match(ask('consegue me ajudar a construir uma casa'),/terreno/);
  assert.match(ask('10x20'),/Terreno de 200 m²/);

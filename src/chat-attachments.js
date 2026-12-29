@@ -10,6 +10,7 @@ import {planPrototype,generatePrototype} from './prototype-generator.js';
 import {gddRequest,looksLikeGdd,planGddAttachment,executeGddAttachment} from './gdd-chat.js';
 import {validateProjects} from './project-memory.js';
 import {compressMusicBatch,validateMusicFiles} from './music-compressor.js';
+import {conversionWords,extraPlan,convertExtra} from './chat-conversions.js';
 import {processImage} from './image-processing.js';
 export const CHAT_FILE_LIMIT=32*1024*1024;
 function requireFile(file){if(!file||typeof file.name!=='string'||!file.name||file.name.length>240||!Number.isSafeInteger(file.size)||file.size<1||file.size>CHAT_FILE_LIMIT)throw Error('Anexe um arquivo de até 32 MiB, não vazio.');}
@@ -20,8 +21,13 @@ export function attachmentRequest(input){
  if(/^(?:(?:por favor|jarvis)[, ]+)?(?:(?:converter|converta)\s+)?(?:reduzir|reduza|diminuir|diminua|compactar|compacte|comprimir|comprima)\s+(?:(?:o\s+)?tamanho\s+d[ao]\s+)?(?:(?:a|o|esta|este)\s+)?(?:musica|audio|arquivo de audio)(?:\s+para\s+(?:radio hits|m4a))?$/.test(n)||/^(?:converter|converta)\s+(?:(?:a|o)\s+)?(?:musica|audio|arquivo de audio)\s+para\s+m4a$/.test(n))return {kind:'music-compress',bitrate:96};
  const reduction=/^(?:(?:por favor|pode|quero|preciso|gostaria de)\s+)*(?:reduzir|reduza|diminuir|diminua|compactar|compacte|comprimir|comprima|otimizar|otimize)\s+(?:(?:o\s+)?tamanho\s+d[ao]\s+)?(?:(?:a|o|esta|este|minha|meu)\s+)?(imagem|foto|figura|arquivo|anexo|musica|audio|arquivo de audio)(?:\s+(?:anexad[ao]|para (?:radio hits|webp|m4a)))?$/.exec(n);
  if(reduction){const subject=reduction[1];if(['imagem','foto','figura'].includes(subject))return {kind:'image-compress'};if(['musica','audio','arquivo de audio'].includes(subject))return {kind:'music-compress',bitrate:96};return {kind:'compress-auto'};}
- const imageConvert=/^(?:(?:por favor|pode|quero|preciso)\s+)*(?:converter|converta|transformar|transforme|mudar|mude|salvar|salve)\s+(?:(?:a|o|esta|este|minha|meu)\s+)?(?:imagem|foto|figura|arquivo)\s+(?:para|em|como)\s+(webp|png|jpe?g)$/.exec(n);
- if(imageConvert){const to=imageConvert[1]==='jpg'?'jpeg':imageConvert[1];const command='converter imagem para '+to;return {kind:'workflow',command,parsed:parseWorkflow(command)};}
+ const converted=conversionWords(n);
+ if(converted){
+  const {from,to}=converted;
+  if(from==='json'||to==='json')return {kind:'extra',from,to};
+  const command='converter '+from+' para '+to;
+  return {kind:'workflow',command,parsed:parseWorkflow(command)};
+ }
  if(/^(?:criar prototipo|crie um prototipo|gerar prototipo|criar jogo a partir do gdd)$/.test(n))return {kind:'prototype'};
  if(/^(?:propor correcoes|proponha correcoes|proponha correcoes no codigo|corrigir codigo|corrija o codigo|gerar patch|propor patch)$/.test(n))return {kind:'patch'};
  if(/^(?:gameforge\s*:\s*analisar|analise o backup do gameforge|analisar backup gameforge)$/.test(n))return {kind:'forge'};
@@ -72,6 +78,12 @@ export async function prepareAttachment(file,input,{history=[],projectState=null
  return {request,meta,delimiter,plan:{title:'Analisar backup GameForge',steps:['Validar contrato e arquitetura','Auditar código e evidências','Preparar checkpoints'],warning:'Somente leitura; nenhum script executado.'}};
  }
  const info=await inspectInput(file);
+ const step=request.parsed?.steps?.length===1?request.parsed.steps[0]:null;
+ if(request.kind==='extra'||step?.intent.kind==='convert'){
+  const from=request.from||step?.subject||'arquivo',to=request.to||step?.intent.to;
+  const plan=extraPlan(info,from==='jpg'?'jpeg':from,to);
+  if(plan)return {request:{kind:'extra',from,to},meta,delimiter,plan};
+ }
  if(request.kind==='mission'){
  const state=validateProjects(projectState);const mission={mission:request.mission,goal:request.goal,revision:'',budget:8};
  return {request,meta,delimiter,projectState:state,mission,plan:planMission(state,mission,info)};
@@ -86,6 +98,12 @@ export async function executeAttachment(file,input,expected,{approved=false,sign
  const check=await prepareAttachment(file,input,{history:expected?.history||[],projectState,delimiter:expected?.delimiter});
  if(JSON.stringify(check)!==JSON.stringify(expected))throw Error('Plano ou projeto mudou; prepare novamente.');
  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+ if(check.request.kind==='extra'){
+  onProgress('Convertendo no navegador…');
+  const result=await convertExtra(file,check);
+  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};
+  return result;
+ }
  if(check.request.kind==='image-compress'){
  onProgress('Reduzindo imagem no navegador.');const image=await processImage(file,{to:'webp',max:2048,quality:.85});
  if(signal?.aborted)return {ok:false,cancelled:true,outputs:[],summary:'Tarefa cancelada.'};

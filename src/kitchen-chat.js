@@ -1,0 +1,87 @@
+// Quantities are per batch. Scale ingredients, never oven temperatures or times.
+const recipes=[
+ ['Pão caseiro',8,[[500,'g de farinha de trigo'],[310,'mL de água morna'],[7,'g de fermento biológico seco'],[10,'g de sal'],[15,'mL de óleo']],'Misture a farinha e o fermento. Adicione água, óleo e sal. Sove por 10 minutos, cubra e espere dobrar de volume. Modele um pão médio para cada 8 porções. Deixe crescer novamente e asse em forno preaquecido a 200 °C por cerca de 35 a 40 minutos, até dourar e assar o centro. Espere esfriar para cortar.'],
+ ['Bolo de fubá',8,[[160,'g de fubá'],[120,'g de farinha de trigo'],[180,'g de açúcar'],[240,'mL de leite'],[3,'ovos'],[100,'mL de óleo'],[12,'g de fermento químico']],'Aqueça o forno a 180 °C. Bata ovos, leite, óleo e açúcar. Misture com o fubá e a farinha. Incorpore o fermento e leve à forma untada. Asse por 35 a 45 minutos, até o palito sair limpo.'],
+ ['Frango desfiado com legumes',2,[[250,'g de frango já cozido e desfiado'],[1,'cenoura'],[1,'tomate'],[1,'cebola'],[10,'mL de azeite']],'Use frango já cozido. Lave e pique os vegetais. Refogue a cebola e a cenoura ralada no azeite até amaciar. Junte o tomate e o frango, mexendo até todo o preparo estar bem quente, inclusive no centro.'],
+ ['Omelete simples',2,[[4,'ovos'],[5,'mL de óleo'],[1,'pitada de sal']],'Bata os ovos com o sal. Despeje na frigideira untada em fogo baixo. Vire com uma espátula quando firmar e cozinhe completamente, sem deixar ovo líquido.'],
+ ['Tapioca de queijo',1,[[60,'g de goma de tapioca hidratada'],[35,'g de queijo']],'Distribua a goma numa frigideira antiaderente, sem deixar buracos. Aqueça até os grãos se unirem. Vire, espalhe o queijo e dobre. Aqueça até o queijo derreter.'],
+ ['Beijinho',4,[[395,'g de leite condensado'],[100,'g de coco ralado'],[15,'g de manteiga']],'Reserve parte do coco para finalizar. Misture o restante com o leite condensado e a manteiga. Mexa em fogo baixo até soltar do fundo. Transfira para um prato, espere esfriar, enrole e passe no coco reservado.'],
+ ['Panqueca de banana',2,[[2,'bananas maduras'],[2,'ovos'],[40,'g de aveia em flocos'],[5,'mL de óleo']],'Amasse a banana, bata com os ovos e misture a aveia. Aqueça uma frigideira untada em fogo baixo. Faça discos pequenos e vire ao firmar as bordas. Cozinhe até o centro ficar firme dos dois lados.'],
+ ['Biscoito de banana e aveia',2,[[2,'bananas maduras'],[80,'g de aveia em flocos']],'Amasse as bananas e misture a aveia. Deixe hidratar por 5 minutos. Modele discos finos sobre papel próprio para forno. Asse a 180 °C por 15 a 20 minutos, até dourar as bordas. Deixe esfriar.'],
+ ['Vitamina de banana',2,[[2,'bananas maduras'],[400,'mL de leite'],[20,'g de aveia']],'Descasque e fatie as bananas. Bata com o leite gelado e a aveia até ficar uniforme. Sirva logo depois de bater.'],
+ ['Omelete de queijo',2,[[4,'ovos'],[60,'g de queijo'],[5,'mL de óleo'],[1,'pitada de sal']],'Bata os ovos com o sal. Aqueça a frigideira untada em fogo baixo e despeje os ovos. Quando as bordas firmarem, acrescente o queijo e dobre. Cozinhe até o centro ficar firme e sem ovo líquido.'],
+ ['Ovos mexidos com tomate',2,[[4,'ovos'],[1,'tomate'],[5,'mL de óleo'],[1,'pitada de sal']],'Pique o tomate lavado e refogue no óleo até perder o excesso de água. Junte os ovos batidos e o sal. Mexa em fogo baixo até os ovos ficarem completamente cozidos.'],
+ ['Arroz com ovo',2,[[300,'g de arroz cozido'],[2,'ovos'],[1,'cenoura'],[10,'mL de óleo'],[1,'pitada de sal']],'Rale a cenoura lavada e refogue no óleo. Acrescente os ovos batidos e mexa até cozinhar por completo. Junte arroz recém-cozido e sal. Misture até aquecer por igual.'],
+ ['Arroz soltinho',4,[[200,'g de arroz branco cru'],[400,'mL de água quente'],[1,'dente de alho'],[10,'mL de óleo'],[3,'g de sal']],'Doure levemente o alho picado no óleo. Junte o arroz, mexa por 1 minuto e adicione água e sal. Cozinhe em fogo baixo com a panela semiaberta até secar e amaciar. Desligue, tampe e deixe descansar 5 minutos.'],
+ ['Macarrão alho e óleo',2,[[200,'g de macarrão'],[3,'dentes de alho'],[30,'mL de azeite'],[2,'L de água'],[8,'g de sal']],'Cozinhe a massa em água salgada pelo tempo da embalagem. Reserve um pouco da água e escorra. Aqueça o alho fatiado no azeite sem escurecer. Misture a massa e um pouco da água reservada para envolver os fios.'],
+ ['Molho de tomate',4,[[600,'g de tomate'],[1,'cebola'],[2,'dentes de alho'],[15,'mL de azeite'],[3,'g de sal']],'Refogue a cebola picada no azeite e junte o alho. Adicione os tomates lavados e picados e o sal. Cozinhe parcialmente tampado por 20 a 30 minutos, mexendo e amassando os pedaços até engrossar.'],
+ ['Purê de batata',4,[[600,'g de batata'],[120,'mL de leite'],[20,'g de manteiga'],[3,'g de sal']],'Lave, descasque e corte as batatas. Cubra com água e cozinhe até ficarem macias. Escorra, amasse ainda quentes e incorpore a manteiga. Acrescente o leite quente aos poucos, ajuste o sal e misture em fogo baixo.'],
+ ['Sopa de legumes',4,[[300,'g de batata'],[200,'g de cenoura'],[1,'cebola'],[1,'L de água'],[15,'mL de azeite'],[4,'g de sal']],'Lave e corte os legumes em cubos pequenos. Refogue a cebola no azeite. Junte os demais ingredientes e cozinhe em fogo baixo por cerca de 25 minutos, até amaciar. Amasse parte da batata para engrossar.'],
+ ['Panqueca simples',4,[[240,'mL de leite'],[120,'g de farinha de trigo'],[2,'ovos'],[15,'mL de óleo'],[1,'pitada de sal']],'Bata os ingredientes e deixe a massa descansar 10 minutos. Espalhe uma camada fina numa frigideira antiaderente aquecida. Vire quando as bordas soltarem e cozinhe completamente dos dois lados.'],
+ ['Bolo de cenoura',8,[[250,'g de cenoura'],[4,'ovos'],[160,'mL de óleo'],[200,'g de açúcar'],[240,'g de farinha de trigo'],[12,'g de fermento químico']],'Aqueça o forno a 180 °C. Bata a cenoura lavada e picada com ovos, óleo e açúcar. Incorpore a farinha à mão e por último o fermento. Para 8 porções, use forma untada de cerca de 22 cm. Asse por 35 a 45 minutos ou até o palito sair limpo.'],
+ ['Bolo de chocolate',8,[[200,'g de farinha de trigo'],[160,'g de açúcar'],[50,'g de chocolate em pó'],[2,'ovos'],[200,'mL de leite'],[80,'mL de óleo'],[10,'g de fermento químico']],'Aqueça o forno a 180 °C. Misture ovos, açúcar, óleo e leite. Incorpore a farinha e o chocolate peneirados e por último o fermento. Despeje em forma untada e asse por 30 a 40 minutos, até o palito sair limpo.'],
+ ['Bolo simples',8,[[240,'g de farinha de trigo'],[180,'g de açúcar'],[4,'ovos'],[180,'mL de leite'],[100,'g de manteiga'],[12,'g de fermento químico']],'Aqueça o forno a 180 °C. Bata manteiga e açúcar, acrescentando os ovos um a um. Alterne farinha e leite e incorpore o fermento no fim. Em forma untada, asse por 35 a 45 minutos, até o palito sair limpo.'],
+ ['Brigadeiro',4,[[395,'g de leite condensado'],[25,'g de chocolate em pó'],[15,'g de manteiga'],[60,'g de chocolate granulado']],'Misture leite condensado, manteiga e chocolate em pó antes de ligar o fogo. Cozinhe em fogo baixo, mexendo até soltar do fundo. Transfira para um prato, deixe esfriar por completo, enrole e passe no granulado.'],
+ ['Mousse de limão',4,[[395,'g de leite condensado'],[200,'g de creme de leite'],[100,'mL de suco de limão']],'Bata o leite condensado com o creme de leite. Adicione o suco aos poucos e bata até engrossar. Distribua em taças, cubra e refrigere por pelo menos 2 horas.'],
+ ['Crepioca',1,[[1,'ovo'],[30,'g de goma de tapioca hidratada'],[1,'pitada de sal']],'Misture tudo até não haver grumos. Espalhe numa frigideira antiaderente aquecida em fogo baixo. Vire quando as bordas soltarem e cozinhe até o centro ficar firme, sem partes cruas.']
+];
+const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const foods='frango fuba coco banana aveia ovo queijo tomate arroz cenoura macarrao alho azeite oleo batata manteiga leite cebola chocolate farinha acucar limao tapioca fermento'.split(' ');
+const terms=s=>foods.filter(w=>new RegExp('\\b'+w+'s?\\b').test(s));
+const dishes=recipes.map(([title,serves,items,steps])=>({title,serves,items,steps,name:fold(title),keys:terms(fold(items.map(i=>i[1]).join(' ')))}));
+const menu='Receitas';
+const list=()=>({topic:menu,text:'Escolha um prato ou diga o que tem em casa, como “tenho banana e aveia”. Também pode pedir “bolo de cenoura para 4 pessoas”.\n\n'+dishes.map(d=>d.title).join(' • ')});
+const quantity=q=>q.match(/\b(?:para|pra|rende|fazer|serve|em)?\s*(\d{1,4})\s*(?:pessoas?|porcoes|porcao|porcao individual|pratos?)\b/)||q.match(/^(?:e )?(?:para|pra) (\d{1,4})$/);
+function render(d,n,shopping,extra=''){
+ if(!(n>=1&&n<=48))return {topic:menu,text:'Informe de 1 a 48 porções junto com o prato.'};
+ const ratio=n/d.serves;
+ const ingredients=d.items.map(([v,u])=>'• '+(v*ratio).toLocaleString('pt-BR',{maximumFractionDigits:2})+' '+u).join('\n');
+ const hint=d.items.some(([v,u])=>/^ovos?$/.test(u)&&!Number.isInteger(v*ratio))?'\nPara usar uma fração de ovo, bata e meça a parte necessária.':'';
+ const notes=ratio!==1?'\nAjuste o tamanho da forma ou faça em lotes. O tempo não muda na mesma proporção.':'';
+ return {topic:'Receita · '+d.title,text:d.title+' · '+n+(n===1?' porção':' porções')+extra+'\n\n'+(shopping?'Lista de compras':'Ingredientes')+'\n'+ingredients+hint+(shopping?'':'\n\nPreparo\n'+d.steps+notes)};
+}
+export function kitchen(q,history){
+ const written={uma:1,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,doze:12};
+ q=q.replace(/\b(uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|doze) (?=pessoas?|porcoes|porcao)/g,(_,n)=>written[n]+' ');
+ const last=history.at(-1),prior=dishes.find(d=>last?.topic==='Receita · '+d.title);
+ const more=/^(?:e )?(?:outra(?: receita| opcao| sugestao)?|mais uma(?: receita)?|outra com isso)$/.test(q);
+ const shop=/^(?:me (?:da|mostra) (?:a )?)?(?:lista de compras|ingredientes|o que (?:eu )?preciso comprar)$/.test(q);
+ const count=quantity(q);
+ const change=/^(?:e |agora )?(?:para|pra|faca para|ajuste para|quero|em)?\s*\d{1,4}(?: pessoas?| porcoes| porcao)?$/.test(q);
+ if(prior&&(shop||change||/^(?:como (?:fazer|preparar)|modo de preparo|preparo|passo a passo|dobr[ae]|metade|meia receita)$/.test(q))){
+  const old=Number(last.answer.match(/ · (\d+) porç/)?.[1])||prior.serves;
+  const n=change?Number(q.match(/\d+/)[0]):/^dobr/.test(q)?old*2:/metade|meia/.test(q)?old/2:old;
+  return render(prior,n,shop);
+ }
+ if(/\b(?:receita federal|receita medica|receita de (?:remedio|medicamento|bolo no jogo)|jogo|javascript|codigo|faturamento|vendas|lucro|imposto|financeira)\b/.test(q))return null;
+ const context=prior||last?.topic===menu;
+ let pantry=terms(q);
+ const category=q.match(/\b(bolo|panqueca|biscoito|arroz|omelete|sopa|macarrao|pure|vitamina|mousse|brigadeiro|crepioca|pao|beijinho|tapioca)\b/)?.[1];
+ const explicit=/\b(?:receitas?|cozinhar|culinaria|sobremesa|prato para|jantar|almoco|lanche)\b/.test(q);
+ const target=q.replace(/\b(?:para|pra) \d+(?: pessoas?| porcoes?)?$/,'').trim();
+ const named=dishes.find(d=>(' '+target+' ').includes(' '+d.name+' '));
+ if(!(explicit||named||context&&more||(pantry.length||category)&&(/^(?:tenho|so tenho|aqui tem|com|o que (?:posso|fazer)|oq (?:posso|fazer)|como (?:faco|fazer|preparo)|quero fazer|da pra fazer)/.test(q)||context)))return null;
+ if(/\b(?:alerg\w*|intoleran\w*|sem|nao tenho|nao posso|vegan\w*|gluten|lactose|dieta|diabetic\w*)\b/.test(q))
+  return {topic:menu,text:'Meu catálogo não valida restrições alimentares nem contaminação cruzada. Confira todos os ingredientes e os rótulos. Para buscar pelas opções disponíveis, diga quais ingredientes você pode usar.'};
+ if(context&&more){
+  for(let i=history.length-1;i>=0&&history[i].topic?.startsWith('Receita · ');i--){
+   pantry=terms(history[i].q);
+   if(pantry.length)break;
+  }
+ }
+
+ if(!named&&!pantry.length&&!category&&!more){
+  if(/sobremesa|doce/.test(q))return render(dishes.find(d=>d.name==='brigadeiro'),Number(count?.[1])||4,false);
+  return list();
+ }
+ let options=dishes.filter(d=>(!category||d.name.startsWith(category))&&(!more||prior!==d))
+  .map(d=>({d,hits:pantry.filter(w=>d.keys.includes(w)).length}))
+  .filter(x=>x.hits||!pantry.length)
+  .sort((a,b)=>b.hits-a.hits||a.d.keys.length-b.d.keys.length);
+ const simple=category&&!pantry.length&&dishes.find(d=>d.name===category+' simples');
+ const d=named||simple||options[0]?.d;
+ if(!d)return list();
+ const missing=d.keys.filter(w=>!pantry.includes(w));
+ const extra=!named&&pantry.length?'\nSugestão do catálogo. '+(missing.length?'Confira os itens adicionais na lista.':'Confira também os temperos e as quantidades.'):'';
+ return render(d,count?Number(count[1]):d.serves,false,extra);
+}

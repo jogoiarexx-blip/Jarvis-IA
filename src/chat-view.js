@@ -115,7 +115,32 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    };
    shortcuts.append(button);
   }
-  if(t.topic==='Leitura do texto'||t.topic==='Resumo de texto'){
+  if(t.topic==='Como posso ajudar'){
+   offer('Construção','Quero construir uma casa');
+   offer('Consertos','Consertos');
+   offer('Receitas','Receitas');
+   offer('Arquivos','Converter arquivos');
+  }else if(t.topic==='Planejar a casa'){
+   offer('Orçamento','Quanto vou gastar?');
+   offer('Documentos','Documentos da obra');
+   offer('Etapas','Etapas da obra');
+  }else if(t.topic==='Consertos em casa'){
+   offer('Torneira','Torneira pingando');
+   offer('Pia','Pia entupida');
+   offer('Porta','Porta raspando');
+  }else if(t.topic==='Conserto · Torneira'){
+   offer('No bico','No bico');
+   offer('Na base','Na base');
+   offer('Embaixo da pia','Embaixo da pia');
+  }else if(t.topic==='Receitas'){
+   offer('Salgado','Receita de panqueca simples');
+   offer('Doce','Receita de bolo de cenoura');
+   offer('Lanche','Receita de crepioca');
+  }else if(t.topic?.startsWith('Receita · ')){
+   offer('Lista de compras','Lista de compras');
+   offer('Preparo','Modo de preparo');
+   offer('Outra ideia','Outra receita');
+  }else if(t.topic==='Leitura do texto'||t.topic==='Resumo de texto'){
    if(t.answer.startsWith('Trechos selecionados'))offer('Em uma frase','Em uma frase');
    else offer('Resumir','Resuma esse texto');
    offer('Ver prazo','No texto, qual o prazo?');

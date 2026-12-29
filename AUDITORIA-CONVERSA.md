@@ -47,3 +47,22 @@ A consulta usa até 30 interações da conversa atual. O texto colado deve caber
 As hipóteses usam a biblioteca local. O Jarvis não inspeciona o jogo do usuário pela descrição. O exemplo de colisão mostra um ponto em movimento horizontal para a direita. A busca comum usa um índice de palavras e pode aproveitar um treino já concluído. O treino sob demanda permanece disponível pela busca neural.
 
 As conversões seguem a notação brasileira. Escreva 1.000 para mil e 1,000 para uma unidade. Um ponto fora de um agrupamento de milhar pode indicar decimais, como em 0.001. Os resultados usam até 12 algarismos significativos. As medidas de dados representam bytes. As continuações usam o valor original, sem acumular arredondamento.
+
+## Casa, cozinha e arquivos pelo chat
+
+Revisão a partir de 1fd1060. As duas perguntas reproduzidas foram “consegue me ajudar a construir uma casa” e “oq vc consegue me ajudar a fazer”. O menu de ajuda agora oferece exemplos para escolher.
+
+- **Casa.** Diga “quero construir uma casa”, “meu terreno tem 10 x 20” e “quero três quartos e dois banheiros”. Para estimar o orçamento, informe a área construída e uma cotação local por m². O terreno não indica a metragem aprovada. Não há dimensionamento estrutural.
+- **Materiais.** Para um piso retangular, informe as medidas em metros e depois a cobertura por caixa. A reserva inicial de 10% é ajustável. Para tinta, informe uma superfície, o número de demãos e o rendimento por litro por demão.
+- **Conserto.** Descreva o sintoma, por exemplo “minha torneira está pingando”. Os 12 temas incluem problemas hidráulicos, portas, gavetas, umidade, pintura, eletrodomésticos, rede e computador. São verificações iniciais, sujeitas a avaliação no local.
+- **Cozinha.** Escolha entre 24 receitas, informe alimentos disponíveis ou peça outro rendimento de 1 a 48 porções. “Lista de compras” mantém o rendimento escolhido. Os ingredientes são escalados, os tempos de preparo não. Verifique rótulos, alergênicos e condições de preparo. O catálogo não garante adaptações dietéticas.
+- **Conversões.** Anexe um arquivo por vez pelo clipe e escolha um botão ou escreva “para PDF”, “CSV para JSON” ou “transforme esse PDF em Word”. Revise o plano e confirme a execução antes de baixar a cópia. Documentos podem perder formatação e exigir bibliotecas externas. Não há OCR automático para transformar uma imagem em um documento editável.
+- **Novos formatos.** A foto vira uma página A4 com JPEG estático, fundo branco e até 4.096 pixels por lado, respeitando o limite de 16 milhões de pixels de entrada. O CSV usa o separador escolhido e cabeçalhos únicos. JSON aceita uma lista de objetos planos. O limite das tabelas é 1 MB, 1.000 linhas incluindo cabeçalho, 64 colunas e 20.000 células. Valores CSV são texto. Campos nulos e ausentes viram células vazias. Expressões semelhantes a fórmulas ficam protegidas com apóstrofo no CSV.
+
+### Referências de orientação
+
+- [Corpo de Bombeiros de Minas Gerais — uso do botijão de gás](https://www.bombeiros.mg.gov.br/storage/files/13/Cartilha%20de%20Dicas%20Preventivas%20-%20Botij%C3%A3o%20de%20G%C3%A1s%20-%20MOBILE.pdf)
+- [Defesa Civil — movimentos de massa](https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/informacoes-uteis/centro-nacional-de-gerenciamento-de-riscos-e-desastres-cenad/MovimentosdeMassa.pdf)
+- [Prefeitura de São Paulo — prevenção de incêndios](https://drive.prefeitura.sp.gov.br/cidade/secretarias/upload/licenciamentos/CARTILHA%20PREVENCAO%20E%20COMBATE%20A%20INCENDIOS.pdf)
+- [Prefeitura de Franca — exemplo municipal de aprovação de projetos](https://www.www3.franca.sp.gov.br/pdf/20260601130301_6a1dad35e6b7a_CARTILHA_DE_OBRAS_-_2023.pdf)
+- [Anvisa — boas práticas para serviços de alimentação](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/manuais-guias-e-orientacoes/cartilha-boas-praticas-para-servicos-de-alimentacao.pdf)

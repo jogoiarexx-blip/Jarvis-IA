@@ -206,3 +206,8 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
  .workspace-header{height:48px;flex-basis:48px}
 }
 .chat-followups:empty{display:none}.chat-followups button{max-width:100%;white-space:normal;line-height:1.35}
+
+.file-conversions{display:flex;flex:1 0 100%;flex-wrap:wrap;gap:6px;min-width:0}
+.file-conversions:empty{display:none}
+.file-conversions button{min-height:40px;margin:0;padding:6px 12px;border-color:#397486;color:#c7f7fd}
+#chat-attachment-outputs button{white-space:normal;overflow-wrap:anywhere;max-width:100%}

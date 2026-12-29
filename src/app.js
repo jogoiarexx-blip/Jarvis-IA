@@ -140,6 +140,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  if(['greeting','thanks','ack','presence','bye','apology'].includes(chatKind)){
   reply(socialReply(chatKind,dashboard.getProfile(),conversation.turns).text);return;
  }
+ if(input.length<=450&&!reviewedReplies.match(input)){
+  const {everydayChat}=await import('./everyday-chat.js');
+  const daily=everydayChat(input,conversation.turns);
+  if(daily){reply(daily.text,daily.topic);return;}
+ }
  const quick=chatHelp(input)||personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);
  if(quick){reply(quick.text,quick.topic);return;}
  const recent=lastMeaningfulTurn(conversation.turns);

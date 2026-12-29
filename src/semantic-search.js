@@ -46,7 +46,8 @@ export function rank(input,index,model){
  if(n<2||n>24)return [];
  const known=ts.filter(t=>df.has(t));
  if(known.length<2||known.length/n<.5)return [];
- const logits=infer(model,ts,rows.length);
+ // An untrained search can offer choices, but has no neural confidence.
+ const logits=model?infer(model,ts,rows.length):new Float32Array(rows.length);
  // A single compound identifier is not two independent clues.
  const identifiers=fold(input).match(/[a-z0-9]+(?:_[a-z0-9]+)+/g)?.map(tokens)||[];
  const results=[];

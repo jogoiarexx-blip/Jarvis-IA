@@ -94,12 +94,56 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  target.append(list);target.hidden=false;
  $('chat-scroll').scrollTop=$('chat-scroll').scrollHeight;
  }
- function render({keepScroll=false}={}){const root=$('chat-history');root.replaceChildren();$('chat-welcome').hidden=conversation.turns.length>0;
- const scroll=$('chat-scroll'),height=scroll.scrollHeight,top=scroll.scrollTop;
- const firstVisible=Math.max(0,conversation.transcript.length-visibleTurns);
- $('chat-older').hidden=conversation.transcript.length<=visibleTurns;
- for(const [offset,t] of conversation.transcript.slice(-visibleTurns).entries()){for(const [role,content] of [['Você',t.input],['JARVIS',t.answer]]){const row=document.createElement('article'),name=document.createElement('strong'),p=document.createElement('div');row.className=role==='Você'?'chat-message user-message':'chat-message assistant-message';if(role==='Você'){row.dataset.turn=String(firstVisible+offset);row.tabIndex=-1;}name.textContent=role;p.textContent=content;row.append(name,p);if(role==='JARVIS'){const b=document.createElement('button');b.type='button';b.className='chat-copy';b.textContent='Copiar';b.onclick=async()=>{try{await navigator.clipboard.writeText(content);b.textContent='Copiado';}catch{status('Não foi possível copiar; selecione o texto.');}};row.append(b);}root.append(row);}}
- scroll.scrollTop=keepScroll?top+scroll.scrollHeight-height:scroll.scrollHeight;history();}
+ let rendered=[];
+ const scroll=$('chat-scroll'),field=$('message');
+ const pending=document.createElement('article');
+ pending.className='chat-message user-message';
+ pending.hidden=true;
+ $('chat-working').before(pending);
+ function messageRow(role,content,index){
+  const row=document.createElement('article'),name=document.createElement('strong'),p=document.createElement('div');
+  row.className=role==='Você'?'chat-message user-message':'chat-message assistant-message';
+  if(role==='Você'){row.dataset.turn=String(index);row.tabIndex=-1;}
+  name.textContent=role;
+  p.textContent=content;
+  row.append(name,p);
+  if(role==='JARVIS'){
+   const b=document.createElement('button');
+   b.type='button';b.className='chat-copy';b.textContent='Copiar';
+   b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(content);b.textContent='Copiado';}
+    catch{b.textContent='Selecione o texto para copiar';}
+   };
+   row.append(b);
+  }
+  return row;
+ }
+ function render({keepScroll=false}={}){
+  const root=$('chat-history'),height=scroll.scrollHeight,top=scroll.scrollTop;
+  pending.hidden=true;
+  $('chat-welcome').hidden=conversation.turns.length>0;
+  const first=Math.max(0,conversation.transcript.length-visibleTurns);
+  $('chat-older').hidden=first===0;
+  const current=conversation.transcript.slice(first);
+  // Reuse the visible rows on append. A switch or import changes object identity.
+  const start=rendered.indexOf(current[0]);
+  if(start<0||!rendered.slice(start).every((t,i)=>t===current[i])){
+   root.replaceChildren();rendered=[];
+  }else if(start>0){
+   for(let i=0;i<start*2;i++)root.firstElementChild.remove();
+   rendered=rendered.slice(start);
+  }
+  for(let i=rendered.length;i<current.length;i++){
+   const t=current[i];
+   root.append(messageRow('Você',t.input,first+i),messageRow('JARVIS',t.answer,first+i));
+  }
+  rendered=current;
+  scroll.scrollTop=keepScroll?top+scroll.scrollHeight-height:scroll.scrollHeight;
+  if(!keepScroll&&root.lastElementChild?.offsetHeight>scroll.clientHeight){
+   root.lastElementChild.scrollIntoView({block:'start'});
+  }
+  if(!isBusy())history();
+ }
  $('chat-older').onclick=()=>{visibleTurns+=30;render({keepScroll:true});};
  function save(){if(!enabled||!conversation.turns.length)return true;try{persist(saveConversation(archive,{id,turns:conversation.transcript,topic:conversation.topic,at:new Date().toISOString()}));status('Conversa salva somente neste navegador.');history();return true;}catch(e){status('Não salva: '+e.message+'. Exclua conversas antigas ou exporte.');return false;}}
  $('chat-save-local').onchange=()=>{if(isBusy()){$('chat-save-local').checked=enabled;return;}if($('chat-save-local').checked){if(!confirm('Salvar mensagens neste navegador? Não inclua senhas ou tokens. O histórico não entra no backup geral.')){$('chat-save-local').checked=false;return;}try{persist(archive);enabled=true;save();history();}catch(e){enabled=false;$('chat-save-local').checked=false;status(e.message);}}else{if(!confirm('Desativar e apagar todas as conversas do histórico ativo? As cópias no arquivo IndexedDB são separadas.')){$('chat-save-local').checked=true;return;}try{assertCurrent();localStorage.removeItem(CHAT_KEY);expectedRaw=null;archive=emptyArchive();enabled=false;history();status('Histórico persistente desativado. Conversa atual apenas na sessão.');}catch(e){$('chat-save-local').checked=enabled;status(e.message);}}};
@@ -128,12 +172,26 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  };
  $('chat-clear').onclick=()=>{if(isBusy()||!mayLeave())return;visibleTurns=30;onSwitch();conversation.clear();id=crypto.randomUUID();$('chat-result').textContent='';$('message').value='';if(enabled)try{persist({...archive,active:null});}catch(e){status(e.message);}onChange();};
  $('message').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!isBusy()){e.preventDefault();$('chat').requestSubmit();}};
- for(const b of document.querySelectorAll('[data-chat-prompt]'))b.onclick=()=>{if(!isBusy()){$('message').value=b.dataset.chatPrompt;$('message').focus();}};
+ for(const b of document.querySelectorAll('[data-chat-prompt]'))b.onclick=()=>{if(!isBusy()){if(!field.value.trim())field.value=b.dataset.chatPrompt;field.focus();}};
  mountVault({getActive:()=>({id,title:conversation.transcript[0]?.input.trim().slice(0,80)||'Conversa',turns:conversation.transcript,topic:conversation.topic,at:new Date().toISOString()}),getSaved:()=>{if(enabled)assertCurrent();return archive.chats;},download,isBusy,async restore(snapshot,index){
  if(isBusy()||!mayLeave())return false;
  const restored={...snapshot,id:crypto.randomUUID(),at:new Date().toISOString()};
  if(enabled)persist(saveConversation(archive,restored));
  visibleTurns=30;onSwitch();id=restored.id;conversation.restore(restored);$('message').value='';$('chat-result').textContent=restored.turns.at(-1)?.answer||'';onChange();await onNavigate();focusTurn(index);return true;
  }});
- render();return {render,save,recall,showRecall,setBusy(v){$('chat-send').disabled=v;$('chat-clear').disabled=v;$('chat-save-local').disabled=v;$('chat-working').hidden=!v;}};
+ function setBusy(v,input=''){
+  $('chat-send').disabled=v;
+  $('chat-clear').disabled=v;
+  $('chat-save-local').disabled=v;
+  $('chat-working').hidden=!v;
+  $('chat-history').setAttribute('aria-busy',String(v));
+  pending.hidden=!v||!input;
+  pending.textContent=v?input:'';
+  if(v&&input){
+   $('chat-welcome').hidden=true;
+   scroll.scrollTop=scroll.scrollHeight;
+  }
+ }
+ render();
+ return {render,save,recall,showRecall,setBusy};
 }

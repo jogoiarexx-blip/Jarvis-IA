@@ -7,6 +7,13 @@ export function parseVideoChat(input,pending=null){
  });
  const formats=[...new Set((text.toLowerCase().match(/\bmp[34]\b/g)||[]))];
  const asks=/\b(?:baix(?:ar|e|a|o)|download|converta|converter|extra(?:ir|ia)|salv(?:ar|e)|transform(?:ar|e))\b/i.test(text);
+ const response=text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[.!?]+$/,'').trim();
+ if(pending&&/^(?:nao|cancelar?|pare|esquece|deixa (?:pra la|quieto)|desisti)$/.test(response))
+  return {message:'Cancelei o pedido de vídeo pendente.',pending:null};
+ if((pending||valid.length)&&/\b(?:nao|nunca|nem|cancelar?|sem)\b/.test(response.replace(/https?:\/\/\S+/g,'')))
+  return /\b(?:baixar|baixe|mp[34]|download|video)\b/.test(response)?{message:'Não iniciei o download.',pending:null}:null;
+ if(pending&&!links.length&&!/^(?:(?:quero|pode ser|prefiro|baixar|baixe|baixa|em|o formato|formato|no formato) +){0,3}mp[34](?: (?:ou|e) mp[34])?(?:,? (?:por favor|pfv))?$/.test(response)&&!(/\byou\s*tube\b/i.test(text)&&asks))return null;
+ if(pending?.url&&valid.length&&!formats.length)pending=null;
  if(!valid.length&&!pending&&!asks)return null;
  if(!valid.length&&!pending&&!(/\byou\s*tube\b/i.test(text)&&asks))return null;
  if(valid.length>1)return {message:'Envie apenas um link do YouTube por vez.',pending:null};

@@ -1,3 +1,5 @@
+import {conversationMath} from './conversation-math.js';
+import {guideChat,personalChat} from './conversation-guide.js';
 import {parseVideoChat,requestVideoDownload} from './video-download.js';
 import {fileLane,gameLane} from './chat-lanes.js';
 import {applyChatTrace,listChatTraces} from './experience-traces.js';
@@ -84,19 +86,29 @@ function clearNext(){const root=$('chat-next');root.replaceChildren();root.hidde
 function nextModule(id,label,prepare=null){const root=$('chat-next'),b=document.createElement('button');root.replaceChildren();b.type='button';b.textContent=label;b.onclick=async()=>{try{if(prepare)await prepare();await dashboard.open(id);}catch(e){root.append(document.createTextNode(e.message));}};root.append(b);root.hidden=false;}
 const chatFiles=mountAttachments({async onRoadmap(roadmap){const {draftGddTracking}=await import('./gdd-understanding.js');const draft=draftGddTracking(roadmap);const {readPlan}=await import('./dynamic-plan.js');if(readPlan(localStorage))throw Error('Já existe um plano local. Exporte e arquive antes de preparar outro.');await modules.get('dynamic-create');if(!confirm('Preencher o editor de planejamento com o roadmap proposto? Revise critérios e referências no relatório original. Nenhuma tarefa será executada.'))return;if(readPlan(localStorage))throw Error('Já existe um plano local.');$('dynamic-goal').value=draft.goal;$('dynamic-revision').value=draft.revision;$('dynamic-tasks').value=draft.draft;await dashboard.open('dynamic-create');},isBusy:()=>chatBusy,setBusy(v){chatBusy=v;chatUI.setBusy(v);chatFiles.setBusy(v);if(v)voiceUI?.beforeSend();voiceUI?.refresh();},onAnswer(input,answer){$('chat-result').textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();chatUI.save();voiceUI?.onReply(answer);}});
 function showConversation(){dashboard.update();$('chat-topic').textContent='Assunto: '+(conversation.topic||'nenhum');chatUI.render();}
-$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
- if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+$('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
+ const out=$('chat-result'),field=$('message'),input=field.value;
+ if(!input.trim()&&!chatFiles.hasFile()){field.focus();return;}
+ chatBusy=true;
+ // Keep a draft typed while a slow tool is working, including on failure.
+ field.value='';
+ function finishInput(){
+  // Avoid resetting the textarea or its caret while the next message is being written.
+  if(!field.value)e.target.reset();
+ }
+ chatUI.setBusy(true,input);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
+ if(chatFiles.hasFile()){pendingVideoDownload=null;out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  chatFiles.resetResult();
  const videoRequest=parseVideoChat(input,pendingVideoDownload);
+ pendingVideoDownload=videoRequest?.pending??null;
  if(videoRequest){
-  pendingVideoDownload=videoRequest.pending;
   if(videoRequest.message){out.textContent=videoRequest.message;}
   else{
    out.textContent='Baixando em '+videoRequest.format.toUpperCase()+' e convertendo. Aguarde; isso pode levar alguns minutos.';
    try{out.textContent=await requestVideoDownload(videoRequest.url,videoRequest.format);}
    catch(error){out.textContent=error.message;}
   }
-  conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;
+  conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;
  }
  if(/^\s*(?:jarvis[, ]+)?(?:responder com conhecimento|gerar resposta com fontes|responder com mem[oó]ria)\s*:/i.test(input)){
   const {ragRequest,retrieveKnowledge,retrieveMemory,formatRetrieved}=await import('./knowledge-rag.js');
@@ -119,6 +131,12 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
   reply(formatRetrieved(result,{generated,unavailable}),result.topic);
   return;
  }
+ const chatKind=socialIntent(input);
+ if(['greeting','thanks','ack','presence','bye','apology'].includes(chatKind)){
+  reply(socialReply(chatKind,dashboard.getProfile(),conversation.turns).text);return;
+ }
+ const quick=personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);
+ if(quick){reply(quick.text,quick.topic);return;}
  const {practicalChat}=await import('./practical-chat.js');
  const practical=await practicalChat(input,conversation.turns);
  if(practical){
@@ -183,7 +201,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  const technicalQuery=input.trim().match(/^(?:jarvis[, ]+)?mem[oó]ria t[eé]cnica(?:\s*:\s*([^\r\n;]{1,300}))?[.!?]?$/i);
  if(technicalQuery){const {readTechnicalMemory,recallTechnical,formatTechnical}=await import('./technical-experience.js');try{technicalPanel??=(await import('./technical-experience-view.js')).mountTechnicalExperience();technicalPanel.prepare(technicalQuery[1]||'todos');reply(technicalQuery[1]?formatTechnical(recallTechnical(readTechnicalMemory(localStorage),technicalQuery[1])):'Memória técnica aberta: sete receitas de laboratório e experiências locais de JSON revisadas.');}catch(e){reply('Memória técnica: '+e.message);}return;}
  const generative=generationRequest(input);
- if(/^\s*(?:jarvis[, ]+)?(?:(?:importar|abrir|continuar|analisar|importe|abra|continue|analise) (?:o |um |meu )?(?:projeto|jogo)(?: em)? zip|(?:planejar funcionalidade|adicionar painel|adicionar carreira|adicionar missoes|adicionar missões) (?:ao|no|para o) jogo|otimizar jogo existente|auditar desempenho do jogo|(?:anali[sz](?:e|ar)|revi(?:se|sar)|auditar|corrija|corrigir|conserte|consertar) (?:o )?(?:c[oó]digo d[eo] )?(?:meu |um )?jogo(?: existente)?)[.!?\s]*$/i.test(input)){out.textContent='Auditoria de otimização preparada. Selecione um projeto ZIP, pasta, arquivos ou cole um trecho JavaScript. Clique em Auditar jogo. Em ZIPs com HTML, use Planejar uma funcionalidade para adicionar um painel ou uma carreira. Confira os alertas por linha. Use Preparar correções para revisar, validar e baixar um ZIP dos arquivos alterados. Nenhuma alteração será aplicada automaticamente.';nextModule('gameopt-run','Abrir otimização de jogos',async()=>{(await modules.get('gameopt-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(/^\s*(?:jarvis[, ]+)?(?:(?:importar|abrir|continuar|analisar|importe|abra|continue|analise) (?:o |um |meu )?(?:projeto|jogo)(?: em)? zip|(?:planejar funcionalidade|adicionar painel|adicionar carreira|adicionar missoes|adicionar missões) (?:ao|no|para o) jogo|otimizar jogo existente|auditar desempenho do jogo|(?:anali[sz](?:e|ar)|revi(?:se|sar)|auditar|corrija|corrigir|conserte|consertar) (?:o )?(?:c[oó]digo d[eo] )?(?:meu |um )?jogo(?: existente)?)[.!?\s]*$/i.test(input)){out.textContent='Auditoria de otimização preparada. Selecione um projeto ZIP, pasta, arquivos ou cole um trecho JavaScript. Clique em Auditar jogo. Em ZIPs com HTML, use Planejar uma funcionalidade para adicionar um painel ou uma carreira. Confira os alertas por linha. Use Preparar correções para revisar, validar e baixar um ZIP dos arquivos alterados. Nenhuma alteração será aplicada automaticamente.';nextModule('gameopt-run','Abrir otimização de jogos',async()=>{(await modules.get('gameopt-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  if(generative){try{reply(await localGeneration.generate(generative.prompt));}catch(e){reply('Modo generativo indisponível: '+e.message+' Use o modo normal ou carregue o modelo no painel de conversa.');}return;}
  const studioTurns=conversation.turns.filter(t=>t.topic!=='retomada');
  if(/\b(?:jogo|game|gdd)\b/i.test(input)||/^(?:jarvis[, ]+)?(?:crie|criar|gere|gerar|fa[cç]a|fazer|monte|montar|quero|vamos|pode|desenvolv[ae]|continue|continuar|retomar|editar|melhorar|reabrir|abrir|abra|est[uú]dio)\b/i.test(input.trim())||conversation.topic==='criação de jogo'||lastMeaningfulTurn(studioTurns)?.topic?.endsWith('do estúdio')){
@@ -200,67 +218,67 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
    return;
   }
  }
- if(toolCommand==='adaptive'){out.textContent=applyChatTrace(localStorage,input,'painel','Aprendizado adaptativo preparado. Informe correções e exemplos separados de validação; treine uma candidata sem substituir a rede atual.');nextModule('adaptive-plan','Abrir aprendizado adaptativo',async()=>{(await modules.get('adaptive-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='multifile'){out.textContent=applyChatTrace(localStorage,input,'painel','Análise conjunta preparada. Abra o painel, selecione os arquivos e informe projeto, revisão e pergunta. Revise o plano antes de executar.');nextModule('multifile-plan','Abrir análise multimodal',async()=>{(await modules.get('multifile-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='emulation'){const emu=input.match(/^\s*(?:jarvis[, ]+)?(?:diagnosticar recomp|emula[cç][aã]o)(?:\s*:\s*(.{1,500}))?\s*$/i);out.textContent=applyChatTrace(localStorage,input,'painel','Diagnóstico de emulação preparado. Consulte os tópicos técnicos ou informe revisão, cenário e log para classificar evidências; nenhuma causa é confirmada automaticamente.');nextModule('emu-diagnostic-run','Abrir diagnóstico de emulação',async()=>{(await modules.get('emu-diagnostic-run')).prepare(emu?.[1]||'');});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='openbot'){out.textContent=applyChatTrace(localStorage,input,'painel','Prepare uma tarefa para o agente externo. Informe revisão, arquivos e critérios. O Jarvis exporta o prompt/JSON e revisa o retorno, sem executar ou enviar automaticamente.');nextModule('openbot-plan','Abrir integração Open Bot',async()=>{(await modules.get('openbot-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='campaign'){out.textContent=applyChatTrace(localStorage,input,'painel','Campanha preparada. Configure fases, dificuldade e semente, revise e gere mapas e missões com conectividade validada.');nextModule('campaign-plan','Abrir gerador de campanhas',async()=>{(await modules.get('campaign-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='world3d'){out.textContent=applyChatTrace(localStorage,input,'painel','Protótipo 3D preparado. Configure mapa, cristais, qualidade e semente; revise antes de gerar.');nextModule('world3d-plan','Abrir criador de mundos 3D',async()=>{(await modules.get('world3d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='arena2d'){out.textContent=applyChatTrace(localStorage,input,'painel','Arena 2D preparada. Configure ondas, inimigos, dificuldade, vida e semente; revise o plano antes de gerar.');nextModule('arena2d-plan','Abrir criador de arenas 2D',async()=>{(await modules.get('arena2d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='gdd'){out.textContent=applyChatTrace(localStorage,input,'painel','Análise de GDD preparada. Cole ou carregue o documento, revise os trechos e selecione os requisitos para um rascunho de desenvolvimento.');nextModule('gdd-deep-run','Abrir interpretação de GDDs',async()=>{(await modules.get('gdd-deep-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='isolated'){out.textContent=applyChatTrace(localStorage,input,'painel','Ambiente de testes preparado. Abra o painel, informe uma função numérica ou booleana e os casos esperados. Nenhuma execução foi autorizada.');nextModule('isolated-run','Abrir ambiente de testes',async()=>{(await modules.get('isolated-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='correction'){out.textContent=applyChatTrace(localStorage,input,'painel','Carregue os módulos JavaScript e clique em Diagnosticar arquivos. Ao validar mudanças, o Jarvis compara as importações e sugere ajustes para possíveis renomeações. Nenhum arquivo é alterado.');nextModule('correction-run','Abrir correções de múltiplos arquivos',async()=>{(await modules.get('correction-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='component'){out.textContent=applyChatTrace(localStorage,input,'painel','Geração preparada. Escolha um modelo, nome, caminho e parâmetro. O código será validado sintaticamente; nenhuma alteração será aplicada ao projeto.');nextModule('component-run','Abrir geração de componentes',async()=>{(await modules.get('component-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='architecture'){out.textContent=applyChatTrace(localStorage,input,'painel','Mapeamento preparado. Selecione arquivos ou pasta JavaScript no painel; nenhum código será executado.');nextModule('architecture-run','Abrir mapa de arquitetura',async()=>{(await modules.get('architecture-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(toolCommand==='ast'){out.textContent=applyChatTrace(localStorage,input,'painel','Análise sintática preparada. Abra o painel e forneça código JavaScript. Nenhum código será executado.');nextModule('ast-run','Abrir análise AST',async()=>{(await modules.get('ast-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(toolCommand==='adaptive'){out.textContent=applyChatTrace(localStorage,input,'painel','Aprendizado adaptativo preparado. Informe correções e exemplos separados de validação; treine uma candidata sem substituir a rede atual.');nextModule('adaptive-plan','Abrir aprendizado adaptativo',async()=>{(await modules.get('adaptive-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='multifile'){out.textContent=applyChatTrace(localStorage,input,'painel','Análise conjunta preparada. Abra o painel, selecione os arquivos e informe projeto, revisão e pergunta. Revise o plano antes de executar.');nextModule('multifile-plan','Abrir análise multimodal',async()=>{(await modules.get('multifile-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='emulation'){const emu=input.match(/^\s*(?:jarvis[, ]+)?(?:diagnosticar recomp|emula[cç][aã]o)(?:\s*:\s*(.{1,500}))?\s*$/i);out.textContent=applyChatTrace(localStorage,input,'painel','Diagnóstico de emulação preparado. Consulte os tópicos técnicos ou informe revisão, cenário e log para classificar evidências; nenhuma causa é confirmada automaticamente.');nextModule('emu-diagnostic-run','Abrir diagnóstico de emulação',async()=>{(await modules.get('emu-diagnostic-run')).prepare(emu?.[1]||'');});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='openbot'){out.textContent=applyChatTrace(localStorage,input,'painel','Prepare uma tarefa para o agente externo. Informe revisão, arquivos e critérios. O Jarvis exporta o prompt/JSON e revisa o retorno, sem executar ou enviar automaticamente.');nextModule('openbot-plan','Abrir integração Open Bot',async()=>{(await modules.get('openbot-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='campaign'){out.textContent=applyChatTrace(localStorage,input,'painel','Campanha preparada. Configure fases, dificuldade e semente, revise e gere mapas e missões com conectividade validada.');nextModule('campaign-plan','Abrir gerador de campanhas',async()=>{(await modules.get('campaign-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='world3d'){out.textContent=applyChatTrace(localStorage,input,'painel','Protótipo 3D preparado. Configure mapa, cristais, qualidade e semente; revise antes de gerar.');nextModule('world3d-plan','Abrir criador de mundos 3D',async()=>{(await modules.get('world3d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='arena2d'){out.textContent=applyChatTrace(localStorage,input,'painel','Arena 2D preparada. Configure ondas, inimigos, dificuldade, vida e semente; revise o plano antes de gerar.');nextModule('arena2d-plan','Abrir criador de arenas 2D',async()=>{(await modules.get('arena2d-plan')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='gdd'){out.textContent=applyChatTrace(localStorage,input,'painel','Análise de GDD preparada. Cole ou carregue o documento, revise os trechos e selecione os requisitos para um rascunho de desenvolvimento.');nextModule('gdd-deep-run','Abrir interpretação de GDDs',async()=>{(await modules.get('gdd-deep-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='isolated'){out.textContent=applyChatTrace(localStorage,input,'painel','Ambiente de testes preparado. Abra o painel, informe uma função numérica ou booleana e os casos esperados. Nenhuma execução foi autorizada.');nextModule('isolated-run','Abrir ambiente de testes',async()=>{(await modules.get('isolated-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='correction'){out.textContent=applyChatTrace(localStorage,input,'painel','Carregue os módulos JavaScript e clique em Diagnosticar arquivos. Ao validar mudanças, o Jarvis compara as importações e sugere ajustes para possíveis renomeações. Nenhum arquivo é alterado.');nextModule('correction-run','Abrir correções de múltiplos arquivos',async()=>{(await modules.get('correction-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='component'){out.textContent=applyChatTrace(localStorage,input,'painel','Geração preparada. Escolha um modelo, nome, caminho e parâmetro. O código será validado sintaticamente; nenhuma alteração será aplicada ao projeto.');nextModule('component-run','Abrir geração de componentes',async()=>{(await modules.get('component-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='architecture'){out.textContent=applyChatTrace(localStorage,input,'painel','Mapeamento preparado. Selecione arquivos ou pasta JavaScript no painel; nenhum código será executado.');nextModule('architecture-run','Abrir mapa de arquitetura',async()=>{(await modules.get('architecture-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(toolCommand==='ast'){out.textContent=applyChatTrace(localStorage,input,'painel','Análise sintática preparada. Abra o painel e forneça código JavaScript. Nenhum código será executado.');nextModule('ast-run','Abrir análise AST',async()=>{(await modules.get('ast-run')).prepare();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
 
  const autonomyRequest=input.match(/^\s*(?:jarvis[, ]+)?autonomia\s*:\s*(.{1,100})$/i);
- if(autonomyRequest){const goal=autonomyRequest[1].trim();out.textContent='Objetivo preparado: '+goal+'\nSelecione o projeto ativo, missão e arquivo quando necessário. Revise e autorize o plano de análise. Nenhuma ação executada.';nextModule('supervise-plan','Abrir autonomia supervisionada',async()=>{(await modules.get('supervise-plan')).prepare(goal);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(autonomyRequest){const goal=autonomyRequest[1].trim();out.textContent='Objetivo preparado: '+goal+'\nSelecione o projeto ativo, missão e arquivo quando necessário. Revise e autorize o plano de análise. Nenhuma ação executada.';nextModule('supervise-plan','Abrir autonomia supervisionada',async()=>{(await modules.get('supervise-plan')).prepare(goal);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
 
  const dynamicRequest=input.match(/^\s*(?:jarvis[, ]+)?planejamento din[aâ]mico\s*:\s*(.{1,500})$/i);
- if(dynamicRequest){const goal=dynamicRequest[1].trim();out.textContent='Objetivo preparado: '+goal+'\nAbra o planejamento dinâmico para revisar tarefas, dependências e prioridades. Nenhuma execução foi autorizada.';nextModule('dynamic-create','Abrir planejamento dinâmico',async()=>{(await modules.get('dynamic-create')).prepare(goal);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(/^\s*(?:jarvis[, ]+)?andamento do plano(?: do projeto)?[.!?\s]*$/i.test(input)){const m=await import('./dynamic-plan.js'),p=m.readPlan(localStorage);let project=null;const scoped=/do projeto/i.test(input);if(scoped){const v=await import('./project-memory.js');project=v.validateProjects(JSON.parse(localStorage.getItem(v.PROJECT_KEY)||JSON.stringify(v.emptyProjects()))).active;if(!project)throw Error('Selecione um projeto ativo');}out.textContent=m.formatPlan(p?.project===project?p:null);nextModule('dynamic-create','Abrir planejamento',async()=>{$('dynamic-scope').value=scoped?'projeto':'geral';(await modules.get('dynamic-create')).refresh();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(dynamicRequest){const goal=dynamicRequest[1].trim();out.textContent='Objetivo preparado: '+goal+'\nAbra o planejamento dinâmico para revisar tarefas, dependências e prioridades. Nenhuma execução foi autorizada.';nextModule('dynamic-create','Abrir planejamento dinâmico',async()=>{(await modules.get('dynamic-create')).prepare(goal);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(/^\s*(?:jarvis[, ]+)?andamento do plano(?: do projeto)?[.!?\s]*$/i.test(input)){const m=await import('./dynamic-plan.js'),p=m.readPlan(localStorage);let project=null;const scoped=/do projeto/i.test(input);if(scoped){const v=await import('./project-memory.js');project=v.validateProjects(JSON.parse(localStorage.getItem(v.PROJECT_KEY)||JSON.stringify(v.emptyProjects()))).active;if(!project)throw Error('Selecione um projeto ativo');}out.textContent=m.formatPlan(p?.project===project?p:null);nextModule('dynamic-create','Abrir planejamento',async()=>{$('dynamic-scope').value=scoped?'projeto':'geral';(await modules.get('dynamic-create')).refresh();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
 
  if(/^\s*(?:jarvis[, ]+)?comparar solu[cç][oõ]es\s*:/i.test(input)){
- const m=await import('./solution-comparison.js'),req=m.comparisonRequest(input);if(req){out.textContent='Comparação preparada para: '+req.problem+'\nInforme de duas a seis alternativas, compatibilidade, evidências, notas e pesos no painel. Não inventarei medições.';nextModule('compare-run','Abrir comparação de soluções',async()=>{(await modules.get('compare-run')).prepare(req.problem);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ const m=await import('./solution-comparison.js'),req=m.comparisonRequest(input);if(req){out.textContent='Comparação preparada para: '+req.problem+'\nInforme de duas a seis alternativas, compatibilidade, evidências, notas e pesos no painel. Não inventarei medições.';nextModule('compare-run','Abrir comparação de soluções',async()=>{(await modules.get('compare-run')).prepare(req.problem);});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  }
 
  if(/^\s*(?:jarvis[, ]+)?investigar(?: do projeto)?\s*:/i.test(input)){
- const m=await import('./investigation.js'),req=m.investigationRequest(input);if(req){const r=m.investigate(req),prior=m.priorExperiences(localStorage,req.scope,req.problem);out.textContent=m.formatInvestigation(r,prior);nextModule('investigate-run','Abrir investigação',async()=>{$('investigate-scope').value=req.scope;$('investigate-category').value=req.symptom;$('investigate-problem').value=req.problem;$('investigate-revision').value='';(await modules.get('investigate-run')).refresh();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ const m=await import('./investigation.js'),req=m.investigationRequest(input);if(req){const r=m.investigate(req),prior=m.priorExperiences(localStorage,req.scope,req.problem);out.textContent=m.formatInvestigation(r,prior);nextModule('investigate-run','Abrir investigação',async()=>{$('investigate-scope').value=req.scope;$('investigate-category').value=req.symptom;$('investigate-problem').value=req.problem;$('investigate-revision').value='';(await modules.get('investigate-run')).refresh();});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  }
 
  const advancedRequest=input.match(/^\s*(?:jarvis[, ]+)?l[oó]gica( do projeto)?\s*:\s*(.+)$/i);
- if(advancedRequest){const m=await import('./advanced-logic.js'),scope=advancedRequest[1]?'projeto':'geral',goal=advancedRequest[2].trim();out.textContent=m.formatLogic(m.reasonAdvanced(m.logicContext(localStorage,data,scope),goal));nextModule('logic-run','Abrir raciocínio lógico',()=>{$('logic-scope').value=scope;$('logic-goal').value=goal;$('logic-rules').value='';$('logic-assumptions').value='';$('logic-revision').value='';$('logic-result').textContent='';$('logic-detail').textContent='';});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(advancedRequest){const m=await import('./advanced-logic.js'),scope=advancedRequest[1]?'projeto':'geral',goal=advancedRequest[2].trim();out.textContent=m.formatLogic(m.reasonAdvanced(m.logicContext(localStorage,data,scope),goal));nextModule('logic-run','Abrir raciocínio lógico',()=>{$('logic-scope').value=scope;$('logic-goal').value=goal;$('logic-rules').value='';$('logic-assumptions').value='';$('logic-revision').value='';$('logic-result').textContent='';$('logic-detail').textContent='';});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
 
  if(/^\s*(?:jarvis[, ]+)?revisar conhecimentos(?: do projeto)?[.!?\s]*$/i.test(input)){
- const m=await import('./knowledge-review.js'),scope=/do projeto/i.test(input)?'projeto':'geral';out.textContent=m.formatReview(m.auditKnowledge(m.readReviewContext(localStorage),scope),m.readReviews(localStorage));nextModule('review-run','Abrir revisão de conhecimentos',()=>{$('review-scope').value=scope;});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;
+ const m=await import('./knowledge-review.js'),scope=/do projeto/i.test(input)?'projeto':'geral';out.textContent=m.formatReview(m.auditKnowledge(m.readReviewContext(localStorage),scope),m.readReviews(localStorage));nextModule('review-run','Abrir revisão de conhecimentos',()=>{$('review-scope').value=scope;});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;
  }
  if(/^\s*(?:jarvis[, ]+)?(?:o que (?:podemos|dever[ií]amos) tentar|qual tentativa voc[eê] recomenda|o que recomenda testar)\b/i.test(input)){
  const m=await import('./experience-recommendations.js'),req=m.recommendationRequest(input);
- if(req){out.textContent=m.queryRecommendations(localStorage,req.scope,req.query);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(req){out.textContent=m.queryRecommendations(localStorage,req.scope,req.query);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  }
  if(/^\s*(?:jarvis[, ]+)?(?:o que (?:j[aá] )?tentamos|quais (?:foram as )?tentativas|o que aprendemos com os testes)\b/i.test(input)){
  const m=await import('./experience-retrieval.js'),req=m.experienceRequest(input);
- if(req){out.textContent=m.queryExperience(localStorage,req.scope,req.query);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(req){out.textContent=m.queryExperience(localStorage,req.scope,req.query);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  }
- if(/^\s*(?:jarvis[, ]+)?experi[eê]ncias do chat[.!?\s]*$/i.test(input)){out.textContent=listChatTraces(localStorage);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(/^\s*(?:jarvis[, ]+)?experi[eê]ncias do chat[.!?\s]*$/i.test(input)){out.textContent=listChatTraces(localStorage);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  if(/^\s*(?:jarvis[, ]+)?(?:experi[eê]ncias|li[cç][oõ]es)(?:\s|:)/i.test(input)){
  const m=await import('./lessons.js'),req=m.lessonRequest(input);
- if(req){const v=await import('./lessons-view.js'),project=v.lessonProject(localStorage,req.project);out.textContent=m.formatLessons(m.recallLessons(m.readLessons(localStorage),project,req.query));conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(req){const v=await import('./lessons-view.js'),project=v.lessonProject(localStorage,req.project);out.textContent=m.formatLessons(m.recallLessons(m.readLessons(localStorage),project,req.query));conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  }
  if(/^\s*(?:jarvis[, ]+)?associa[cç][oõ]es(?:\s|:)/i.test(input)){
  const m=await import('./knowledge-links.js'),req=m.associationRequest(input);
- if(req){const answer=m.formatAssociations(m.exploreAssociations(m.readAssociationContext(localStorage,req.scope),req.query));out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();e.target.reset();return;}
+ if(req){const answer=m.formatAssociations(m.exploreAssociations(m.readAssociationContext(localStorage,req.scope),req.query));out.textContent=answer;conversation.remember(input,{kind:'tool'},answer);showConversation();finishInput();return;}
  }
  if(/^\s*(?:jarvis[, ]+)?mem[oó]ria(?:\s|:)/i.test(input)){
  const {answerMemory}=await import('./chat-lanes.js');
  const memoryAnswer=await answerMemory(input,{storage:localStorage,turns:conversation.turns});
- if(memoryAnswer){out.textContent=applyChatTrace(localStorage,input,'memória',memoryAnswer);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(memoryAnswer){out.textContent=applyChatTrace(localStorage,input,'memória',memoryAnswer);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  }
  function reply(text,topic=null,sequence=null){
  out.textContent=text;
  conversation.remember(input,{kind:topic?'knowledge':'tool',goal:topic,sequence},text);
- showConversation();e.target.reset();
+ showConversation();finishInput();
  }
  if(/^\s*(?:jarvis[, ]+)?(?:o que falta aprender|quais (?:são|sao) suas lacunas|escola de aprendizado cont[ií]nuo)[.!?\s]*$/i.test(input)){reply(learningGaps.report());return;}
  if(correctionRequest(input)){
@@ -322,7 +340,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
    const better=await studyAnswer(query,null,true);
    if(better){showStudyResult(better);return;}
   }
-  if(result){reply(result.text,result.topic);return;}
+  if(result){showStudyResult({...result,options:result.choices});return;}
  }
  if(/(?:fps|textura|par[aâ]metros)/i.test(input)&&input.length<=180&&/\d/.test(input)){
   const {studyCalculation}=await import('./study-calculations.js');
@@ -344,17 +362,29 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
    b.type='button';b.textContent=title;
    b.onclick=()=>{
     if(chatBusy)return;
+    if($('message').value.trim()||chatFiles.hasFile()){ $('message').focus();return; }
     $('message').value='Buscar aula sobre '+title;
     $('chat').requestSubmit();
    };
    root.append(b);
   }
   root.hidden=false;
+  root.scrollIntoView({block:'nearest'});
  }
  if(/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:busca neural|pesquisa neural|estudar|quero estudar|assuntos relacionados|compare|comparar|(?:qual )?(?:a )?diferen[cç]a entre)\b/i.test(input)){
   const {studyAnswer}=await import('./study-service.js');
   const result=await studyAnswer(input,previousTurn);
   if(result){showStudyResult(result);return;}
+ }
+ const activeTurn=previousTurn?.topic===conversation.topic?previousTurn:null;
+ const guide=guideChat(input,activeTurn);
+ if(guide&&!reviewedReplies.match(input)&&!reviewedReplies.context(input,conversation.turns)){
+  reply(guide.text,guide.topic);return;
+ }
+ if(activeTurn&&!activeTurn.sequence&&/^(?:n[aã]o entendi|n entendi|explica mais f[aá]cil|pode simplificar|explica de (?:um jeito|forma) mais simples|resuma isso|em poucas palavras|explica como se eu fosse iniciante)[.!? ]*$/i.test(input.trim())){
+  const {directStudy}=await import('./conversation-search.js');
+  const simpler=directStudy(input,activeTurn);
+  if(simpler){reply(simpler.text,simpler.topic);return;}
  }
  const guided=await dialogueSequence(input,previousTurn?.sequence);
  if(guided){reply(guided.text,guided.topic,guided.sequence);return;}
@@ -363,8 +393,8 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
   const result=lessonFollowup(input,conversation);
   if(result){reply(result.text,result.topic);return;}
  }
- const social=socialIntent(input);
- if(social){const reply=socialReply(social,dashboard.getProfile(),conversation.turns);if(reply){out.textContent=reply.text;conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}}
+ const social=chatKind;
+ if(social){const reply=socialReply(social,dashboard.getProfile(),conversation.turns);if(reply){out.textContent=reply.text;conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}}
  const simple=basicDialogue(input);
  if(simple?.kind==='calculation'){reply(simple.text);return;}
  const previousTopic=previousTurn?.topic;
@@ -372,16 +402,16 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(followup){reply(followup.text,followup.topic);return;}
  const correction=previousTopic&&await dialogueCorrection(input);
  if(correction){reply(correction.text,correction.topic);return;}
- const previous=conversation.turns.at(-1)?.input||'';const daily=dailyPlan(input,dailyPlan(previous));if(daily.length){let weather='';if(daily.some(k=>['greeting','weather'].includes(k))&&routine.city)try{weather=await localWeather(routine.city);}catch{weather='Clima indisponível no momento.';}out.textContent=dailyCombined(daily,{name:dashboard.getProfile().name,tasks:routine.tasks,weather});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ const previous=conversation.turns.at(-1)?.input||'';const daily=dailyPlan(input,dailyPlan(previous));if(daily.length){let weather='';if(daily.some(k=>['greeting','weather'].includes(k))&&routine.city)try{weather=await localWeather(routine.city);}catch{weather='Clima indisponível no momento.';}out.textContent=dailyCombined(daily,{name:dashboard.getProfile().name,tasks:routine.tasks,weather});conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  const gameJob=gameLane(input);
- if(gameJob){out.textContent=applyChatTrace(localStorage,input,'protótipo',(await modules.get(gameJob.module)).prepareFromChat());nextModule(gameJob.module,gameJob.label);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Para estudar, experimente “Passo a passo de LOD até KTX2” e diga “continua”. Para mudar de linguagem, tente “Buscar aula sobre game loop Java” e depois “E em Rust?”. Para comparar medições, escreva “Antes 30 FPS e 800 draw calls, depois 45 FPS e 400 draw calls”. Trabalho com regras e dados locais e posso errar.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(/^\s*gameforge\s*:/i.test(input)){out.textContent=(await modules.get('forge-file')).prepareFromChat();nextModule('forge-file','Abrir integração GameForge');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(/^\s*agentes?\s*:/i.test(input)){out.textContent=(await modules.get('agent-mission')).prepareFromChat(input.replace(/^\s*agentes?\s*:/i,'').trim());nextModule('agent-mission','Abrir missão');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(/^\s*racioc[ií]nio\s*:/i.test(input)){out.textContent=(await modules.get('reason-goal')).query(input.replace(/^\s*racioc[ií]nio\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
- if(/^\s*projeto\s*:/i.test(input)){out.textContent=(await modules.get('project-select')).query(input.replace(/^\s*projeto\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(gameJob){out.textContent=applyChatTrace(localStorage,input,'protótipo',(await modules.get(gameJob.module)).prepareFromChat());nextModule(gameJob.module,gameJob.label);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(/^\s*(?:o que voc[eê] pode fazer|como funciona|ajuda|quais s[aã]o suas capacidades)[?!\.\s]*$/i.test(input)){out.textContent='Posso consultar fatos e regras, pesquisar conhecimentos de projetos, preparar auditorias de código, analisar arquivos e organizar missões de agentes. Use projeto: desempenho, raciocínio: candidato a teste de lod, agentes: desempenho, tarefa: converter para webp ou gameforge: analisar. Para estudar, experimente “Passo a passo de LOD até KTX2” e diga “continua”. Para mudar de linguagem, tente “Buscar aula sobre game loop Java” e depois “E em Rust?”. Para comparar medições, escreva “Antes 30 FPS e 800 draw calls, depois 45 FPS e 400 draw calls”. Trabalho com regras e dados locais e posso errar.';conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(/^\s*gameforge\s*:/i.test(input)){out.textContent=(await modules.get('forge-file')).prepareFromChat();nextModule('forge-file','Abrir integração GameForge');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(/^\s*agentes?\s*:/i.test(input)){out.textContent=(await modules.get('agent-mission')).prepareFromChat(input.replace(/^\s*agentes?\s*:/i,'').trim());nextModule('agent-mission','Abrir missão');conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(/^\s*racioc[ií]nio\s*:/i.test(input)){out.textContent=(await modules.get('reason-goal')).query(input.replace(/^\s*racioc[ií]nio\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
+ if(/^\s*projeto\s*:/i.test(input)){out.textContent=(await modules.get('project-select')).query(input.replace(/^\s*projeto\s*:/i,'').trim());conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  const fileJob=fileLane(input);
- if(fileJob){out.textContent=applyChatTrace(localStorage,input,'arquivos',(await modules.get(fileJob.module)).prepareFromChat(fileJob.command));nextModule(fileJob.module,fileJob.label);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
+ if(fileJob){out.textContent=applyChatTrace(localStorage,input,'arquivos',(await modules.get(fileJob.module)).prepareFromChat(fileJob.command));nextModule(fileJob.module,fileJob.label);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  // CP54: assemble evidence from bounded, typed sources. Project retrieval is opt-in by question.
  async function contextualAnswer(query,{mode='normal',projectRequested=false}={}){
  const {composeContextual}=await import('./response-composer.js'),{searchTechnical}=await import('./technical-library.js');
@@ -393,7 +423,12 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  const technical=[...searchBorrowed(query),...searchTechnical(query)];let related='';
  if(!technical.length&&mode!=='sources'&&localStorage.getItem('jarvis-embedding-suggestions-v1')==='true'){try{const {approximateTechnical,formatRelated}=await import('./word-embeddings.js');related=formatRelated(approximateTechnical(query));}catch{}}
  const result=composeContextual(query,{mode,technical,related,facts,memoryFacts:data.facts,documents:q?documents.matches(q):[],multimodal:observations,reviewed:reviewedReplies.exact(input),project,projectRequested});
- if(!projectRequested)learningGaps.observe(input,result);
+ if(!projectRequested){
+  learningGaps.observe(input,result);
+  if(!result.sources.length&&result.review.status!=='conflict'&&input.length<=500&&!unsafeAction(input)&&!/[;:\r\n]/.test(input)){
+   nextModule('message','Ensinar uma resposta',()=>reviewedReplies.prepareCorrection({input}));
+  }
+ }
  return result.text;
  }
  // CP2: recover context only from recorded knowledge turns in this chat.
@@ -404,7 +439,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  const answer=await contextualAnswer(continuity.query,{mode:continuity.mode});
  reply(styleReply((continuity.resume?'Retomando o assunto anterior:\n\n':'')+answer,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),continuity.query);
  }else if(continuity.kind==='clarify'){
- out.textContent=continuity.text;conversation.remember(input,{kind:'clarify'},out.textContent);showConversation();e.target.reset();
+ out.textContent=continuity.text;conversation.remember(input,{kind:'clarify'},out.textContent);showConversation();finishInput();
  }else reply(continuity.text);
  return;
  }
@@ -420,7 +455,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(!wasKnowledge){const {parseComplexQuestion}=await import('./complex-question.js');wasKnowledge=!!parseComplexQuestion(last.input);}
  if(!wasKnowledge){const previous=contextualRequest(last.input,{topic:conversation.topic,lastInput:last.input,wasKnowledge:true});wasKnowledge=!!previous?.query&&last.answer.includes('Informações recuperadas localmente');}}
  const request=contextualRequest(input,{topic:conversation.topic,lastInput:last?.input||'',wasKnowledge});
- if(request){out.textContent=styleReply(request.clarify||await contextualAnswer(request.query,{mode:request.mode,projectRequested:request.project}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,request.clarify?{kind:'clarify'}:{kind:'knowledge',goal:request.query},out.textContent);showConversation();e.target.reset();return;}
+ if(request){out.textContent=styleReply(request.clarify||await contextualAnswer(request.query,{mode:request.mode,projectRequested:request.project}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,request.clarify?{kind:'clarify'}:{kind:'knowledge',goal:request.query},out.textContent);showConversation();finishInput();return;}
  }
 
  const first=conversationalRoute(input,{topic:conversation.topic});
@@ -437,12 +472,12 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  reply(styleReply('Sobre '+topic+'\n\n'+reviewed,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),topic);
  return;
  }
+ if(simple){reply(simple.text,simple.topic);return;}
  if(['none','knowledge'].includes(first.kind)){
  const {answerCurriculum}=await import('./chat-lanes.js');
  const lesson=await answerCurriculum(input);
  if(lesson){reply(applyChatTrace(localStorage,input,'aula',lesson.text),lesson.topic);return;}
  }
- if(simple){reply(simple.text,simple.topic);return;}
 
  if(['none','knowledge'].includes(first.kind)){
  const {parseLanguageQuestion,answerLanguageQuestion}=await import('./language-question.js');
@@ -450,29 +485,37 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(language){reply(styleReply(language.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer}),language.topic);return;}
  }
  const complexCandidate=/\b(?:compare|diferen[cç]a|como|por qu[eê]|porque|causa|causas|explique|explica|o que|oq|o q|melhor|compara[cç][aã]o)\b/i.test(input);
- if(complexCandidate){const {parseComplexQuestion,answerComplexQuestion}=await import('./complex-question.js');const complex=parseComplexQuestion(input);if(complex){const result=answerComplexQuestion(complex,{localLookup:q=>retrieveFacts(data,q,2).map(x=>x.text+' ['+x.source+']').join('; ')});if(result){out.textContent=styleReply(result.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:result.topic},out.textContent);showConversation();e.target.reset();return;}}}
+ if(complexCandidate){const {parseComplexQuestion,answerComplexQuestion}=await import('./complex-question.js');const complex=parseComplexQuestion(input);if(complex){const result=answerComplexQuestion(complex,{localLookup:q=>retrieveFacts(data,q,2).map(x=>x.text+' ['+x.source+']').join('; ')});if(result){out.textContent=styleReply(result.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:result.topic},out.textContent);showConversation();finishInput();return;}}}
 
  if(['none','knowledge'].includes(first.kind)){
  const {parseReasoningSchool,answerReasoningSchool}=await import('./reasoning-school.js');const reasoning=answerReasoningSchool(parseReasoningSchool(input));
- if(reasoning){out.textContent=styleReply(reasoning.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:reasoning.topic},out.textContent);showConversation();e.target.reset();return;}
+ if(reasoning){out.textContent=styleReply(reasoning.text,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:reasoning.topic},out.textContent);showConversation();finishInput();return;}
  }
  if(['none','knowledge'].includes(first.kind)){
  if(intent.kind!=='clarify'&&/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:como|por que|me explica|quero aprender|quero entender|me ensina|me ensine)\s/i.test(input)){
   const {lessonSearchReply}=await import('./lesson-search.js');
   const result=lessonSearchReply(input);
-  if(result){reply(result.text,result.topic);return;}
+  if(result){showStudyResult({...result,options:result.choices});return;}
  }
- if(intent.kind!=='clarify'&&/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:como|por que|porque|me explica|quero aprender|quero entender|o que [eé]|oq [eé]|aula sobre|me ensine sobre)\s/i.test(input)){
-  const {studyAnswer}=await import('./study-service.js');
+ if(intent.kind!=='clarify'&&input.length<=260){
   const query=first.query||input;
+  const natural=/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:como|por que|porque|me explica|quero aprender|quero entender|o que [eé]|oq [eé]|aula sobre|me ensine sobre)\s/i.test(input);
   const {searchTechnical}=await import('./technical-library.js');
   const {searchBorrowed}=await import('./borrowed-knowledge.js');
-  const preserve=(first.kind==='knowledge'&&(searchTechnical(query).length||searchBorrowed(query).length))||searchBorrowed(query).length||retrieveFacts(data,query,1).length;
-  const suggestion=preserve?null:await studyAnswer(input,previousTurn);
-  if(suggestion){showStudyResult(suggestion);return;}
+  const preserve=(first.kind==='knowledge'&&searchTechnical(query).length)||searchBorrowed(query).length||retrieveFacts(data,query,1).length;
+  if(!preserve){
+   const {directStudy}=await import('./conversation-search.js');
+   const direct=directStudy(input,activeTurn);
+   if(direct){reply(direct.text,direct.topic);return;}
+   if(natural){
+    const {studyAnswer}=await import('./study-service.js');
+    const suggestion=await studyAnswer(input,previousTurn);
+    if(suggestion){showStudyResult(suggestion);return;}
+   }
+  }
  }
  const {schoolQuestion}=await import('./question-school.js'),school=schoolQuestion(input);
- if(school&&(school.mode!=='normal'||first.kind==='none')){out.textContent=styleReply(await contextualAnswer(school.query,{mode:school.mode}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:school.query},out.textContent);showConversation();e.target.reset();return;}
+ if(school&&(school.mode!=='normal'||first.kind==='none')){out.textContent=styleReply(await contextualAnswer(school.query,{mode:school.mode}),dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,{kind:'knowledge',goal:school.query},out.textContent);showConversation();finishInput();return;}
  }
  let route=first;
  if(first.kind==='none'&&(intent.kind==='unknown'||(intent.kind==='query'&&/\?\s*$/.test(input)&&! /^(?:é verdade que|e verdade que|consulte|verifique se|por que|porque|como sabe que|voc[eê] sabe se)\s/i.test(input.trim())))){const {parseWorkflow}=await import('./workflow.js');route=conversationalRoute(input,{topic:conversation.topic,parseWorkflow});}
@@ -489,18 +532,18 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true
  if(answer===null&&route.kind==='none'&&intent.kind==='unknown'&&input.length<=500&&/\b(?:arquivo|arquivos|imagem|foto|documento|pdf|zip|asset|assets|c[oó]digo|script|scripts|modelo|malha|v[ií]deo|[aá]udio|planilha|textura|texturas|glb|gltf|webp|png|jpeg|csv|xlsx|docx|txt|pptx|wav)\b/i.test(input)&&(localStorage.getItem('jarvis-intent-v1')||localStorage.getItem('jarvis-intent-v2')||localStorage.getItem('jarvis-intent-deep-v1'))){
  try{const neural=await modules.get('intent-status'),suggestion=neuralSuggestion(input,neural.resolve(input));if(suggestion){answer='Minha rede neural sugere a intenção “'+suggestion.label+'”. A previsão pode estar errada. Se for isso que você quer, abra a ferramenta, confira o arquivo e revise o plano. Nada foi executado.';nextModule('tool-command','Revisar sugestão neural',async()=>{const m=await modules.get('tool-command');const message=m.prepareFromChat(suggestion.command);if(!message.startsWith('Comando preparado'))throw Error(message);});}}catch{}
  }
- if(answer!==null){out.textContent=styleReply(answer,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,remember,out.textContent);showConversation();e.target.reset();return;}
+ if(answer!==null){out.textContent=styleReply(answer,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});conversation.remember(input,remember,out.textContent);showConversation();finishInput();return;}
  }
  
  if(intent.kind==='fact'||intent.kind==='rule'){
  const next=intent.kind==='fact'?{facts:[intent.fact],rules:[]}:{facts:[],rules:[{premises:intent.premises,conclusion:intent.conclusion}]};
- if(!confirm('Salvar conhecimento? '+JSON.stringify(next))){out.textContent='Ensino cancelado.';conversation.remember(input,intent,out.textContent,false);showConversation();return;}
+ if(!confirm('Salvar conhecimento? '+JSON.stringify(next))){if(!field.value)field.value=input;out.textContent='Ensino cancelado.';conversation.remember(input,intent,out.textContent,false);showConversation();return;}
  commit(merge(data,next));out.textContent='Aprendi e salvei o conhecimento.';
  }else if(intent.kind==='query'){const r=assess(data,intent.goal,{answer:()=>conversation.answer(data,intent),related:semantic.suggest,documents:documents.suggest});out.textContent=r.answer+(r.related?'\nConceitos relacionados (não são prova): '+r.related:'')+(r.documents?'\nTrechos relacionados (não são prova):\n'+r.documents:'');}else out.textContent=conversation.answer(data,intent);
  if(intent.kind==='query'){let sources='';try{if(localStorage.getItem('jarvis-multimodal-v1'))sources=(await modules.get('multi-modality')).suggest(intent.goal);}catch{}if(sources)out.textContent+='\n\nObservações multimodais relacionadas (não são prova):\n'+sources;}
  out.textContent=styleReply(out.textContent,dashboard.getProfile(),{previous:conversation.turns.at(-1)?.answer});
- conversation.remember(input,intent,out.textContent);showConversation();e.target.reset();
- }catch(err){out.textContent='Não foi possível concluir: '+err.message;conversation.remember(input,{kind:'unknown'},out.textContent,false);showConversation();}finally{chatBusy=false;chatUI.setBusy(false);chatFiles.setBusy(false);chatUI.save();voiceUI?.refresh();voiceUI?.onReply(out.textContent);}};
+ conversation.remember(input,intent,out.textContent);showConversation();finishInput();
+ }catch(err){if(!field.value)field.value=input;out.textContent='Não foi possível concluir: '+err.message;conversation.remember(input,{kind:'unknown'},out.textContent,false);showConversation();}finally{chatBusy=false;chatUI.setBusy(false);chatFiles.setBusy(false);chatUI.save();voiceUI?.refresh();voiceUI?.onReply(out.textContent);}};
 showConversation();
 render();
 

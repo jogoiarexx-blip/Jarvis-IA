@@ -135,7 +135,8 @@ export function mountParticles(){
  const work=el('chat-working'),quality=el('particle-quality'),motion=matchMedia('(prefers-reduced-motion: reduce)');
  const section=home.closest('section');
  let canvas,render,visible=false,raf=0,at=0,t=0,turn=0,hit=0,pulse=0,spin=0,ear=0;
- let n=MAX_POINTS,frames=0,elapsed=0,lastShift=0,webgl=false;
+ const initial=matchMedia("(max-width: 760px)").matches||navigator.hardwareConcurrency<=4?62500:250000;
+ let n=initial,frames=0,elapsed=0,lastShift=0,webgl=false;
  function init(){
   canvas=document.createElement('canvas');root.replaceChildren(canvas);
   try{render=gpu(canvas);}catch{render=null;}
@@ -175,7 +176,7 @@ export function mountParticles(){
     elapsed=frames=0;
    }
   }
-  const count=webgl?(quality.value==='max'?MAX_POINTS:quality.value==='eco'?62500:n):4600;
+  const count=webgl?(quality.value==='max'?MAX_POINTS:quality.value==='eco'?62500:thinking||still?Math.min(62500,n):n):4600;
   const side=webgl?(count>250000?768:count>62500?512:360):420;
   if(canvas.width!==side)canvas.width=canvas.height=side;
   const rate=Number(el('voice-rate').value)||1;
@@ -214,7 +215,7 @@ export function mountParticles(){
  }catch{}
  quality.onchange=()=>{
   try{localStorage.setItem('jarvis-particles',quality.value);}catch{}
-  n=MAX_POINTS;restart();
+  n=initial;restart();
  };
  const changes=new MutationObserver(position);
  for(const node of [section,panel,work,home])changes.observe(node,{attributes:true,attributeFilter:['hidden']});

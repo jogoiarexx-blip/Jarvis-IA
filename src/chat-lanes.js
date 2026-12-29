@@ -15,8 +15,10 @@ const lanes=[
  ['programming-lessons.js','lessonRequest','answerLesson']
 ];
 export async function answerCurriculum(input){
- for(const [file,ask,answer] of lanes){
-  const mod=await import('./'+file);
+ // Start independent imports together, retaining the catalog priority.
+ const modules=await Promise.all(lanes.map(([file])=>import('./'+file)));
+ for(const [i,[,ask,answer]] of lanes.entries()){
+  const mod=modules[i];
   const result=mod[answer](mod[ask](input));
   if(result)return result;
  }

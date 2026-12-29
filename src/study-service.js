@@ -21,6 +21,7 @@ export function info(){
 }
 export function reset(){
  active=null;
+ lexical=null;
  busy?.cancel();
  update(info());
 }
@@ -59,6 +60,16 @@ export async function search(q){
  const {index,model}=await ready();
  return rank(q,index,model);
 }
+let lexical;
+export function quickSearch(query){
+ if(!safeQuestion(query))return [];
+ let personal;
+ try{personal=examples();}catch{personal=[];}
+ const key=JSON.stringify(personal);
+ if(active?.key===key)return rank(query,active.index,active.model);
+ if(lexical?.key!==key)lexical={key,index:buildIndex(personal)};
+ return rank(query,lexical.index,null);
+}
 export async function studyAnswer(input,prior,explicit=false){
  if(typeof input!=='string'||input.length>260)return null;
  const q=input.trim().replace(/^(?:jarvis|jarves)[, ]+/i,'');
@@ -73,7 +84,12 @@ export async function studyAnswer(input,prior,explicit=false){
  const exact=lessonSearchReply('Buscar aula sobre '+query);
  if(forced&&exact?.topic&&exact.topic.toLowerCase()===query.toLowerCase())return exact;
  try{
-  const list=await search(query);
+  const list=forced||explicit?await search(query):quickSearch(query);
+  if(!forced&&!explicit&&list.length&&!list[0].signal&&!list[0].exact&&!list[0].personal){
+   const options=list.filter(x=>x.coverage>=.6&&x.anchors>=1&&!x.identifierOnly).map(x=>x.lesson.title);
+   if(!options.length)return null;
+   return {topic:null,options,text:'Encontrei estes temas na biblioteca. Qual deles combina com sua dúvida?\n'+options.map(x=>'• '+x).join('\n')};
+  }
   const result=answerFor(list);
   if(result&&(forced||explicit||list[0].personal||list[0].exact||list[0].coverage>=.5&&list[0].signal>=2.5))return result;
  }catch{

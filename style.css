@@ -181,3 +181,27 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
  .time-card,.time-card *{color:#000!important;background:white!important;color-scheme:light!important;font-size:10pt!important;position:static!important}
  .time-card table{border-spacing:0!important}.time-card td,.time-card input{line-height:1.1!important;margin:0!important;padding:0!important;border:0!important;height:auto!important;min-height:0!important}
 }
+
+/* Conversa com teclado virtual, textos longos e sugestões de estudo */
+.chat-starters,.chat-next{display:flex;gap:8px;flex-wrap:wrap;max-width:100%}
+.chat-starters{justify-content:center;margin-top:20px}
+.chat-starters button,.chat-next button{margin:0;padding:9px 14px;min-height:42px;border-radius:18px;background:#142a36;color:#b9ecf0;border:1px solid #285263;font-size:.89rem;font-weight:500}
+.chat-starters button:hover,.chat-next button:hover{background:#20414f;border-color:#67e8f9}
+.chat-message,.chat-next>*{min-width:0;overflow-wrap:anywhere;flex-shrink:0}
+.chat-message>div,.chat-message.user-message{white-space:pre-wrap;line-height:1.55}
+.chat-composer:focus-within{border-color:#5399a5}
+.chat-composer textarea{font-size:16px;field-sizing:content}
+.chat-scroll{overflow-anchor:none}
+.chat-welcome{flex:1 0 auto}
+@media(max-width:760px){
+ .chat-starters{margin-top:14px;gap:6px}
+ .chat-starters button{font-size:.82rem;padding:8px 11px}
+ .chat-composer .icon-button{min-width:44px;min-height:44px}
+ .chat-welcome #core{width:min(220px,28dvh,60vw)}
+}
+@media(max-height:520px){
+ .chat-welcome #core{width:78px}
+ .chat-welcome p,.chat-welcome .chat-starters{display:none}
+ .chat-composer textarea{max-height:20dvh}
+ .workspace-header{height:48px;flex-basis:48px}
+}

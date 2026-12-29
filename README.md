@@ -2,6 +2,10 @@
 
 **Versão candidata 0.8.2-beta.1 — linguagem.** Assistente técnico local, com regras, memória, classificadores neurais treináveis e ferramentas supervisionadas. [Notas da Beta](VALIDACAO-V4.md) · [Roadmap de maturidade](ROADMAP-BETA.md) · [Auditoria CP89](AUDITORIA-V4.md) · [Roadmap](ROADMAP.md). A aprovação do CI desta revisão e a publicação no Pages devem ser verificadas separadamente.
 
+### Tutoria conversacional — exercício, orientação e conferência
+
+Em **Conversar com JARVIS**, experimente “Quero aprender sobre LOD” (ou um título/alias conhecido), “Me passa um exercício”, “Me dá uma dica” e “Como confiro?”. O Jarvis usa a aula local em contexto, mantém a progressão de “Próxima” e apresenta o critério da solução com sua referência. A conferência é uma orientação para autoavaliação, não correção automática de respostas abertas ou execução de código. Títulos exatos não dependem do treino neural; consultas incertas mantêm os limites anteriores. Sem nova API de IA, modelo pré-treinado ou alteração de armazenamento.
+
 ## Histórico da V1.0
 Protótipo independente de IA simbólica e laboratórios neurais próprios. Abra o GitHub Pages ou sirva a raiz por HTTP local. Execute `npm test` com Node 22. Ensine fatos e regras, consulte a memória, importe TXT/MD/JSON e combine ações autorizadas. Exporte backup antes de restaurar. Dados locais não sincronizam entre dispositivos. Voz pode usar serviços do navegador; GitHub usa token temporário. Não é um modelo de linguagem geral, não gera código autonomamente. OCR experimental para imagens disponível no CP25; PDF digitalizado pendente. Veja ARCHITECTURE.md e ROADMAP.md.
 

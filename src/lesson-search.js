@@ -92,13 +92,14 @@ export function lessonSearchReply(input){
  if(typeof input!=='string'||input.length>240||/[\r\n;<>"()]/.test(input)||unsafeAction(input))return null;
  const q=normalize(input).replace(/^(?:jarvis|jarves)[, ]+/,'');
  const explicit=q.match(/^(?:buscar|buscar por|procurar|pesquisar) (?:aulas?|licoes|licao)(?: sobre| de)? (.+)$/);
- const natural=q.match(/^(?:como|por que|me explica|quero aprender|quero entender) (.+)$/);
+ const natural=q.match(/^(?:como|por que|me explica|quero aprender|quero entender|me ensina|me ensine)(?: sobre)? (.+)$/);
  if(!explicit&&!natural)return null;
  const results=searchLessons((explicit||natural)[1]);
  const [top,next]=results;
  if(q.includes(":")&&!top?.exact)return null;
  if(!top)return explicit?{topic:null,text:'Não encontrei uma aula com esses termos. Tente o nome do conceito ou da linguagem.'}:null;
- if(!explicit&&!top.confident)return null;
+ // Exact titles/aliases are strong evidence even when the subject is a single token.
+ if(!explicit&&!top.exact&&!top.confident)return null;
  if(next&&next.score>=top.score*0.8){
   const choices=results.filter(x=>x.score>=top.score*0.8).map(x=>x.lesson.title);
   const options=choices.map(title=>'• Buscar aula sobre '+title);

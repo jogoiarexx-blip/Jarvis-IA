@@ -28,6 +28,11 @@ function request(input){
  if(/^(?:me )?(?:explica|explique) melhor(?: isso)?$|^(?:detalha mais|me conta mais)$/.test(s))return 'details';
  if(/^(?:e )?como (?:eu )?(?:aplico|aplicar|uso|usar|implemento|implementar) (?:isso )?(?:no|em) (?:meu |um )?(?:jogo|game|projeto)$/.test(s))return 'practice';
  if(/^(?:me )?(?:da|de|mostre|mostra) (?:um )?exemplo(?: disso| de codigo)?$/.test(s))return 'example';
+ // Explicit tutoring turns use the active lesson, never invent grading or an answer.
+ if(/^(?:(?:me )?(?:da|de|passe|passa|mostre|mostra|proponha) (?:um )?exercicio|quero (?:um )?exercicio|vamos praticar|qual (?:e )?o exercicio)(?: (?:desta aula|sobre isso))?$/.test(s))return 'exercise';
+ if(/^(?:(?:me )?(?:da|de|mostre|mostra) (?:uma )?dica|preciso de uma dica|qual (?:e )?a dica)(?: (?:do exercicio|sobre isso))?$/.test(s))return 'hint';
+ if(/^(?:como (?:eu )?(?:confiro|conferir|verifico|verificar) (?:minha resposta|o resultado|o exercicio)|como (?:confiro|conferir|verifico|verificar)|qual (?:e )?a resposta(?: (?:correta|esperada|do exercicio))?|mostre (?:a )?resposta(?: esperada)?|como saber se acertei)$/.test(s))return 'check';
+
  const match=s.match(/^(?:e |agora )?(?:em|no|na) ([a-z+#]+)$/);
  if(!match)return null;
  const lang=aliases.get(match[1])??match[1];
@@ -92,6 +97,9 @@ export function lessonFollowup(input,{turns=[],topic=null}={}){
   const [heading,...body]=sections[n];
   return {topic,text:[heading+' — '+title,...body,item.reference].join('\n\n')};
  }
+ if(mode==='exercise')return {topic,text:['Exercício — '+title,item.exercise,'Tente resolver primeiro. Peça “me dá uma dica” ou “como confiro?” quando quiser.'].join('\n\n')};
+ if(mode==='hint')return {topic,text:['Orientação — '+title,item.practice,'Tente aplicar esta orientação ao exercício. Posso mostrar o critério de conferência quando você pedir.'].join('\n\n')};
+ if(mode==='check')return {topic,text:['Como conferir — '+title,item.expected,'Cuidados — '+item.pitfalls,'Compare sua solução com esses critérios. Não avaliei sua resposta nem executei código.',item.reference].join('\n\n')};
  const fields=mode==='details'?[item.explanation,item.example,item.pitfalls]:
   mode==='practice'?[item.practice,'Teste sugerido\n'+item.exercise,'Como conferir\n'+item.expected]:[item.example,item.pitfalls];
  return {topic,text:[title,...fields,item.reference].join('\n\n')};

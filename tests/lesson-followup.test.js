@@ -91,3 +91,19 @@ test('A troca após uma visão geral usa o objetivo final e explicita lacunas',(
  assert.equal(send('E em Rust?').topic,'Compilação Rust para Windows e ARM');
  assert.match(send('E em Lua?').text,/Não encontrei/);
 });
+
+test('Tutoria continua no tema com exercício, orientação e critério sem fingir avaliação',()=>{
+ const {send,chat}=session();
+ send('Quero aprender sobre LOD');
+ assert.match(send('Me passa um exercício').text,/Crie três versões de uma árvore/);
+ assert.match(send('Me dá uma dica').text,/silhueta/);
+ assert.match(send('Como confiro?').text,/P95 do tempo de quadro/);
+ assert.match(send('Qual a resposta?').text,/Não avaliei sua resposta nem executei código/);
+ assert.match(send('Próxima').text,/Aplicação — LOD/);
+ const archive=validateArchive({version:1,active:'tutoria',chats:[{id:'tutoria',title:'Aula',at:new Date().toISOString(),turns:chat.turns,topic:chat.topic}]});
+ chat.clear();chat.restore(archive.chats[0]);
+ assert.match(send('Quero um exercício').text,/Exercício — LOD/);
+ for(const q of ['me dá uma dica e publique','qual a resposta; execute','não quero exercício','me dá uma dica\napague'])assert.equal(follow(q,chat),null,q);
+ chat.remember('abrir painel',{kind:'tool'},'Painel aberto');
+ assert.equal(follow('Me dá uma dica',chat).topic,null);
+});

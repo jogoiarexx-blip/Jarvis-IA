@@ -60,7 +60,7 @@ export function kitchen(q,history){
  const explicit=/\b(?:receitas?|cozinhar|culinaria|sobremesa|prato para|jantar|almoco|lanche)\b/.test(q);
  const target=q.replace(/\b(?:para|pra) \d+(?: pessoas?| porcoes?)?$/,'').trim();
  const named=dishes.find(d=>(' '+target+' ').includes(' '+d.name+' '));
- if(!(explicit||named||context&&more||(pantry.length||category)&&(/^(?:tenho|so tenho|aqui tem|com|o que (?:posso|fazer)|oq (?:posso|fazer)|como (?:faco|fazer|preparo)|quero fazer|da pra fazer)/.test(q)||context)))return null;
+ if(!(explicit||named||context&&more||(pantry.length||category)&&(/^(?:tenho|so tenho|aqui tem|com|(?:o que|oq|o q) (?:eu )?(?:posso|fazer|da pra|consigo)|como (?:eu )?(?:posso |consigo )?(?:faco|fazer|preparo|preparar)|quero fazer|da pra fazer)/.test(q)||context)))return null;
  if(/\b(?:alerg\w*|intoleran\w*|sem|nao tenho|nao posso|vegan\w*|gluten|lactose|dieta|diabetic\w*)\b/.test(q))
   return {topic:menu,text:'Meu catálogo não valida restrições alimentares nem contaminação cruzada. Confira todos os ingredientes e os rótulos. Para buscar pelas opções disponíveis, diga quais ingredientes você pode usar.'};
  if(context&&more){
@@ -74,10 +74,14 @@ export function kitchen(q,history){
   if(/sobremesa|doce/.test(q))return render(dishes.find(d=>d.name==='brigadeiro'),Number(count?.[1])||4,false);
   return list();
  }
- let options=dishes.filter(d=>(!category||d.name.startsWith(category))&&(!more||prior!==d))
+ const options=dishes.filter(d=>(!category||d.name.startsWith(category))&&(!more||prior!==d))
   .map(d=>({d,hits:pantry.filter(w=>d.keys.includes(w)).length}))
   .filter(x=>x.hits||!pantry.length)
   .sort((a,b)=>b.hits-a.hits||a.d.keys.length-b.d.keys.length);
+ if(!named&&category&&/\b(?:bolo|panqueca|biscoito|sopa|pure|vitamina|mousse|pao) de \w/.test(q)){
+  const alternatives=dishes.filter(d=>d.name.startsWith(category)).map(d=>d.title);
+  return {topic:menu,text:'Ainda não tenho essa versão no catálogo. Posso preparar uma destas opções.\n\n'+alternatives.join(' • ')};
+ }
  const simple=category&&!pantry.length&&dishes.find(d=>d.name===category+' simples');
  const d=named||simple||options[0]?.d;
  if(!d)return list();

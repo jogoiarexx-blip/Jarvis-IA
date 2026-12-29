@@ -90,3 +90,22 @@ test('PDF com página A4 e offsets binários válidos',async()=>{
  assert.equal(body.indexOf('xref\n'),Number(body.match(/startxref\n(\d+)/)[1]));
  for(const [i,row] of [...body.matchAll(/(\d{10}) 00000 n/g)].entries())assert.ok(body.slice(Number(row[1])).startsWith((i+1)+' 0 obj'));
 });
+test('distingue preço total, área da casa e dimensões do lote na mesma mensagem',()=>{
+ for(const question of ['quero construir uma casa de 60m² em um terreno de 10x20','meu terreno mede 10x20 e quero uma casa de 60 m²']){
+  const ask=chat();
+  assert.match(ask(question),/Terreno de 200 m² · Área construída pretendida de 60 m²/);
+  assert.match(ask('o orçamento é de R$ 150.000'),/preciso da área construída/);
+  assert.match(ask('o preço por metro quadrado é R$ 2.500'),/150\.000,00/);
+ }
+});
+test('todos os pratos do menu admitem escala e lista de compras',()=>{
+ const names=chat()('receitas').split('\n\n').at(-1).split(' • ');
+ assert.equal(names.length,24);
+ for(const dish of names){
+  const ask=chat();
+  assert.ok(ask('crie uma receita de '+dish+' para 6 pessoas').startsWith(dish+' · 6 porções'),dish);
+  assert.ok(ask('lista de compras').startsWith(dish+' · 6 porções'),dish);
+ }
+ assert.match(chat()('o que eu posso fazer com banana e aveia?'),/Biscoito/);
+ assert.match(chat()('quero fazer um bolo de laranja'),/Ainda não tenho essa versão/);
+});

@@ -15,15 +15,20 @@ function details(lines){
  const rooms=new Map();
  let lot,size,rate;
  for(const q of lines){
-  if(!lot&&!size&&pair(q)&&/^(?:e |mede |tem |de )?\d/.test(q)){lot=area(q);continue;}
-  if(/\b(?:terreno|lote)\b/.test(q))lot=area(q.split(/\b(?:terreno|lote)\b/).at(-1))||lot;
-  const home=q.match(/(?:casa|construcao|area construida|construir|sobrado)(?: de| com| tem| sera de)?\s*(\d.*)/);
-  const m=area(home?.[1]||q);
-  if(m&&(!/\b(?:terreno|lote)\b/.test(q)||home)&&!/^\s*(?:r\$|preco)/.test(q))size=m;
-  const price=q.match(/(?:r\$\s*|preco (?:do|por) m[²2] (?:de |e )?)(\d[\d.,]*)|(\d[\d.,]*)\s*(?:reais\s*)?(?:por|o|\/)\s*(?:m[²2]|metro quadrado)/);
+  const site=q.match(/\b(?:terreno|lote)\b(.*?)(?=\b(?:casa|sobrado|construir|construcao|area construida)\b|$)/);
+  if(site)lot=area(site[1])||lot;
+  const home=q.match(/\b(?:casa|construcao|area construida|construir|sobrado)(?: de| com| tem| sera de)?\s*(\d.*?)(?=\b(?:terreno|lote)\b|$)/);
+  if(!site&&!home&&!lot&&!size&&pair(q)&&/^(?:e |mede |tem |de )?\d/.test(q)){
+   lot=area(q);
+  }else{
+   const m=area(home?.[1]||(site?'':q));
+   if(m&&!/^\s*(?:r\$|preco)/.test(q))size=m;
+  }
+  // A total budget or property price cannot be used as a unit price.
+  const price=q.match(/(?:preco|custo|valor) (?:do|por) (?:m[²2]|metro quadrado) (?:de |e )?(?:r\$\s*)?(\d[\d.,]*)|(\d[\d.,]*)\s*(?:reais\s*)?(?:por|o|\/)\s*(?:m[²2]|metro quadrado)/);
   if(price){
    const n=Number((price[1]||price[2]).replace(/\.(?=\d{3}(?:,|\.|$))/g,'').replace(',','.'));
-   if(n>0&&n<1000000&&(!/orcamento|tenho|ate r\$/.test(q)||/por m|\/m/.test(q)))rate=n;
+   if(n>0&&n<1000000)rate=n;
   }
   for(const [,num,room] of q.matchAll(/\b(\d{1,2}|um|uma|dois|duas|tres|quatro|cinco|seis) (quarto|suite|banheiro|sala|cozinha|vaga|lavabo)s?\b/g)){
    const n=numberWords[num]||Number(num);
@@ -60,7 +65,7 @@ export function homeProject(q,history){
  const prev=history.at(-1)?.topic;
  const type=/\b(?:piso|porcelanato|azulejos?|revestimento)\b/.test(q)?floor:/\b(?:tinta|pintar|pintura)\b/.test(q)?paint:null;
  const initial=/^(?:(?:meu |o )?terreno (?:tem |de |mede )?\d|construcao$|construir uma casa)/.test(q)||/\b(?:constru\w*|planej\w*|fazer|montar|reformar|projetar|erguer|faco|quero|orcamento|planta|custo|gastar|custa|obra)\b/.test(q)&&/\b(?:casas?|sobrado|residencia|obra|construcao civil)\b/.test(q);
- const follow=/^(?:e |agora )?(?:\d|quero |tenho |um |uma |dois |duas |tres |com |r\$|cobre|rende|(?:o |a |meu |minha )?(?:terreno|lote|casa|area|caixa|rendimento|preco|custo|orcamento|planta|etapas|materiais|documentos|projeto|obra)|quanto (?:custa|vou gastar|fica|sai)|por onde|proximo passo|como comecar)/.test(q);
+ const follow=/^(?:e |agora )?(?:qual (?:e )?)?(?:\d|quero |tenho |um |uma |dois |duas |tres |com |r\$|cobre|rende|(?:o |a |meu |minha )?(?:terreno|lote|casa|area|caixa|rendimento|preco|custo|orcamento|planta|etapas|materiais|documentos|projeto|obra)|quanto (?:custa|vou gastar|fica|sai)|por onde|proximo passo|como comecar)/.test(q);
  const topic=type&&/\d|quanto|quantas|calcular|calcule|preciso|medir/.test(q)?type:initial?project:follow&&[floor,paint,project].includes(prev)?prev:null;
  if(!topic||/\b(?:em casa|jogo|minecraft|boneca|bonecas|cachorro|gato|arvore|maquete|papel|passarinho|site|receita|3d|codigo|digital|cabelo|impressora)\b/.test(q)||/\d\s*[+*/]\s*\d/.test(q))return null;
  if(!type&&!initial&&/^\d/.test(q)&&!pair(q)&&!/(?:quartos?|banheiros?|demao|m²|metros?|m2|%|reais|suites?|r\$)/.test(q))return null;
@@ -77,7 +82,7 @@ export function homeProject(q,history){
  if(/materiais|etapas/.test(q)){
   body.push('Organize o orçamento por etapa\n1. Levantamento do terreno, projetos, aprovações e preparação.\n2. Fundação e estrutura conforme o projeto.\n3. Vedações, cobertura e impermeabilização.\n4. Instalações, testes e revestimentos.\n5. Pintura, esquadrias, vistoria e documentação final.');
   body.push('Para cada item anote quantidade, unidade, preço unitário, frete, mão de obra e prazo. Posso calcular quantas caixas de piso ou litros de tinta você vai precisar.');
- }else if(/preco|custo|gastar|orcamento|quanto|r\$|reais/.test(q)){
+ }else if(/preco|custo|gastar|orcamento|quanto|r\$|reais|por m/.test(q)){
   body.push(size&&rate?'Estimativa com o preço informado\n'+fmt(size)+' m² × '+money(rate)+' por m² = '+money(size*rate)+'. Confira o que a cotação inclui.':
    'Para estimar, preciso da área construída e do preço local por m². Exemplo de como informar os dois juntos — “80 m² a R$ 2200 por m²”.');
   body.push('Separe terreno, projetos e taxas, preparação do lote, materiais, mão de obra, acabamentos e uma reserva. Evite somar itens já incluídos no preço por m².');

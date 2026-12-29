@@ -1,7 +1,7 @@
 import {mountVault} from './conversation-vault-view.js';
 import {searchConversations} from './chat-history-search.js';
 import {CHAT_KEY,emptyArchive,validateArchive,saveConversation,removeConversation,formatConversation,exportConversation,importConversation} from './chat-archive.js';
-export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>{},isBusy=()=>false}={}){
+export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>{},isBusy=()=>false,hasAttachment=()=>false}={}){
  const $=id=>document.getElementById(id),status=s=>$('chat-save-status').textContent=s;
  let archive=emptyArchive(),id=crypto.randomUUID(),enabled=false,expectedRaw=null,storageValid=true,visibleTurns=30,filter='';
  try{const raw=localStorage.getItem(CHAT_KEY);expectedRaw=raw;if(raw!==null){archive=validateArchive(JSON.parse(raw));enabled=true;const c=archive.chats.find(x=>x.id===archive.active);if(c){id=c.id;conversation.restore(c);$('chat-result').textContent=c.turns.at(-1)?.answer||'';}}}catch(e){storageValid=false;status('Histórico local indisponível; não sobrescrito automaticamente. Exporte a conversa atual e recarregue antes de tentar salvar.');}
@@ -96,6 +96,38 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  }
  let rendered=[];
  const scroll=$('chat-scroll'),field=$('message');
+ const shortcuts=document.createElement('div');
+ shortcuts.className='chat-followups chat-next';
+ shortcuts.setAttribute('role','group');
+ shortcuts.setAttribute('aria-label','Continuar a conversa');
+ $('chat-next').before(shortcuts);
+ function suggest(t){
+  shortcuts.replaceChildren();
+  if(!t)return;
+  function offer(label,prompt){
+   const button=document.createElement('button');
+   button.type='button';button.textContent=label;
+   button.onclick=()=>{
+    if(isBusy()||conversation.turns.at(-1)!==t)return;
+    if(field.value.trim()||hasAttachment()){field.focus();return;}
+    field.value=prompt;
+    $('chat').requestSubmit();
+   };
+   shortcuts.append(button);
+  }
+  if(t.topic==='Leitura do texto'||t.topic==='Resumo de texto'){
+   if(t.answer.startsWith('Trechos selecionados'))offer('Em uma frase','Em uma frase');
+   else offer('Resumir','Resuma esse texto');
+   offer('Ver prazo','No texto, qual o prazo?');
+   offer('Encerrar leitura','Sair da leitura');
+  }else if(t.topic==='Cálculo'&&!t.answer.startsWith('Para chegar ao resultado')){
+   offer('Mostrar conta','Mostre o cálculo');
+  }else if(/^(Hipótese|Como testar|Como aplicar|Exemplo|Cuidados) · /.test(t.answer)){
+   if(!t.answer.startsWith('Como aplicar'))offer('Como aplicar','Como resolvo isso?');
+   if(!t.answer.startsWith('Como testar'))offer('Como testar','Como testar isso?');
+   if(!t.answer.startsWith('Exemplo'))offer('Ver exemplo','Me mostra um exemplo');
+  }
+ }
  const pending=document.createElement('article');
  pending.className='chat-message user-message';
  pending.hidden=true;
@@ -138,6 +170,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    root.append(messageRow('Você',t.input,first+i),messageRow('JARVIS',t.answer,first+i));
   }
   rendered=current;
+  suggest(current.at(-1));
   scroll.scrollTop=keepScroll?top+scroll.scrollHeight-height:scroll.scrollHeight;
   if(!keepScroll&&root.lastElementChild?.offsetHeight>scroll.clientHeight){
    root.lastElementChild.scrollIntoView({block:'start'});
@@ -180,6 +213,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  visibleTurns=30;onSwitch();id=restored.id;conversation.restore(restored);$('message').value='';$('chat-result').textContent=restored.turns.at(-1)?.answer||'';onChange();await onNavigate();focusTurn(index);return true;
  }});
  function setBusy(v,input=''){
+  for(const b of shortcuts.children)b.disabled=v;
   $('chat-send').disabled=v;
   $('chat-clear').disabled=v;
   $('chat-save-local').disabled=v;

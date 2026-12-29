@@ -1,3 +1,5 @@
+import {readingChat} from './reading-chat.js';
+import {measureChat} from './measure-chat.js';
 import {chatHelp,summarizeInput} from './conversation-text.js';
 import {conversationMath} from './conversation-math.js';
 import {guideChat,personalChat,followupMode,studyMenu,studyChoice} from './conversation-guide.js';
@@ -76,7 +78,7 @@ $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').valu
 let chatBusy=false, pendingVideoDownload=null;
 let routine={city:'',tasks:[]};try{const p=JSON.parse(localStorage.getItem('jarvis-daily-v1')||'{}');routine={city:typeof p.city==='string'?p.city.slice(0,100):'',tasks:Array.isArray(p.tasks)?p.tasks.filter(x=>typeof x==='string').slice(0,30):[]};}catch{}
 $('daily-city').value=routine.city;$('daily-tasks').value=routine.tasks.join('\n');$('daily-save').onclick=()=>{try{const p={city:$('daily-city').value.trim().slice(0,100),tasks:$('daily-tasks').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30)};localStorage.setItem('jarvis-daily-v1',JSON.stringify(p));routine=p;$('daily-status').textContent='Rotina salva. A cidade será enviada ao Open-Meteo ao consultar o clima.';}catch(e){$('daily-status').textContent=e.message;}};
-const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{pendingVideoDownload=null;clearNext();programmingPanel?.reset();reviewedReplies.clearReview();voiceUI?.stop();chatFiles.reset();localGeneration.resetContext();},isBusy:()=>chatBusy});
+const chatUI=mountChat(conversation,{hasAttachment:()=>chatFiles.hasFile(),onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{pendingVideoDownload=null;clearNext();programmingPanel?.reset();reviewedReplies.clearReview();voiceUI?.stop();chatFiles.reset();localGeneration.resetContext();},isBusy:()=>chatBusy});
 let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
@@ -100,7 +102,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  chatUI.setBusy(true,input);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){pendingVideoDownload=null;out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  chatFiles.resetResult();
- const summary=summarizeInput(input,lastMeaningfulTurn(conversation.turns),conversation.turns);
+ const summary=measureChat(input,conversation.turns)||readingChat(input,conversation.turns)||summarizeInput(input,lastMeaningfulTurn(conversation.turns),conversation.turns);
  if(summary){pendingVideoDownload=null;reply(summary.text,summary.topic);return;}
  const videoRequest=parseVideoChat(input,pendingVideoDownload);
  pendingVideoDownload=videoRequest?.pending??null;
@@ -140,7 +142,13 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  }
  const quick=chatHelp(input)||personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);
  if(quick){reply(quick.text,quick.topic);return;}
- const choice=studyChoice(input,lastMeaningfulTurn(conversation.turns));
+ const recent=lastMeaningfulTurn(conversation.turns);
+ if(input.length<=155&&(recent?.topic==='Comparação de aulas'||/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:e )?(?:qual (?:[eé] )?(?:a )?diferen[cç]a entre|compare|comparar)\b/i.test(input))){
+  const {relatedQuestion}=await import('./study-advisor.js');
+  const pair=relatedQuestion(input,recent);
+  if(pair){showStudyResult(pair);return;}
+ }
+ const choice=studyChoice(input,recent);
  if(choice){
   const {lessonSearchReply}=await import('./lesson-search.js');
   const lesson=lessonSearchReply('Buscar aula sobre '+choice);
@@ -356,7 +364,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   const computed=studyCalculation(input);
   if(computed){reply(computed.text,computed.topic);return;}
  }
- const previousTurn=lastMeaningfulTurn(conversation.turns);
+ const previousTurn=recent;
  if(/^\s*(?:jarvis[, ]+)?(?:treinar (?:a )?busca neural|abrir (?:a )?rede de conhecimento|ensinar pergunta|painel de conhecimento)[.!?\s]*$/i.test(input)){
   reply('Abra a rede de conhecimento para testar uma pergunta, ensinar uma associação ou treinar a busca no navegador.');
   nextModule('study-lab','Abrir rede de conhecimento',()=>modules.get('intent-status'));
@@ -396,6 +404,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   const {directStudy}=await import('./conversation-search.js');
   const simpler=directStudy(input,activeTurn);
   if(simpler){reply(simpler.text,simpler.topic);return;}
+ }
+ if(activeTurn&&!activeTurn.sequence&&input.length<=155&&/^\s*(?:e )?(?:como |qual |quais |o que |me |um exemplo|exemplo)/i.test(input)&&!reviewedReplies.match(input)){
+  const {relatedQuestion}=await import('./study-advisor.js');
+  const follow=relatedQuestion(input,activeTurn);
+  if(follow){reply(follow.text,follow.topic);return;}
  }
  const guided=await dialogueSequence(input,previousTurn?.sequence);
  if(guided){reply(guided.text,guided.topic,guided.sequence);return;}
@@ -518,6 +531,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
    const {directStudy}=await import('./conversation-search.js');
    const direct=directStudy(input,activeTurn);
    if(direct){reply(direct.text,direct.topic);return;}
+   if(intent.kind==='unknown'||natural||input.trim().endsWith('?')){
+    const {diagnoseStudy}=await import('./study-advisor.js');
+    const diagnosis=diagnoseStudy(input);
+    if(diagnosis){showStudyResult(diagnosis);return;}
+   }
    if(natural){
     const {studyAnswer}=await import('./study-service.js');
     const suggestion=await studyAnswer(input,previousTurn);

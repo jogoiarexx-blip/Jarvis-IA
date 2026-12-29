@@ -4,25 +4,25 @@ const common=new Set('mais como para pelo pela pelos pelas isso essa esse esta e
 function keywords(s){
  return new Set((fold(s).match(/[a-z0-9]{4,}/g)||[]).filter(w=>!common.has(w)));
 }
-function sentences(text){
+export function sentences(text){
  if(typeof Intl.Segmenter==='function'){
   return Array.from(new Intl.Segmenter('pt-BR',{granularity:'sentence'}).segment(text),s=>s.segment.trim()).filter(Boolean);
  }
  return text.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
 }
+export const summaryRequest=/^\s*(?:jarvis[, ]+)?(?:resuma|resume|resumir|fa[cç]a um resumo|faz um resumo)(?: (?:o |do |esse |este |desse |deste )?texto)?\s*:\s*([\s\S]*)$/i;
 export function summarizeInput(input,last,turns=[]){
  if(typeof input!=='string'||input.length>8000)return null;
- const request=/^\s*(?:jarvis[, ]+)?(?:resuma|resume|resumir|fa[cç]a um resumo|faz um resumo)(?: (?:o |do |esse |este |desse |deste )?texto)?\s*:\s*([\s\S]*)$/i;
  const follow=last?.topic==='Resumo de texto'&&/^(?:mais curto|resuma mais|em uma frase|so uma frase|mais detalhes|em topicos)[.!?]*$/.test(fold(input));
  let original=follow?last.input:input;
- if(follow&&!request.test(original)){
+ if(follow&&!summaryRequest.test(original)){
   for(const turn of turns.slice(-30).reverse()){
    if(turn.topic!=='Resumo de texto')break;
-   if(request.test(turn.input)){original=turn.input;break;}
+   if(summaryRequest.test(turn.input)){original=turn.input;break;}
   }
  }
  if(typeof original!=='string'||original.length>8000)return null;
- const m=original.match(request);
+ const m=original.match(summaryRequest);
  if(!m)return null;
  const rows=[...new Set(sentences(m[1]))];
  if(!rows.length)return {text:'Cole o texto depois de “resuma:” para eu selecionar as frases principais.'};

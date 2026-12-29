@@ -11,7 +11,7 @@ export function validateTechnicalNotes(rows){
  }return rows;
 }
 let index;
-function getIndex(){if(!index)index=validateTechnicalNotes(TECHNICAL_NOTES).map(r=>({r,terms:[...new Set([r.title,...r.aliases].map(normalize))]}));return index;}
+function getIndex(){if(!index)index=validateTechnicalNotes(TECHNICAL_NOTES).map(r=>({r,terms:[...new Set([r.title,...r.aliases].map(normalize))].map(t=>({t,words:distinct(t)}))}));return index;}
 const copy=r=>({...r,aliases:[...r.aliases]});
 export function libraryInfo(){const rows=getIndex();return {version:TECHNICAL_VERSION,total:rows.length,categories:[...new Set(rows.map(x=>x.r.category))],aliases:rows.reduce((n,x)=>n+x.terms.length,0)};}
 export function listTechnical(category=''){return getIndex().map(x=>x.r).filter(r=>!category||r.category===category).map(copy);}
@@ -20,7 +20,7 @@ export function searchTechnical(query,{category='',limit=3}={}){
  const q=normalize(query),tokens=distinct(q);if(!tokens.length)return [];
  const padded=' '+q+' ',rows=[];
  for(const {r,terms} of getIndex()){if(category&&r.category!==category)continue;let score=0,matched='';
- for(const t of terms){const words=distinct(t);if(!words.length)continue;
+ for(const {t,words} of terms){if(!words.length)continue;
  const rank=q===t?100+words.length:padded.includes(' '+t+' ')?40+words.length*3:0;
  if(rank>score){score=rank;matched=t;}
  }if(score)rows.push({note:copy(r),score,matched});}

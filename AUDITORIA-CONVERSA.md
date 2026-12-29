@@ -29,3 +29,21 @@ O teste de integração em Chromium é separado. O arquivo tests/browser-smoke.h
 - As contas usam números JavaScript e exibem até dez casas decimais. Use vírgula ou ponto para decimais e evite separadores de milhar.
 - O chat pode desconhecer assuntos, interpretar uma expressão de maneira errada ou sugerir uma aula próxima. Revise a resposta antes de usar. A função de ensino exige confirmação.
 - A auditoria abrangeu o chat e sua integração com a interface. Não foram medidos consumo de bateria, velocidade em aparelho físico, reconhecimento de voz real ou serviços externos de mídia.
+
+## Segunda revisão da conversa
+
+Comparação com a revisão 28816b9 da main.
+
+| Caso | Como conferir |
+| --- | --- |
+| Consultar o original depois de um resumo | Cole “Leia este texto: A reunião será no auditório às 14h. A entrada custa R$ 20.”, peça um resumo e pergunte “e o valor?” e “e o telefone?” |
+| Investigar um sintoma | Diga “o personagem atravessa a parede quando anda rápido” e use os atalhos de aplicação, teste e exemplo |
+| Comparar técnicas | Pergunte “qual a diferença entre LOD e culling?” e “me explica o segundo” |
+| Converter uma medida em sequência | Pergunte “quanto é 2,5 km em metros?” e “e em centímetros?” |
+| Digitar enquanto o chat responde | Preencha o campo e toque em um atalho. O rascunho e os anexos têm prioridade sobre sugestões |
+
+A consulta usa até 30 interações da conversa atual. O texto colado deve caber em 8.000 caracteres com o pedido. A busca seleciona até dois trechos de até 1.600 caracteres por palavras e formatos reconhecidos. Verifique a citação original, especialmente quando há várias datas ou pessoas. Use “sair da leitura” para encerrar a consulta. A leitura não verifica fatos externos.
+
+As hipóteses usam a biblioteca local. O Jarvis não inspeciona o jogo do usuário pela descrição. O exemplo de colisão mostra um ponto em movimento horizontal para a direita. A busca comum usa um índice de palavras e pode aproveitar um treino já concluído. O treino sob demanda permanece disponível pela busca neural.
+
+As conversões aceitam números decimais com vírgula ou ponto, sem separador de milhar. Os resultados usam até 12 algarismos significativos. As medidas de dados representam bytes. As continuações usam o valor original, sem acumular arredondamento.

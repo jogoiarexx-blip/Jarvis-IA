@@ -205,3 +205,4 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
  .chat-composer textarea{max-height:20dvh}
  .workspace-header{height:48px;flex-basis:48px}
 }
+.chat-followups:empty{display:none}.chat-followups button{max-width:100%;white-space:normal;line-height:1.35}

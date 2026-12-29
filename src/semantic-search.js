@@ -23,7 +23,7 @@ export function validatePersonal(input){
  });
 }
 export function buildIndex(examples=[]){
- const rows=curriculum(),df=new Map();
+ const rows=curriculum(),df=new Map(),postings=new Map();
  const data=rows.map((r,i)=>{
   const aliases=[r.title,...r.aliases,...(situations.get(r.title)||[]),...examples.filter(e=>e.id===r.id&&e.title===r.title).map(e=>e.text)];
   const title=new Set(aliases.flatMap(tokens));
@@ -31,9 +31,14 @@ export function buildIndex(examples=[]){
   for(const t of body)df.set(t,(df.get(t)||0)+1);
   const sample=new Set(tokens(r.example));
   for(const t of sample)if(!body.has(t))df.set(t,(df.get(t)||0)+1);
+  for(const word of new Set([...body,...sample])){
+   let ids=postings.get(word);
+   if(!ids)postings.set(word,ids=[]);
+   ids.push(i);
+  }
   return {r,i,title,body,sample};
  });
- return {rows,data,df,examples};
+ return {rows,data,df,examples,postings};
 }
 export function rank(input,index,model){
  if(!safeQuestion(input))return [];
@@ -51,7 +56,12 @@ export function rank(input,index,model){
  // A single compound identifier is not two independent clues.
  const identifiers=fold(input).match(/[a-z0-9]+(?:_[a-z0-9]+)+/g)?.map(tokens)||[];
  const results=[];
+ // At least two distinct input terms must match, so rows with fewer hits
+ // cannot pass the existing evidence threshold. Keep catalog order for ties.
+ const counts=new Uint8Array(data.length);
+ for(const word of known)for(const id of index.postings.get(word))counts[id]++;
  for(const {r,i,title,body,sample} of data){
+  if(counts[i]<2)continue;
   if(ts.some(t=>langs.has(t)&&!title.has(t)))continue;
   const hits=known.filter(t=>body.has(t)||sample.has(t));
   if(hits.length<2||hits.length/known.length<.36||!hits.some(t=>df.get(t)<48&&!langs.has(t)))continue;

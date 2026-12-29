@@ -31,6 +31,10 @@ const capitals=new Map([
 ].map(([place,capital])=>[fold(place),{place,capital}]));
 
 const cards=[
+ {topic:'WebSocket',aliases:['websocket','websockets','web socket'],
+  intro:'WebSocket mantém uma conexão aberta entre o navegador e um servidor. Os dois podem enviar mensagens quando houver novidades. É útil em chats e jogos online.',
+  simple:'Pense numa ligação. Depois que a outra pessoa atende, os dois podem falar sem discar de novo.',
+  example:'Em um jogo de cartas, o navegador envia a jogada. O servidor valida a vez e as regras e avisa os outros jogadores. Se a conexão cair, o cliente precisa se reconectar e pedir o estado atual da partida.'},
  {topic:'HTML',aliases:['html','html5'],
   intro:'HTML é a linguagem que organiza o conteúdo de uma página. Ela identifica títulos, textos, links, imagens e botões. O CSS define a aparência e o JavaScript cuida das interações.',
   simple:'Pense em uma notícia. HTML diz qual trecho é o título, qual é o texto e onde entra a foto.',

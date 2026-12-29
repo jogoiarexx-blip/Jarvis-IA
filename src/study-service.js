@@ -3,15 +3,18 @@ import {curriculum,lessonSearchReply} from './lesson-search.js';
 import {validatePersonal,buildIndex,rank,answerFor,safeQuestion,compareTopics,related} from './semantic-search.js';
 
 export const KEY='jarvis-study-examples-1';
-let active=null,busy=null;
+let active=null,busy=null,validated=null;
 const listeners=new Set();
 const update=t=>{for(const fn of listeners)fn(t);};
 export function observe(fn){listeners.add(fn);fn(info());}
 export function examples(){
  const raw=localStorage.getItem(KEY);
- if(!raw)return [];
+ if(!raw){validated=null;return [];}
+ if(validated?.raw===raw)return validated.items.map(x=>({...x}));
  if(raw.length>90000)throw Error('Exemplos fora do limite.');
- return validatePersonal(JSON.parse(raw));
+ const items=validatePersonal(JSON.parse(raw));
+ validated={raw,items};
+ return items.map(x=>({...x}));
 }
 export function info(){
  const n=curriculum().length;
@@ -22,6 +25,7 @@ export function info(){
 export function reset(){
  active=null;
  lexical=null;
+ validated=null;
  busy?.cancel();
  update(info());
 }
@@ -82,12 +86,13 @@ export async function studyAnswer(input,prior,explicit=false){
  const query=forced?.[1]||natural?.[1]||q;
  if(!safeQuestion(query))return null;
  const exact=lessonSearchReply('Buscar aula sobre '+query);
- if(forced&&exact?.topic&&exact.topic.toLowerCase()===query.toLowerCase())return exact;
+ if(forced&&exact?.topic&&(!/^(?:busca neural|pesquisa neural)\b/i.test(q)||exact.topic.toLowerCase()===query.toLowerCase()))return exact;
  try{
-  const list=forced||explicit?await search(query):quickSearch(query);
-  if(!forced&&!explicit&&list.length&&!list[0].signal&&!list[0].exact&&!list[0].personal){
+  const neural=/^(?:busca neural|pesquisa neural)\b/i.test(q);
+  const list=neural?await search(query):quickSearch(query);
+  if(!neural&&list.length&&!list[0].signal&&!list[0].exact&&!list[0].personal){
    const options=list.filter(x=>x.coverage>=.6&&x.anchors>=1&&!x.identifierOnly).map(x=>x.lesson.title);
-   if(!options.length)return null;
+   if(!options.length)return forced||explicit?exact:null;
    return {topic:null,options,text:'Encontrei estes temas na biblioteca. Qual deles combina com sua dúvida?\n'+options.map(x=>'• '+x).join('\n')};
   }
   const result=answerFor(list);

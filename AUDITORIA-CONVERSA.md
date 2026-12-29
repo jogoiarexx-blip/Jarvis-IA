@@ -1,0 +1,31 @@
+# Jarvis IA • Auditoria da conversa
+
+29 de dezembro de 2026 · comparação com a revisão e3bc355 da main
+
+## O que mudou
+
+| Problema reproduzido | Correção | Como conferir |
+| --- | --- | --- |
+| Cumprimentos informais e apresentações caíam na consulta de fatos | Respostas diretas e identificação do nome nas últimas 30 interações da conversa | Diga “meu nome é Ana”, pergunte “como me chamo?” e abra uma nova conversa |
+| Perguntas de continuação perdiam o assunto | O chat procura a última interação relevante e usa exemplos, aplicações e explicações do tema reconhecido | Pergunte “o que é FPS?”, “como melhoro isso?” e “e no celular?” |
+| Cálculos limitados a dois operandos | Analisador de operações com parênteses, prioridade e porcentagem, sem executar texto como programa | Pergunte “15% de 240”, “e de 500?”, “mais 10%” e “mostre a conta” |
+| Perguntas comuns podiam esperar pelo treinamento de um classificador, com limite de 45 s | Busca por títulos, termos e exemplos locais, com índice reutilizado. A busca neural explícita e o treinamento continuam disponíveis | Compare “o que é redes neurais?” e “busca neural: redes neurais” |
+| Um vídeo aguardando formato capturava perguntas seguintes | Cancelamento e encerramento da pendência ao trocar de assunto | Envie só um link, depois pergunte “quanto é 2+2?” |
+| A resposta apagava o que o usuário começava a digitar | A mensagem sai do campo no envio. Um rascunho novo permanece | Digite a próxima pergunta durante uma operação demorada |
+| A interface recriava até 60 balões a cada envio e começava com um milhão de partículas em WebGL | Reutilização dos balões, quebra de linhas longas e início automático com 62.500 pontos em telas pequenas ou até quatro processadores lógicos, 250.000 nos demais casos | Compare a conversa em tela estreita e no computador. O ajuste manual máximo continua disponível |
+
+## Avaliação
+
+Repeti 43 mensagens em dez conversas num ensaio em Node com a interface simulada, sem rede, histórico anterior ou Worker de treinamento. Antes, 29 retornaram alguma das saídas genéricas de falta de conhecimento, falta de entendimento ou pedido de esclarecimento. Depois, duas retornaram essas saídas. As duas perguntas sem cobertura eram sobre o planeta fictício Zorbax e computação quântica. A amostra orientou os próprios ajustes. A contagem mede respostas genéricas nesse roteiro e não a precisão geral da IA.
+
+O teste de integração em Chromium é separado. O arquivo tests/browser-smoke.html exercita a página real, a navegação, o histórico, os módulos e os controles do chat. O arquivo tests/responsive-chat.test.js cobre operações, recuperação de contexto, busca, escolha de aulas, cancelamento e resumo. Execute npm test com o ambiente descrito em .github/workflows/tests.yml. Os resultados de cada revisão ficam na aba Actions do repositório.
+
+## Alcance e limites
+
+- A conversa usa regras locais, busca em 354 aulas, notas técnicas, respostas revisadas e classificadores próprios. Nenhum novo serviço externo ou modelo pré-treinado foi integrado.
+- Uma correção aproximada só sugere um tema único com diferença de um caractere ou uma troca de letras vizinhas. Nenhum comando é autorizado pela busca aproximada.
+- Para resumir, escreva “Resuma:” e cole o texto. O Jarvis seleciona frases do original e preserva a ordem. Isso não verifica fatos. O campo aceita até 8.000 caracteres.
+- O nome informal depende da janela de contexto. Um nome salvo no perfil continua disponível. Se o histórico opcional estiver ativo, as mensagens podem permanecer salvas no navegador.
+- As contas usam números JavaScript e exibem até dez casas decimais. Use vírgula ou ponto para decimais e evite separadores de milhar.
+- O chat pode desconhecer assuntos, interpretar uma expressão de maneira errada ou sugerir uma aula próxima. Revise a resposta antes de usar. A função de ensino exige confirmação.
+- A auditoria abrangeu o chat e sua integração com a interface. Não foram medidos consumo de bateria, velocidade em aparelho físico, reconhecimento de voz real ou serviços externos de mídia.

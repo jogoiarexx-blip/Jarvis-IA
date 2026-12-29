@@ -18,7 +18,19 @@ function divide(a,b){
  if(b===0)throw Error('Não é possível dividir por zero.');
  return a/b;
 }
-function expression(s){
+const fmt=n=>format.format(n||0);
+function operation(a,op,b,steps){
+ const value=checked(op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:divide(a,b));
+ const symbol={'*':'×','/':'÷','+':'+','-':'−'}[op];
+ steps.push(fmt(a)+' '+symbol+' '+(b<0?'('+fmt(b)+')':fmt(b))+' = '+fmt(value));
+ return value;
+}
+function adjusted(base,op,pct){
+ const amount=checked(base*pct/100);
+ const steps=[fmt(pct)+'% de '+fmt(base)+' = '+fmt(amount)];
+ return {value:operation(base,op,amount,steps),steps};
+}
+function expression(s,steps){
  const tokens=s.match(/\d+(?:[.,]\d+)?|[()+*/-]/g);
  if(!tokens||tokens.length>55||tokens.join('')!==s.replaceAll(' ','')||
     !tokens.some(t=>'+-*/'.includes(t)))return null;
@@ -29,7 +41,7 @@ function expression(s){
   if(tokens[i]==='('){
    i++;const value=sum();
    if(tokens[i++]!==')')throw Error('Confira os parênteses da conta.');
-   return sign*value;
+   return sign===1?value:operation(0,'-',value,steps);
   }
   if(!/^\d{1,12}(?:[.,]\d{1,10})?$/.test(tokens[i]))throw Error('Confira os números e os operadores da conta.');
   return sign*decimal(tokens[i++]);
@@ -38,7 +50,7 @@ function expression(s){
   let a=atom();
   while(tokens[i]==='*'||tokens[i]==='/'){
    const op=tokens[i++],b=atom();
-   a=checked(op==='*'?a*b:divide(a,b));
+   a=operation(a,op,b,steps);
   }
   return a;
  }
@@ -46,7 +58,7 @@ function expression(s){
   let a=product();
   while(tokens[i]==='+'||tokens[i]==='-'){
    const op=tokens[i++],b=product();
-   a=checked(op==='+'?a+b:a-b);
+   a=operation(a,op,b,steps);
   }
   return a;
  }
@@ -61,37 +73,44 @@ function parse(input,prior){
   .replace(/^(?:(?:vc|voce) sabe )?(?:(?:quanto|qnt|qto) (?:e|da|fica|sao)|calcule|calcula|calcular|qual (?:e )?o resultado de) /,'')
   .replace(/\bpor cento\b/g,'%').replace(/\bmais\b/g,'+').replace(/\bmenos\b/g,'-')
   .replace(/vezes|multiplicado por|[×x]/g,'*').replace(/dividido por|÷/g,'/').trim();
- if(!/\d/.test(q))return null;
+ if(!/\d/.test(q)||/\d\s+\d/.test(q))return null;
+ q=q.replace(/^(?:e )?se eu (?:tirar|descontar|diminuir) /,'-').replace(/^(?:e )?se eu (?:somar|acrescentar|adicionar) /,'+');
  const replaceBase=nextBase.exec(q),replacePercent=nextPercent.exec(q);
  if(prior?.pct!=null&&replaceBase)q=prior.pct+'% de '+replaceBase[1];
  if(prior?.pct!=null&&replacePercent)q=replacePercent[1]+'% de '+prior.base;
  const m=percent.exec(q),r=rate.exec(q),c=change.exec(q);
  if(m){
   const pct=decimal(m[1]),base=decimal(m[2]);
-  return {pct,base,value:checked(pct*base/100),label:format.format(pct)+'% de '+format.format(base)};
+  const value=checked(pct*base/100);
+  return {pct,base,value,label:fmt(pct)+'% de '+fmt(base),steps:[fmt(base)+' × '+fmt(pct)+' ÷ 100 = '+fmt(value)]};
  }
- if(r)return {value:checked(100*divide(decimal(r[1]),decimal(r[2]))),unit:'%'};
- if(c)return {value:checked(decimal(c[1])*(1+(c[2]==='+'?1:-1)*decimal(c[3])/100))};
+ if(r){
+  const value=checked(100*divide(decimal(r[1]),decimal(r[2])));
+  return {value,unit:'%',steps:[r[1]+' ÷ '+r[2]+' × 100 = '+fmt(value)+'%']};
+ }
+ if(c)return adjusted(decimal(c[1]),c[2],decimal(c[3]));
  if(/^(?:e )?[+*/-]\s*\d+(?:[.,]\d+)?\s*%?$/.test(q)){
   if(!prior||prior.unit)return null;
   const op=q.replace(/^e /,'').replaceAll(' ','');
-  const n=decimal(op.slice(1).replace('%',''));
+  const n=checked(decimal(op.slice(1).replace('%','')));
   if(op.endsWith('%')){
    if(!'+-'.includes(op[0]))return null;
-   return {value:checked(prior.value*(1+(op[0]==='+'?1:-1)*n/100))};
+   return adjusted(prior.value,op[0],n);
   }
-  const a=prior.value;
-  return {value:checked(op[0]==='+'?a+n:op[0]==='-'?a-n:op[0]==='*'?a*n:divide(a,n))};
+  const steps=[];
+  return {value:operation(prior.value,op[0],n,steps),steps};
  }
  if(!/^[\d.,()+*/ -]+$/.test(q)||/^\d{4}-\d{2}-\d{2}$/.test(q)||/^\d{1,4}\/\d{1,2}\/\d{2,4}$/.test(q))return null;
- const value=expression(q);
- return value==null?null:{value};
+ const steps=[],value=expression(q,steps);
+ return value==null||!steps.length?null:{value,steps};
 }
 function result(n){
  return (n.label?n.label+' = ':'O resultado é ')+format.format(n.value||0)+(n.unit||'')+'.';
 }
+const explain=s=>/^(?:(?:me )?(?:mostra|mostre|explica|explique) (?:a |essa )?(?:conta|calculo|passo a passo)|como (?:eu )?fa[cç]o essa conta|como (?:voc[eê] |vc )?(?:calculou|chegou (?:a|nesse|neste) (?:esse )?resultado)|passo a passo)[?!.]*$/i.test(s.trim());
+const explanation=n=>'Para chegar ao resultado, segui esta ordem\n'+n.steps.map((s,i)=>(i+1)+'. '+s).join('\n');
 export function conversationMath(input,turns=[]){
- if(typeof input!=='string'||input.length>180||!/\d/.test(input))return null;
+ if(typeof input!=='string'||input.length>180||(!/\d/.test(input)&&!explain(input)))return null;
  const chain=[];
  let rows=turns.slice(-30);
  while(rows.length){
@@ -102,10 +121,12 @@ export function conversationMath(input,turns=[]){
  }
  let prior=null;
  for(const t of chain){
+  if(prior&&explain(t.input)&&explanation(prior)===t.answer)continue;
   try{const parsed=parse(t.input,prior);prior=parsed&&result(parsed)===t.answer?parsed:null;}
   catch{prior=null;}
  }
  try{
+  if(explain(input))return prior?{topic:'Cálculo',text:explanation(prior)}:null;
   const n=parse(input,prior);
   return n?{topic:'Cálculo',text:result(n)}:null;
  }catch(error){return {text:error.message};}

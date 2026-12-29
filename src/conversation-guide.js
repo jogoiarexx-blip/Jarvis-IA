@@ -51,6 +51,10 @@ const cards=[
   intro:'Inteligência artificial é a área que estuda como fazer computadores reconhecerem padrões, tomarem decisões e resolverem problemas. Um sistema pode seguir regras ou aprender com exemplos.',
   simple:'Imagine separar fotos de gatos e cachorros. Mostrando vários exemplos identificados, você pode ensinar um programa a reconhecer padrões e tentar classificar uma foto nova.',
   example:'Um exemplo de IA é um filtro de spam. Ele aprende com mensagens já classificadas e estima se uma mensagem nova parece indesejada. Pode errar quando os exemplos são pouco variados.'},
+ {topic:'Banco de dados',aliases:['banco de dados','base de dados','bancos de dados'],
+  intro:'Um banco de dados organiza informações para que um programa possa consultar e atualizar registros. Em um banco relacional, as tabelas se conectam por identificadores.',
+  simple:'Imagine uma lista de clientes e outra de pedidos. Um número liga cada pedido ao cliente certo.',
+  example:'Em uma tabela de jogadores, você pode buscar os três maiores placares com SQL.\n\nSELECT nome, pontos FROM jogadores ORDER BY pontos DESC LIMIT 3;'},
  {topic:'Fotossíntese',aliases:['fotossintese'],
   intro:'Na fotossíntese, plantas e algas usam energia da luz para produzir açúcares a partir de água e gás carbônico. Nesse processo liberam oxigênio.',
   simple:'A folha capta luz, recebe água das raízes e gás carbônico do ar. Com isso, produz o açúcar que a planta usa para crescer.',
@@ -74,14 +78,28 @@ export function guideChat(input,prior){
  const q=fold(withoutHello(input)).replace(/,? (?:por favor|pfv)$/,'');
  const last=prior?.topic&&!prior.sequence?fold(prior.topic):'';
  const card=lookup.get(last);
+ if(last==='html e css'&&followupMode(input)==='practice')
+  return {topic:prior.topic,text:'Para montar um menu, crie os links em HTML e use CSS para controlar o espaçamento, as cores e a disposição dos links no celular.'};
+ if(['rede neural','redes neurais'].includes(last)&&followupMode(input)==='simple')
+  return {topic:prior.topic,text:'Pense em alguém aprendendo a reconhecer gatos em fotos. A cada erro, a rede ajusta pequenos números internos. Depois do treino, mostramos fotos diferentes para descobrir se ela aprendeu a reconhecer gatos ou só decorou os exemplos.'};
+ if(last==='lod'&&followupMode(input)==='simple')
+  return {topic:prior.topic,text:'Imagine uma árvore no jogo. De perto, você vê as folhas e os galhos. De longe, só precisa reconhecer o formato. O LOD troca o modelo detalhado pelo simples quando você se afasta.'};
+ if(/^(?:meu site|minha pagina|o site|a pagina) (?:fica |esta |ta |abre )?(?:todo |toda )?(?:em branco|branc[oa]|com tela branca)(?: no github pages)?$/.test(q))
+  return {topic:'GitHub Pages',text:'Abra o console do navegador e recarregue a página. Se aparecer 404, confira o caminho e as letras maiúsculas nos nomes dos arquivos. No GitHub Pages, verifique se index.html está na pasta publicada e se os caminhos respeitam a pasta do projeto. Qual foi a primeira mensagem de erro?'};
+ if(['lod','desempenho do jogo','fps','profiling de jogos'].includes(last)&&/^e (?:as )?texturas$/.test(q))
+  return {topic:'Atlas de texturas',text:'Para objetos distantes, teste mipmaps. Eles usam versões menores da textura e reduzem a cintilação. Se o problema for memória, comece reduzindo as imagens maiores e confira a nitidez de perto. Um atlas também pode reduzir trocas de textura entre objetos.'};
+ if(['rede neural','redes neurais','ia','inteligencia artificial'].includes(last)&&/^(?:e )?como (?:isso |ela |ele |uma rede neural )?aprende$/.test(q))
+  return {topic:'Redes neurais',text:'Durante o treino, a rede faz uma previsão e mede o erro em relação ao resultado esperado. Um algoritmo ajusta os pesos para reduzir esse erro. Depois, você testa com exemplos que ficaram fora do treino para ver se ela consegue generalizar.'};
  if(card){
-  if(/^(?:n|nao) (?:entendi|entendo|ficou claro)(?: nada| direito)?$|^(?:pode |me )?(?:simplificar|simplifica|explica|explique|explicar)(?: isso)?(?: de (?:um jeito|forma|maneira))?(?: mais)? (?:simples|facil)$/.test(q))return section(card,'simple',prior);
+  const mode=followupMode(input);
+  if(mode)return section(card,mode==='practice'?'example':mode==='brief'?'simple':mode,prior);
+  if(/^(?:n|nao) (?:entendi|entendo|ficou claro)(?: nada| direito)?$/.test(q))return section(card,'simple',prior);
   if(/^(?:e )?(?:(?:me )?(?:da|de|mostra|mostre|manda|pode dar) )?(?:um )?exemplo(?: disso| de codigo)?$|^(?:e )?na pratica$/.test(q))return section(card,'example',prior);
   if(card.mobile){
    if(/^(?:e )?(?:no |em |para |pra )?(?:meu )?(?:celular|android|smartphone|mobile)(?: fraco)?$/.test(q))return section(card,'mobile',prior);
    if(/^(?:e )?como (?:eu |posso |faco pra )?(?:melhoro|melhorar|resolvo|resolver|otimizo|otimizar|aumento|aumentar|corrijo)(?: isso| o fps| o desempenho)?$/.test(q))return section(card,'intro',prior);
    if(/^(?:acontece |trava |e )?(?:o tempo todo|sempre|toda hora|direto)$/.test(q))return section(card,'persistent',prior);
-   if(/^(?:so )?(?:quando |ao )?(?:aparece|aparecem|carrega|surgem|carregar|surgir) (?:algo novo|inimigos|um inimigo|uma fase|a fase|novos objetos)$/.test(q))return section(card,'burst',prior);
+   if(/^(?:trava )?(?:so )?(?:quando |ao )?(?:aparece|aparecem|carrega|surgem|carregar|surgir) (?:algo novo|inimigos?|um inimigo|uma fase|a fase|novos objetos)$/.test(q))return section(card,'burst',prior);
   }
  }
  if(unsafeAction(q)&&!/^como (?:faco (?:para|pra) |posso )?criar (?:um )?site responsivo$/.test(q))return null;
@@ -102,11 +120,11 @@ export function guideChat(input,prior){
   const fps=lookup.get('fps');
   return section(fps,/celular|android|mobile/.test(q)?'mobile':'intro');
  }
- const definition=q.match(/^(?:(?:vc|voce) (?:pode |consegue )?)?(?:me (?:explica|explique|explicar|fala)(?: sobre| o que e)?|o que e|oq e|o q e|oque e|como funciona|(?:pra|para) que serve|o que significa|fale sobre|defina|quero entender|quis dizer) (.+)$/);
+ const definition=q.replace(/^e (?=(?:o que|oq|como|para que|pra que) )/,'').match(/^(?:(?:vc|voce) (?:pode |consegue )?)?(?:me (?:explica|explique|explicar|fala)(?: sobre| o que e)?|o que e|oq e|o q e|oque e|como funciona|(?:pra|para) que serve|o que significa|fale sobre|defina|quero entender|quis dizer) (.+)$/);
  const term=subject(definition?.[1]??(last?q.replace(/^e (?:sobre )?/,''):q));
  const chosen=lookup.get(term);
  if(chosen&&!chosen.mobile)return section(chosen,'intro',prior);
- const compare=q.match(/^(?:qual (?:e )?a diferenca entre|compare) (.+?) (?:e|com|vs) (.+)$/);
+ const compare=q.match(/^(?:qual (?:e )?(?:a )?diferenca entre|compare) (.+?) (?:e|com|vs) (.+)$/);
  if(compare){
   const a=lookup.get(subject(compare[1])),b=lookup.get(subject(compare[2]));
   if(a&&b&&a!==b&&!a.mobile&&!b.mobile)return {topic:a.topic+' e '+b.topic,text:a.intro+'\n\n'+b.intro};
@@ -114,3 +132,35 @@ export function guideChat(input,prior){
  return null;
 }
 export const guideAliases=()=>[...lookup.keys()];
+export function followupMode(input){
+ if(typeof input!=='string'||input.length>140||/[\r\n;:]/.test(input))return null;
+ const q=fold(withoutHello(input)).replace(/^(?:e |agora )/,'').replace(/,? por favor$/,'');
+ if(/^(?:nao entendi|n entendi|explica mais facil|pode simplificar|sou iniciante|explica como se eu fosse iniciante|(?:me )?(?:explica|explique|explicar)(?: isso)?(?: de (?:um jeito|forma|maneira))?(?: mais)? (?:simples|facil))$/.test(q))return 'simple';
+ if(/^(?:em poucas palavras|resuma isso|em uma frase|mais curto)$/.test(q))return 'brief';
+ if(/^(?:(?:vc |voce )?(?:pode |consegue )?(?:me )?(?:dar|mostrar|mandar) (?:um )?exemplo(?: disso| pratico)?|exemplo pratico)$/.test(q))return 'example';
+ if(/^(?:na pratica[,]? como (?:eu )?faco|como (?:eu )?(?:faco|uso|aplico) (?:isso )?na pratica|(?:para|pra) que serve isso)$/.test(q))return 'practice';
+ return null;
+}
+export function studyChoice(input,prior){
+ if(!prior||prior.topic||typeof input!=='string'||input.length>60)return null;
+ const options=studyMenu(prior.input);
+ if(!options||options.text!==prior.answer)return null;
+ const q=fold(withoutHello(input));
+ const m=q.match(/^(?:(?:quero|escolho) )?(?:o |a )?(1|2|3|primeir[ao]|segund[ao]|terceir[ao]|sou iniciante|vamos comecar|pode comecar|sim)$/);
+ if(!m)return null;
+ const i=/^(?:2|segund)/.test(m[1])?1:/^(?:3|terceir)/.test(m[1])?2:0;
+ return options.options[i]||null;
+}
+export function studyMenu(input){
+ if(typeof input!=='string'||input.length>130||/[\r\n;:]/.test(input))return null;
+ const s=fold(withoutHello(input));
+ const match=s.match(/^(?:(?:me ajuda|me ajude|quero comecar|gostaria de comecar) a estudar|quero (?:aprender|estudar)|me (?:ensine|ensina)) (matematica|programacao|portugues|inteligencia artificial)(?: do zero| basica| basico)?$/);
+ if(!match)return null;
+ const options={
+  matematica:['Porcentagem e proporções','Medidas e conversão de unidades','Mediana e valores extremos'],
+  programacao:['JavaScript','Funções puras','Estruturas de dados'],
+  portugues:['Português e estrutura da frase','Leitura e interpretação de textos'],
+  'inteligencia artificial':['Redes neurais','Funções de perda','Generalização e overfitting']
+ }[match[1]];
+ return {options,text:'Sugiro começar por “'+options[0]+'”. Escolha uma aula abaixo. Depois, pode pedir um exemplo, um exercício ou uma dica.'};
+}

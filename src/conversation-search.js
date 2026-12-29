@@ -1,5 +1,5 @@
 // Resolve only read-only questions. No approximate match may trigger a tool.
-import {guideAliases,guideChat} from './conversation-guide.js';
+import {guideAliases,guideChat,followupMode} from './conversation-guide.js';
 import {curriculum,searchLessons} from './lesson-search.js';
 import {listTechnical} from './technical-library.js';
 import {safeQuestion} from './semantic-search.js';
@@ -40,17 +40,23 @@ function summary(row){
 export function directStudy(input,last){
  if(typeof input!=='string'||input.length>220||/[\r\n;:]/.test(input))return null;
  const q=clean(input).replace(/^(?:(?:oi|ola|jarvis|jarves|por favor|pfv)[, !]+){1,3}/,'').replace(/,? (?:pfv|por favor)$/,'');
- if(last?.topic&&!last.sequence&&/^(?:nao entendi|n entendi|explica mais facil|pode simplificar|explica de (?:um jeito|forma) mais simples|resuma isso|em poucas palavras|explica como se eu fosse iniciante)$/.test(q)){
+ const mode=followupMode(input);
+ if(mode){
+  if(!last?.topic||last.sequence)return null;
   const hits=searchLessons(last.topic).filter(x=>x.exact);
-  if(hits.length!==1)return null;
-  const r=hits[0].lesson;
-  const main=r.explanation.split(/(?<=[.!?])\s+/)[0];
-  return {topic:last.topic,text:main+(/resuma|poucas palavras/.test(q)?'':'\n\nExperimente na prática\n'+r.practice)};
+  const r=hits.length===1?hits[0].lesson:null;
+  const note=listTechnical().find(x=>[x.title,...x.aliases].some(a=>clean(a)===clean(last.topic)));
+  if(!r&&!note)return null;
+  const main=(r?.explanation||note.definition).split(/(?<=[.!?])\s+/)[0];
+  const practice=r?.practice||note.practice;
+  const example=r?.example||practice;
+  const text={brief:main,simple:main+'\n\nExperimente na prática\n'+practice,example,practice}[mode];
+  return {topic:last.topic,text:text===last.answer&&mode!=='brief'?example+'\n\n'+(r?.pitfalls||note.limit):text};
  }
  if(!safeQuestion(q))return null;
  const match=q.match(/^(?:(?:(?:vc|voce) (?:pode |consegue )?)?(?:me (?:explica|explique|explicar)(?: sobre| o que e)?|me (?:fala|fale) sobre|o que e|o q e|oq e|oque e|o que significa|como funciona|pra que serve|para que serve|explique|defina|quero (?:saber|aprender|entender)(?: sobre)?|fale sobre|quis dizer)|e(?: sobre)?) (.+)$/);
  if(match?.[0].startsWith('e ')&&!last?.topic)return null;
- const s=(match?.[1]||q).replace(/^(?:o|a|um|uma) /,'');
+ const s=(match?.[1]||q).replace(/^(?:o|a|os|as|um|uma) /,'');
  if(s.length<2||s.length>90||(!match&&s.split(' ').length>5))return null;
  const dict=dictionary(),entries=dict.get(s);
  if(entries?.size===1){

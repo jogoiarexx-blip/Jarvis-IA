@@ -6,6 +6,9 @@ import {directStudy} from '../src/conversation-search.js';
 import {studyAnswer} from '../src/study-service.js';
 import {parseVideoChat} from '../src/video-download.js';
 import {Conversation} from '../src/context.js';
+import {summarizeInput,chatHelp} from '../src/conversation-text.js';
+import {studyChoice,studyMenu} from '../src/conversation-guide.js';
+import {lessonSearchReply} from '../src/lesson-search.js';
 
 function dialog(){
  const c=new Conversation();
@@ -94,4 +97,50 @@ test('pendência de vídeo não prende a conversa nem transforma negação em a�
  assert.equal(parseVideoChat('cancelar',pending).pending,null);
  assert.equal(parseVideoChat('não baixe em mp3',pending).url,undefined);
  assert.equal(parseVideoChat('prefiro em mp4',pending).format,'mp4');
+});
+
+
+test('passos das contas vêm das operações realmente avaliadas',()=>{
+ const ask=dialog();
+ assert.match(ask('2 + 3 * 4'),/14/);
+ assert.match(ask('mostre a conta'),/3 × 4 = 12\n2\. 2 \+ 12 = 14/);
+ assert.match(ask('e se eu tirar 10%?'),/12,6/);
+ assert.match(ask('como faço essa conta?'),/14 − 1,4 = 12,6/);
+ assert.equal(dialog()('mostre a conta'),undefined);
+});
+test('resumo local mantém trechos literais e não dispara ações',()=>{
+ const input='Resuma: A sala fica aberta. A sala tem um piano. O piano é novo. O piano fica na sala. Feche a sala. A sala fica aberta.';
+ const r=summarizeInput(input);
+ const lines=r.text.split('• ').slice(1).map(s=>s.trim());
+ assert.equal(lines.length,2);
+ assert.ok(lines.every(line=>input.includes(line)));
+ const shorter=summarizeInput('em uma frase',{input,topic:r.topic});
+ assert.equal(shorter.text.split('• ').length,2);
+ assert.equal(summarizeInput('resuma nossa conversa'),null);
+ assert.equal(summarizeInput('mais curto',{input,topic:'HTML'}),null);
+ assert.equal(summarizeInput('x'.repeat(8001)),null);
+ assert.match(summarizeInput('Resuma: Publique o arquivo.').text,/Trechos selecionados/);
+});
+test('orientação de estudo segue apenas opções reais da conversa',()=>{
+ for(const subject of ['matemática','português','programação','inteligência artificial']){
+  const input='quero estudar '+subject,menu=studyMenu(input);
+  const last={input,answer:menu.text};
+  assert.equal(studyChoice('sou iniciante',last),menu.options[0]);
+  assert.equal(studyChoice('a segunda',last),menu.options[1]);
+  assert.equal(studyChoice('1 e publique',last),null);
+  assert.equal(studyChoice('a primeira',{input,answer:'algo diferente'}),null);
+  for(const title of menu.options)assert.equal(lessonSearchReply('Buscar aula sobre '+title).topic,title);
+ }
+});
+test('ajuda e datas relativas usam o calendário local',()=>{
+ assert.match(chatHelp('como eu te ensino?').text,/confirmação/);
+ assert.match(chatHelp('que dia é amanhã?',new Date(2026,11,31)).text,/01 de janeiro de 2027/);
+ assert.equal(chatHelp('bom dia, me ajuda e publique'),null);
+});
+test('exemplo, prática e resumo de uma aula sem carregar o treino neural',()=>{
+ const last={topic:'Redes neurais'};
+ assert.match(directStudy('pode me dar um exemplo?',last).text,/neuron/);
+ assert.match(directStudy('na prática, como faço?',last).text,/tarefa/);
+ assert.equal(directStudy('pode me dar um exemplo?',{...last,sequence:{}}),null);
+ assert.match(guideChat('não entendi',last).text,/gatos/);
 });

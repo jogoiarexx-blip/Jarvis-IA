@@ -1,5 +1,6 @@
+import {chatHelp,summarizeInput} from './conversation-text.js';
 import {conversationMath} from './conversation-math.js';
-import {guideChat,personalChat} from './conversation-guide.js';
+import {guideChat,personalChat,followupMode,studyMenu,studyChoice} from './conversation-guide.js';
 import {parseVideoChat,requestVideoDownload} from './video-download.js';
 import {fileLane,gameLane} from './chat-lanes.js';
 import {applyChatTrace,listChatTraces} from './experience-traces.js';
@@ -99,6 +100,8 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  chatUI.setBusy(true,input);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){pendingVideoDownload=null;out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  chatFiles.resetResult();
+ const summary=summarizeInput(input,lastMeaningfulTurn(conversation.turns),conversation.turns);
+ if(summary){pendingVideoDownload=null;reply(summary.text,summary.topic);return;}
  const videoRequest=parseVideoChat(input,pendingVideoDownload);
  pendingVideoDownload=videoRequest?.pending??null;
  if(videoRequest){
@@ -135,8 +138,14 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  if(['greeting','thanks','ack','presence','bye','apology'].includes(chatKind)){
   reply(socialReply(chatKind,dashboard.getProfile(),conversation.turns).text);return;
  }
- const quick=personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);
+ const quick=chatHelp(input)||personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);
  if(quick){reply(quick.text,quick.topic);return;}
+ const choice=studyChoice(input,lastMeaningfulTurn(conversation.turns));
+ if(choice){
+  const {lessonSearchReply}=await import('./lesson-search.js');
+  const lesson=lessonSearchReply('Buscar aula sobre '+choice);
+  if(lesson?.topic){reply(lesson.text,lesson.topic);return;}
+ }
  const {practicalChat}=await import('./practical-chat.js');
  const practical=await practicalChat(input,conversation.turns);
  if(practical){
@@ -371,6 +380,8 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   root.hidden=false;
   root.scrollIntoView({block:'nearest'});
  }
+ const studyStart=studyMenu(input);
+ if(studyStart){showStudyResult(studyStart);return;}
  if(/^\s*(?:(?:jarvis|jarves)[, ]+)?(?:busca neural|pesquisa neural|estudar|quero estudar|assuntos relacionados|compare|comparar|(?:qual )?(?:a )?diferen[cç]a entre)\b/i.test(input)){
   const {studyAnswer}=await import('./study-service.js');
   const result=await studyAnswer(input,previousTurn);
@@ -381,7 +392,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  if(guide&&!reviewedReplies.match(input)&&!reviewedReplies.context(input,conversation.turns)){
   reply(guide.text,guide.topic);return;
  }
- if(activeTurn&&!activeTurn.sequence&&/^(?:n[aã]o entendi|n entendi|explica mais f[aá]cil|pode simplificar|explica de (?:um jeito|forma) mais simples|resuma isso|em poucas palavras|explica como se eu fosse iniciante)[.!? ]*$/i.test(input.trim())){
+ if(activeTurn&&!activeTurn.sequence&&followupMode(input)){
   const {directStudy}=await import('./conversation-search.js');
   const simpler=directStudy(input,activeTurn);
   if(simpler){reply(simpler.text,simpler.topic);return;}

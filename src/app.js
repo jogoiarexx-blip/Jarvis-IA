@@ -1,3 +1,4 @@
+import {parseVideoChat,requestVideoDownload} from './video-download.js';
 import {fileLane,gameLane} from './chat-lanes.js';
 import {applyChatTrace,listChatTraces} from './experience-traces.js';
 import {classifyChatToolCommand} from './chat-tool-commands.js';
@@ -69,10 +70,10 @@ $('ask').onsubmit=e=>{e.preventDefault();run(()=>status(audit(data,$('goal').val
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jarvis-memory.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('import').onchange=async e=>{const file=e.target.files[0];try{if(!file)return;if(file.size>2000000)throw Error('Arquivo excede 2 MB.');const incoming=validate(JSON.parse(await file.text()));commit(merge(data,incoming));}catch(err){status('Importação recusada: '+err.message);}finally{e.target.value='';}};
 $('graph-filter').oninput=()=>renderGraph($('graph'),data,$('graph-filter').value);
-let chatBusy=false;
+let chatBusy=false, pendingVideoDownload=null;
 let routine={city:'',tasks:[]};try{const p=JSON.parse(localStorage.getItem('jarvis-daily-v1')||'{}');routine={city:typeof p.city==='string'?p.city.slice(0,100):'',tasks:Array.isArray(p.tasks)?p.tasks.filter(x=>typeof x==='string').slice(0,30):[]};}catch{}
 $('daily-city').value=routine.city;$('daily-tasks').value=routine.tasks.join('\n');$('daily-save').onclick=()=>{try{const p={city:$('daily-city').value.trim().slice(0,100),tasks:$('daily-tasks').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30)};localStorage.setItem('jarvis-daily-v1',JSON.stringify(p));routine=p;$('daily-status').textContent='Rotina salva. A cidade será enviada ao Open-Meteo ao consultar o clima.';}catch(e){$('daily-status').textContent=e.message;}};
-const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{clearNext();programmingPanel?.reset();reviewedReplies.clearReview();voiceUI?.stop();chatFiles.reset();localGeneration.resetContext();},isBusy:()=>chatBusy});
+const chatUI=mountChat(conversation,{onChange:showConversation,onNavigate:()=>dashboard.open("message"),onSwitch:()=>{pendingVideoDownload=null;clearNext();programmingPanel?.reset();reviewedReplies.clearReview();voiceUI?.stop();chatFiles.reset();localGeneration.resetContext();},isBusy:()=>chatBusy});
 let voiceUI;
 const reviewedReplies=mountReviewedReplies({conversation,isBusy:()=>chatBusy});
 const learningGaps=mountLearningGaps({prepareCorrection:reviewedReplies.prepareCorrection,isBusy:()=>chatBusy});
@@ -86,6 +87,17 @@ function showConversation(){dashboard.update();$('chat-topic').textContent='Assu
 $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;chatBusy=true;const out=$('chat-result'),input=$('message').value,submit=$('chat-send');chatUI.setBusy(true);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;}
  chatFiles.resetResult();
+ const videoRequest=parseVideoChat(input,pendingVideoDownload);
+ if(videoRequest){
+  pendingVideoDownload=videoRequest.pending;
+  if(videoRequest.message){out.textContent=videoRequest.message;}
+  else{
+   out.textContent='Baixando em '+videoRequest.format.toUpperCase()+' e convertendo. Aguarde; isso pode levar alguns minutos.';
+   try{out.textContent=await requestVideoDownload(videoRequest.url,videoRequest.format);}
+   catch(error){out.textContent=error.message;}
+  }
+  conversation.remember(input,{kind:'tool'},out.textContent);showConversation();e.target.reset();return;
+ }
  if(/^\s*(?:jarvis[, ]+)?(?:responder com conhecimento|gerar resposta com fontes|responder com mem[oó]ria)\s*:/i.test(input)){
   const {ragRequest,retrieveKnowledge,retrieveMemory,formatRetrieved}=await import('./knowledge-rag.js');
   const req=ragRequest(input);

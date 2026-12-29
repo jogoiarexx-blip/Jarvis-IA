@@ -1,7 +1,9 @@
+import {mountVideoDownload} from './video-download-view.js';
 import {mountMusicCompressor} from './music-compressor-view.js';
 import {HISTORY_KEY,targets,detectSource,convertBatch,validateConversionHistory,historyRows} from './converters.js';
 export function mountConverters(){
  mountMusicCompressor();
+ mountVideoDownload();
  const $=id=>document.getElementById(id),out=$('conv-result'),list=$('conv-list');let queue=[],results=[],controller=null,busy=false;
  function status(s){out.textContent=s;}
  function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}

@@ -66,3 +66,28 @@ Revisão a partir de 1fd1060. As duas perguntas reproduzidas foram “consegue m
 - [Prefeitura de São Paulo — prevenção de incêndios](https://drive.prefeitura.sp.gov.br/cidade/secretarias/upload/licenciamentos/CARTILHA%20PREVENCAO%20E%20COMBATE%20A%20INCENDIOS.pdf)
 - [Prefeitura de Franca — exemplo municipal de aprovação de projetos](https://www.www3.franca.sp.gov.br/pdf/20260601130301_6a1dad35e6b7a_CARTILHA_DE_OBRAS_-_2023.pdf)
 - [Anvisa — boas práticas para serviços de alimentação](https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/manuais-guias-e-orientacoes/cartilha-boas-praticas-para-servicos-de-alimentacao.pdf)
+
+## Conhecimento e prática pelo chat
+
+Revisão sobre 75642e9. A busca de aulas combina 354 lições existentes com 42 tópicos complementares. O catálogo e o treinamento originais permanecem compatíveis. A busca por palavras apresenta até cinco sugestões. É possível selecionar por número ou posição. Conteúdo relacionado pode aparecer na busca mesmo quando não há um título idêntico.
+
+| Objetivo | Frases para testar em sequência |
+| --- | --- |
+| Procurar e praticar | “Explorar português”, “a segunda”, “me faça uma pergunta”, “me dê uma dica”, “mostrar resposta” |
+| Estudar um assunto técnico | “Me faça uma pergunta sobre JavaScript”, “mostrar resposta”, “rever aula” |
+| Comparar conceitos | “Qual a diferença entre clima e tempo?”, “me explica o segundo” |
+| Fazer contas | “Média de 7,5; 8; 9”, “quanto é 2 elevado a 8?”, “resolva 2x + 3 = 11” |
+| Estimar o piso | “Piso de 4x5”, “cada caixa cobre 2 m²”, “a caixa custa 85 reais” |
+| Conferir ingredientes | “Tenho banana, aveia e ovos”, “para 5 pessoas”, “o que falta comprar?” |
+| Investigar lentidão | “Meu notebook está lento”, “o disco fica em 100%” |
+| Criar tabela | Anexe um CSV ou JSON tabular e peça “para HTML”. Confira o plano, aprove e baixe a cópia. |
+
+A prática exibe respostas de referência para autocorreção. Não corrige livremente redações ou programas e não executa trechos de aula. A calculadora resolve padrões delimitados de proporcionalidade direta, equações do tipo ax + b = c, potências, raízes e listas de até 30 números. A estimativa do piso inclui a reserva indicada e caixas inteiras. A cozinha compara nomes de ingredientes e solicita que o usuário confira as quantidades. As tabelas HTML exibem valores escapados, sem scripts ou fórmulas ativas.
+
+### Referências para os novos tópicos
+
+- [Guia gramatical e ortográfico do TCE-PR](https://www.tce.pr.gov.br/lumis/portal/file/fileDownload.jsp?fileId=8A9149429769916001977955E67F3CFA)
+- [IBGE Educa — clima](https://educa.ibge.gov.br/jovens/conheca-o-brasil/territorio/20644-clima.html)
+- [NASA — planetas do Sistema Solar](https://science.nasa.gov/solar-system/planets/)
+- [Banco Central do Brasil — inflação](https://www.bcb.gov.br/controleinflacao/oqueinflacao)
+- [IPAC da Bahia — Dois de Julho](https://www.ba.gov.br/ipac/cortejo-do-dois-de-julho)

@@ -1,3 +1,4 @@
+import {schoolMath} from './school-math.js';
 import {readingChat} from './reading-chat.js';
 import {measureChat} from './measure-chat.js';
 import {chatHelp,summarizeInput} from './conversation-text.js';
@@ -102,7 +103,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  chatUI.setBusy(true,input);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){pendingVideoDownload=null;out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  chatFiles.resetResult();
- const summary=measureChat(input,conversation.turns)||readingChat(input,conversation.turns)||summarizeInput(input,lastMeaningfulTurn(conversation.turns),conversation.turns);
+ const summary=schoolMath(input)||measureChat(input,conversation.turns)||readingChat(input,conversation.turns)||summarizeInput(input,lastMeaningfulTurn(conversation.turns),conversation.turns);
  if(summary){pendingVideoDownload=null;reply(summary.text,summary.topic);return;}
  const videoRequest=parseVideoChat(input,pendingVideoDownload);
  pendingVideoDownload=videoRequest?.pending??null;
@@ -142,7 +143,8 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  }
  if(input.length<=450&&!reviewedReplies.match(input)){
   const {everydayChat}=await import('./everyday-chat.js');
-  const daily=everydayChat(input,conversation.turns);
+  const {learningChat}=await import('./learning-chat.js');
+  const daily=everydayChat(input,conversation.turns)||await learningChat(input,conversation.turns);
   if(daily){reply(daily.text,daily.topic);return;}
  }
  const quick=chatHelp(input)||personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);

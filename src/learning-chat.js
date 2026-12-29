@@ -1,0 +1,109 @@
+import {cards} from './learning-cards.js';
+import {lastMeaningfulTurn} from './social-dialogue.js';
+const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\s+/g,' ').trim();
+const clean=s=>fold(s).replace(/^(?:(?:oi|bom dia|ola|jarvis|jarves|pfv|por favor)[,!. ]+){1,4}/,'').replace(/[.!?]+$/,'').replace(/,? (?:pfv|por favor)$/,'');
+const subject=s=>s.replace(/^(?:a|o|as|os|um|uma) /,'');
+const small=new Map();
+for(const r of cards)for(const word of [r.title,...r.aliases])small.set(subject(fold(word)),r);
+let library;
+const searchTopic='Busca de conhecimentos';
+const studyTopic='Estudo · ',practiceTopic='Prática · ',keyTopic='Gabarito · ';
+const stem=t=>t.length>4?t.replace(/oes$/,'ao').replace(/s$/,''):t;
+const skip=new Set('a o e de do da dos das para com em aos sobre um os uma no na nos nas por as'.split(' '));
+const terms=s=>[...new Set((s.match(/[a-z0-9+#]+/g)||[]).filter(t=>!skip.has(t)).map(stem))];
+async function index(){
+ if(!library){
+  const {curriculum}=await import('./lesson-search.js');
+  const items=[...cards,...curriculum()];
+  const titles=new Map(items.map(r=>[fold(r.title),r]));
+  const aliases=new Map();
+  const entries=items.map(r=>{
+   const labels=[r.title,...r.aliases,r.category||''].map(fold);
+   for(const word of labels.slice(0,-1))if(!titles.has(word))aliases.set(word,aliases.has(word)?null:r);
+   return {r,labels,name:new Set(terms(labels.join(' '))),body:new Set(terms(fold(r.explanation+' '+(r.practice||'')+' '+r.example)))};
+  });
+  library={titles,aliases,entries};
+ }
+ return library;
+}
+async function lookup(name){
+ const q=fold(name),card=small.get(subject(q));
+ if(card)return card;
+ const {titles,aliases}=await index();
+ return titles.get(q)||aliases.get(q)||titles.get(subject(q))||aliases.get(subject(q));
+}
+export async function searchLibrary(query){
+ const q=fold(query),words=terms(q);
+ if(!words.length||words.length>12)return [];
+ const hits=[];
+ for(const {r,labels,name,body} of (await index()).entries){
+  const a=words.filter(t=>name.has(t)).length;
+  const n=words.filter(t=>name.has(t)||body.has(t)).length;
+  const exact=labels.includes(q);
+  if(!exact&&(!n||n/words.length<.6||(!a&&words.length>1&&n<2)))continue;
+  hits.push({r,score:100*Number(labels[0]===q)+50*Number(exact)+a*5+n});
+ }
+ return hits.sort((a,b)=>b.score-a.score).slice(0,5).map(x=>x.r);
+}
+const open=r=>({topic:studyTopic+r.title,text:r.title+'\n\n'+r.explanation+'\n\nExemplo\n'+r.example+(r.reference?'\n\n'+r.reference:'')});
+const task=r=>({topic:practiceTopic+r.title,text:'Exercício · '+r.title+'\n\n'+r.exercise+'\n\nTente resolver. Peça uma dica ou o gabarito para conferir.'});
+const search=/^(?:(?:pesquise|pesquisar|busque|buscar|procure|procurar) (?:na |nos )?(?:biblioteca|conhecimentos|aulas)(?: por| sobre| de)?|explorar|explore|pesquisa local) (.+)$/;
+const quiz=/^(?:(?:me )?(?:faca|faz|mande|manda|de|da) (?:um exercicio|uma pergunta)|me teste|quero praticar|praticar|teste meus conhecimentos)(?: (?:sobre|de|em) (.+))?$/;
+export async function learningChat(input,turns=[]){
+ if(typeof input!=='string'||input.length>220||/[\n\r;<>]/.test(input))return null;
+ const q=clean(input),last=lastMeaningfulTurn(turns),topic=last?.topic||'';
+ if(!q||/^(?:aprenda|registre|publique|apague|salve|resuma|tarefa|execute|rode|envie|nao quero)\b/.test(q))return null;
+ const query=q.match(search);
+ if(query){
+  const rows=await searchLibrary(query[1]);
+  if(!rows.length)return {text:'Não encontrei uma aula para essa busca. Tente palavras mais específicas, como “explorar colisão” ou “explorar português”.'};
+  return {topic:searchTopic,text:'Escolha pelo número ou diga “a primeira”.\n\n'+rows.map((r,i)=>(i+1)+'. '+r.title).join('\n')};
+ }
+ const pick=q.match(/^(?:(?:quero|abrir|abra|explique|me explica|escolho) )?(?:a |o )?(primeir[oa]|segund[oa]|terceir[oa]|quart[oa]|quint[oa]|[1-5])(?: opcao| aula)?$/);
+ if(topic===searchTopic&&pick){
+  const original=clean(last.input).match(search);
+  if(!original)return null;
+  const rows=await searchLibrary(original[1]);
+  const n=Number(pick[1])||1+['primeir','segund','terceir','quart','quint'].indexOf(pick[1].slice(0,-1));
+  if(!rows[n-1])return {text:'Essa opção não apareceu. Repita a busca e escolha um dos números da lista.'};
+  return open(rows[n-1]);
+ }
+ const pair=q.match(/^(?:e )?(?:qual (?:e )?(?:a )?diferenca entre|compare) (.+?) (?:e|com|vs) (.+)$/);
+ if(pair){
+  const get=s=>small.get(subject(s)==='tempo'?'tempo atmosferico':subject(s));
+  const a=get(pair[1]),b=get(pair[2]);
+  if(a&&b&&a!==b)return {topic:'Comparação de conceitos',text:[a,b].map((r,i)=>(i+1)+'. '+r.title+'\n'+r.explanation+'\n'+r.example).join('\n\n')};
+ }
+ if(pick&&topic==='Comparação de conceitos'){
+  const prior=clean(last.input).match(/^(?:e )?(?:qual (?:e )?(?:a )?diferenca entre|compare) (.+?) (?:e|com|vs) (.+)$/);
+  const x=prior?.[/^(?:primeir|1)/.test(pick[1])?1:/^(?:segund|2)/.test(pick[1])?2:3];
+  const r=x&&small.get(subject(x)==='tempo'?'tempo atmosferico':subject(x));
+  return r?open(r):null;
+ }
+ const mode=[studyTopic,practiceTopic,keyTopic].find(t=>topic.startsWith(t));
+ const name=mode?topic.slice(mode.length):topic;
+ if(mode===practiceTopic&&/^(?:minha resposta(?: e)?|eu acho que|respondo)[: ]+.{1,160}$/.test(q)){
+  const r=await lookup(name);
+  if(r)return {topic:keyTopic+r.title,text:'Compare sua resposta com o gabarito de '+r.title+'.\n\n'+r.expected+'\n\nA correção é por comparação. Não atribuí nota automática.'};
+ }
+ const ask=q.match(quiz);
+ if(ask){
+  const requested=ask[1]&&!/^(?:isso|esse assunto|este tema)$/.test(ask[1])?ask[1]:name;
+  const r=requested&&await lookup(requested);
+  return r?task(r):{text:'Sobre qual assunto? Diga “me faça uma pergunta sobre crase” ou “praticar sobre redes neurais”.'};
+ }
+ if(mode&&/^(?:e )?(?:mais simples|explique melhor|explica mais facil|resuma|resuma isso|mais curto|(?:me )?(?:mostra |mostre |da |de )?(?:um )?exemplo(?: pratico)?|(?:me )?(?:da |de )?(?:uma )?dica|(?:ver |mostrar |mostre |mostra |qual e )?(?:o |a )?(?:resposta|gabarito|solucao)|conferir|dica|ver exemplo|aplicacao|como aplicar|quais os cuidados|voltar a aula|rever aula)$/.test(q)){
+  const r=await lookup(name);
+  if(!r)return null;
+  if(/gabarito|resposta|conferir|solucao/.test(q))return {topic:keyTopic+r.title,text:'Gabarito · '+r.title+'\n\n'+r.expected+'\n\nPergunta\n'+r.exercise};
+  if(/rever|voltar/.test(q))return open(r);
+  if(/dica/.test(q))return {topic,text:'Dica · '+r.title+'\n\n'+(r.practice||r.explanation)+'\n\n'+r.exercise};
+  const txt=/exemplo/.test(q)?r.example:/cuidados/.test(q)?r.pitfalls||r.explanation:/aplic/.test(q)?r.practice||r.example:r.explanation.split(/(?<=[.!?])\s/)[0];
+  return {topic,text:r.title+'\n\n'+txt};
+ }
+ const m=q.match(/^(?:(?:e )?(?:o que e|oq e|o q e|oque e|o que significa|como funciona|como usar|como usar corretamente|me explica|me explique|explique|defina|me ensina|quero aprender|quero estudar|estudar|fale|me fale)(?: sobre)? |e (?:sobre )?)(.+)$/);
+ const term=subject(m?.[1]||q);
+ const r=small.get(term);
+ if(r&&(m||q===term&&q!=='clima'))return open(r);
+ return null;
+}

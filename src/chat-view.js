@@ -115,7 +115,21 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    };
    shortcuts.append(button);
   }
-  if(t.topic==='Como posso ajudar'){
+  if(t.topic==='Busca de conhecimentos'){
+   for(const [i,line] of t.answer.split('\n').slice(2,7).entries()){
+    if(line.startsWith((i+1)+'. '))offer('Opção '+(i+1),String(i+1));
+   }
+  }else if(t.topic?.startsWith('Estudo · ')){
+   offer('Ver exemplo','Ver exemplo');
+   offer('Praticar','Me faça uma pergunta');
+   offer('Mais simples','Mais simples');
+  }else if(t.topic?.startsWith('Prática · ')){
+   offer('Dica','Me dê uma dica');
+   offer('Gabarito','Mostrar resposta');
+   offer('Rever aula','Rever aula');
+  }else if(t.topic?.startsWith('Gabarito · ')){
+   offer('Rever aula','Rever aula');
+  }else if(t.topic==='Como posso ajudar'){
    offer('Construção','Quero construir uma casa');
    offer('Consertos','Consertos');
    offer('Receitas','Receitas');
@@ -128,6 +142,9 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    offer('Torneira','Torneira pingando');
    offer('Pia','Pia entupida');
    offer('Porta','Porta raspando');
+  }else if(t.topic==='Conserto · Internet'){
+   offer('Só no celular','Só no celular');
+   offer('Todos os aparelhos','Em todos os aparelhos');
   }else if(t.topic==='Conserto · Torneira'){
    offer('No bico','No bico');
    offer('Na base','Na base');
@@ -138,6 +155,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    offer('Lanche','Receita de crepioca');
   }else if(t.topic?.startsWith('Receita · ')){
    offer('Lista de compras','Lista de compras');
+   offer('O que falta?','O que falta comprar?');
    offer('Preparo','Modo de preparo');
    offer('Outra ideia','Outra receita');
   }else if(t.topic==='Leitura do texto'||t.topic==='Resumo de texto'){

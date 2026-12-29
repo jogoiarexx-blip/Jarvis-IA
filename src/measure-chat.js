@@ -29,6 +29,19 @@ define('tempo','s',1,'s seg segundo segundos');
 define('tempo','min',60,'min minuto minutos');
 define('tempo','h',3600,'h hr hrs hora horas');
 define('tempo','dias',86400,'dia dias');
+define('tempo','semanas',604800,'semana semanas');
+define('distância','ft',.3048,'ft pe pes');
+define('distância','yd',.9144,'yd jarda jardas');
+define('massa','lb',453.59237,'lb lbs libra libras');
+define('área','cm²',.0001,'cm2 cm²');
+define('área','mm²',.000001,'mm2 mm²');
+define('volume','cm³',.001,'cm3 cm³');
+define('energia','J',1,'j joule joules');
+define('energia','kJ',1000,'kj quilojoule quilojoules');
+define('energia','Wh',3600,'wh');
+define('energia','kWh',3600000,'kwh');
+define('potência','W',1,'w watt watts');
+define('potência','kW',1000,'kw quilowatt quilowatts');
 define('velocidade','km/h',1/3.6,'km/h kmh');
 define('velocidade','m/s',1,'m/s');
 define('temperatura','°C',1,'°c c celsius');
@@ -45,6 +58,7 @@ define('dados','GiB',1024**3,'gib gibibyte gibibytes');
 const number=new Intl.NumberFormat('pt-BR',{maximumSignificantDigits:12,useGrouping:false});
 const clean=input=>input.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim()
  .replace(/\s+/g,' ').replace(/^(?:jarvis[, ]+|por favor[, ]+){1,2}/,'').replace(/[?!\.]+$/,'')
+ .replace(/\bcentimetros? quadrados?\b/g,'cm²').replace(/\bmilimetros? quadrados?\b/g,'mm²').replace(/\bcentimetros? cubicos?\b/g,'cm³')
  .replace(/\bmetros? quadrados?\b/g,'m²').replace(/\bquilometros? quadrados?\b/g,'km²')
  .replace(/\bmetros? cubicos?\b/g,'m³').replace(/\bgraus? (celsius|fahrenheit)/g,'$1')
  .replace(/\bquilometros? por hora\b/g,'km/h').replace(/\bmetros? por segundo\b/g,'m/s');

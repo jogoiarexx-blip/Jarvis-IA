@@ -20,7 +20,7 @@ export function mountAttachments({isBusy,setBusy,onAnswer,onRoadmap}){
   const ext=file.name.split('.').pop().toLowerCase();
   const formats=/^(png|jpg|jpeg|webp|bmp|gif)$/.test(ext)?['PDF','WebP','PNG','JPEG']:
    /^(txt|md|pdf|docx)$/.test(ext)?['PDF','Word','TXT','HTML']:
-   ext==='csv'?['Excel','JSON']:ext==='xlsx'||ext==='json'?['CSV']:
+   ext==='csv'?['Excel','JSON','HTML']:ext==='json'?['CSV','HTML']:ext==='xlsx'?['CSV']:
    ext==='pptx'?['TXT']:/^(aac|mp3|flac|ogg)$/.test(ext)?['WAV']:[];
   for(const f of formats){
    if(f.toLowerCase()===ext||f==='Word'&&ext==='docx'||f==='JPEG'&&ext==='jpg')continue;

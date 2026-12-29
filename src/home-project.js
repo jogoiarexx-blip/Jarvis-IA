@@ -39,8 +39,10 @@ function details(lines){
 }
 function finish(q,lines,topic){
  const tile=topic===floor;
- let a,waste=10,cover,coats;
+ let a,waste=10,cover,coats,boxPrice;
  for(const x of lines){
+  const price=x.match(/(?:caixa (?:custa|sai (?:a|por)|vale|por)|(?:preco|valor) (?:da|por) caixa(?: e| de)?) (?:r\$\s*)?(\d{1,6}(?:[.,]\d{1,2})?)\b|(?:r\$\s*)?(\d{1,6}(?:[.,]\d{1,2})?) (?:reais )?(?:a|por) caixa\b/);
+  if(price)boxPrice=measure(price[1]||price[2]);
   const prefix=x.split(/(?:caixa|rendimento|cobre|rende|cada lata)/)[0];
   if(!/^-|(?:^|\s)-\d/.test(prefix)&&!/\b(?:cm|mm|km)\b/.test(prefix))a=area(prefix)||a;
   const w=x.match(/(\d+(?:[.,]\d+)?)\s*%/);
@@ -54,8 +56,10 @@ function finish(q,lines,topic){
  if(tile){
   if(waste>100||cover===0)return answer(topic,'Confira a sobra de 0 a 100% e a cobertura positiva em m² por caixa.');
   const buy=a*(100+waste)/100;
+  const boxes=cover?Math.ceil(buy/cover-1e-10):null;
+  const price=boxes&&boxPrice?'\nSó o piso, sem frete ou instalação, fica em '+money(boxPrice*boxes)+' ('+boxes+' × '+money(boxPrice)+').':'';
   return answer(topic,'Área de piso de '+fmt(a)+' m². Com '+fmt(waste)+'% de sobra para recortes, a estimativa é '+fmt(buy)+' m².\n'+
-   (cover?'Cada caixa cobre '+fmt(cover)+' m². Compre '+Math.ceil(buy/cover-1e-10)+' caixas inteiras.':'Quanto rende cada caixa? Diga “a caixa cobre 2 m²”.')+
+   (cover?'Cada caixa cobre '+fmt(cover)+' m². Compre '+boxes+' caixas inteiras.'+price:'Quanto rende cada caixa? Diga “a caixa cobre 2 m²”.')+
    '\nA sobra é ajustável. Confira a paginação com quem vai assentar o piso.');
  }
  if(!coats||!cover)return answer(topic,'Área de parede de '+fmt(a)+' m². Informe as demãos e o rendimento por litro por demão indicado no rótulo, por exemplo “2 demãos e rende 10 m² por litro”. Se o fabricante já indicar o rendimento acabado, use 1 demão na conta.');
@@ -65,14 +69,18 @@ export function homeProject(q,history){
  const prev=history.at(-1)?.topic;
  const type=/\b(?:piso|porcelanato|azulejos?|revestimento)\b/.test(q)?floor:/\b(?:tinta|pintar|pintura)\b/.test(q)?paint:null;
  const initial=/^(?:(?:meu |o )?terreno (?:tem |de |mede )?\d|construcao$|construir uma casa)/.test(q)||/\b(?:constru\w*|planej\w*|fazer|montar|reformar|projetar|erguer|faco|quero|orcamento|planta|custo|gastar|custa|obra)\b/.test(q)&&/\b(?:casas?|sobrado|residencia|obra|construcao civil)\b/.test(q);
- const follow=/^(?:e |agora )?(?:qual (?:e )?)?(?:\d|quero |tenho |um |uma |dois |duas |tres |com |r\$|cobre|rende|(?:o |a |meu |minha )?(?:terreno|lote|casa|area|caixa|rendimento|preco|custo|orcamento|planta|etapas|materiais|documentos|projeto|obra)|quanto (?:custa|vou gastar|fica|sai)|por onde|proximo passo|como comecar)/.test(q);
+ const follow=/^(?:e |agora )?(?:qual (?:e )?)?(?:\d|quero |tenho |cada |um |uma |dois |duas |tres |com |r\$|cobre|rende|(?:o |a |meu |minha )?(?:terreno|lote|casa|area|caixa|rendimento|preco|custo|orcamento|planta|etapas|materiais|documentos|projeto|obra)|quanto (?:custa|vou gastar|fica|sai)|por onde|proximo passo|como comecar)/.test(q);
  const topic=type&&/\d|quanto|quantas|calcular|calcule|preciso|medir/.test(q)?type:initial?project:follow&&[floor,paint,project].includes(prev)?prev:null;
  if(!topic||/\b(?:em casa|jogo|minecraft|boneca|bonecas|cachorro|gato|arvore|maquete|papel|passarinho|site|receita|3d|codigo|digital|cabelo|impressora)\b/.test(q)||/\d\s*[+*/]\s*\d/.test(q))return null;
  if(!type&&!initial&&/^\d/.test(q)&&!pair(q)&&!/(?:quartos?|banheiros?|demao|m²|metros?|m2|%|reais|suites?|r\$)/.test(q))return null;
  if(!type&&!initial&&!pair(q)&&!/(\b(?:terreno|casa|lote|quartos?|banheiros?|suites?|cozinhas?|salas?|garagem|vagas?|lavabos?|gastar|custa|preco|orcamento|materiais|planta|obra|projeto|etapas|construir|documentos|reais|rendimento|rende|cobre|caixa|demao|demaos|area|metros?|comecar|proximo passo)\b|[%$]|m[²2])/.test(q))return null;
  const lines=[];
- for(let i=history.length-1;i>=0&&history[i].topic===topic;i--)lines.unshift(history[i].q);
- if(/^(?:nova|outra|outro) /.test(q))lines.length=0;
+ for(let i=history.length-1;i>=0&&history[i].topic===topic;i--){
+  const previous=history[i].q;
+  lines.unshift(previous);
+  if(topic!==project&&/\b(?:piso|porcelanato|azulejos?|revestimento|tinta|pintar|pintura)\b/.test(previous)&&area(previous))break;
+ }
+ if(/^(?:nova|outra|outro) /.test(q)||type&&area(q))lines.length=0;
  lines.push(q);
  if(topic!==project)return finish(q,lines,topic);
  const {lot,size,rooms,rate}=details(lines);

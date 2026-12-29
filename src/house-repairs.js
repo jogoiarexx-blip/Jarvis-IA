@@ -29,6 +29,21 @@ const cases=[
 ];
 export function repairChat(q,last){
  if(/\b(?:jogo|codigo|personagem|html|minecraft|api|porta \d+|porta usb|porta de rede|porta logica|acesso a internet|acessar a internet)\b/.test(q))return null;
+ if(last?.topic==='Conserto · Computador lento'){
+  const item=q.match(/^(?:e )?(?:o |a )?(disco|cpu|processador|ram|memoria)(?: esta| ta| fica| chegou| vai)?(?: em| a| perto de| no| nos)? (?:100 ?%|[89]\d ?%|alto|alta|no limite)$/)?.[1];
+  const advice={
+   disco:'Ordene os processos pela coluna Disco. Observe por alguns minutos se há atualização, sincronização ou cópia em andamento. Se continuar em 100% sem atividade aparente, preserve uma cópia dos arquivos importantes e consulte o diagnóstico do fabricante.',
+   cpu:'Ordene pela coluna CPU. Anote o processo de maior consumo, feche normalmente um aplicativo conhecido e compare o uso depois de um minuto. Não encerre processos do sistema.',
+   ram:'Ordene por Memória. Feche abas ou aplicativos dispensáveis e repita o mesmo teste. Se a memória sobe sem parar ao repetir uma ação, anote o programa e os passos para investigar.'
+  };
+  if(item)return {topic:last.topic,text:advice[item==='processador'?'cpu':item==='memoria'?'ram':item]};
+ }
+ if(last?.topic==='Conserto · Internet'){
+  if(/^(?:e |acontece )?(?:so|apenas) (?:no |em |num |no meu )?(?:celular|notebook|um aparelho|um dispositivo)$/.test(q))
+   return {topic:last.topic,text:'Se os demais aparelhos funcionam, teste esse aparelho perto do roteador e depois em outra rede conhecida. Desative e reative o Wi-Fi e reinicie o aparelho. Se falhar em várias redes, procure o suporte do aparelho.'};
+  if(/^(?:e |acontece )?(?:em |com |nos )?todos(?: os aparelhos| os dispositivos)?$/.test(q))
+   return {topic:last.topic,text:'Se todos falham, confira se a operadora registrou indisponibilidade e anote as luzes do modem. Se possível, compare com um aparelho conectado por cabo. Se o cabo funcionar, investigue o Wi-Fi. Se também falhar, informe isso à operadora.'};
+ }
  const back=last?.topic?.startsWith('Conserto · ')&&/^(?:e |agora )?(?:(?:e |fica |pinga |vaza |esta |ta )?(?:no bico|na base|embaixo da pia|por baixo|no pe|pela base|pelo bico)|como (?:faco|testo|conserto|arrumo|resolvo)(?: isso)?|mais detalhes|proximo passo|nao resolveu|continua|e agora)$/.test(q);
  const match=back?cases.find(c=>last.topic==='Conserto · '+c[0]):cases.find(c=>c[1].test(q));
  if(!match){

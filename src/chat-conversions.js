@@ -1,3 +1,4 @@
+import {escapeHTML} from './document-converters.js';
 import {parseCSV,csvText,validateGrid} from './spreadsheets.js';
 import {outputName} from './converters.js';
 import {processImage,imageFormats} from './image-processing.js';
@@ -27,6 +28,11 @@ export function extraPlan(info,from,to){
   if(!['arquivo','imagem',source].includes(from))throw Error('O formato pedido não corresponde à imagem anexada.');
   return {title:'Imagem para PDF',steps:['Ajustar a imagem em uma página A4 sem cortar','Gerar PDF local com fundo branco'],warning:'Imagem estática em JPEG de até 4096 px por lado. Sem animação, transparência ou texto pesquisável.'};
  }
+ if(to==='html'&&(source==='csv'||json||from==='json')){
+  if(!['csv','json'].includes(source)||!['arquivo',source,...(source==='csv'?['planilha']:[])].includes(from))throw Error('O formato solicitado não corresponde à tabela.');
+  if(info.bytes>1000000)throw Error('Tabela acima de 1 MB.');
+  return {title:source.toUpperCase()+' para HTML',steps:['Conferir a tabela','Criar uma página com cabeçalhos e rolagem lateral'],warning:'Somente valores, sem scripts ou fórmulas ativas. JSON deve conter uma lista de objetos planos.'};
+ }
  if(to==='json'||from==='json'||json&&to==='csv'){
   if(!['arquivo',source,...(source==='csv'?['planilha']:[])].includes(from)||!(source==='csv'&&to==='json'||json&&to==='csv'))
    throw Error('Use uma tabela CSV com cabeçalhos ou um JSON com uma lista de objetos simples para converter entre CSV e JSON.');
@@ -35,15 +41,15 @@ export function extraPlan(info,from,to){
  }
  return null;
 }
-export function convertTable(raw,to,sep){
- if(to==='json'){
+function tableRows(raw,from,sep){
+ if(from==='csv'){
   const [head,...rows]=parseCSV(raw,sep);
   if(!head||!rows.length||head.some(k=>!k.trim()||k.length>120)||new Set(head.map(k=>k.trim())).size!==head.length)throw Error('Use cabeçalhos únicos de até 120 caracteres e pelo menos uma linha de dados.');
   if(head.length===1&&head[0].includes(sep===';'?',':';'))throw Error('Confira o separador CSV selecionado.');
   if(rows.some(r=>r.length!==head.length))throw Error('A quantidade de colunas varia entre linhas. Confira o separador.');
-  return JSON.stringify(rows.map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]]))),null,2);
+  return [head,...rows];
  }
- if(to!=='csv')throw Error('Destino inválido');
+ if(from!=='json')throw Error('Origem inválida');
  const list=JSON.parse(raw.replace(/^\uFEFF/,''));
  if(!Array.isArray(list)||!list.length||list.length>999)throw Error('Use uma lista JSON de 1 a 999 objetos.');
  const fields=new Set();
@@ -56,7 +62,19 @@ export function convertTable(raw,to,sep){
  }
  if(!fields.size||fields.size*(list.length+1)>20000)throw Error('A tabela precisa de colunas e deve caber em 20.000 células.');
  const head=[...fields],rows=list.map(row=>head.map(k=>Object.hasOwn(row,k)?String(row[k]??''):''));
- return '\uFEFF'+csvText(validateGrid([head,...rows]),sep,{safe:true});
+ return validateGrid([head,...rows]);
+}
+export function convertTable(raw,to,sep,from=to==='json'?'csv':'json'){
+ const [head,...rows]=tableRows(raw,from,sep);
+ if(to==='json')return JSON.stringify(rows.map(r=>Object.fromEntries(head.map((k,i)=>[k,r[i]]))),null,2);
+ if(to==='csv')return '\uFEFF'+csvText([head,...rows],sep,{safe:true});
+ if(to!=='html')throw Error('Destino inválido');
+ const cell=v=>'<td>'+escapeHTML(v)+'</td>';
+ const labels=head.map(k=>'<th scope="col">'+escapeHTML(k)+'</th>').join('');
+ return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+  '<title>Tabela</title><style>body{font:16px system-ui;color:#143045;margin:3vw}main{overflow:auto}table{border-collapse:collapse;width:100%}caption{font-weight:bold;padding:1em}th,td{text-align:left;padding:.65em;border:1px solid #a0bbcc;white-space:pre-wrap;overflow-wrap:anywhere;min-width:6em}th{background:#143045;color:white}tr:nth-child(even){background:#edf5fa}</style>'+
+  '<main tabindex="0"><table><caption>'+rows.length+(rows.length===1?' registro':' registros')+'</caption><thead><tr>'+labels+'</tr></thead><tbody>'+
+  rows.map(row=>'<tr>'+row.map(cell).join('')+'</tr>').join('')+'</tbody></table></main></html>';
 }
 
 // A fixed PDF structure embeds only a browser-encoded JPEG. All offsets are bytes.
@@ -94,8 +112,8 @@ export async function convertExtra(file,{request,delimiter,plan}){
   blob=photoPdf(image);
  }else{
   const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
-  const converted=convertTable(raw,to,delimiter);
-  blob=new Blob([converted],{type:to==='json'?'application/json':'text/csv;charset=utf-8'});
+  const converted=convertTable(raw,to,delimiter,file.name.split('.').pop().toLowerCase());
+  blob=new Blob([converted],{type:to==='json'?'application/json':to==='html'?'text/html;charset=utf-8':'text/csv;charset=utf-8'});
  }
  if(!blob.size||blob.size>32*1024*1024)throw Error('Saída vazia ou acima de 32 MiB.');
  const name=outputName(file.name,to);

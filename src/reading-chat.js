@@ -98,12 +98,13 @@ export function readingChat(input,turns=[]){
   return result&&{...result,topic};
  }
  const explicit=/^(?:no texto|segundo (?:o )?texto|de acordo com o texto|sobre (?:o|esse|este) texto)[, ]+/.test(q);
- if(!explicit&&!/^(?:quem|onde|aonde|quando|que (?:dia|horas?|documentos)|qual|quais|quanto|quantas|quantos|(?:o |a )?(?:prazo|horario|local|valor|telefone|email|endereco|data|responsavel|documentos)|o que (?:diz|fala|consta))\b/.test(q))return null;
+ if(!explicit&&!/^(?:quem|onde|aonde|quando|que (?:dia|horas?|documentos)|qual|quais|quanto|quantas|quantos|(?:o |a )?(?:prazo|horario|local|valor|preco|custo|taxa|telefone|whatsapp|e-mail|email|endereco|data|responsavel|documentos)|o que (?:diz|fala|consta))\b/.test(q))return null;
  if(/\b(?:meu nome|seu nome|capital|voce|vc|de hoje|hoje e|agora|me chamo|horas sao|dia e hoje|nossa conversa|meu projeto|meu jogo|publique|execute|baixe|apague|envie|instale|crie|salve)\b/.test(q)||/\d\s*[+*/%]\s*\d/.test(q))return null;
  const text=source(turns);
  if(!text)return null;
  const search=q.replace(/^(?:no texto|segundo (?:o )?texto|de acordo com o texto|sobre (?:o|esse|este) texto)[, ]+/,'');
- if(!explicit&&!hints.some(([re])=>re.test(q))){
+ const role=/\b(?:responsaveis|responsavel|palestrante|organizador|organiza|coordenador|coordena|autor|autora|assinou|assinatura|contato|participantes)\b/.test(search);
+ if(!explicit&&!role&&!hints.some(([re])=>re.test(q))){
   const terms=words(fold(text));
   if(![...words(search)].some(t=>terms.has(t)))return null;
  }

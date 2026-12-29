@@ -31,6 +31,10 @@ const capitals=new Map([
 ].map(([place,capital])=>[fold(place),{place,capital}]));
 
 const cards=[
+ {topic:'Função em programação',aliases:['funcao','funcao em programacao','funcao em javascript'],
+  intro:'Em programação, uma função reúne instruções em um bloco que você pode chamar várias vezes. Ela pode receber valores de entrada e devolver um resultado. Em matemática, uma função associa cada entrada do domínio a uma única saída.',
+  simple:'Imagine uma máquina de dobrar números. Entra 4, sai 8. Você pode trocar o número sem montar a máquina novamente.',
+  example:'Em JavaScript\nfunction dobro(numero) {\n  return numero * 2;\n}\n\ndobro(4) devolve 8. Na chamada dobro(10), a mesma função devolve 20.'},
  {topic:'WebSocket',aliases:['websocket','websockets','web socket'],
   intro:'WebSocket mantém uma conexão aberta entre o navegador e um servidor. Os dois podem enviar mensagens quando houver novidades. É útil em chats e jogos online.',
   simple:'Pense numa ligação. Depois que a outra pessoa atende, os dois podem falar sem discar de novo.',
@@ -100,6 +104,7 @@ export function guideChat(input,prior){
   if(/^(?:n|nao) (?:entendi|entendo|ficou claro)(?: nada| direito)?$/.test(q))return section(card,'simple',prior);
   if(/^(?:e )?(?:(?:me )?(?:da|de|mostra|mostre|manda|pode dar) )?(?:um )?exemplo(?: disso| de codigo)?$|^(?:e )?na pratica$/.test(q))return section(card,'example',prior);
   if(card.mobile){
+   if(/^(?:e )?como (?:eu )?(?:descubro|descobrir|identifico|identificar|isolar) (?:a causa|o problema|o motivo|o gargalo)$/.test(q))return section(card,'intro',prior);
    if(/^(?:e )?(?:no |em |para |pra )?(?:meu )?(?:celular|android|smartphone|mobile)(?: fraco)?$/.test(q))return section(card,'mobile',prior);
    if(/^(?:e )?como (?:eu |posso |faco pra )?(?:melhoro|melhorar|resolvo|resolver|otimizo|otimizar|aumento|aumentar|corrijo)(?: isso| o fps| o desempenho)?$/.test(q))return section(card,'intro',prior);
    if(/^(?:acontece |trava |e )?(?:o tempo todo|sempre|toda hora|direto)$/.test(q))return section(card,'persistent',prior);
@@ -120,6 +125,8 @@ export function guideChat(input,prior){
   }
  }
  if(/^(?:como (?:eu |posso |faco pra |faco para )?(?:criar|fazer|montar|desenvolver) (?:um )?site responsivo|como (?:eu )?(?:deixo|deixar|tornar) (?:o |meu |um )?site responsivo|meu site (?:fica cortado|quebra) no celular)$/.test(q))return section(lookup.get('site responsivo'),'intro');
+ if(/^como (?:eu |posso |faco pra )?(?:melhorar|melhoro|otimizar|otimizo) (?:o |meu |o meu |um )?(?:jogo|game) que (?:trava|fica travando|esta travando|ta travando|fica lento)(?: no (?:meu )?(?:celular|pc|android|mobile)(?: fraco)?)?$/.test(q))
+  return section(lookup.get('fps'),/celular|android|mobile/.test(q)?'mobile':'intro');
  if(/^(?:(?:o |meu )?(?:jogo|game) (?:ta |esta |fica |anda )?(?:lento|travando|travando muito|engasgando|trava|trava muito|com lag|com fps baixo)|como (?:eu |faco pra |posso )?(?:melhorar|melhoro|aumentar|aumento|otimizar) (?:o )?(?:fps|desempenho)(?: do (?:meu )?jogo)?)(?: no (?:meu )?(?:celular|pc|android|mobile)(?: fraco)?)?(?:[,]? (?:como resolvo|o que faco|oq faco))?$/.test(q)){
   const fps=lookup.get('fps');
   return section(fps,/celular|android|mobile/.test(q)?'mobile':'intro');

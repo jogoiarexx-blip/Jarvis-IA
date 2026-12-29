@@ -17,7 +17,7 @@ const fieldModes=[
 ];
 export function relatedQuestion(input,last){
  if(typeof input!=='string'||input.length>155||/[\n\r;:]/.test(input)||last?.sequence)return null;
- const q=clean(input).replace(/^e /,'');
+ const q=clean(input).replace(/^e /,'').replace(/^qual e a diferenca /,'qual a diferenca ');
  if(/^(?:qual (?:e )?(?:a )?diferenca entre|compare|comparar) /.test(q)){
   const result=compareTopics(q,last);
   if(result?.options?.length===2){
@@ -31,7 +31,7 @@ export function relatedQuestion(input,last){
  if(last.topic==='Comparação de aulas'){
   const pick=q.match(/^(?:(?:me )?(?:explica|explique|detalhe|quero|mostre) )?(?:(?:o|a) )?(primeir[oa]|segund[oa]|1|2)(?: assunto| tema| opcao)?$/);
   if(!pick)return null;
-  const prior=compareTopics(clean(last.input).replace(/^e /,''),null);
+  const prior=compareTopics(clean(last.input).replace(/^e /,'').replace(/^qual e a diferenca /,'qual a diferenca '),null);
   const index=/^(?:2|segund)/.test(pick[1])?1:0;
   const r=prior?.options?.[index]&&exact(prior.options[index]);
   return r?{topic:r.title,text:r.title+'\n\n'+r.explanation+'\n\n'+r.practice+'\n\n'+r.reference}:null;
@@ -54,6 +54,9 @@ export function relatedQuestion(input,last){
 }
 
 function normalizeSymptom(q){
+ if(/\b(?:personagem|boneco|jogador|tiro|bala|projetil|inimigo)\b/.test(q)&&
+    /\b(?:atravessa|atravessou|atravessando|passa por dentro d[ao]) (?:a |uma )?parede\b/.test(q)&&
+    !/\b(?:nao|nunca|evitar|impedir)\b/.test(q))return 'atravessa parede';
  const repeated=/\b(?:iguais|identic[oa]s|repetid[ao]s)\b/.test(q);
  if(repeated&&/\b(?:arvores|postes|malhas|predios|objetos)\b/.test(q)&&/\b(?:mapa|jogo|fps|desenhar|cena|renderizar|muitos|muitas|centenas)\b/.test(q))return 'desenhar centenas de arvores iguais em lote';
  if(/\b(?:fps|\d+ ?hz|monitor|quadros por segundo)\b/.test(q)&&/\b(?:acelera|velocidade muda|mais rapido|mais devagar|mais lento|muda de velocidade)\b/.test(q)&&/\b(?:jogo|personagem|boneco|fisica|movimento)\b/.test(q))return 'velocidade muda com os fps';

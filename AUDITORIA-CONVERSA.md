@@ -46,4 +46,4 @@ A consulta usa até 30 interações da conversa atual. O texto colado deve caber
 
 As hipóteses usam a biblioteca local. O Jarvis não inspeciona o jogo do usuário pela descrição. O exemplo de colisão mostra um ponto em movimento horizontal para a direita. A busca comum usa um índice de palavras e pode aproveitar um treino já concluído. O treino sob demanda permanece disponível pela busca neural.
 
-As conversões aceitam números decimais com vírgula ou ponto, sem separador de milhar. Os resultados usam até 12 algarismos significativos. As medidas de dados representam bytes. As continuações usam o valor original, sem acumular arredondamento.
+As conversões seguem a notação brasileira. Escreva 1.000 para mil e 1,000 para uma unidade. Um ponto fora de um agrupamento de milhar pode indicar decimais, como em 0.001. Os resultados usam até 12 algarismos significativos. As medidas de dados representam bytes. As continuações usam o valor original, sem acumular arredondamento.

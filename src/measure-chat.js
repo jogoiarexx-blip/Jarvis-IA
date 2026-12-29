@@ -49,7 +49,9 @@ const clean=input=>input.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().tr
  .replace(/\bmetros? cubicos?\b/g,'m³').replace(/\bgraus? (celsius|fahrenheit)/g,'$1')
  .replace(/\bquilometros? por hora\b/g,'km/h').replace(/\bmetros? por segundo\b/g,'m/s');
 function parse(input){
- const q=clean(input);
+ // In Brazilian notation 1.000 is a thousand, but 0.001 is a decimal.
+ const q=clean(input).replace(/\b[1-9]\d{0,2}(?:\.\d{3}){1,3}(?=,\d|\s|[a-z°])/g,
+  (s,i,raw)=>raw[i-1]==='.'||raw[i-1]===','?s:s.replaceAll('.',''));
  const m=q.match(/^(?:(?:quanto|qnt|qto) (?:e|da|sao|vale|equivale|fica)|(?:converta|converter|transforme|transformar|passe|calcule))? *(-?\d{1,12}(?:[.,]\d{1,8})?) *([a-z°/²³23]+) (?:em|para|pra) ([a-z°/²³23]+)$/);
  const r=!m&&q.match(/^quant[oa]s? ([a-z°/²³23]+) (?:tem|ha em|sao|equivalem a) (-?\d{1,12}(?:[.,]\d{1,8})?) *([a-z°/²³23]+)$/);
  if(!m&&!r)return null;

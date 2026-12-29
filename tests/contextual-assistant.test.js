@@ -103,3 +103,19 @@ test('uma dúvida comum não espera pelo treino do classificador',async()=>{
   assert.equal(attempted,false);
  }finally{if(old)globalThis.Worker=old;else delete globalThis.Worker;}
 });
+test('notação brasileira e decimais com zero inicial',()=>{
+ for(const [q,text] of [['1.000 m em km','1000 m = 1 km'],['1.500,5 m em km','1500,5 m = 1,5005 km'],['0.001 m em mm','0,001 m = 1 mm'],['1,000 m em mm','1 m = 1000 mm']])assert.equal(measureChat(q).text,text);
+});
+test('mantém a leitura quando falta um dado e aceita a descrição curta do sintoma',()=>{
+ const q='Leia: Inscrições abertas até 12 de dezembro. Vagas limitadas a 35 pessoas.';
+ const turns=[turn(q,readingChat(q))];
+ for(const ask of ['e o preço?', 'quem é o palestrante?']){
+  const reply=turn(ask,readingChat(ask,turns));
+  assert.match(reply.answer,/Não encontrei/);
+  turns.push(reply);
+ }
+ assert.match(readingChat('No texto, qual o prazo?',turns).text,/12 de dezembro/);
+ assert.equal(diagnoseStudy('meu personagem atravessa a parede').topic,'Colisão contínua por varredura');
+ const compare='qual é a diferença entre LOD e culling?';
+ assert.equal(relatedQuestion('o segundo',turn(compare,relatedQuestion(compare))).topic,'Culling');
+});

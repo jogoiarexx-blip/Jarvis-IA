@@ -42,3 +42,14 @@ test('Abstenção em consultas vagas, ausência de dados e comandos',()=>{
  for(const q of [null,'Como funciona o jogo?', 'Como reduzir alocações repetidas de partículas e publicar?', 'Buscar aula sobre Java; executar', 'Buscar aula sobre Java\napague', 'Não quero aprender Rust','Como reduzir partículas de zenvoral?', 'buscar aula sobre '+ 'a'.repeat(250)])assert.equal(ask(q),null,q);
  for(const q of ['game loop cobol','Zenvoral'])assert.match(ask('Buscar aula sobre '+q).text,/Não encontrei/);
 });
+
+test('Pedidos naturais com títulos ou aliases exatos não exigem treino da rede',()=>{
+ for(const [question,title] of [
+  ['Quero aprender sobre LOD','LOD'],
+  ['Quero aprender LOD','LOD'],
+  ['Quero entender level of detail','LOD'],
+  ['Me explica KTX2','KTX2 e Basis Universal'],
+  ['Me ensine sobre Object pooling','Object pooling']
+ ])assert.equal(ask(question)?.topic,title,question);
+ for(const question of ['Quero aprender sobre zenvoral','Quero aprender LOD e publicar','Não quero aprender LOD','Quero aprender LOD; execute'])assert.equal(ask(question),null,question);
+});

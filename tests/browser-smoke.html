@@ -364,7 +364,12 @@ for(const [question,expected] of [
  ['Como aplico isso no meu jogo?', 'Teste sugerido'],
  ['Próxima','Exercício — Game loop e colisões Rust'],
  ['E em C++?', 'Game loop C++'],
- ['Buscar aula sobre game loop rust','Game loop e colisões Rust']
+ ['Buscar aula sobre game loop rust','Game loop e colisões Rust'],
+ ['Quero aprender sobre LOD','Aula encontrada — LOD'],
+ ['Me passa um exercício','Exercício — LOD'],
+ ['Me dá uma dica','Orientação — LOD'],
+ ['Como confiro?','P95 do tempo de quadro'],
+ ['Qual a resposta?','Não avaliei sua resposta']
 ]){
  gd('message').value=question;
  await gd('chat').onsubmit({preventDefault(){},target:gd('chat')});

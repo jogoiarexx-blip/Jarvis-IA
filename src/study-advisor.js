@@ -19,13 +19,9 @@ export function relatedQuestion(input,last){
  if(typeof input!=='string'||input.length>155||/[\n\r;:]/.test(input)||last?.sequence)return null;
  const q=clean(input).replace(/^e /,'').replace(/^qual e a diferenca /,'qual a diferenca ');
  if(/^(?:qual (?:e )?(?:a )?diferenca entre|compare|comparar) /.test(q)){
-  const result=compareTopics(q,last);
-  if(result?.options?.length===2){
-   const [left,right]=result.options.map(exact);
-   if(left&&right){
-    return {topic:'Comparação de aulas',text:[left,right].map((r,i)=>(i+1)+'. '+r.title+'\n'+r.explanation+'\n\nNa prática\n'+r.practice).join('\n\n'),options:result.options};
-   }
-  }
+  // Keep the existing practice, cautions and references for both lessons.
+  const result=compareTopics(q,null,{numbered:true});
+  if(result?.options?.length===2)return {...result,topic:'Comparação de aulas'};
  }
  if(!last?.topic)return null;
  if(last.topic==='Comparação de aulas'){

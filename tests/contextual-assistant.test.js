@@ -88,6 +88,10 @@ test('relaciona sintomas concretos com aulas sem tratar a hipótese como certeza
 test('a segunda opção depende da comparação válida anterior',()=>{
  const q='e qual a diferença entre LOD e culling?';
  const last=turn(q,relatedQuestion(q));
+ assert.match(last.answer,/2\. Culling/);
+ const original=relatedQuestion('Compare LOD com InstancedMesh');
+ assert.equal(original.text.match(/Quando usar/g).length,2);
+ assert.equal(original.text.match(/Atenção/g).length,2);
  assert.equal(relatedQuestion('me explica o segundo',last).topic,'Culling');
  assert.equal(relatedQuestion('a primeira',last).topic,'LOD');
  assert.equal(relatedQuestion('a primeira',{...last,input:'mensagem alterada'}),null);

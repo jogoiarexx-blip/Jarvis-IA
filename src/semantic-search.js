@@ -88,7 +88,7 @@ export function answerFor(list){
   r.explanation,'Aplicação\n'+r.practice,'Exemplo\n'+r.example,'Cuidados\n'+r.pitfalls,
   'Para estudar\n'+r.reference,'Diga “continua” para praticar ou “assuntos relacionados” para explorar.'].join('\n\n')};
 }
-export function compareTopics(input,previous){
+export function compareTopics(input,previous,{numbered=false}={}){
  if(!safeQuestion(input))return null;
  const find=q=>searchLessons(q).find(x=>x.exact)?.lesson;
  const match=input.trim().replace(/[?!.]+$/,'').match(/^(?:compare|comparar|(?:qual )?a? ?diferen[cç]a entre) (.+?) (?:com|versus|vs|e) (.+)$/i);
@@ -96,9 +96,9 @@ export function compareTopics(input,previous){
  if(!match&&!context)return null;
  const a=find(context?previous?.topic||'':match[1]),b=find(context?context[1]:match[2]);
  if(!a||!b||a===b)return null;
- const describe=x=>[x.title,x.explanation,'Quando usar\n'+x.practice,'Atenção\n'+x.pitfalls,x.reference].join('\n');
+ const describe=(x,n)=>[(numbered?n+'. ':'')+x.title,x.explanation,'Quando usar\n'+x.practice,'Atenção\n'+x.pitfalls,x.reference].join('\n');
  const common=tokens(a.explanation).filter(t=>t.length>4&&tokens(b.explanation).includes(t)).slice(0,4);
- return {topic:null,options:[a.title,b.title],text:[describe(a),describe(b),common.length?'Termos em comum · '+common.join(', '):'Para aprofundar, selecione uma das aulas.'].join('\n\n')};
+ return {topic:null,options:[a.title,b.title],text:[describe(a,1),describe(b,2),common.length?'Termos em comum · '+common.join(', '):'Para aprofundar, selecione uma das aulas.'].join('\n\n')};
 }
 export function related(previous){
  const title=previous?.topic;

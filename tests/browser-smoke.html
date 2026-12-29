@@ -174,7 +174,12 @@ verify(/Bolo de cenoura/.test(await ask('quero uma receita de bolo de cenoura'))
 verify(/125 g de cenoura/.test(await ask('para 4 pessoas')),'dimensiona a receita');
 verify(/4 porções[\s\S]*Lista de compras[\s\S]*125 g/.test(await ask('lista de compras')),'lista mantém as porções');
 verify(/clipe/.test(await ask('pode converter essa imagem em pdf?')),'orientação sem anexo');
-$('chat-file').files=imageAttach.files;$('chat-file').onchange();
+// Select the photo again. The previous compression cleared the input's live FileList.
+const pdfFiles=new w.DataTransfer();
+pdfFiles.items.add(new w.File([imageBlob],'foto.png',{type:'image/png'}));
+$('chat-file').files=pdfFiles.files;
+$('chat-file').dispatchEvent(new w.Event('change',{bubbles:true}));
+verify($('chat-file-label').textContent.includes('foto.png'),'nova seleção de imagem depois de concluir outra conversão');
 const pdfShortcut=Array.from(d.querySelectorAll('.file-conversions button')).find(b=>b.textContent==='Para PDF');
 verify(!!pdfShortcut,'imagem mostra opção de PDF');
 $('message').value='meu rascunho';pdfShortcut.click();

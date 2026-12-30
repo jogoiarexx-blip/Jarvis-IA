@@ -7,7 +7,7 @@ const resumes={
  compras:'Orçamento de compras',orcamento:'Orçamento de compras'
 };
 function resume(q){
- const match=q.match(/^(?:retomar|retome|voltar|volte|continuar|continue)(?: ao| a| o| com| para| pra)?(?: a| o| meu|minha| minha)? (?:calculo de |projeto da |receita de )?(casa|obra|piso|tinta|pintura|receita|conserto|diagnostico|compras|orcamento)$/);
+ const match=q.match(/^(?:retomar|retome|voltar|volte|continuar|continue)(?: ao| a| o| com| para| pra)?(?: a| o| meu| minha)? (?:calculo de |projeto da )?(casa|obra|piso|tinta|pintura|receita|conserto|diagnostico|compras|orcamento)$/);
  return match&&resumes[match[1]];
 }
 // A deliberate resume can bridge a diversion. Ordinary short answers cannot.

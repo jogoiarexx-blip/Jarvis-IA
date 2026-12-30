@@ -38,3 +38,23 @@ for(const [lang,tools] of Object.entries(groups)){
  }finally{rmSync(root,{recursive:true,force:true});}
  });
 }
+
+test('as 22 aulas especializadas mantêm contexto entre busca, reexplicação, exercício e lista',async()=>{
+ const {learningChat}=await import('../src/learning-chat.js');
+ for(const lesson of MULTILANG_LESSONS){
+  const history=[];
+  async function ask(input){
+   const reply=await learningChat(input,history);
+   assert.ok(reply,lesson.id+' — '+input);
+   history.push({input,answer:reply.text,topic:reply.topic});
+   return reply.text;
+  }
+  const page=await ask('Me mostre as aulas de '+lesson.title);
+  assert.ok(page.includes('1. '+lesson.title),lesson.id);
+  assert.ok((await ask('a primeira')).includes(lesson.explanation));
+  const simpler=await ask('Não entendi, explica como se eu fosse iniciante');
+  assert.ok(simpler.includes(lesson.title)&&simpler.includes(lesson.example),lesson.id);
+  assert.ok((await ask('me faça uma pergunta')).includes(lesson.exercise));
+  assert.equal(await ask('voltar à lista'),page);
+ }
+});

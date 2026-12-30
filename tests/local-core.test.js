@@ -167,3 +167,27 @@ test('tarefas e planilhas recusam totais parciais se o começo sair do históric
   assert.match(ask(cmd).text,/histórico recente/);
  }
 });
+
+test('simulações distinguem preço de área, frete de desconto e volume de massa',()=>{
+ const {ask}=chat();
+ ask('quero colocar piso num quarto de 4x5');
+ ask('cada caixa cobre 2 m²');
+ ask('a caixa custa 85 reais');
+ assert.match(ask('e se eu conseguir 10% de desconto?').text,/841,50/);
+ assert.match(ask('com mais 25 reais de frete').text,/866,50/);
+ assert.match(ask('e se for 18 m²?').text,/790,00/);
+ ask('receita de bolo de chocolate');
+ assert.match(ask('só tenho uma xícara de farinha').text,/Bolo de chocolate.*\nNão consegui confirmar/);
+ assert.match(ask('e se eu tiver um ovo?').text,/4 porções/);
+ ask('montar orçamento de compras');
+ ask('2 latas a 40');
+ assert.match(ask('com 10% de desconto').text,/72,00/);
+});
+test('compara configurações e aceita remover a garagem',()=>{
+ const {ask}=chat();
+ ask('quero construir uma casa');
+ assert.match(ask('10 por 25, tenho 150 mil').text,/250 m².*150\.000,00/);
+ assert.match(ask('três quartos, mas talvez dois sejam suficientes').text,/duas opções/);
+ ask('dois quartos e uma garagem');
+ assert.match(ask('agora sem garagem').text,/2 quartos, sem garagem/);
+});

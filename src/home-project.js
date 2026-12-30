@@ -35,7 +35,7 @@ function details(lines){
   }
   for(const [,num,room] of q.matchAll(/\b(\d{1,2}|um|uma|dois|duas|tres|quatro|cinco|seis) (quarto|suite|banheiro|sala|cozinha|vaga|garagem|lavabo)s?\b/g)){
    const n=numberWords[num]||Number(num);
-   if(n===0)rooms.delete(room);
+   if(n===0)rooms.set(room,'sem '+(room==='suite'?'suíte':room));
    else rooms.set(room,n+' '+(room==='garagem'&&n>1?'garagens':(room==='suite'?'suíte':room)+(n===1?'':'s')));
 
   }
@@ -47,7 +47,7 @@ function finish(q,lines,topic){
  let a,waste=10,cover,coats,boxPrice,oldPrice;
  const fees={};
  for(const x of lines){
-  const price=x.match(/(?:caixa (?:custa|custar|sai (?:a|por)|vale|por)|(?:preco|valor) (?:da|por) caixa(?: e| de)?|(?:e )?se (?:custar|sair por|for)|^custa) (?:r\$ *)?([\d.,]+)(?!\d)|(?:r\$ *)?([\d.,]+) (?:reais )?(?:a|por) caixa\b/);
+  const price=x.match(/(?:caixa (?:custa|custar|sai (?:a|por)|vale|por)|(?:preco|valor) (?:da|por) caixa(?: e| de)?|(?:e )?se (?:custar|sair por|for(?! [\d.,]+ *(?:m[²2]?|%|x|por )))|^custa) (?:r\$ *)?([\d.,]+)(?!\d)|(?:r\$ *)?([\d.,]+) (?:reais )?(?:a|por) caixa\b/);
   const diff=costs(x);
   const unit=price&&cents(price[1]||price[2]);
   if(tile&&(!diff||price&&!unit)){
@@ -115,6 +115,11 @@ export function homeProject(q,history){
  const summary=[lot?'Terreno de '+fmt(lot)+' m²':null,size?'Área construída pretendida de '+fmt(size)+' m²':null,rooms.join(', '),limit?'Orçamento de '+brl(limit):null].filter(Boolean).join(' · ');
  const body=[];
  if(summary)body.push(summary);
+ const alternative=q.match(/\b(\d{1,2}) quartos?,? (?:mas )?(?:talvez |ou )(\d{1,2})\b/);
+ if(alternative){
+  const [larger,smaller]=alternative.slice(1).map(Number).sort((a,b)=>b-a);
+  return answer(project,[summary,'Você mencionou duas opções. Com '+smaller+' quartos, pode sobrar mais espaço para a área comum. Com '+larger+', há mais ambientes privativos. Com a mesma área construída e a mesma cotação por m², a estimativa inicial fica igual. Para comparar custos, preciso da área construída de cada opção.','Qual opção quer detalhar primeiro? Diga “quero '+smaller+' quartos” ou “quero '+larger+' quartos”.'].join('\n\n'));
+ }
  if(limit&&size&&rate){
   const balance=limit-Math.round(size*rate*100);
   body.push((balance>=0?'Sobra estimada de ':'O custo excede o orçamento em ')+brl(Math.abs(balance))+' considerando apenas a cotação por m².');
@@ -126,7 +131,7 @@ export function homeProject(q,history){
   body.push(size&&rate?'Estimativa com o preço informado\n'+fmt(size)+' m² × '+money(rate)+' por m² = '+money(size*rate)+'. Confira o que a cotação inclui.':
    'Para estimar, preciso da área construída e do preço local por m². Exemplo de como informar os dois juntos — “80 m² a R$ 2200 por m²”.');
   body.push('Separe terreno, projetos e taxas, preparação do lote, materiais, mão de obra, acabamentos e uma reserva. Evite somar itens já incluídos no preço por m².');
- }else if(/planta|quartos?|suites?|banheiros?/.test(q)&&rooms.length){
+ }else if(/planta|quartos?|suites?|banheiros?|garagem|vagas?/.test(q)&&rooms.length){
   body.push('Ideia de distribuição para discutir com o projetista\n• Entrada próxima à sala e à cozinha, com acesso ao serviço.\n• Quartos em uma zona mais reservada, com circulação curta até o banheiro.\n• Confira iluminação, ventilação, acessibilidade e espaço para abrir portas e móveis.');
   body.push(lot?(size?'Quer comparar o custo com o seu orçamento?':'Que área você pretende construir?'):'Quanto mede a frente e o fundo do terreno?');
  }else if(/documentos|licenca|alvara/.test(q)){

@@ -8,7 +8,7 @@ for(const [start,step,list] of [
 for(const [word,n] of Object.entries({uma:1,duas:2,catorze:14,cento:100}))numbers.set(word,n);
 const group='(?:'+[...numbers.keys()].join('|')+')';
 const written=new RegExp('\\b'+group+'(?: e '+group+'){0,2}\\b','g');
-const quantified=/^ (?:ovos?|bananas?|tomates?|quartos?|salas?|vagas?|garagens?|garagem|suites?|cozinhas?|banheiros?|lavabos?|pessoas?|porcoes|porcao|demao|demaos|metros?|litros?|gramas?|mil|kg|ml|g|m|m2|unidades?|caixas?|reais)\b/;
+const quantified=/^ (?:ovos?|bananas?|tomates?|xicaras?|colheres?|copos?|quartos?|salas?|vagas?|garagens?|garagem|suites?|cozinhas?|banheiros?|lavabos?|pessoas?|porcoes|porcao|demao|demaos|metros?|litros?|gramas?|mil|kg|ml|g|m|m2|unidades?|caixas?|reais)\b/;
 export function quantities(text){
  return text.replace(/ por cento\b/g,' %').replace(written,(phrase,offset,s)=>{
   const words=phrase.split(' e '),values=words.map(w=>numbers.get(w));
@@ -28,6 +28,10 @@ export function localPhrase(input){
  .replace(/\b(?:orcament[o]?|orcmento)\b/g,'orcamento').replace(/\btereno\b/g,'terreno')
  .replace(/\b(?:receira|receta)\b/g,'receita').replace(/\b(?:qrtos?)\b/g,'quartos');
  return quantities(q)
+  .replace(/^(?:e )?se eu (?:tiver|so tiver) (?=\d)/,'tenho ')
+  .replace(/^(?:e )?(?:se (?:eu )?(?:comprar|conseguir|ganhar|tiver) )?(?:com )?(?=(?:desconto de |\d+(?:[,.]\d+)?% (?:de )?desconto))/,'')
+  .replace(/^(?:agora |na verdade,? )?sem (garagem|lavabo|cozinha|suite|vaga|sala|banheiro)s?$/,'quero 0 $1')
+  .replace(/^(?:com |e )?mais (?=(?:r\$ *)?\d+.*frete)/,'')
   .replace(/^(?:mais |com |e )?(?:r\$ *)?(\d+(?:[,.]\d+)?) (?:reais )?(?:de |do )?frete$/,'frete de $1')
   .replace(/^(?:mais |com |e )?(?:um )?desconto de /,'desconto de ');
 }

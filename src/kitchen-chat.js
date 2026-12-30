@@ -92,6 +92,10 @@ export function kitchen(q,history){
  if(prior&&/^(?:e )?(?:so |eu so |eu )?(?:tenho|sobrou|sobraram|me restam) \d/.test(q)){
   const adjusted=adjust(prior,q,Number(quantity(q)?.[1]));
   if(adjusted)return adjusted;
+  if(!/\b(?:sem|nao|alerg\w*|intoleran\w*)\b/.test(q)&&terms(q).some(w=>prior.keys.includes(w))){
+   const old=Number(last.answer.match(/ · (\d+) porç/)?.[1])||prior.serves;
+   return render(prior,old,false,'\nNão consegui confirmar a medida. Informe a quantidade nas unidades da lista para ajustar a receita.');
+  }
  }
  const more=/^(?:e )?(?:outra(?: receita| opcao| sugestao)?|mais uma(?: receita)?|outra com isso)$/.test(q);
  const shop=/^(?:me (?:da|mostra) (?:a )?)?(?:(?:baixar |exportar |gerar )?(?:a )?lista de compras(?: em csv)?|ingredientes|o que (?:eu )?preciso comprar)$/.test(q);

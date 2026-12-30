@@ -180,10 +180,6 @@ export async function learningChat(input,turns=[]){
   const r=await lookup(name);
   if(r&&(mode||r.title===topic))return {topic,text:r.title+'\n\n'+(/limitac/.test(q)?(r.pitfalls||'Não há limitações específicas registradas nesta aula.')+'\n\n':'')+origin(r)};
  }
- if(topic&&!last.sequence&&/^(?:(?:me )?(?:mostra|mostre|de|da)|tem|pode dar) (?:algum|um) exemplo(?: em codigo| de codigo| disso)?$/.test(q)){
-  const r=await lookup(name);
-  if(r&&(mode||r.title===topic))return {topic,text:r.title+'\n\n'+r.example};
- }
  if(mode&&simpler.test(q)){
   const r=await lookup(name);
   if(r)return {topic,text:r.title+'\n\n'+r.explanation.split(/(?<=[.!?])\s/)[0]+'\n\nVeja na prática\n'+r.example};
@@ -198,7 +194,7 @@ export async function learningChat(input,turns=[]){
   const r=requested&&await lookup(requested);
   return r?task(r):{text:'Sobre qual assunto? Diga “me faça uma pergunta sobre crase” ou “praticar sobre redes neurais”.'};
  }
- if(mode&&/^(?:e )?(?:mais simples|explique melhor|explica mais facil|resuma|resuma isso|mais curto|(?:me )?(?:mostra |mostre |da |de )?(?:um )?exemplo(?: pratico| disso| em codigo| de codigo)?|(?:me )?(?:da |de )?(?:uma )?dica|(?:ver |mostrar |mostre |mostra |qual e )?(?:o |a )?(?:resposta|gabarito|solucao)|conferir|dica|ver exemplo|aplicacao|como aplicar|quais os cuidados|voltar a aula|rever aula)$/.test(q)){
+ if(mode&&/^(?:e )?(?:mais simples|explique melhor|explica mais facil|resuma|resuma isso|mais curto|(?:me )?(?:mostra |mostre |da |de |tem |pode dar )?(?:um |algum )?exemplo(?: pratico| disso| em codigo| de codigo)?|(?:me )?(?:da |de )?(?:uma )?dica|(?:ver |mostrar |mostre |mostra |qual e )?(?:o |a )?(?:resposta|gabarito|solucao)|conferir|dica|ver exemplo|aplicacao|como aplicar|quais os cuidados|voltar a aula|rever aula)$/.test(q)){
   const r=await lookup(name);
   if(!r)return null;
   if(/gabarito|resposta|conferir|solucao/.test(q))return {topic:keyTopic+r.title,text:'Gabarito · '+r.title+'\n\n'+r.expected+'\n\nPergunta\n'+r.exercise};

@@ -12,7 +12,7 @@ const exact=title=>{
 const fieldModes=[
  ['test',/^(?:como (?:eu )?(?:testo|testar|verifico|validar|valido|confiro)(?: isso| se funcionou| se deu certo)?|como (?:eu )?(?:sei|saber) se (?:deu certo|funcionou|melhorou)|(?:me )?(?:mostra|mostre|da) um teste)$/],
  ['fix',/^(?:como (?:eu |posso )?(?:resolvo|resolver|corrijo|corrigir|conserto|consertar|aplico|aplicar|implementar|implemento)(?: isso| esse problema)?|qual (?:e )?a solucao|como fazer na pratica)$/],
- ['example',/^(?:(?:me )?(?:mostra|mostre|da|de|manda) )?(?:um )?exemplo(?: de codigo| pratico| disso)?$/],
+ ['example',/^(?:(?:me )?(?:mostra|mostre|da|de|manda|tem|pode dar) )?(?:um |algum )?exemplo(?: em codigo| de codigo| pratico| disso)?$/],
  ['risk',/^(?:quais (?:sao )?(?:os )?(?:cuidados|riscos|erros comuns)|o que (?:pode dar errado|devo evitar))$/]
 ];
 export function relatedQuestion(input,last){

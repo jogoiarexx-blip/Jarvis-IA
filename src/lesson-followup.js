@@ -27,7 +27,7 @@ function request(input){
  if(/^(?:continue|continua|proxim[ao]|prox|procima|pode continuar|vamos continuar)(?: etapa)?$/.test(s))return 'next';
  if(/^(?:me )?(?:explica|explique) melhor(?: isso)?$|^(?:detalha mais|me conta mais)$/.test(s))return 'details';
  if(/^(?:e )?como (?:eu )?(?:aplico|aplicar|uso|usar|implemento|implementar) (?:isso )?(?:no|em) (?:meu |um )?(?:jogo|game|projeto)$/.test(s))return 'practice';
- if(/^(?:me )?(?:da|de|mostre|mostra) (?:um )?exemplo(?: disso| de codigo)?$/.test(s))return 'example';
+ if(/^(?:me )?(?:da|de|mostre|mostra|tem|pode dar) (?:um |algum )?exemplo(?: disso| em codigo| de codigo)?$/.test(s))return 'example';
  // Explicit tutoring turns use the active lesson, never invent grading or an answer.
  if(/^(?:(?:me )?(?:da|de|passe|passa|mostre|mostra|proponha) (?:um )?exercicio|quero (?:um )?exercicio|vamos praticar|qual (?:e )?o exercicio)(?: (?:desta aula|sobre isso))?$/.test(s))return 'exercise';
  if(/^(?:(?:me )?(?:da|de|mostre|mostra) (?:uma )?dica|preciso de uma dica|qual (?:e )?a dica)(?: (?:do exercicio|sobre isso))?$/.test(s))return 'hint';

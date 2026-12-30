@@ -18,6 +18,8 @@ export function mountAttachments({isBusy,setBusy,onAnswer,onRoadmap}){
  function conversionChoices(file){
   shortcuts.replaceChildren();
   if(!file)return;
+  // Warm up modules while the user chooses the format. No file access here.
+  loadEngine().catch(()=>{}); // prepare() surfaces a failed import on demand.
   for(const f of outputHints(file)){
    const b=document.createElement('button');
    b.type='button';b.textContent='Para '+f;

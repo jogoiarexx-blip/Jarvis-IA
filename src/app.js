@@ -171,11 +171,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   reply(socialReply(chatKind,dashboard.getProfile(),conversation.turns).text);return;
  }
  if(input.length<=450&&!reviewedReplies.match(input)){
-  const {checklist}=await import('./action-checklist.js');
+  const [{checklist},{everydayChat},{learningChat}]=await Promise.all([
+   import('./action-checklist.js'),import('./everyday-chat.js'),import('./learning-chat.js')
+  ]);
   const plan=checklist(input,conversation.transcript);
   if(plan){deliverActivity(plan);return;}
-  const {everydayChat}=await import('./everyday-chat.js');
-  const {learningChat}=await import('./learning-chat.js');
   const daily=await learningChat(input,conversation.turns)||everydayChat(input,conversation.transcript);
   if(daily){deliverActivity(daily);return;}
  }
@@ -449,7 +449,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   const simpler=directStudy(input,activeTurn);
   if(simpler){reply(simpler.text,simpler.topic);return;}
  }
- if(activeTurn&&!activeTurn.sequence&&input.length<=155&&/^\s*(?:e )?(?:como |qual |quais |o que |me |um exemplo|exemplo)/i.test(input)&&!reviewedReplies.match(input)){
+ if(activeTurn&&!activeTurn.sequence&&input.length<=155&&/^\s*(?:e )?(?:como |qual |quais |o que |me |um exemplo|exemplo|tem algum exemplo|pode dar um exemplo)/i.test(input)&&!reviewedReplies.match(input)){
   const {relatedQuestion}=await import('./study-advisor.js');
   const follow=relatedQuestion(input,activeTurn);
   if(follow){reply(follow.text,follow.topic);return;}

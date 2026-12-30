@@ -2,6 +2,14 @@
 
 **Versão candidata 0.8.2-beta.1 — linguagem.** Assistente técnico local, com regras, memória, classificadores neurais treináveis e ferramentas supervisionadas. [Notas da Beta](VALIDACAO-V4.md) · [Roadmap de maturidade](ROADMAP-BETA.md) · [Auditoria CP89](AUDITORIA-V4.md) · [Roadmap](ROADMAP.md). A aprovação do CI desta revisão e a publicação no Pages devem ser verificadas separadamente.
 
+### Resolução por etapas
+
+Diga **“planejar viagem”**, **“planejar compra”** ou **“quero estudar 240 páginas em 7 dias, já li 35”**. Complete o dado solicitado, corrija um valor e use **Conferir resposta**. Para recuperar uma tarefa depois de mudar de assunto, diga “retomar viagem”, “retomar a compra”, “retomar estudos” ou “onde paramos?”. A compra simples é separada do orçamento com vários itens, que continua em “retomar compras”.
+
+Para dividir uma tarefa, experimente **“divida a criação de um jogo em etapas”** ou **“divida em etapas pesquisar fornecedores, comparar propostas e montar orçamento”**. Marque “concluí 1” e use “reabrir 1” se precisar.
+
+[Exemplos de conversa, verificações e limites](RACIOCINIO-CONTEXTUAL.md)
+
 ### Conversas em português brasileiro
 
 Experimente “piso numa sala de 5 por 3”, “cada caixa cobre 2 m²”, “receita de brigadeiro”, “retoma o piso pra mim” e “cada caixa sai por 62 reais”. O Jarvis recupera a medida da sala e estima nove caixas por R$ 558,00, com a margem padrão de 10%.

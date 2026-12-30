@@ -125,3 +125,16 @@ test('Sequência livre só registra progresso explícito e a revisão não diz q
  assert.match(await ask('reabrir 1'),/0 de 4/);
  assert.equal(checklist('não divida a criação de um jogo em etapas'),null);
 });
+
+test('Perguntas informais com o limite no início e preço após o consumo',async()=>{
+ const {ask}=session();
+ const a=await ask('Tenho 500 reais e quero comprar 3 cadeiras de R$ 120 cada, com frete de 20, vai sobrar?');
+ assert.match(a,/380,00/);
+ assert.match(a,/sobram R\$\s120,00/);
+ assert.match(await ask('Vou fazer uma viagem de 300 km com meu carro que faz 12 km por litro e a gasolina tá 6,10. quanto vou gastar?'),/152,50/);
+ assert.match(await ask('e se a gasolina custar 7?'),/175,00/);
+ assert.match(await ask('retomar a compra'),/380,00/);
+ const study=await ask('planeje meus estudos');
+ assert.match(study,/meta total/);
+ assert.doesNotMatch(study,/380,00/);
+});

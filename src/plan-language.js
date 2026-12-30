@@ -5,10 +5,10 @@ import {solvePlan,questionFor} from './plan-calculations.js';
 
 const study=/\b(paginas?|questoes|questao|aulas?|exercicios?)\b/;
 export function startKind(q){
- if(/^(?:quero |vou |preciso |tenho que |vamos |me ajude a )?(?:fazer |planejar |calcular |calcule |planeje |quanto (?:vou )?gastar? )?(?:uma |a |o custo (?:da|de uma) )?(?:viagem|viajar|viajo|(?:rodar|percorrer)(?= \d+ *km))\b/.test(q)||
+ if(/^(?:quero |vou |preciso |tenho que |vamos |me ajude a )?(?:fazer |planejar |calcular |calcule |planeje |quanto (?:vou )?gastar? )?(?:uma |a |minha |a minha |o custo (?:da|de uma|da minha) )?(?:viagem|viajar|viajo|(?:rodar|percorrer)(?= \d+ *km))\b/.test(q)||
     /\b(?:gasolina|combustivel|etanol|diesel|viagem)\b/.test(q)&&/\b(?:quanto|calcule|calcular|gasto|custo)\b/.test(q)&&/\d *km\b/.test(q))return 'viagem';
  if(/^(?:(?:quero|preciso|tenho que|vou|vamos|pretendo) )?comprar \d+ |^(?:calcule|planeje|planejar|calcular) (?:a |uma |minha |o custo da )?compra\b/.test(q))return 'compra';
- if(/^(?:plano de estudos|cronograma de estudos|planejar (?:os |meus )?estudos)$/.test(q)||
+ if(/^(?:plano de estudos|cronograma de estudos|(?:planejar|planeje|organize|organizar) (?:os |meus )?estudos)$/.test(q)||
    study.test(q)&&/\d/.test(q)&&/\b(?:estudar|ler|resolver|revisar|terminar|cronograma|por dia|em \d+ dias)\b/.test(q))return 'estudos';
  return null;
 }
@@ -29,7 +29,7 @@ function readNumber(k,raw){
 const invalid='Não consegui confirmar os valores. Use números positivos com a unidade e um valor por dado.';
 export function updatePlan(state,q){
  const changes={},kind=state.kind;
- let error='',rest=q.replace(/(\d), /g,'$1 ');
+ let error='',rest=q.replace(/(\d)[,.] /g,'$1 ');
  function put(k,v){
   if(v==null||v===0&&!['done','discount','freight','limit','tolls'].includes(k))error=invalid;
   else if(changes[k]!==undefined&&changes[k]!==v)error='Encontrei valores conflitantes. '+(questionFor(kind,k)||'Qual deles devo usar?');
@@ -76,7 +76,7 @@ export function updatePlan(state,q){
    if(/\bpedagios?\b/.test(q))changes.tolls=undefined;
    take('tolls',/\bpedagios? (?:de |no total de |custam? |e )?(?:r\$ *)?(\d+(?:[.,]\d+)*)/g);
    if(/\bsem pedagios?\b/.test(q))changes.tolls=0;
-   take('unit',/\b(?:litro|gasolina|combustivel|diesel|etanol) (?:a |custa |custar |sai por |sair por |e |de )?(?:r\$ *)?(\d+(?:[.,]\d+)*)/g);
+   take('unit',/\b(?:litro|gasolina|combustivel|diesel|etanol) (?:a |custa |custar |sai por |sair por |ta |esta |ta a |esta a |e |de )?(?:r\$ *)?(\d+(?:[.,]\d+)*)/g);
    take('unit',/(?:r\$ *)?(\d+(?:[.,]\d+)*)(?: reais)? *(?:\/|por |o )(?:l|litro)\b/g);
   }else{
    if(/\b(?:parcelas?|parcelar|vezes)\b/.test(q))put('divide',true);

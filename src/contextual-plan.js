@@ -11,7 +11,10 @@ const general=/^(?:como funciona o raciocinio contextual|resolver (?:um )?proble
 const commands=/^(?:o que falta|oq falta|quanto falta|ver etapas|mostrar etapas|ver plano|proxima etapa|recalcular|e agora|quais os proximos passos|quanto fica|qual o total)$/;
 const isSafe=s=>typeof s==='string'&&s.length<=450&&!/[\n\r;<>:]/.test(s);
 function read(s){
- return localPhrase(s).replace(/^(?:resolva|resolva isso|calcule|me ajude a resolver) (?:em etapas|passo a passo)[, ]+/,'');
+ return localPhrase(s)
+  .replace(/^(?:como |me ajuda a |me ajude a )(?=planejar |calcular )/,'')
+  .replace(/^tenho (?:r\$ *)?(\d+(?:[.,]\d+)*) reais?(?:,? e|,| para| pra) (?:quero |preciso )?comprar (.+)$/,'comprar $2 com limite de $1 reais')
+  .replace(/^(?:resolva|resolva isso|calcule|me ajude a resolver) (?:em etapas|passo a passo)[, ]+/,'');
 }
 function restore(kind,turns){
  const rows=[];

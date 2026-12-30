@@ -2,6 +2,12 @@
 
 **Versão candidata 0.8.2-beta.1 — linguagem.** Assistente técnico local, com regras, memória, classificadores neurais treináveis e ferramentas supervisionadas. [Notas da Beta](VALIDACAO-V4.md) · [Roadmap de maturidade](ROADMAP-BETA.md) · [Auditoria CP89](AUDITORIA-V4.md) · [Roadmap](ROADMAP.md). A aprovação do CI desta revisão e a publicação no Pages devem ser verificadas separadamente.
 
+### Conversas em português brasileiro
+
+Experimente “piso numa sala de 5 por 3”, “cada caixa cobre 2 m²”, “receita de brigadeiro”, “retoma o piso pra mim” e “cada caixa sai por 62 reais”. O Jarvis recupera a medida da sala e estima nove caixas por R$ 558,00, com a margem padrão de 10%.
+
+Abra **Gerenciar memórias** para consultar, corrigir ou excluir anotações. Para continuar uma tarefa no chat, diga “onde paramos?”. Consulte **Recursos e limites** antes de usar o clipe. [Veja os testes, resultados e limitações](AUDITORIA-PTBR.md).
+
 ### Tutoria conversacional — exercício, orientação e conferência
 
 Em **Conversar com JARVIS**, experimente “Quero aprender sobre LOD” (ou um título/alias conhecido), “Me passa um exercício”, “Me dá uma dica” e “Como confiro?”. O Jarvis usa a aula local em contexto, mantém a progressão de “Próxima” e apresenta o critério da solução com sua referência. A conferência é uma orientação para autoavaliação, não correção automática de respostas abertas ou execução de código. Títulos exatos não dependem do treino neural; consultas incertas mantêm os limites anteriores. Sem nova API de IA, modelo pré-treinado ou alteração de armazenamento.

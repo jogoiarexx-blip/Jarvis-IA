@@ -119,9 +119,25 @@ export function detectKind(text){
 function themeFrom(n){
  for(const [name,pattern] of Object.entries({aurora:/\b(aurora|neon|noturn[ao]|roxo|noite)\b/,glacial:/\b(glacial|neve|gelo|azul)\b/,floresta:/\b(floresta|verde|selva|mata|reserva)\b/,litoral:/\b(litoral|por do sol|praia|costa)\b/}))if(pattern.test(n))return name;
 }
+// Explicit new-game requests can end with a supported design-quality wish.
+// Remove only this bounded suffix for parsing, not general negation or edits.
+export function mobileQualityWording(text){
+ if(typeof text!=='string'||/[;\r\n]/.test(text))return null;
+ const suffix=/(?:,?\s+)sem (?:ficar|que seja) feio[.!?]*\s*$/i;
+ if(!suffix.test(text))return null;
+ const request=text.replace(suffix,'').trim();
+ const n=fold(request).replace(/\s+/g,' ');
+ if(!/^(?:jarvis[, ]+)?(?:(?:quero|vamos|pode) )?(?:crie|criar|gere|gerar|faca|fazer|monte|montar|desenvolva|desenvolver|quero) (?:pra mim |para mim )?(?:(?:um|o|meu) )?(?:jogo|game)\b/.test(n))return null;
+ if(!/\b(?:leve para celular|celular(?:es)? (?:bem )?fracos?|aparelhos? (?:bem )?fracos?)$/.test(n))return null;
+ if(/\b(nao|nunca|n|nem|exceto|sem|ou|deletar|apague|apagar|excluir|publique|publicar|execute|executar|automaticamente|enviar|instalar|salvar)\b/.test(n))return null;
+ return request;
+}
 export function propose(text,current=null){
  if(typeof text!=='string'||!text.trim()||text.length>8000)throw Error('Descreva sua ideia em até 8.000 caracteres.');
  text=text.replace(/\r\n?/g,'\n');
+ const original=text;
+ const mobileQuality=!current&&mobileQualityWording(text);
+ if(mobileQuality)text=mobileQuality;
  const numbers={uma:1,um:1,duas:2,dois:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12};
  const n=fold(text).replace(/\b(uma|um|duas|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze)(?= (?:fases?|vidas?|niveis|cristais|segundos?)\b)/g,x=>String(numbers[x]));
  if(/\b(nao|nunca|exceto|sem|nem|apagar|publique|executar)\b/.test(n))throw Error('Separe mudanças positivas e específicas. Publicar e executar exigem ações próprias.');
@@ -163,7 +179,7 @@ export function propose(text,current=null){
  if(/\bdificil\b/.test(n))s.difficulty=4;
  if(/\bmais rapido\b/.test(n))s.speed+=10;
  if(/\bmais lento\b/.test(n))s.speed-=10;
- if(/\b(economico|leve|celular fraco)\b/.test(n.replace(/transito (?:para )?leve/g,'')))s.quality='low';
+ if(mobileQuality||/\b(economico|leve|celular fraco)\b/.test(n.replace(/transito (?:para )?leve/g,'')))s.quality='low';
  if(['cidade','labirinto'].includes(s.kind))s.stages=1;
  s.chapters=resizeChapters(s.chapters,s.stages);
  if(!current&&isCanvas(s)&&s.stages>=1&&s.stages<=12){
@@ -176,7 +192,7 @@ export function propose(text,current=null){
   }
  }
  if(!current){
-  s.notes='Pedido original\n'+text.trim();
+  s.notes='Pedido original\n'+original.trim()+(mobileQuality?'\n\nMeta visual: preservar a aparência no modo econômico. Avaliar no aparelho alvo; a qualidade visual e o desempenho não foram medidos.':'');
   if(!isGame(s)&&!summary){
    const desc=text.match(/\b(?:para|sobre)\s+(.{3,120}?)(?=(?:[,;]|$))/i);
    if(desc&&s.kind!=='cardapio'){

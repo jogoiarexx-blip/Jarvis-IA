@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Avaliação de conversas</title>
+<iframe id="app" width="360" height="720" src="../index.html"></iframe>
+<script type="module">
+import {scenarios,attachments,evaluate} from './ptbr-cases.js';
+const frame=document.querySelector('#app'),w=frame.contentWindow;
+const ready=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+async function evaluateChat(){
+ while(!frame.contentDocument?.querySelector('#module-nav button'))await ready();
+ const d=frame.contentDocument,$=id=>d.getElementById(id),clock=w.performance;
+ w.confirm=()=>false;
+ const before=clock.getEntriesByType('resource').filter(r=>/\.m?js(?:\?|$)/.test(r.name));
+ const metrics={readyMs:Math.round(clock.now()),scripts:before.length,bytes:before.reduce((n,r)=>n+r.decodedBodySize,0),heapBefore:clock.memory?.usedJSHeapSize};
+ const rows=[],times=[];
+ for(const [key,...inputs] of [...scenarios,...attachments.map(([k,q])=>['file_'+k,q])]){
+  $('chat-clear').click();
+  let file;
+  if(key.startsWith('file_')){
+   file=new w.File(['cidade;valor\nCuritiba;21'],'itens.csv',{type:'text/csv'});
+   const transfer=new w.DataTransfer();transfer.items.add(file);
+   $('chat-file').files=transfer.files;$('chat-file-sep').value=';';$('chat-file').onchange();
+  }
+  for(const input of inputs){
+   $('message').value=input;
+   const t=clock.now();
+   await $('chat').onsubmit({preventDefault(){},target:$('chat')});
+   times.push(clock.now()-t);
+   rows.push({answer:$('chat-result').textContent,enabled:!$('chat-file-run').disabled});
+   if(file&&await file.text()!=='cidade;valor\nCuritiba;21')throw Error('Original alterado');
+   $('message').value='';
+  }
+ }
+ const accepted=evaluate(rows);
+ times.sort((a,b)=>a-b);
+ Object.assign(metrics,{p50:times[Math.floor(times.length*.5)],p95:times[Math.floor(times.length*.95)],heapAfter:clock.memory?.usedJSHeapSize});
+ return {ok:true,metrics,passed:accepted.filter(Boolean).length,failed:accepted.flatMap((ok,i)=>ok?[]:[i]),samples:rows.flatMap((r,i)=>accepted[i]?[]:[i+' '+r.answer.slice(0,130)])};
+}
+let result;
+try{result=await evaluateChat();}catch(e){result={ok:false,error:String(e.stack||e)};}
+document.body.textContent=JSON.stringify(result);
+await fetch('/__smoke_result',{method:'POST',body:JSON.stringify(result)});
+</script>

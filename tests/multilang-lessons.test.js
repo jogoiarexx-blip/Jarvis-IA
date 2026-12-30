@@ -69,3 +69,16 @@ test('retomar aula recupera o exemplo correto das 22 aulas após uma interrupç�
   assert.ok(result.text.includes(lesson.example),lesson.id);
  }
 });
+
+test('Consulta natural preserva exemplo e referência das 22 aulas de linguagens',async()=>{
+ const {learningChat}=await import('../src/learning-chat.js');
+ for(const r of MULTILANG_LESSONS){
+  const input='Para que serve '+r.title+'?';
+  const {topic,text}=await learningChat(input);
+  assert.equal(topic,'Estudo · '+r.title);
+  assert.ok(text.includes(r.example)&&text.includes(r.reference));
+  const source=await learningChat('qual a fonte?', [{input,topic,answer:text}]);
+  assert.equal(source.topic,topic);
+  assert.ok(source.text.includes(r.reference)&&source.text.includes('sem consulta em tempo real'));
+ }
+});

@@ -21,9 +21,11 @@ export function quantities(text){
 }
 export function localPhrase(input){
  const q=input.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().replace(/\s+/g,' ')
- .replace(/^(?:(?:oi|ola|bom dia|boa tarde|boa noite|jarvis|jarves|por favor|pfv)[,!. ]+){1,4}/,'')
+ .replace(/^(?:(?:e ai|oi|ola|bom dia|boa tarde|boa noite|jarvis|jarves|por favor|pfv)[,!. ]+){1,4}/,'')
  .replace(/[.!?]+$/,'').replace(/,? (?:por favor|pfv)$/,'')
  .replace(/\b(?:qto|qnt|qt)\b/g,'quanto').replace(/\b(?:p|pra)\b(?= \d)/g,'para')
+ .replace(/\b(?:notbook|notebok|notebuk)\b/g,'notebook')
+ .replace(/^(?:na real|na verdade|corrigindo),? (?=(?:faz |faca |ajusta )?(?:pra|para) \d)/,'')
  .replace(/\b(?:pcz?inho|computdor|computadro)\b/g,'computador').replace(/\b(?:contruir|construiir)\b/g,'construir')
  .replace(/\b(?:orcament[o]?|orcmento)\b/g,'orcamento').replace(/\btereno\b/g,'terreno')
  .replace(/\b(?:receira|receta)\b/g,'receita').replace(/\b(?:qrtos?)\b/g,'quartos');

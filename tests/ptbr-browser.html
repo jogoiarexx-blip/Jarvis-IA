@@ -32,6 +32,42 @@ async function evaluateChat(){
  const accepted=evaluate(rows);
  times.sort((a,b)=>a-b);
  Object.assign(metrics,{p50:times[Math.floor(times.length*.5)],p95:times[Math.floor(times.length*.95)],heapAfter:clock.memory?.usedJSHeapSize});
+ // The final empty request left the CSV selected. A rejected action must not activate it.
+ const check=(ok,label)=>{if(!ok)throw Error(label);};
+ const ask=async input=>{
+  $('message').value=input;
+  await $('chat').onsubmit({preventDefault(){},target:$('chat')});
+  return $('chat-result').textContent;
+ };
+ check(!before.some(r=>r.name.includes('/chat-attachments.js')),'Conversores carregados no início');
+ check(clock.getEntriesByType('resource').some(r=>r.name.includes('/chat-attachments.js')),'Conversores não carregados sob demanda');
+ frame.width='320';frame.height='568';await ready();await ready();
+ check(w.innerWidth===320&&d.documentElement.scrollWidth<=320,'Largura de 320 px');
+ check($('chat').getBoundingClientRect().bottom<=w.innerHeight+1,'Campo de envio em tela pequena');
+ check([...d.querySelectorAll('.file-conversions button')].some(b=>b.textContent==='Para JSON'&&b.getBoundingClientRect().height>=44),'Alvo de toque JSON');
+ check(/193/.test(await ask('quero cozinhar e tem odor de gás'))&&$('chat-file-run').disabled,'Alerta com arquivo selecionado');
+ check(/plano/.test(await ask('converter para JSON'))&&!$('chat-file-run').disabled,'Nova tentativa após alerta');
+ await $('chat-file-run').onclick();
+ check(!$('chat-file-run').disabled&&!$('chat-attachment-outputs').children.length,'Recusar execução');
+ $('chat-file-remove').click();
+ check($('chat-file-run').disabled,'Plano invalidado');
+ $('sidebar-toggle').click();
+ await $('manage-notes').onclick();
+ check(!$('long-save').closest('section').hidden&&!d.body.classList.contains('drawer-open'),'Acesso às memórias no celular');
+ const key='jarvis-long-memory-v1',read=()=>JSON.parse(w.localStorage.getItem(key));
+ $('long-topic').value='Reforma';$('long-text').value='Piso de 23 m²';$('long-source').value='Teste local';
+ $('long-save').click();check(!read()?.notes.length,'Memória sem autorização');
+ w.confirm=()=>true;
+ $('long-save').click();check(read().notes.length===1,'Gravação autorizada');
+ const button=i=>$('long-memory-list').querySelectorAll('button')[i];
+ button(0).click();$('long-text').value='Piso de 25 m²';$('long-save').click();
+ check(read().notes[0].text==='Piso de 25 m²','Correção');
+ button(0).click();
+ const state=read();state.notes[0].text='Piso de 33 m²';w.localStorage.setItem(key,JSON.stringify(state));
+ $('long-save').click();
+ check(read().notes[0].text==='Piso de 33 m²'&&/mudou/.test($('long-memory-result').textContent),'Conflito de edição');
+ w.confirm=()=>false;button(1).click();check(read().notes.length===1,'Exclusão cancelada');
+ w.confirm=()=>true;button(1).click();check(!read().notes.length,'Exclusão autorizada');
  return {ok:true,metrics,passed:accepted.filter(Boolean).length,failed:accepted.flatMap((ok,i)=>ok?[]:[i]),samples:rows.flatMap((r,i)=>accepted[i]?[]:[i+' '+r.answer.slice(0,130)])};
 }
 let result;

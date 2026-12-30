@@ -108,7 +108,18 @@ async function previousMenu(turns,back=false){
  }
  return null;
 }
-const open=r=>({topic:studyTopic+r.title,text:r.title+'\n\n'+r.explanation+'\n\nExemplo\n'+r.example+(r.reference?'\n\n'+r.reference:'')});
+const origin=r=>'Origem — catálogo local do Jarvis. '+(r.reference?'Referência cadastrada, sem consulta em tempo real\n'+r.reference:'Material didático interno, sem referência externa cadastrada.');
+const open=r=>({topic:studyTopic+r.title,text:r.title+'\n\n'+r.explanation+'\n\nExemplo\n'+r.example+'\n\n'+origin(r)});
+const natural=/^(?:(?:me )?(?:explique|explica)(?: o que e)?|(?:pra|para) que serve|o que e|oq e|o q e|como funciona) (.+)$/;
+export async function explainLesson(q){
+ const match=q.match(natural);
+ if(!match)return null;
+ const raw=match[1].replace(/ (?:de (?:um jeito|forma) (?:bem )?(?:simples|facil)|para iniciantes)$/,'');
+ const label=raw.replace(/ (?:em jogos|nos jogos|em javascript|no javascript|na programacao)$/,'');
+ // Keep legacy routes for plain curriculum questions. Resolve exact titles before aliases.
+ const r=await lookup(raw)||label!==raw&&await lookup(label);
+ return r?open(r):null;
+}
 const task=r=>({topic:practiceTopic+r.title,text:'Exercício · '+r.title+'\n\n'+r.exercise+'\n\nTente resolver. Peça uma dica ou o gabarito para conferir.'});
 const search=/^(?:me (?:mostra|mostre|liste) (?:os |as )?(?:aulas|assuntos|temas|conteudos)(?: de| sobre)?|(?:quero |me ajude a |me ajuda a )?estudar para (?:uma |a )?(?:prova|avaliacao) de|(?:pesquise|pesquisar|busque|buscar|procure|procurar) (?:na |nos )?(?:biblioteca|conhecimentos|aulas)(?: por| sobre| de)?|explorar|explore|pesquisa local) (.+)$/;
 const quiz=/^(?:(?:me )?(?:faca|faz|mande|manda|de|da) (?:um exercicio|uma pergunta)|me teste|quero praticar|praticar|teste meus conhecimentos)(?: (?:sobre|de|em) (.+))?$/;
@@ -161,6 +172,10 @@ export async function learningChat(input,turns=[]){
  }
  const mode=[studyTopic,practiceTopic,keyTopic].find(t=>topic.startsWith(t));
  const name=mode?topic.slice(mode.length):topic;
+ if(mode&&/^(?:qual (?:e )?a fonte|fonte|de onde (?:veio|saiu|tirou) (?:isso|essa explicacao|essa informacao)|(?:tem |quais (?:sao )?as )?(?:alguma )?limitac(?:ao|oes))$/.test(q)){
+  const r=await lookup(name);
+  if(r)return {topic,text:r.title+'\n\n'+(/limitac/.test(q)?(r.pitfalls||'Não há limitações específicas registradas nesta aula.')+'\n\n':'')+origin(r)};
+ }
  if(mode&&simpler.test(q)){
   const r=await lookup(name);
   if(r)return {topic,text:r.title+'\n\n'+r.explanation.split(/(?<=[.!?])\s/)[0]+'\n\nVeja na prática\n'+r.example};
@@ -175,7 +190,7 @@ export async function learningChat(input,turns=[]){
   const r=requested&&await lookup(requested);
   return r?task(r):{text:'Sobre qual assunto? Diga “me faça uma pergunta sobre crase” ou “praticar sobre redes neurais”.'};
  }
- if(mode&&/^(?:e )?(?:mais simples|explique melhor|explica mais facil|resuma|resuma isso|mais curto|(?:me )?(?:mostra |mostre |da |de )?(?:um )?exemplo(?: pratico)?|(?:me )?(?:da |de )?(?:uma )?dica|(?:ver |mostrar |mostre |mostra |qual e )?(?:o |a )?(?:resposta|gabarito|solucao)|conferir|dica|ver exemplo|aplicacao|como aplicar|quais os cuidados|voltar a aula|rever aula)$/.test(q)){
+ if(mode&&/^(?:e )?(?:mais simples|explique melhor|explica mais facil|resuma|resuma isso|mais curto|(?:me )?(?:mostra |mostre |da |de )?(?:um )?exemplo(?: pratico| disso| em codigo| de codigo)?|(?:me )?(?:da |de )?(?:uma )?dica|(?:ver |mostrar |mostre |mostra |qual e )?(?:o |a )?(?:resposta|gabarito|solucao)|conferir|dica|ver exemplo|aplicacao|como aplicar|quais os cuidados|voltar a aula|rever aula)$/.test(q)){
   const r=await lookup(name);
   if(!r)return null;
   if(/gabarito|resposta|conferir|solucao/.test(q))return {topic:keyTopic+r.title,text:'Gabarito · '+r.title+'\n\n'+r.expected+'\n\nPergunta\n'+r.exercise};
@@ -188,6 +203,10 @@ export async function learningChat(input,turns=[]){
  const term=subject(m?.[1]||q);
  const r=small.get(term);
  if(r&&(m||q===term&&q!=='clima'))return open(r);
+ if(natural.test(q)&&(/^(?:pra|para) que serve /.test(q)||/ (?:em jogos|nos jogos|em javascript|no javascript|na programacao|simples|facil|para iniciantes)$/.test(q))){
+  const lesson=await explainLesson(q);
+  if(lesson)return lesson;
+ }
  if(uncertain.test(q)&&!/(?:nao|sem|ou| e |meu|minha|publique|apague|execute)/.test(term)){
   const rows=await suggestions(term);
   if(rows.length){

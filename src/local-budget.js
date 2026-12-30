@@ -30,7 +30,7 @@ export function totals(subtotal,{discount=0,freight=0,limit=0}){
  return {text:lines.join('\n'),cut,total};
 }
 export const budgetTopic='Orçamento de compras';
-const start=/^(?:(?:quero |vamos )?(?:criar|montar|monte|iniciar|fazer|faca|crie) (?:um |o )?|novo )?orcamento de compras(?: (?:com |de |ate |para )?(?:r\$ *)?([\d.,]+)(?: reais)?)?$/;
+const start=/^(?:(?:quero |vamos )?(?:criar|montar|monte|iniciar|faz|fazer|faca|crie) (?:um |o )?|novo )?orcamento de compras(?: (?:com |de |ate |para )?(?:r\$ *)?([\d.,]+)(?: reais)?)?$/;
 const add=/^(?:(?:adicione|adicionar|inclua|incluir|coloque|mais|somar|item) )?(\d{1,4}) (?:x |unidades? de )?([a-z][a-z0-9 -]{0,54}?) (?:por|a|de|custando|x) (?:r\$ *)?([\d.,]+)(?: reais)?(?: cada| por unidade| a unidade)?$/;
 const remove=/^(?:remova|remover|retire|tirar|excluir) (?:o )?item (\d{1,2})$/;
 const change=/^(?:altere|alterar|corrija|troque|mude) (?:o )?item (\d{1,2}) (?:para|pra) (.+)$/;
@@ -48,6 +48,7 @@ function itemIndex(items,ref){
  return matches.length===1?matches[0]:matches.length?-2:-1;
 }
 function edit(state,q){
+ q=q.replace(/^(?:(?:na verdade|na real|corrigindo),? )?(?:o )?item (\d{1,2}) (?:custa|sai por|vale) ((?:r\$ *)?[\d.,]+(?: reais)?)$/,'mude o preco do item $1 para $2');
  const patch=q.match(modify);
  const drop=!remove.test(q)&&q.match(namedRemove);
  if(patch||drop){
@@ -77,7 +78,7 @@ function edit(state,q){
   const diff=costs(q);
   if(!diff||!Object.keys(diff).length)return 'Confira os valores. Informe desconto entre 0 e 100% e frete e limite em reais.';
   Object.assign(state,diff);
- }else if(!exportFile.test(q)&&!/^(?:total|quanto ficou|quanto deu|ver orcamento|resumo|quanto falta|mostrar lista|retomar compras)$/.test(q)){
+ }else if(!exportFile.test(q)&&!/^(?:total|quanto ficou(?: no total)?|quanto deu|ver orcamento|resumo|quanto falta|mostrar lista|retomar compras)$/.test(q)){
   return /^(?:adicionar|adicione|remova|corrija|altere|item|\d+ )/.test(q)?instructions:null;
  }
  return '';
@@ -85,6 +86,7 @@ function edit(state,q){
 // Keep immutable snapshots of successful changes only. Replaying the user's inputs
 // also restores the undo and redo stacks after a local history import.
 function perform(model,q){
+ if(/^(?:n|nn|nao|naum|nunca) (?:remov\w*|retir\w*|apag\w*|exclu\w*|alter\w*|mud\w*) (?:o )?item\b/.test(q))return 'Mantive a lista sem alterações.';
  const {past,future}=model;
  if(/^(?:desfazer|desfaca|voltar atras|refazer|refaca)(?: a ultima (?:alteracao|mudanca))?$/.test(q)){
   const undo=!/^ref/.test(q),from=undo?past:future,to=undo?future:past;

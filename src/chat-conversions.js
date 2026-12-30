@@ -10,7 +10,7 @@ const targets=new Set(['pdf','docx','txt','html','jpeg','png','webp','csv','json
 // Match the entire request. Never drop a condition or a second action.
 export function conversionWords(q){
  if(q.length>240||/[\n\r;:]/.test(q))return null;
- const s=q.replace(/\s+/g,' ').replace(/,? (?:por favor|pfv)$/,'')
+ const s=q.replace(/\s+/g,' ').replace(/,? (?:por favor|pfv|pra mim|para mim)$/,'')
   .replace(/^(?:(?:por favor|pfv)[, ]+)?(?:(?:voce |vc )?(?:pode|consegue|poderia|quero|preciso|gostaria de) )?/,'')
   .replace(/^(?:converter|converta|converte|transformar|transforme|transforma|passar|passe|passa|mudar|mude|salvar|salve|exportar|exporte) (?:pra mim )?/,'')
   .replace(/^(?:o|a|um|uma|este|esse|esta|essa|meu|minha) /,'');

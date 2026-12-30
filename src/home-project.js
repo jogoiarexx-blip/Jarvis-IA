@@ -21,7 +21,7 @@ function details(lines){
   if(budget&&!/por m(?:etro|[²2])/.test(q.slice(budget.index+budget[0].length).split(' e ')[0])&&!/^\d+ (?:quartos?|banheiros?)/.test(q.slice(budget.index+budget[0].length-budget[1].length)))limit=cents(budget[1])||limit;
   const site=q.match(/\b(?:terreno|lote)\b(.*?)(?=\b(?:casa|sobrado|construir|construcao|area construida)\b|$)/);
   if(site)lot=area(site[1])||lot;
-  const home=q.match(/\b(?:casa|construcao|area construida|construir|sobrado)(?: de| com| tem| sera de)?\s*(\d.*?)(?=\b(?:terreno|lote)\b|$)/);
+  const home=q.match(/\b(?:casa|construcao|area construida|construir|sobrado)(?: de| com| tem| vai ter| tera| sera de)?\s*(\d.*?)(?=\b(?:terreno|lote)\b|$)/);
   if(!site&&!home&&!lot&&!size&&pair(q)&&/^(?:e |mede |tem |de )?\d/.test(q)){
    lot=area(q);
   }else{
@@ -66,7 +66,7 @@ export function homeProject(q,history){
  const floorEdit=prev===floor&&floorFollow(q);
  const update=floorEdit||prev===floor&&/^(?:(?:e )?se (?:custar|for|sair por|eu (?:comprar|conseguir) com|tiver)|(?:e )?(?:com |aplique |aplicar |mais |inclua |sem )?(?:frete|desconto|limite|\d+(?:[,.]\d+)?\s*% (?:de )?desconto)|(?:e )?quanto (?:economizo|sobrou|sobra|falta|deu))/.test(q);
  const revise=prev===project&&/^(?:(?:na verdade|corrigindo|corrija|mude para|troque para|prefiro|agora|melhor|quero|apenas|so|deixe|coloque|tenho|posso gastar|meu orcamento|(?:novo|outro) terreno|(?:outra|nova) casa)[, ]+)+(?:[^\n]*\d)/.test(q)&&/(?:quartos?|garagem|salas?|cozinhas?|banheiros?|vagas?|suites?|terreno|casa|orcamento|gastar|m²|m2|reais|^tenho \d{4,}$)/.test(q);
- const follow=resume||update||revise||/^(?:o quarto|o ambiente|a sala|a cozinha|o banheiro|a parede|o comodo|ela|ele|mede|custa|sai por|tem) (?:mede |tem |e de )?(?:r\$ *)?\d/.test(q)||/^(?:e |agora )?(?:qual (?:e )?)?(?:\d|quero |tenho |cada |um |uma |dois |duas |tres |com |r\$|cobre|rende|(?:o |a |meu |minha )?(?:terreno|lote|casa|area|caixa|rendimento|preco|custo|orcamento|planta|etapas|materiais|documentos|projeto|obra)|quanto (?:custa|vou gastar|fica|sai)|por onde|proximo passo|como comecar)/.test(q);
+ const follow=resume||update||revise||/^(?:o quarto|o ambiente|a sala|a cozinha|o banheiro|a parede|o comodo|ela|ele|mede|custa|sai por|tem) (?:mede |tem |e de )?(?:r\$ *)?\d/.test(q)||/^(?:e |agora )?(?:qual (?:e )?)?(?:\d|quero |tenho |cada |um |uma |dois |duas |tres |com |r\$|cobre|rende|(?:o |a |meu |minha )?(?:terreno|lote|casa|construcao|area|caixa|rendimento|preco|custo|orcamento|planta|etapas|materiais|documentos|projeto|obra)|quanto (?:custa|vou gastar|fica|sai)|por onde|proximo passo|como comecar)/.test(q);
  const topic=floorEdit&&type!==paint?floor:type&&/\d|quanto|quantas|calcular|calcule|preciso|medir/.test(q)?type:initial?project:follow&&[floor,paint,project].includes(prev)?prev:null;
  if(!topic||/\b(?:em casa|jogo|minecraft|boneca|bonecas|cachorro|gato|arvore|maquete|papel|passarinho|site|receita|3d|codigo|digital|cabelo|impressora)\b/.test(q)||/\d\s*[+*/]\s*\d/.test(q))return null;
  if(!type&&!initial&&!update&&/^\d/.test(q)&&!pair(q)&&!/(?:quartos?|banheiros?|demao|m²|metros?|m2|%|reais|suites?|r\$)/.test(q))return null;

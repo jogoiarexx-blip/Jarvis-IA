@@ -71,7 +71,7 @@ const cards=[
   intro:'Para descobrir por que o jogo trava, repita a mesma cena com um contador de FPS. Reduza só a resolução de renderização. Se melhorar, investigue sombras e efeitos. Se continuar igual, teste menos inimigos e colisões. A queda acontece o tempo todo ou só quando aparece algo novo?',
   simple:'O jogo precisa desenhar várias imagens por segundo. Se uma delas demora demais, você percebe uma travada. Primeiro teste a mesma fase com menos efeitos e veja se ficou mais suave.',
   example:'Teste a mesma fase por 30 segundos em duas resoluções. Por exemplo, se passar de 25 para 40 FPS ao reduzir a resolução, vale investigar o custo de desenhar a cena. Se ficar em 25, teste a lógica e as colisões.',
-  mobile:'No celular, teste com o aparelho frio e repita depois de alguns minutos. Compare a resolução normal com 75% da largura e da altura internas, mantendo o tamanho visual. Se o FPS subir, experimente limitar a resolução e reduzir sombras. Se só piorar com o tempo, verifique aquecimento e memória.',
+  mobile:'Meça o FPS na mesma cena. No celular, teste com o aparelho frio e repita depois de alguns minutos. Compare a resolução normal com 75% da largura e da altura internas, mantendo o tamanho visual. Se o FPS subir, experimente limitar a resolução e reduzir sombras. Se só piorar com o tempo, verifique aquecimento e memória.',
   persistent:'Se acontece o tempo todo, compare o tempo de atualização da lógica com o de desenho. Para 60 FPS o orçamento é de cerca de 16,7 ms por quadro. Desative um efeito por vez e repita a mesma cena.',
   burst:'Se trava quando algo aparece, verifique se o jogo está carregando imagens, compilando shaders ou criando muitos objetos naquele instante. Pré-carregue só os recursos da fase e compare a primeira aparição com a segunda.'}
 ];
@@ -127,7 +127,7 @@ export function guideChat(input,prior){
  if(/^(?:como (?:eu |posso |faco pra |faco para )?(?:criar|fazer|montar|desenvolver) (?:um )?site responsivo|como (?:eu )?(?:deixo|deixar|tornar) (?:o |meu |um )?site responsivo|meu site (?:fica cortado|quebra) no celular)$/.test(q))return section(lookup.get('site responsivo'),'intro');
  if(/^como (?:eu |posso |faco pra )?(?:melhorar|melhoro|otimizar|otimizo) (?:o |meu |o meu |um )?(?:jogo|game) que (?:trava|fica travando|esta travando|ta travando|fica lento)(?: no (?:meu )?(?:celular|pc|android|mobile)(?: fraco)?)?$/.test(q))
   return section(lookup.get('fps'),/celular|android|mobile/.test(q)?'mobile':'intro');
- if(/^(?:(?:o |meu )?(?:jogo|game) (?:ta |esta |fica |anda )?(?:lento|travando|travando muito|engasgando|trava|trava muito|com lag|com fps baixo)|como (?:eu |faco pra |posso )?(?:melhorar|melhoro|aumentar|aumento|otimizar) (?:o )?(?:fps|desempenho)(?: do (?:meu )?jogo)?)(?: no (?:meu )?(?:celular|pc|android|mobile)(?: fraco)?)?(?:[,]? (?:como resolvo|o que faco|oq faco))?$/.test(q)){
+ if(/^(?:(?:o |meu )?(?:jogo|game) (?:ta |esta |fica |anda )?(?:lento|travando|travando muito|engasga|engasgando|trava|trava muito|com lag|com fps baixo)|como (?:eu |faco pra |posso )?(?:melhorar|melhoro|aumentar|aumento|otimizar) (?:o )?(?:fps|desempenho)(?: do (?:meu )?jogo)?)(?: no (?:meu )?(?:celular|pc|android|mobile)(?: fraco)?)?(?:[,]? (?:por onde comeco(?: a investigar)?|como resolvo|o que faco|oq faco))?$/.test(q)){
   const fps=lookup.get('fps');
   return section(fps,/celular|android|mobile/.test(q)?'mobile':'intro');
  }

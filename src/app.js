@@ -1,3 +1,4 @@
+import {conversationRequest,safetyNotice} from './conversation-requests.js';
 import {navigateActivity} from './activity-navigation.js';
 import {schoolMath} from './school-math.js';
 import {readingChat} from './reading-chat.js';
@@ -23,7 +24,7 @@ import {conversationalRoute,keywords,retrieveFacts} from './chat-conversation.js
 import {mountReviewedReplies} from './chat-replies-view.js';
 import {correctionTurn,followupPrefix,teachingDraft} from './review-context.js';
 import {neuralSuggestion,correctionRequest,questionFrame} from './chat-replies.js';
-import {mountAttachments} from './chat-attachments-view.js?v=anexos-20261216';
+import {mountAttachments} from './chat-attachments-view.js?v=anexos-20261230';
 import {mountChat} from './chat-view.js';
 import {createLazyRegistry} from './runtime-cache.js';
 import {assess} from './cognition.js';
@@ -102,6 +103,8 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   if(!field.value)e.target.reset();
  }
  chatUI.setBusy(true,input);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
+ const alert=safetyNotice(input);
+ if(alert){pendingVideoDownload=null;chatFiles.resetResult();reply(alert.text,alert.topic);return;}
  if(chatFiles.hasFile()){pendingVideoDownload=null;out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  chatFiles.resetResult();
  const draft=teachingDraft(input,conversation.turns);
@@ -116,6 +119,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   reply(result.text,result.topic);
   if(result.file)chatUI.offerFile(result.file);
   if(result.csv)chatUI.offerFile({name:result.topic==='Orçamento de compras'?'orcamento.csv':'lista-de-compras.csv',content:result.csv,type:'text/csv'});
+ }
+ const request=await conversationRequest(input);
+ if(request){
+  if(request.memory)nextModule('long-save','Gerenciar memórias');
+  deliverActivity(request);return;
  }
  const resumed=await navigateActivity(input,conversation.transcript);
  if(resumed){deliverActivity(resumed);return;}

@@ -127,7 +127,7 @@ export function kitchen(q,history){
   }
  }
  const more=/^(?:e )?(?:outra(?: receita| opcao| sugestao)?|mais uma(?: receita)?|outra com isso)$/.test(q);
- const shop=/^(?:me (?:da|mostra) (?:a )?)?(?:(?:baixar |exportar |gerar )?(?:a )?lista de compras(?: em csv)?|ingredientes|o que (?:eu )?preciso comprar)$/.test(q);
+ const shop=/^(?:me (?:da|mostra|manda|mande) (?:a )?)?(?:(?:baixar |exportar |gerar )?(?:a )?lista de compras(?: em csv)?|ingredientes|o que (?:eu )?preciso comprar)$/.test(q);
  const count=quantity(q);
  const needed=q.match(/^(?:e )?(?:o que|oq|quanto) (?:falta|preciso)(?: comprar)? (?:para|pra) (\d{1,2})(?: pessoas?| porcoes| porcao)?$/);
  const lacking=needed||/^(?:e )?(?:o que|oq|o q|que ingredientes) (?:falta|faltam|preciso|ainda preciso)(?: comprar| para comprar| pra comprar| comprar ainda)?$/.test(q);

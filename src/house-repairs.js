@@ -1,18 +1,4 @@
-// Start with observations and reversible checks. Never size a structure or walk
-// the user through live electrical work or a gas repair.
-export function hazard(q){
- if(/\b(?:jogo|codigo|simulador|ficcao|personagem)\b/.test(q))return null;
- let text;
- if(/\b(?:cheiro de gas|gas vazando|vazamento de gas|botijao vazando|vaza gas|vazando gas)\b/.test(q))
-  text='Saia do local com as outras pessoas. Não acenda chamas, não toque em interruptores nem use telefone dentro do ambiente. Já em local seguro, chame os Bombeiros pelo 193 no Brasil. Não tente reparar nem testar o vazamento.';
- else if(/\b(?:rachaduras?|trincas?|desabamento|cedendo|estalos na laje|parede inclinada|teto caindo)\b/.test(q)&&/\b(?:casa|chao|terreno|parede|teto|pilar|viga|laje|muro|estrutura|desabamento)\b/.test(q))
-  text='Se houver estalos, deformação ou abertura crescente, saia do imóvel e afaste as pessoas. De um lugar seguro, chame a Defesa Civil (199) ou os Bombeiros (193) no Brasil. Não cubra a abertura nem tente escorar a estrutura por conta própria. Peça uma inspeção presencial.';
- else if(/\b(?:tomada|fiacao|disjuntor|quadro eletrico|choque eletrico|chuveiro eletrico|torneira eletrica|resistencia (?:de|do) chuveiro|fio desencapado|curto circuito|rede eletrica)\b/.test(q)&&!/tomada de decis/.test(q))
-  text='Pare de usar o circuito. Não toque em fios, partes molhadas ou pessoas ainda em contato com a eletricidade. Não religue o disjuntor repetidamente. Afaste-se e chame um eletricista habilitado. Se houver fumaça, faíscas ou vítima, ligue 193 no Brasil de um lugar seguro.';
- else if(/\b(?:dimensionar|calcular|fazer|construir|derrubar|remover|quebrar|dimensionamento|tamanho|espessura|profundidade|ferro|ferragem)\b/.test(q)&&/\b(?:laje|pilar|fundacao|sapata|viga|parede estrutural|muro de arrimo|alicerce)\b/.test(q))
-  text='Não é seguro definir medidas, armaduras ou demolição só pelo chat. Peça avaliação de um engenheiro habilitado antes de intervir. Reúna planta existente, medidas, uso pretendido, fotos e informações sobre o solo para a visita.';
- return text?{topic:'Segurança em casa',text}:null;
-}
+export {hazard} from './home-safety.js';
 const cases=[
  ['Torneira',/\btorneiras?\b/,'Se for uma torneira comum de água fria, seque a área e veja se a água sai pelo bico fechado, pela base ou por baixo da pia. Antes de desmontar qualquer peça, feche o registro e abra a torneira para aliviar a pressão.','Onde aparece a primeira gota? Diga “no bico”, “na base” ou “embaixo da pia”.'],
  ['Pia entupida',/\b(?:pia|ralo|tanque)\b.*(?:entupid|nao desce|escoando devagar)|(?:desentupir|desentupo|desentupa|entupiu).*\b(?:pia|ralo|tanque)\b/,'Se já usou um produto químico, não mexa no ralo, não use desentupidor e não misture produtos. Chame um encanador e informe o produto. Caso contrário, use luvas, retire só os resíduos visíveis da grade e teste o escoamento com pouca água.','Se apenas a pia estiver lenta e não houver produto no ralo, tente um desentupidor de borracha com água cobrindo a borda. Se outros ralos também voltarem ou houver esgoto, pare e chame um profissional.'],
@@ -29,7 +15,7 @@ const cases=[
 ];
 export function repairChat(q,last){
  if(/\b(?:jogo|codigo|personagem|html|minecraft|api|porta \d+|porta usb|porta de rede|porta logica|acesso a internet|acessar a internet)\b/.test(q))return null;
- const failed=/^(?:(?:eu )?ja (?:fiz|tentei|testei|reiniciei)(?: isso| tudo| o pc)?(?:[, ]+(?:e |mas )?)?)?(?:nao (?:funcionou|resolveu|adiantou|melhorou|deu certo)|(?:ainda (?:esta|ta)|continua|segue) (?:muito )?(?:lento|lenta|ruim|igual|travando|caindo|assim))$/.test(q);
+ const failed=/^(?:(?:eu )?ja (?:fiz|tentei|testei|reiniciei)(?: isso| tudo| o pc)?(?:[, ]+(?:e |mas )?)?)?(?:(?:nao|n|nn) (?:funcionou|resolveu|adiantou|melhorou|deu certo)|(?:ainda (?:esta|ta)|continua|segue) (?:muito )?(?:lento|lenta|ruim|igual|travando|caindo|assim))$/.test(q);
  if(last?.topic==='Conserto · Computador lento'){
   const give=text=>({topic:last.topic,text});
   if(failed){
@@ -62,6 +48,11 @@ export function repairChat(q,last){
    return {topic:last.topic,text:'Se os demais aparelhos funcionam, teste esse aparelho perto do roteador e depois em outra rede conhecida. Desative e reative o Wi-Fi e reinicie o aparelho. Se falhar em várias redes, procure o suporte do aparelho.'};
   if(/^(?:e |acontece )?(?:em |com |nos )?todos(?: os aparelhos| os dispositivos)?$/.test(q))
    return {topic:last.topic,text:'Se todos falham, confira se a operadora registrou indisponibilidade e anote as luzes do modem. Se possível, compare com um aparelho conectado por cabo. Se o cabo funcionar, investigue o Wi-Fi. Se também falhar, informe isso à operadora.'};
+ }
+ if(last?.topic==='Conserto · Torneira'){
+  // Only accept a replacement when both locations and the correction are explicit.
+  const location=q.match(/^(?:nao (?:era|e) (?:na base|no bico|embaixo da pia),? (?:e |fica )?|(?:a agua )?vem )?(da base|na base|do bico|no bico|embaixo da pia|por baixo)(?: dela| da torneira)?$/)?.[1];
+  if(location)q=location.replace(/^d/,'n');
  }
  const back=last?.topic?.startsWith('Conserto · ')&&/^(?:e |agora )?(?:(?:e |fica |pinga |vaza |esta |ta )?(?:no bico|na base|embaixo da pia|por baixo|no pe|pela base|pelo bico)|como (?:faco|testo|conserto|arrumo|resolvo)(?: isso)?|mais detalhes|proximo passo|nao resolveu|continua|e agora)$/.test(q);
  const match=back?cases.find(c=>last.topic==='Conserto · '+c[0]):cases.find(c=>c[1].test(q));

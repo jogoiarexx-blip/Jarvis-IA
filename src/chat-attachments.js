@@ -12,10 +12,13 @@ import {validateProjects} from './project-memory.js';
 import {compressMusicBatch,validateMusicFiles} from './music-compressor.js';
 import {conversionWords,extraPlan,convertExtra} from './chat-conversions.js';
 import {processImage} from './image-processing.js';
-export const CHAT_FILE_LIMIT=32*1024*1024;
+import {CHAT_FILE_LIMIT,attachmentBlock} from './attachment-formats.js';
+export {CHAT_FILE_LIMIT};
 function requireFile(file){if(!file||typeof file.name!=='string'||!file.name||file.name.length>240||!Number.isSafeInteger(file.size)||file.size<1||file.size>CHAT_FILE_LIMIT)throw Error('Anexe um arquivo de até 32 MiB, não vazio.');}
 export function attachmentRequest(input){
  if(typeof input!=='string'||!input.trim()||input.length>1000)throw Error('Informe a tarefa em até 1000 caracteres.');
+ const blocked=attachmentBlock(input);
+ if(blocked)throw Error(blocked);
  const raw=input.trim().replace(/^jarvis[, ]+/i,'');
  const n=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.!?]+$/,'').trim();
  if(/^(?:(?:por favor|jarvis)[, ]+)?(?:(?:converter|converta)\s+)?(?:reduzir|reduza|diminuir|diminua|compactar|compacte|comprimir|comprima)\s+(?:(?:o\s+)?tamanho\s+d[ao]\s+)?(?:(?:a|o|esta|este)\s+)?(?:musica|audio|arquivo de audio)(?:\s+para\s+(?:radio hits|m4a))?$/.test(n)||/^(?:converter|converta)\s+(?:(?:a|o)\s+)?(?:musica|audio|arquivo de audio)\s+para\s+m4a$/.test(n))return {kind:'music-compress',bitrate:96};

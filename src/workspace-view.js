@@ -6,6 +6,7 @@ export function mountWorkspace({dashboard,isBusy=()=>false}){
  toggle.onclick=()=>drawer(toggle.getAttribute('aria-expanded')!=='true');
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true')drawer(false,true);});
  async function open(id){drawer(false);await dashboard.open(id);}
+ $('manage-notes').onclick=()=>{if(!isBusy())return open('long-save');};
  $('sidebar-projects').onclick=()=>open('project-select');
  $('sidebar-files').onclick=()=>open('files-input');
  $('home-chat').addEventListener('click',()=>drawer(false));

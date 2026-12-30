@@ -211,3 +211,14 @@ main>section:not(.chat-studio){flex:1;min-height:0;overflow:auto;margin:16px 0;p
 .file-conversions:empty{display:none}
 .file-conversions button{min-height:40px;margin:0;padding:6px 12px;border-color:#397486;color:#c7f7fd}
 #chat-attachment-outputs button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.resource-guide{overflow-wrap:anywhere;font-size:.9rem;line-height:1.5}
+.resource-guide summary{cursor:pointer;padding:10px 0}
+#chat-attachment-plan,#chat-attachment-progress,#chat-attachment-outputs pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .file-info button,.file-info select,.chat-attachment-box button,.chat-next button,.resource-guide summary{min-height:44px}
+ .chat-composer .file-info{max-height:32dvh;overflow-y:auto;overscroll-behavior:contain}
+ .file-conversions,.chat-followups{flex-wrap:nowrap;overflow-x:auto;padding:3px;scroll-padding:3px}
+ .file-conversions button,.chat-followups button{flex:none;max-width:85%}
+ .file-info select{font-size:16px}
+ #chat-attachment-outputs summary{overflow-wrap:anywhere;padding-block:10px}
+}

@@ -13,7 +13,7 @@ const options={skip:!executable&&!process.env.CI,timeout:100000};
 test('Chromium: conversas em português e perfil de carregamento',options,async()=>{
  const r=await runPage('ptbr-browser.html');
  console.log('PERFIL_PTBR',JSON.stringify(r.metrics),r.passed,JSON.stringify(r.failed));
- console.log('PENDENCIAS_PTBR',JSON.stringify(r.samples));
+ assert.deepEqual(r.failed,[],JSON.stringify(r.samples));
 });
 test('Chromium: integração real da interface e Worker CP40',options,async()=>{
  const r=await runPage('browser-smoke.html');

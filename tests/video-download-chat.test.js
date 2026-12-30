@@ -21,6 +21,13 @@ test('encaminha pedido local e informa falhas',async()=>{
  let sent;const fetcher=async (path,opts)=>{sent={path,...opts};return {ok:true,json:async()=>({message:'Concluído'})};};
  assert.equal(await requestVideoDownload(url,'mp3',{origin:'http://127.0.0.1:8765',fetcher}),'Concluído');
  assert.deepEqual(JSON.parse(sent.body),{url,format:'mp3'});
- await assert.rejects(requestVideoDownload(url,'mp4',{origin:'https://example.com',fetcher}),/Jarvis local/);
+ await assert.rejects(requestVideoDownload(url,'mp4',{origin:'https://example.com',fetcher}),/não foi configurado/);
  await assert.rejects(requestVideoDownload(url,'mp4',{origin:'http://127.0.0.1:8765',fetcher:async()=>({ok:false,json:async()=>({message:'Erro do YouTube'})})}),/Erro do YouTube/);
+});
+
+test('servidor online envia arquivo ao navegador',async()=>{
+ let saved,headers;const blob=new Blob(['audio']);
+ const result=await requestVideoDownload(url,'mp3',{origin:'https://jogoiarexx-blip.github.io',settings:{url:'https://api.example',token:'segredo'},fetcher:async (endpoint,options)=>{assert.equal(endpoint,'https://api.example/api/download');headers=options.headers;return {ok:true,blob:async()=>blob};},saveFile:(file,name)=>{saved={file,name};}});
+ assert.equal(headers.Authorization,'Bearer segredo');assert.equal(saved.name,'jarvis-video.mp3');assert.equal(saved.file,blob);assert.match(result,/navegador/);
+ await assert.rejects(requestVideoDownload(url,'mp3',{origin:'https://example.com',settings:{url:'http://api.example',token:'segredo'}}),/HTTPS/);
 });

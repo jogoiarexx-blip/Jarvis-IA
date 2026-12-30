@@ -25,12 +25,29 @@ export function parseVideoChat(input,pending=null){
  if(!format)return {message:'Quer baixar em MP3 (áudio) ou MP4 (vídeo)?',pending:{url}};
  return {url,format,pending:null};
 }
-export async function requestVideoDownload(url,format,{origin=globalThis.location?.origin,fetcher=globalThis.fetch}={}){
- if(origin!==LOCAL_ORIGIN)throw Error('Para baixar, inicie o Jarvis local e abra http://127.0.0.1:8765. Consulte BAIXAR-VIDEOS.md.');
+export function cloudSettings(storage=globalThis.localStorage){
+ try{return {url:storage.getItem('jarvis-download-api')||'',token:storage.getItem('jarvis-download-token')||''};}catch{return {url:'',token:''};}
+}
+export async function requestVideoDownload(url,format,{origin=globalThis.location?.origin,fetcher=globalThis.fetch,settings=cloudSettings(),saveFile=saveBrowserFile}={}){
+ const local=origin===LOCAL_ORIGIN;
+ if(!local&&!settings.url)throw Error('O serviço de download online ainda não foi configurado. Abra a Central de conversões para informar o endereço e a chave do servidor.');
+ let endpoint='/api/download',headers={'Content-Type':'application/json'};
+ if(!local){
+  let api;try{api=new URL(settings.url);}catch{throw Error('Endereço do servidor inválido.');}
+  if(api.protocol!=='https:'||api.username||api.password||api.search||api.hash)throw Error('Informe um endereço HTTPS válido para o servidor.');
+  if(!settings.token)throw Error('Informe a chave de acesso do servidor na Central de conversões.');
+  endpoint=api.href.replace(/\/$/,'')+'/api/download';headers.Authorization='Bearer '+settings.token;
+ }
  let response;
- try{response=await fetcher('/api/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,format})});}
- catch{throw Error('Não foi possível conectar ao Jarvis local. Verifique se o servidor está aberto.');}
- let data;try{data=await response.json();}catch{throw Error('Resposta inválida do Jarvis local.');}
- if(!response.ok)throw Error(data.message||'Não foi possível concluir o download.');
- return data.message||'Download concluído.';
+ try{response=await fetcher(endpoint,{method:'POST',headers,body:JSON.stringify({url,format})});}
+ catch{throw Error('Não foi possível conectar ao serviço de download. Verifique o endereço e tente novamente.');}
+ if(!response.ok){let data;try{data=await response.json();}catch{}throw Error(data?.message||'Não foi possível concluir o download.');}
+ if(local){const data=await response.json();return data.message||'Download concluído.';}
+ const blob=await response.blob();
+ if(!blob.size)throw Error('O servidor retornou um arquivo vazio.');
+ saveFile(blob,'jarvis-video.'+format);
+ return 'Download concluído! O arquivo '+format.toUpperCase()+' foi enviado ao navegador.';
+}
+function saveBrowserFile(blob,name){
+ const objectUrl=URL.createObjectURL(blob),a=document.createElement('a');a.href=objectUrl;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
 }

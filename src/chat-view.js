@@ -101,7 +101,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  shortcuts.setAttribute('role','group');
  shortcuts.setAttribute('aria-label','Continuar a conversa');
  $('chat-next').before(shortcuts);
- function suggest(t){
+ function suggest(t,previous){
   shortcuts.replaceChildren();
   if(!t)return;
   function offer(label,prompt){
@@ -115,7 +115,23 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    };
    shortcuts.append(button);
   }
-  if(t.topic==='Busca de conhecimentos'){
+  if(t.topic?.startsWith('Trilha · ')){
+   if(!t.topic.endsWith(' · 1'))offer('Anterior','Etapa anterior');
+   if(!t.answer.includes('Resposta comentada'))offer('Ver resposta','Ver resposta');
+   offer(t.topic.endsWith(' · 4')?'Concluir':'Próxima etapa','Próxima etapa');
+  }else if(t.topic==='Escolher simulado'){
+   for(const [i,line] of t.answer.split('\n').slice(2,13).entries()){
+    if(line.startsWith((i+1)+'. '))offer(line.slice(line.indexOf(' ')+1,48),String(i+1));
+   }
+  }else if(t.topic?.startsWith('Simulado · ')){
+   for(const letter of ['A','B','C'])offer(letter,letter);
+   offer('Pular','Pular questão');
+   offer('Encerrar','Encerrar simulado');
+  }else if(t.topic?.startsWith('Resultado do simulado · ')){
+   if(t.answer.includes('Para revisar'))offer('Refazer erros','Refazer erros');
+   offer('Nova rodada','Nova rodada');
+   offer('Trocar matéria','Trocar matéria');
+  }else if(t.topic==='Busca de conhecimentos'){
    for(const [i,line] of t.answer.split('\n').slice(2,7).entries()){
     if(line.startsWith((i+1)+'. '))offer('Opção '+(i+1),String(i+1));
    }
@@ -173,6 +189,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    if(!t.answer.startsWith('Como testar'))offer('Como testar','Como testar isso?');
    if(!t.answer.startsWith('Exemplo'))offer('Ver exemplo','Me mostra um exemplo');
   }
+  if(previous?.topic==='Busca de conhecimentos'&&t.topic!=='Busca de conhecimentos'&&/^(?:[1-5]|(?:a |o )?(?:primeir|segund|terceir|quart|quint)[ao])$/i.test(t.input.trim()))offer('Voltar à lista','Voltar à lista');
  }
  const pending=document.createElement('article');
  pending.className='chat-message user-message';
@@ -216,7 +233,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    root.append(messageRow('Você',t.input,first+i),messageRow('JARVIS',t.answer,first+i));
   }
   rendered=current;
-  suggest(current.at(-1));
+  suggest(current.at(-1),current.at(-2));
   scroll.scrollTop=keepScroll?top+scroll.scrollHeight-height:scroll.scrollHeight;
   if(!keepScroll&&root.lastElementChild?.offsetHeight>scroll.clientHeight){
    root.lastElementChild.scrollIntoView({block:'start'});

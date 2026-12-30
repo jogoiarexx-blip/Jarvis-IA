@@ -137,6 +137,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   reply(formatRetrieved(result,{generated,unavailable}),result.topic);
   return;
  }
+ if(input.length<=140&&(/\b(?:quiz|simulado|praticar|teste de conhecimentos)\b/i.test(input)||/^(?:Simulado · |Escolher simulado|Resultado do simulado · )/.test(lastMeaningfulTurn(conversation.turns)?.topic||''))){
+  const {quizChat}=await import('./quiz-chat.js');
+  const test=quizChat(input,conversation.turns);
+  if(test){reply(test.text,test.topic);return;}
+ }
  const chatKind=socialIntent(input);
  if(['greeting','thanks','ack','presence','bye','apology'].includes(chatKind)){
   reply(socialReply(chatKind,dashboard.getProfile(),conversation.turns).text);return;

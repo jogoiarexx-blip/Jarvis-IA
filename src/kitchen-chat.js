@@ -62,12 +62,30 @@ export function kitchen(q,history){
  const written={uma:1,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,doze:12};
  q=q.replace(/\b(uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|doze) (?=pessoas?|porcoes|porcao)/g,(_,n)=>written[n]+' ');
  const last=history.at(-1),prior=dishes.find(d=>last?.topic==='Receita · '+d.title);
+ const held=prior&&q.match(/^(?:e )?(?:so |eu so |eu )?(?:tenho|sobrou|sobraram|me restam) (\d{1,4}(?:[.,]\d{1,2})?)\s*(kg|g|gramas?|ml|litros?|l|unidades?)? (?:de )?([a-z ]{2,38})$/);
+ if(held){
+  const qty=Number(held[1].replace(',','.')),unit=held[2]||'',item=held[3].replace(/s$/,'');
+  const rows=prior.items.filter(([,label])=>{
+   const core=fold(label).replace(/^(?:g|ml|l) de /,'').replace(/s\b/g,'');
+   return core===item||core.startsWith(item+' ');
+  });
+  if(rows.length===1&&qty>0){
+   const [amount,label]=rows[0],kind=label.match(/^(g|mL|L) de /)?.[1]||'unit';
+   const kitchenUnits={g:['g',1],grama:['g',1],gramas:['g',1],kg:['g',1000],ml:['mL',1],l:['mL',1000],litro:['mL',1000],litros:['mL',1000]};
+   const [type,mult]=kitchenUnits[unit]||['unit',1];
+   const batch=amount*(kind==='L'?1000:1);
+   if(type!==(kind==='L'?'mL':kind))return {topic:prior?'Receita · '+prior.title:menu,text:'Para ajustar '+prior.title+', informe a quantidade de '+item+' em '+(kind==='unit'?'unidades':kind)+'.'};
+   const n=Math.min(48,Math.floor(qty*mult*prior.serves/batch+1e-9));
+   if(!n)return {topic:'Receita · '+prior.title,text:'Essa quantidade não basta para uma porção inteira de '+prior.title+'. Confira a medida.'};
+   return render(prior,n,false,'\nAjustei pelo ingrediente disponível. Confira se há quantidade suficiente dos demais itens.');
+  }
+ }
  const more=/^(?:e )?(?:outra(?: receita| opcao| sugestao)?|mais uma(?: receita)?|outra com isso)$/.test(q);
  const shop=/^(?:me (?:da|mostra) (?:a )?)?(?:lista de compras|ingredientes|o que (?:eu )?preciso comprar)$/.test(q);
  const count=quantity(q);
  const lacking=/^(?:e )?(?:o que|oq|o q|que ingredientes) (?:falta|faltam|preciso|ainda preciso)(?: comprar| para comprar| pra comprar| comprar ainda)?$/.test(q);
  const change=/^(?:e |agora )?(?:quero cozinhar |cozinhar |faz |faca |mude |ajusta |ajuste )?(?:para|pra|faca para|ajuste para|quero|em)?\s*\d{1,4}(?: pessoas?| porcoes| porcao)?$/.test(q);
- if(prior&&(shop||lacking||change||/^(?:como (?:fazer|preparar)|modo de preparo|preparo|passo a passo|dobr[ae]|metade|meia receita)$/.test(q))){
+ if(prior&&(shop||lacking||change||/^(?:como (?:eu )?(?:faco (?:para|pra) )?(?:fazer|preparar|preparo)(?: isso| essa receita)?|modo de preparo|preparo|passo a passo|dobr[ae]|metade|meia receita)$/.test(q))){
   const old=Number(last.answer.match(/ · (\d+) porç/)?.[1])||prior.serves;
   if(lacking)return inventory(prior,history,old);
   const n=change?Number(q.match(/\d+/)[0]):/^dobr/.test(q)?old*2:/metade|meia/.test(q)?old/2:old;

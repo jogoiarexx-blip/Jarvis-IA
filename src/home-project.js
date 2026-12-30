@@ -47,7 +47,7 @@ function finish(q,lines,topic){
   if(!/^-|(?:^|\s)-\d/.test(prefix)&&!/\b(?:cm|mm|km)\b/.test(prefix))a=area(prefix)||a;
   const w=x.match(/(\d+(?:[.,]\d+)?)\s*%/);
   if(w)waste=measure(w[1]);
-  const c=x.match(/(?:cobre|rende|rendimento|caixa)(?: de| cobre| com| e de)?\s*(\d+(?:[.,]\d+)?)/);
+  const c=x.match(/(?:cobre|rende|rendimento|caixa)(?: de| cobre| com| tem| rende| e de)?\s*(\d+(?:[.,]\d+)?)/);
   if(c)cover=measure(c[1]);
   const d=x.match(/\b([1-9]|uma|duas|tres|quatro)\s*demao(?:s)?\b/);
   if(d)coats=numberWords[d[1]]||Number(d[1]);
@@ -69,7 +69,7 @@ export function homeProject(q,history){
  const prev=history.at(-1)?.topic;
  const type=/\b(?:piso|porcelanato|azulejos?|revestimento)\b/.test(q)?floor:/\b(?:tinta|pintar|pintura)\b/.test(q)?paint:null;
  const initial=/^(?:(?:meu |o )?terreno (?:tem |de |mede )?\d|construcao$|construir uma casa)/.test(q)||/\b(?:constru\w*|planej\w*|fazer|montar|reformar|projetar|erguer|faco|quero|orcamento|planta|custo|gastar|custa|obra)\b/.test(q)&&/\b(?:casas?|sobrado|residencia|obra|construcao civil)\b/.test(q);
- const follow=/^(?:e |agora )?(?:qual (?:e )?)?(?:\d|quero |tenho |cada |um |uma |dois |duas |tres |com |r\$|cobre|rende|(?:o |a |meu |minha )?(?:terreno|lote|casa|area|caixa|rendimento|preco|custo|orcamento|planta|etapas|materiais|documentos|projeto|obra)|quanto (?:custa|vou gastar|fica|sai)|por onde|proximo passo|como comecar)/.test(q);
+ const follow=/^(?:o quarto|o ambiente|a sala|a cozinha|o banheiro|a parede|o comodo|ela|ele|mede|custa|sai por|tem) (?:mede |tem |e de )?(?:r\$ *)?\d/.test(q)||/^(?:e |agora )?(?:qual (?:e )?)?(?:\d|quero |tenho |cada |um |uma |dois |duas |tres |com |r\$|cobre|rende|(?:o |a |meu |minha )?(?:terreno|lote|casa|area|caixa|rendimento|preco|custo|orcamento|planta|etapas|materiais|documentos|projeto|obra)|quanto (?:custa|vou gastar|fica|sai)|por onde|proximo passo|como comecar)/.test(q);
  const topic=type&&/\d|quanto|quantas|calcular|calcule|preciso|medir/.test(q)?type:initial?project:follow&&[floor,paint,project].includes(prev)?prev:null;
  if(!topic||/\b(?:em casa|jogo|minecraft|boneca|bonecas|cachorro|gato|arvore|maquete|papel|passarinho|site|receita|3d|codigo|digital|cabelo|impressora)\b/.test(q)||/\d\s*[+*/]\s*\d/.test(q))return null;
  if(!type&&!initial&&/^\d/.test(q)&&!pair(q)&&!/(?:quartos?|banheiros?|demao|m²|metros?|m2|%|reais|suites?|r\$)/.test(q))return null;

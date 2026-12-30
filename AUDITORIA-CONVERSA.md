@@ -91,3 +91,11 @@ A prática exibe respostas de referência para autocorreção. Não corrige livr
 - [NASA — planetas do Sistema Solar](https://science.nasa.gov/solar-system/planets/)
 - [Banco Central do Brasil — inflação](https://www.bcb.gov.br/controleinflacao/oqueinflacao)
 - [IPAC da Bahia — Dois de Julho](https://www.ba.gov.br/ipac/cortejo-do-dois-de-julho)
+
+## Simulados, trilhas e continuidade
+
+- “Fazer simulado” abre dez matérias e a opção Geral. “Simulado de matemática” abre diretamente cinco questões. O banco local tem 100 questões com explicações, dez por matéria. “Nova rodada” alterna entre os dois blocos de cada matéria. O modo Geral combina matérias.
+- Responda por botão ou letra. “Placar” mostra o progresso. “Refazer erros” inclui também as questões puladas. “Encerrar simulado” sai da atividade. A correção automática vale para as alternativas do simulado. O Jarvis recompõe a rodada pelas escolhas recentes da conversa, em até 30 interações. Ao mudar de assunto ou perder o início da rodada no histórico recente, comece um novo simulado.
+- “Quero aprender a programar”, “me ensina a fazer um site”, “trilha de jogos” e “trilha de IA” abrem projetos de quatro etapas. “Ver resposta” mostra uma solução comentada para comparar com a sua. O chat não executa o código da aula.
+- Experimente “explorar conhecimentos de inteligência artificial”, “mais opções”, “a primeira” e “voltar à lista”. O retorno usa o histórico recente da busca.
+- Depois de escolher uma receita, informe um ingrediente, como “só tenho 1 ovo”. A estimativa ajusta as porções inteiras até 48, considerando apenas esse ingrediente. Confira os demais itens. Para estimar um piso retangular, informe as medidas, o rendimento e o preço por caixa, juntos ou em mensagens seguidas.

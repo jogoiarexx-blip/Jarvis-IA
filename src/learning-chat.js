@@ -37,7 +37,7 @@ async function lookup(name){
 }
 const practical=rows=>rows.map(([title,question])=>({title,open:()=>everydayChat(question)}));
 async function matches(query){
- let q=fold(query);
+ let q=fold(query).replace(/^(?:os |as )?(?:conhecimentos|conteudos|aulas|assuntos|temas|materias) (?:de |do |da |sobre )?/,'').replace(/^(?:a |o )/,'');
  if(/^(?:cozinha|culinaria|receitas?)$/.test(q))return recipeOptions();
  if(/^(?:consertos?|manutencao domestica|reparos?)$/.test(q))return repairOptions();
  if(/^(?:construcao|casa|obra|reforma)$/.test(q))return practical([
@@ -71,13 +71,17 @@ function menu(rows,page){
  const note=pages>1?'\n\nPágina '+(page+1)+' de '+pages+(page+1<pages?' · Diga “mais opções” para avançar.':''):'';
  return {topic:searchTopic,text:'Escolha pelo número ou diga “a primeira”.\n\n'+items.join('\n')+note};
 }
-const shift=q=>/^(?:mais opcoes|mais resultados|proxima pagina)$/.test(q)?1:/^(?:pagina anterior|voltar pagina)$/.test(q)?-1:0;
-async function previousMenu(turns){
+const shift=q=>/^(?:(?:me )?(?:mostra|mostre|quero|ver) )?(?:mais opcoes|mais resultados|proxima pagina|proximas opcoes|mais aulas)$/.test(q)?1:/^(?:pagina anterior|voltar pagina)$/.test(q)?-1:0;
+const returnToMenu=/^(?:quero )?(?:voltar|volta|volte|retornar|retorne)(?: para| pra)?(?: a| ao)? (?:lista|resultados|busca|menu de aulas)(?: anterior)?$/;
+const menuChild=t=>/^(?:Estudo · |Prática · |Gabarito · |Receita · |Conserto · |Planejar a casa|Calcular piso|Calcular tinta|Converter arquivos)/.test(t?.topic||'');
+async function previousMenu(turns,back=false){
  const steps=[];
  let end=turns.length;
  while(end>0&&steps.length<30){
   const t=lastMeaningfulTurn(turns.slice(0,end));
+  if(back&&menuChild(t)){end=turns.lastIndexOf(t,end-1);continue;}
   if(t?.topic!==searchTopic)break;
+  back=false;
   const q=clean(t.input),original=q.match(search);
   if(original){
    const rows=await matches(original[1]);
@@ -85,6 +89,7 @@ async function previousMenu(turns){
    const move=(p,s)=>Math.max(0,Math.min(Math.ceil(rows.length/5)-1,p+s));
    return {rows,move,page:steps.reverse().reduce(move,0)};
   }
+  if(returnToMenu.test(q)){back=true;end=turns.lastIndexOf(t,end-1);continue;}
   const delta=shift(q);
   if(!delta)break;
   steps.push(delta);
@@ -94,12 +99,21 @@ async function previousMenu(turns){
 }
 const open=r=>({topic:studyTopic+r.title,text:r.title+'\n\n'+r.explanation+'\n\nExemplo\n'+r.example+(r.reference?'\n\n'+r.reference:'')});
 const task=r=>({topic:practiceTopic+r.title,text:'Exercício · '+r.title+'\n\n'+r.exercise+'\n\nTente resolver. Peça uma dica ou o gabarito para conferir.'});
-const search=/^(?:(?:pesquise|pesquisar|busque|buscar|procure|procurar) (?:na |nos )?(?:biblioteca|conhecimentos|aulas)(?: por| sobre| de)?|explorar|explore|pesquisa local) (.+)$/;
+const search=/^(?:me (?:mostra|mostre|liste) (?:os |as )?(?:aulas|assuntos|temas|conteudos)(?: de| sobre)?|(?:quero |me ajude a |me ajuda a )?estudar para (?:uma |a )?(?:prova|avaliacao) de|(?:pesquise|pesquisar|busque|buscar|procure|procurar) (?:na |nos )?(?:biblioteca|conhecimentos|aulas)(?: por| sobre| de)?|explorar|explore|pesquisa local) (.+)$/;
 const quiz=/^(?:(?:me )?(?:faca|faz|mande|manda|de|da) (?:um exercicio|uma pergunta)|me teste|quero praticar|praticar|teste meus conhecimentos)(?: (?:sobre|de|em) (.+))?$/;
 export async function learningChat(input,turns=[]){
  if(typeof input!=='string'||input.length>220||/[\n\r;<>]/.test(input))return null;
  const q=clean(input),last=lastMeaningfulTurn(turns),topic=last?.topic||'';
  if(!q||/^(?:aprenda|registre|publique|apague|salve|resuma|tarefa|execute|rode|envie|nao quero)\b/.test(q))return null;
+ if(returnToMenu.test(q)&&menuChild(last)){
+  const state=await previousMenu(turns,true);
+  return state?menu(state.rows,state.page):{text:'Diga qual lista deseja abrir, por exemplo “explorar tecnologia”.'};
+ }
+ if(topic.startsWith('Trilha · ')||/^(?:quero aprender|quero comecar|me |ensina|ensine|como |iniciar trilha|trilha )/.test(q)){
+  const {guidedStudy}=await import('./guided-study.js');
+  const route=guidedStudy(q,last);
+  if(route)return route;
+ }
  const query=q.match(search);
  if(query){
   const rows=await matches(query[1]);
@@ -121,14 +135,15 @@ export async function learningChat(input,turns=[]){
   const selected=rows[n-1];
   return selected.open?selected.open():open(selected);
  }
- const pair=q.match(/^(?:e )?(?:qual (?:e )?(?:a )?diferenca entre|compare) (.+?) (?:e|com|vs) (.+)$/);
+ const compare=/^(?:e )?(?:(?:qual (?:e )?|(?:me )?(?:explica|explique|diga) )?(?:a )?diferenca entre|compare) (.+?) (?:e|com|vs) (.+)$/;
+ const pair=q.match(compare);
  if(pair){
   const get=s=>small.get(subject(s)==='tempo'?'tempo atmosferico':subject(s));
   const a=get(pair[1]),b=get(pair[2]);
   if(a&&b&&a!==b)return {topic:'Comparação de conceitos',text:[a,b].map((r,i)=>(i+1)+'. '+r.title+'\n'+r.explanation+'\n'+r.example).join('\n\n')};
  }
  if(pick&&topic==='Comparação de conceitos'){
-  const prior=clean(last.input).match(/^(?:e )?(?:qual (?:e )?(?:a )?diferenca entre|compare) (.+?) (?:e|com|vs) (.+)$/);
+  const prior=clean(last.input).match(compare);
   const x=prior?.[/^(?:primeir|1)/.test(pick[1])?1:/^(?:segund|2)/.test(pick[1])?2:3];
   const r=x&&small.get(subject(x)==='tempo'?'tempo atmosferico':subject(x));
   return r?open(r):null;
@@ -154,7 +169,7 @@ export async function learningChat(input,turns=[]){
   const txt=/exemplo/.test(q)?r.example:/cuidados/.test(q)?r.pitfalls||r.explanation:/aplic/.test(q)?r.practice||r.example:r.explanation.split(/(?<=[.!?])\s/)[0];
   return {topic,text:r.title+'\n\n'+txt};
  }
- const m=q.match(/^(?:(?:e )?(?:o que e|oq e|o q e|oque e|o que significa|como funciona|como usar|como usar corretamente|me explica|me explique|explique|defina|me ensina|quero aprender|quero estudar|estudar|fale|me fale)(?: sobre)? |e (?:sobre )?)(.+)$/);
+ const m=q.match(/^(?:(?:e )?(?:(?:o que|oq|o q) (?:vc|voce) (?:sabe|conhece) sobre|(?:vc |voce )?(?:pode |consegue )?me explicar(?: o que e)?|o que e|oq e|o q e|oque e|o que significa|como funciona|como usar|como usar corretamente|me explica|me explique|explique|defina|me ensina|quero aprender|quero estudar|estudar|fale|me fale)(?: sobre)? |e (?:sobre )?)(.+)$/);
  const term=subject(m?.[1]||q);
  const r=small.get(term);
  if(r&&(m||q===term&&q!=='clima'))return open(r);

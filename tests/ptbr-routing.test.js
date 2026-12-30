@@ -8,6 +8,7 @@ import {learningChat} from '../src/learning-chat.js';
 import {resumeName} from '../src/activity-navigation.js';
 
 test('Negativas, alternativas e ações compostas não acionam ferramentas',async()=>{
+ assert.equal(await conversationRequest('não entendi, explica como se eu fosse iniciante'),null);
  for(const neg of ['n','nn','não','naum','nunca']){
   assert.throws(()=>attachmentRequest(neg+' converta pra PDF'));
   assert.equal(parseVideoChat(neg+' baixe https://youtu.be/12345678901 mp4').pending,null);
@@ -59,4 +60,38 @@ test('Pedido informal gera cópia JSON só com aprovação e conserva as célula
  assert.equal(r.ok,true);
  assert.deepEqual(JSON.parse(await r.outputs[0].blob.text()),[{nome:'Ana',codigo:'001'},{nome:'Bia',codigo:'002'}]);
  assert.equal(await f.text(),raw);
+});
+
+test('Variações adicionais não invertem o pedido nem misturam obra e cozinha',async()=>{
+ for(const input of ['n me faça uma receita de bolo','não me ajude a construir uma casa','não quero planejar uma casa']){
+  assert.match((await conversationRequest(input)).text,/Não iniciei/);
+ }
+ const history=[];
+ function ask(input){
+  const r=everydayChat(input,history);
+  if(r)history.push({input,topic:r.topic,answer:r.text});
+  return r?.text;
+ }
+ assert.match(ask('oq vc consegue me ajudar a fazer'),/Posso ajudar/);
+ ask('receita de bolo de chocolate');
+ assert.match(ask('na real faz pra duas pessoas'),/50 g de farinha/);
+ assert.match(ask('consegue me ajudar a construir uma casa'),/planejar a construção/);
+ assert.equal(ask('me manda a lista de compras'),undefined);
+ ask('retoma a receita');
+ const list=ask('agora me manda a lista de compras');
+ assert.match(list,/2 porções/);
+ assert.match(list,/Lista de compras/);
+ assert.doesNotMatch(list,/terreno|obra/);
+ assert.match(safetyNotice('Tô no jogo e sinto cheiro de gás na minha casa').text,/193/);
+});
+
+test('O contexto de conserto restaura a observação após uma interrupção',()=>{
+ const history=[];
+ for(const input of ['minha torneira está pingando','vem da base dela','receita de brigadeiro']){
+  const r=everydayChat(input,history);
+  history.push({topic:r.topic,input,answer:r.text});
+ }
+ const back=everydayChat('volta pro conserto',history);
+ assert.match(back.text,/anel de vedação/);
+ assert.doesNotMatch(back.text,/brigadeiro/);
 });

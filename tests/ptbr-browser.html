@@ -30,6 +30,7 @@ async function evaluateChat(){
   }
  }
  const accepted=evaluate(rows);
+ metrics.slowest=times.map((ms,i)=>[i+1,Math.round(ms)]).sort((a,b)=>b[1]-a[1]).slice(0,5);
  times.sort((a,b)=>a-b);
  Object.assign(metrics,{p50:times[Math.floor(times.length*.5)],p95:times[Math.floor(times.length*.95)],heapAfter:clock.memory?.usedJSHeapSize});
  // The final empty request left the CSV selected. A rejected action must not activate it.

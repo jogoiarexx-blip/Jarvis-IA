@@ -25,11 +25,11 @@ export function localPhrase(input){
  .replace(/[.!?]+$/,'').replace(/,? (?:por favor|pfv)$/,'')
  .replace(/\b(?:qto|qnt|qt)\b/g,'quanto').replace(/\b(?:p|pra)\b(?= \d)/g,'para')
  .replace(/\b(?:notbook|notebok|notebuk)\b/g,'notebook')
- .replace(/^(?:na real|na verdade|corrigindo),? (?=(?:faz |faca |ajusta )?(?:pra|para) \d)/,'')
  .replace(/\b(?:pcz?inho|computdor|computadro)\b/g,'computador').replace(/\b(?:contruir|construiir)\b/g,'construir')
  .replace(/\b(?:orcament[o]?|orcmento)\b/g,'orcamento').replace(/\btereno\b/g,'terreno')
  .replace(/\b(?:receira|receta)\b/g,'receita').replace(/\b(?:qrtos?)\b/g,'quartos');
  return quantities(q)
+  .replace(/^(?:na real|na verdade|corrigindo),? (?=(?:faz |faca |ajusta )?(?:pra|para) \d)/,'')
   .replace(/^(?:e )?se eu (?:tiver|so tiver) (?=\d)/,'tenho ')
   .replace(/^(?:e )?(?:se (?:eu )?(?:comprar|conseguir|ganhar|tiver) )?(?:com )?(?=(?:desconto de |\d+(?:[,.]\d+)?% (?:de )?desconto))/,'')
   .replace(/^(?:agora |na verdade,? )?sem (garagem|lavabo|cozinha|suite|vaga|sala|banheiro)s?$/,'quero 0 $1')

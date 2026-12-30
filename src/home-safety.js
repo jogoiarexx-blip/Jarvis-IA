@@ -1,7 +1,7 @@
 // Start with observations and reversible checks. Never size a structure or walk
 // the user through live electrical work or a gas repair.
 export function hazard(q){
- if(/\b(?:jogo|codigo|simulador|ficcao|personagem)\b/.test(q))return null;
+ if(/\b(?:jogo|codigo|simulador|ficcao|personagem)\b/.test(q)&&!/\b(?:sinto|estou sentindo|aqui em casa|na minha casa|na cozinha)\b/.test(q))return null;
  let text,source;
  const gas='Corpo de Bombeiros de MG — Cartilha de dicas preventivas sobre botijão de gás';
  const structure='Defesa Civil de Blumenau — Cartilha Condomínio Resiliente';

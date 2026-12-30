@@ -24,7 +24,7 @@ async function index(){
   const entries=items.map(r=>{
    const labels=[r.title,...r.aliases,r.category||''].map(fold);
    for(const word of labels.slice(0,-1))if(!titles.has(word))aliases.set(word,aliases.has(word)?null:r);
-   return {r,labels,name:new Set(terms(labels.join(' '))),body:new Set(terms(fold(r.explanation+' '+(r.practice||'')+' '+r.example)))};
+   return {r,labels};
   });
   library={titles,aliases,entries};
  }
@@ -61,7 +61,11 @@ async function matches(query){
  const words=terms(q);
  if(!words.length||words.length>12)return [];
  const hits=[];
- for(const {r,labels,name,body} of (await index()).entries){
+ for(const entry of (await index()).entries){
+  // Exact title and alias lookups don't need the full text index.
+  const {r,labels}=entry;
+  const name=entry.name??=new Set(terms(labels.join(' ')));
+  const body=entry.body??=new Set(terms(fold(r.explanation+' '+(r.practice||'')+' '+r.example)));
   const a=words.filter(t=>name.has(t)).length;
   const n=words.filter(t=>name.has(t)||body.has(t)).length;
   const exact=labels.includes(q);
@@ -110,7 +114,7 @@ async function previousMenu(turns,back=false){
 }
 const origin=r=>'Origem — catálogo local do Jarvis. '+(r.reference?'Referência cadastrada, sem consulta em tempo real\n'+r.reference:'Material didático interno, sem referência externa cadastrada.');
 const open=r=>({topic:studyTopic+r.title,text:r.title+'\n\n'+r.explanation+'\n\nExemplo\n'+r.example+'\n\n'+origin(r)});
-const natural=/^(?:(?:me )?(?:explique|explica)(?: o que e)?|(?:pra|para) que serve|o que e|oq e|o q e|como funciona) (.+)$/;
+const natural=/^(?:(?:me )?(?:explique|explica)(?: o que e| como funciona)?|(?:pra|para) que serve|o que e|oq e|o q e|como funciona) (.+)$/;
 export async function explainLesson(q){
  const match=q.match(natural);
  if(!match)return null;
@@ -172,9 +176,13 @@ export async function learningChat(input,turns=[]){
  }
  const mode=[studyTopic,practiceTopic,keyTopic].find(t=>topic.startsWith(t));
  const name=mode?topic.slice(mode.length):topic;
- if(mode&&/^(?:qual (?:e )?a fonte|fonte|de onde (?:veio|saiu|tirou) (?:isso|essa explicacao|essa informacao)|(?:tem |quais (?:sao )?as )?(?:alguma )?limitac(?:ao|oes))$/.test(q)){
+ if(topic&&!last.sequence&&/^(?:qual (?:e )?a fonte|fonte|de onde (?:veio|vem|saiu|tirou) (?:isso|essa explicacao|essa informacao)|(?:tem |quais (?:sao )?as )?(?:alguma )?limitac(?:ao|oes))$/.test(q)){
   const r=await lookup(name);
-  if(r)return {topic,text:r.title+'\n\n'+(/limitac/.test(q)?(r.pitfalls||'Não há limitações específicas registradas nesta aula.')+'\n\n':'')+origin(r)};
+  if(r&&(mode||r.title===topic))return {topic,text:r.title+'\n\n'+(/limitac/.test(q)?(r.pitfalls||'Não há limitações específicas registradas nesta aula.')+'\n\n':'')+origin(r)};
+ }
+ if(topic&&!last.sequence&&/^(?:(?:me )?(?:mostra|mostre|de|da)|tem|pode dar) (?:algum|um) exemplo(?: em codigo| de codigo| disso)?$/.test(q)){
+  const r=await lookup(name);
+  if(r&&(mode||r.title===topic))return {topic,text:r.title+'\n\n'+r.example};
  }
  if(mode&&simpler.test(q)){
   const r=await lookup(name);
@@ -203,7 +211,7 @@ export async function learningChat(input,turns=[]){
  const term=subject(m?.[1]||q);
  const r=small.get(term);
  if(r&&(m||q===term&&q!=='clima'))return open(r);
- if(natural.test(q)&&(/^(?:pra|para) que serve /.test(q)||/ (?:em jogos|nos jogos|em javascript|no javascript|na programacao|simples|facil|para iniciantes)$/.test(q))){
+ if(natural.test(q)&&(/^(?:(?:pra|para) que serve|(?:me )?explic(?:a|que) (?:como funciona|o que e)) /.test(q)||/ (?:em jogos|nos jogos|em javascript|no javascript|na programacao|simples|facil|para iniciantes)$/.test(q))){
   const lesson=await explainLesson(q);
   if(lesson)return lesson;
  }

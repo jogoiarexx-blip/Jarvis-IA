@@ -7,7 +7,7 @@ import {kitchen} from './kitchen-chat.js';
 const help='Como posso ajudar';
 const files='Converter arquivos';
 function fileHelp(q){
- const match=q.match(/^(?:(?:como |quero |preciso |pode |consegue |voce consegue |vc consegue |voce pode |vc pode )?(?:converter|transformar|converte|converta|passar) |e )?(?:de |um |uma |o |a |essa |esse )?(pdf|docx|word|excel|xlsx|csv|json|png|jpg|jpeg|webp|foto|imagem|txt) (para|pra|em|ou|vs) (pdf|docx|word|excel|xlsx|csv|json|png|jpg|jpeg|webp|html|txt)$/);
+ const match=q.match(/^(?:(?:como |como posso |quero |preciso |pode |consegue |voce consegue |vc consegue |voce pode |vc pode )?(?:converter|transformar|converte|converta|passar) |e )?(?:de |um |uma |o |a |essa |esse )?(pdf|docx|word|excel|xlsx|csv|json|png|jpg|jpeg|webp|foto|imagem|txt) (para|pra|em|ou|vs) (pdf|docx|word|excel|xlsx|csv|json|png|jpg|jpeg|webp|html|txt)$/);
  if(!match)return null;
  const canonical=s=>({word:'docx',excel:'xlsx',jpg:'jpeg'})[s]||s;
  const src=canonical(match[1]),dst=canonical(match[3]);
@@ -52,7 +52,12 @@ export function everydayChat(input,turns=[]){
   if(!last)return {text:'Não encontrei esse assunto no histórico desta conversa. Diga os dados de novo para começar.'};
   if(requested===budgetTopic)q='retomar compras';
   else if(requested==='Receita · ')q='modo de preparo';
-  else if(requested==='Conserto · ')q='proximo passo';
+  else if(requested==='Conserto · '){
+   // Rebuild the last observation using the original topic, never replay an action.
+   const detail=repairChat(last.q,{topic:last.topic,q:''});
+   if(detail?.topic===last.topic)return detail;
+   q='proximo passo';
+  }
   else q='resumo do projeto';
  }
  return budgetChat(q,history)||homeProject(q,history)||repairChat(q,last)||kitchen(q,history);

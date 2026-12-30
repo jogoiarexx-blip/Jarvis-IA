@@ -18,7 +18,7 @@ const types=[
 ];
 const ask=/^(?:onde (?:eu parei|paramos)|(?:me )?(?:mostre|mostra|listar|ver) (?:as |minhas )?atividades|(?:minhas |retomar )?atividades(?: recentes)?|(?:quero |vamos )?(?:continuar|retomar) (?:de )?onde paramos|o que posso retomar|retomar)$/;
 const pick=/^(?:(?:abrir|retomar|opcao) )?(?:a )?(10|[1-9])$/;
-const direct=/^(?:quero |vamos )?(?:retomar|retome|retoma|continuar|voltar|volte|volta) (?:a |o |ao |para a |para o |pra a |pra o |pra |para |meu |minha )?(trilha|simulado|quiz|aula|checklist|compras|orcamento|casa|obra|piso|tinta|pintura|receita|conserto|diagnostico)(?: pra mim| para mim)?$/;
+const direct=/^(?:quero |vamos )?(?:retomar|retome|retoma|continuar|voltar|volte|volta) (?:a |o |ao |pro |para a |para o |pra a |pra o |pra |para |meu |minha )?(trilha|simulado|quiz|aula|checklist|compras|orcamento|casa|obra|piso|tinta|pintura|receita|conserto|diagnostico)(?: pra mim| para mim)?$/;
 const aliases={quiz:'simulado',orcamento:'compras',obra:'casa',pintura:'tinta',diagnostico:'conserto'};
 export function activities(turns){
  const result=new Map();

@@ -193,6 +193,11 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   const lesson=lessonSearchReply('Buscar aula sobre '+choice);
   if(lesson?.topic){reply(lesson.text,lesson.topic);return;}
  }
+ // Keep the existing dialogue after a game performance diagnosis, without loading unrelated tools.
+ if(!recent?.sequence&&/\b(?:jogo|game)\b/i.test(input)&&!reviewedReplies.match(input)&&!reviewedReplies.context(input,conversation.turns)){
+  const guide=guideChat(input,recent);
+  if(guide?.topic==='Desempenho do jogo'){reply(guide.text,guide.topic);return;}
+ }
  const {practicalChat}=await import('./practical-chat.js');
  const practical=await practicalChat(input,conversation.turns);
  if(practical){

@@ -47,6 +47,33 @@ test('Chat prepara alterações explícitas e preserva ferramentas existentes',(
  assert.equal(edit.stages,5);assert.equal(edit.theme,'aurora');assert.equal(edit.lives,5);
  assert.throws(()=>propose('Remova 3 fases',fresh()));
 });
+test('Pedido de criação leve mantém a meta visual, sem prometer desempenho',()=>{
+ const prompt='Crie um jogo de coleta chamado Farol Lilás com 3 fases leve para celular sem ficar feio';
+ const intent=studioIntent(prompt),description=describeStudio(intent),s=propose(prompt);
+ assert.equal(intent.mode,'proposal');assert.equal(intent.idea,prompt);
+ assert.equal(description.label,'Revisar projeto');
+ assert.match(description.text,/Modo econômico selecionado/);
+ assert.match(description.text,/precisam ser avaliados no aparelho alvo/);
+ assert.equal(s.title,'Farol Lilás');assert.equal(s.kind,'coleta');
+ assert.equal(s.stages,3);assert.equal(s.quality,'low');
+ assert.ok(s.notes.includes(prompt));assert.match(s.notes,/não foram medidos/);
+ const other=propose('Crie um jogo de corrida para aparelhos bem fracos sem que seja feio');
+ assert.equal(other.quality,'low');assert.equal(other.kind,'corrida');
+ const cfg=runtimeConfig(s),build=compile(s);
+ assert.equal(cfg.quality,'low');assert.equal(cfg.levels.length,3);
+ assert.deepEqual(deserialize(build.files['projeto.json']),s);
+ assert.ok(!build.standalone.includes('Pedido original'));
+ for(const q of [
+  'Não crie um jogo de coleta leve para celular sem ficar feio',
+  'Crie um jogo e publique leve para celular sem ficar feio',
+  'Crie um jogo de coleta sem inimigos leve para celular sem ficar feio',
+  'Crie um jogo de coleta leve para celular sem ficar feio; publique',
+  'Crie um jogo de coleta leve para celular sem testar',
+  'Edite o jogo Farol Lilás leve para celular sem ficar feio',
+  'Crie um site leve para celular sem ficar feio'
+ ]){assert.equal(studioIntent(q),null,q);assert.throws(()=>propose(q),q);}
+ assert.throws(()=>propose(prompt,fresh()),'não relaxa a validação de edição');
+});
 test('Projetos mantêm 12 versões e detectam concorrência entre abas',()=>{
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
  let ref=null;

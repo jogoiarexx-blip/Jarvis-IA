@@ -1,11 +1,11 @@
 import {isGame,fold,kinds} from './model.js';
-import {propose,detectKind,makeDocument} from './documents.js';
+import {propose,detectKind,makeDocument,mobileQualityWording} from './documents.js';
 import {gameConversation} from '../gdd-chat.js';
 export const TRANSFER='jarvis.studio.transfer.1';
 
 export function studioIntent(input,prior){
  if(typeof input!=='string'||input.length>8000)return null;
- const q=fold(input).replace(/\s+/g,' ').replace(/^jarvis[, ]+/,'').replace(/[.!?]+$/,'');
+ const q=fold(mobileQualityWording(input)||input).replace(/\s+/g,' ').replace(/^jarvis[, ]+/,'').replace(/[.!?]+$/,'');
  if(/\b(nao|nunca|deletar|apague|publique|publicar|execute|executar|automaticamente|sem|ou)\b/.test(q))return null;
  if(/\b(n|nem|exceto|apagar|excluir|enviar|instalar|salvar)\b/.test(q))return null;
  const flexible=/\b(?:(?:crie|cria|criasse|monte|montasse|fizesse|faca|gere|desenvolva|criar|montar|fazer|desenvolver|gerar)\b.{0,80}?|(?:gostaria de|queria|quero|preciso de|bora) (?:um |outro |novo |mais um ){0,2})\b(jogo|game|gdd)\b/.exec(q);
@@ -60,6 +60,7 @@ export function describeStudio(intent){
    result.text=intent.mode==='document'&&isGame(s)?makeDocument(s):'Preparei “'+s.title+'” no modelo '+kinds[s.kind]+'. '+s.summary+
     (isGame(s)?'\n'+s.stages+' fase(s) · semente '+s.seed:'\nRevise o conteúdo de demonstração.')+
     '\nConfira a proposta no Estúdio. O pedido original fica nas anotações. A execução depende do botão Executar.';
+   if(mobileQualityWording(intent.idea)&&isGame(s))result.text+='\nModo econômico selecionado. A meta visual fica nas anotações; a aparência e o desempenho precisam ser avaliados no aparelho alvo.';
    result.text+=isGame(s)?'\nAjuste por aqui com “tema neon” ou “mostre o GDD”.':'\nExperimente “Slogan: Novas ideias” ou “mostre o briefing”.';
    if(isGame(s)&&s.chapters?.[1]&&intent.mode==='proposal')result.text+='\nCampanha gerada · '+Object.entries(s.chapters).map(([i,c])=>'Fase '+i+' — '+c.theme+', pressão '+c.pressure).join(' · ');
    result.label=intent.mode==='document'?'Editar documento':'Revisar projeto';

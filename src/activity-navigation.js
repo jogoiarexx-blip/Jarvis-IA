@@ -4,7 +4,11 @@ import {localPhrase} from './local-language.js';
 
 export const activityTopic='Retomar atividades';
 export const activityLimit=1000;
+export const problemTypes=['viagem','compra','estudos'];
 const types=[
+ ['viagem','Viagem',/^Resolver · viagem$/],
+ ['compra','Compra',/^Resolver · compra$/],
+ ['estudos','Estudos',/^Resolver · estudos$/],
  ['piso','Piso',/^Calcular piso$/],
  ['tinta','Pintura',/^Calcular tinta$/],
  ['casa','Casa',/^Planejar a casa$/],
@@ -17,8 +21,8 @@ const types=[
  ['aula','Aula',/^(?:Estudo|Prática|Gabarito) · (.+)$/]
 ];
 const ask=/^(?:onde (?:eu parei|paramos)|(?:me )?(?:mostre|mostra|listar|ver) (?:as |minhas )?atividades|(?:minhas |retomar )?atividades(?: recentes)?|(?:quero |vamos )?(?:continuar|retomar) (?:de )?onde paramos|o que posso retomar|retomar)$/;
-const pick=/^(?:(?:abrir|retomar|opcao) )?(?:a )?(10|[1-9])$/;
-const direct=/^(?:quero |vamos )?(?:retomar|retome|retoma|continuar|voltar|volte|volta) (?:a |o |ao |pro |para a |para o |pra a |pra o |pra |para |meu |minha )?(trilha|simulado|quiz|aula|checklist|compras|orcamento|casa|obra|piso|tinta|pintura|receita|conserto|diagnostico)(?: pra mim| para mim)?$/;
+const pick=/^(?:(?:abrir|retomar|opcao) )?(?:a )?(1[0-3]|[1-9])$/;
+const direct=/^(?:quero |vamos )?(?:retomar|retome|retoma|continuar|voltar|volte|volta) (?:a |o |ao |pro |os |para os |para a |para o |pra a |pra o |pra |para |meu |minha )?(viagem|compra|estudos|trilha|simulado|quiz|aula|checklist|compras|orcamento|casa|obra|piso|tinta|pintura|receita|conserto|diagnostico)(?: pra mim| para mim)?$/;
 const aliases={quiz:'simulado',orcamento:'compras',obra:'casa',pintura:'tinta',diagnostico:'conserto'};
 export function activities(turns){
  const result=new Map();
@@ -66,6 +70,10 @@ export async function navigateActivity(input,turns){
  const recent=turns.slice(-activityLimit);
  const previous=turns[selected.index];
  let reply;
+ if(problemTypes.includes(selected.id)){
+  const {resumePlan}=await import('./contextual-plan.js');
+  return resumePlan(selected.id,recent);
+ }
  if(selected.id==='simulado'){
   const {quizChat}=await import('./quiz-chat.js');
   reply=quizChat('retomar simulado',recent);

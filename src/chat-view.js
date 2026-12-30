@@ -219,6 +219,10 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    if(!t.answer.startsWith('Como testar'))offer('Como testar','Como testar isso?');
    if(!t.answer.startsWith('Exemplo'))offer('Ver exemplo','Me mostra um exemplo');
   }
+  if(/^(?:Resolver · |Checklist · |Calcular piso$|Calcular tinta$|Planejar a casa$|Orçamento de compras$|Cálculo$)/.test(t.topic||'')){
+   offer('Conferir resposta','Confira sua resposta');
+   if(t.topic!=='Cálculo')offer('O que falta?','O que falta?');
+  }
   if(previous?.topic==='Busca de conhecimentos'&&t.topic!=='Busca de conhecimentos'&&/^(?:[1-5]|(?:a |o )?(?:primeir|segund|terceir|quart|quint)[ao])$/i.test(t.input.trim()))offer('Voltar à lista','Voltar à lista');
  }
  const pending=document.createElement('article');

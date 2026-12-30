@@ -21,6 +21,34 @@ function context(topic=''){
  if(/^(?:Estudo|Trilha|Simulado|Resultado do simulado) · /.test(topic))return 'estudos';
 }
 const begin=/^(?:(?:crie|criar|monte|montar|novo|faca|gere|quero) (?:um |o )?)?(?:checklist|lista de tarefas|plano de acao)(?: (?:d[aeo]|para|pra) (?:o |a |um |uma )?([a-z]+))?$/;
+const staged=/^(?:(?:me )?(?:divida|dividir|separe|organize|planeje|quebre|monte|planejar|organizar|organiza|divide) (?:em etapas |passo a passo )?|como )(?:(?:a |o )?(?:criacao|construcao|preparo|publicacao|compra|desenvolvimento|conserto) (?:de|do|da) |criar |construir |fazer |desenvolver |publicar |preparar |consertar )?(?:(?:um|uma|meu|minha|o|a) )?(casa|piso|receita|computador|site|jogo|estudos)(?: em etapas| em passos| passo a passo)?$/;
+// User-defined checklists are text only. Require explicit planning language
+// and a bounded sequence, never dispatch a step as a command.
+function custom(q,raw=q){
+ const goal=q.match(/^(?:divida|separe|organize|divide|organiza) (?:em etapas |em passos )(.+)$/)?.[1]||
+  q.match(/^(?:divida|separe|organize|divide|organiza) (.+) (?:em etapas|em passos)$/)?.[1];
+ if(!goal||/\b(?:nao|nn|n|nunca|ou|senha|token|execute|apague|publique|envie|exclua|rode|comando)\b|https?[:/]/.test(goal))return null;
+ const items=goal.split(/(?:, | e depois | e entao | depois | em seguida | e )(?=[a-z]{2,}(?:ar|er|ir)\b)/)
+  .map(item=>item.replace(/^(?:depois |em seguida |e )/,'').trim());
+ if(items.length<2||items.length>8||items.some(item=>item.length<4||item.length>90))return null;
+ // Preserve spelling when the unmodified words map cleanly to the same items.
+ const words=raw.trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ').split(' ');
+ const offset=q.indexOf(goal);
+ let cursor=q.slice(0,offset).trim().split(' ').length;
+ const display=items.map(item=>{
+  const n=item.split(' ').length;
+  while(cursor+n<=words.length){
+   const label=words.slice(cursor,cursor+n).join(' ').replace(/,$/,'');
+   if(localPhrase(label)===item){cursor+=n;return label;}
+   cursor++;
+  }
+  return item;
+ });
+ return ['Plano pessoal',...display,'Comparar o resultado com o objetivo inicial e registrar o que ficou pendente'];
+}
+function beginning(q){
+ return q.match(begin)||(/\b(?:em etapas|em passos|passo a passo)\b/.test(q)&&q.match(staged))||(custom(q)?[q,'pessoal']:null);
+}
 const mark=/^(?:ja )?(conclui|concluir|feito|fiz|marcar|reabrir|desmarcar)(?: o| a)?(?: item| etapa| tarefa)? (\d{1,2})(?: como (?:feito|concluido))?$/;
 const resume=/^retomar (?:o )?checklist$/;
 function apply(checks,q,n){
@@ -31,23 +59,29 @@ function apply(checks,q,n){
  return true;
 }
 export function checklist(input,turns=[]){
- if(input.length>120||/[\n\r;<>]/.test(input))return null;
- const q=localPhrase(input),start=q.match(begin),back=resume.test(q);
+ if(input.length>350||/[\n\r;<>]/.test(input))return null;
+ const q=localPhrase(input),start=beginning(q),back=resume.test(q);
  const recent=turns.slice(-activityLimit);
  const last=back?recent.findLast(t=>t.topic?.startsWith(prefix)):lastMeaningfulTurn(recent);
  if(!start&&!back&&(!last?.topic?.startsWith(prefix)||!mark.test(q)&&!/^(?:proxima tarefa|ver progresso|quanto falta|baixar checklist|encerrar checklist)$/.test(q)))return null;
  if(q==='encerrar checklist')return {text:'Checklist encerrado. Você pode dizer “retomar checklist”.'};
  const key=start?start[1]||context(last?.topic):last?.topic?.slice(prefix.length);
- if(!Object.hasOwn(plans,key))return {text:back?'Nenhum checklist recente nesta conversa.':'Escolha um checklist para casa, piso, receita, computador, site, jogo ou estudos.'};
- const [name,...tasks]=plans[key],checks=new Set();
+ let personal;
+ if(key==='pessoal'){
+  const source=start?input:recent.findLast(t=>t.topic===prefix+key&&t.input.length<=350&&custom(localPhrase(t.input)))?.input;
+  personal=source&&custom(localPhrase(source),source);
+  if(!personal)return {text:'Não recuperei as etapas originais. Envie o plano novamente.'};
+ }
+ if(!personal&&!Object.hasOwn(plans,key))return {text:back?'Nenhum checklist recente nesta conversa.':'Escolha um checklist para casa, piso, receita, computador, site, jogo ou estudos.'};
+ const [name,...tasks]=personal||plans[key],checks=new Set();
  let notice='';
  if(!start){
   const commands=[];
   let found=false;
   for(const t of recent.slice().reverse()){
-   if(t.topic!==prefix+key||t.input.length>120)continue;
+   if(t.topic!==prefix+key||t.input.length>350)continue;
    const cmd=localPhrase(t.input);
-   if(begin.test(cmd)){found=true;break;}
+   if(beginning(cmd)){found=true;break;}
    commands.push(cmd);
   }
   if(!found)return {text:'O início do checklist saiu do histórico recente. Crie outro checklist para registrar o progresso.'};

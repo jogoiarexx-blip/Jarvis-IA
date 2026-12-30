@@ -108,9 +108,11 @@ function result(n){
  return (n.label?n.label+' = ':'O resultado é ')+format.format(n.value||0)+(n.unit||'')+'.';
 }
 const explain=s=>/^(?:(?:me )?(?:mostra|mostre|explica|explique) (?:a |o |essa |esse )?(?:conta|c[aá]lculo|passo a passo)|como (?:eu )?fa[cç]o essa conta|como (?:voc[eê] |vc )?(?:calculou|chegou (?:a|nesse|neste) (?:esse )?resultado)|passo a passo)[?!.]*$/i.test(s.trim());
+const review=s=>/^(?:confira|confere|verifique|verifica|revise|recalcule)(?: (?:sua resposta|a resposta|o resultado|a conta|essa conta|esse calculo|o calculo))?$/.test(s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().replace(/[.!?]+$/,''));
 const explanation=n=>'Para chegar ao resultado, segui esta ordem\n'+n.steps.map((s,i)=>(i+1)+'. '+s).join('\n');
+const reviewed=n=>'Recalculei a expressão a partir das mensagens da conversa.\n'+explanation(n)+'\n'+result(n);
 export function conversationMath(input,turns=[]){
- if(typeof input!=='string'||input.length>180||(!/\d/.test(input)&&!explain(input)))return null;
+ if(typeof input!=='string'||input.length>180||(!/\d/.test(input)&&!explain(input)&&!review(input)))return null;
  const chain=[];
  let rows=turns.slice(-30);
  while(rows.length){
@@ -121,11 +123,15 @@ export function conversationMath(input,turns=[]){
  }
  let prior=null;
  for(const t of chain){
+  if(prior&&review(t.input)&&reviewed(prior)===t.answer)continue;
   if(prior&&explain(t.input)&&explanation(prior)===t.answer)continue;
-  try{const parsed=parse(t.input,prior);prior=parsed&&result(parsed)===t.answer?parsed:null;}
+  try{const parsed=parse(t.input,prior);if(review(input)&&t===chain.at(-1)&&parsed&&result(parsed)!==t.answer)
+    return {topic:'Cálculo',text:'A resposta anterior diverge da conta. '+reviewed(parsed)};
+   prior=parsed&&result(parsed)===t.answer?parsed:null;}
   catch{prior=null;}
  }
  try{
+  if(review(input))return prior?{topic:'Cálculo',text:reviewed(prior)}:null;
   if(explain(input))return prior?{topic:'Cálculo',text:explanation(prior)}:null;
   const n=parse(input,prior);
   return n?{topic:'Cálculo',text:result(n)}:null;

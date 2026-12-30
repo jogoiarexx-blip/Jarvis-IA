@@ -130,7 +130,7 @@ function show(state,notice=''){
  const csv=['Produto;Quantidade;Unitário (R$);Valor (R$)',...items.map(i=>[i.name,i.qty,decimal(i.price),decimal(value(i))].join(';')),
   'Subtotal;;;'+decimal(subtotal),'Desconto;;;'+decimal(-cut),'Frete;;;'+decimal(freight),'Total;;;'+decimal(total)];
  if(limit)csv.push('Limite;;;'+decimal(limit),'Saldo;;;'+decimal(limit-total));
- return {topic:budgetTopic,text:[notice,budgetTopic,...lines,'Subtotal — '+brl(subtotal),text,'',instructions,
+ return {topic:budgetTopic,calculation:{...state,subtotal,total,cut},text:[notice,budgetTopic,...lines,'Subtotal — '+brl(subtotal),text,'',instructions,
   items.length?'Diga “mude o preço do item 1 para 30”, “remova item 1”, “desfazer” ou “dividir em 3”.':''].filter(Boolean).join('\n'),
   csv:items.length?'\uFEFF'+csv.join('\r\n')+'\r\n':null};
 }

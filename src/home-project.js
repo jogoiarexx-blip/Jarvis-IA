@@ -55,8 +55,8 @@ function finish(q,lines,topic){
   if(d)coats=numberWords[d[1]]||Number(d[1]);
  }
  if(!(a>0&&a<=100000)||/\b(?:cm|mm|km)\b|(?:^|\s)-\d/.test(q))return answer(topic,'Informe a medida em metros de uma única superfície retangular, por exemplo “3 x 4 m”, ou a área líquida em m².');
- if(!coats||!cover)return answer(topic,'Área de parede de '+fmt(a)+' m². Informe as demãos e o rendimento por litro por demão indicado no rótulo, por exemplo “2 demãos e rende 10 m² por litro”. Se o fabricante já indicar o rendimento acabado, use 1 demão na conta.');
- return answer(topic,'Tinta para uma superfície de '+fmt(a)+' m²\n'+fmt(a)+' × '+coats+' ÷ '+fmt(cover)+' = '+fmt(a*coats/cover)+' L. Considerei o rendimento em m² por litro por demão. Desconte portas e janelas da área e confira a absorção da parede.');
+ if(!coats||!cover)return {calculation:{area:a,coats,cover},...answer(topic,'Área de parede de '+fmt(a)+' m². Informe as demãos e o rendimento por litro por demão indicado no rótulo, por exemplo “2 demãos e rende 10 m² por litro”. Se o fabricante já indicar o rendimento acabado, use 1 demão na conta.')};
+ return {calculation:{area:a,coats,cover,litres:a*coats/cover},...answer(topic,'Tinta para uma superfície de '+fmt(a)+' m²\n'+fmt(a)+' × '+coats+' ÷ '+fmt(cover)+' = '+fmt(a*coats/cover)+' L. Considerei o rendimento em m² por litro por demão. Desconte portas e janelas da área e confira a absorção da parede.')};
 }
 export function homeProject(q,history){
  const prev=history.at(-1)?.topic;
@@ -112,5 +112,5 @@ export function homeProject(q,history){
   body.push(lot?'A área do terreno não determina a área que você pode construir. Quantos quartos e banheiros você quer?':'Já tem terreno? Diga as medidas, por exemplo “meu terreno tem 10 x 20 m”, e quantos quartos você quer.');
  }
  body.push('Projetos, fundação e estrutura exigem avaliação de profissional habilitado no local. Confira as aprovações municipais antes de iniciar.');
- return answer(project,body.join('\n\n'));
+ return {...answer(project,body.join('\n\n')),calculation:{lot,size,rate,amount:size&&rate?Math.round(size*rate*100):undefined}};
 }

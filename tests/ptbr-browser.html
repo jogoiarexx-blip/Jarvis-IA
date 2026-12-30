@@ -1,6 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>Avaliação de conversas</title>
 <iframe id="app" width="360" height="720" src="../index.html"></iframe>
 <script type="module">
+import {cases,assess} from './context-cases.js';
 import {scenarios,attachments,evaluate} from './ptbr-cases.js';
 const frame=document.querySelector('#app'),w=frame.contentWindow;
 const ready=()=>new Promise(resolve=>requestAnimationFrame(resolve));
@@ -69,7 +70,32 @@ async function evaluateChat(){
  check(read().notes[0].text==='Piso de 33 m²'&&/mudou/.test($('long-memory-result').textContent),'Conflito de edição');
  w.confirm=()=>false;button(1).click();check(read().notes.length===1,'Exclusão cancelada');
  w.confirm=()=>true;button(1).click();check(!read().notes.length,'Exclusão autorizada');
- return {ok:true,metrics,passed:accepted.filter(Boolean).length,failed:accepted.flatMap((ok,i)=>ok?[]:[i]),samples:rows.flatMap((r,i)=>accepted[i]?[]:[i+' '+r.answer.slice(0,130)])};
+ await $('home-chat').onclick();
+ const answers=[];
+ for(const [name,...messages] of cases){
+  $('chat-clear').click();
+  for(const input of messages){
+   answers.push(await ask(input));
+   check($('chat-file-run').disabled,'Plano de arquivo indevido');
+  }
+ }
+ const missed=assess(answers);
+ check(missed.length===0,'Contexto — '+JSON.stringify(missed.map(i=>[i,answers[i].slice(0,160)])));
+ $('chat-clear').click();
+ await ask('Planejar viagem');
+ await ask('180 km');
+ await ask('12');
+ await ask('6');
+ const verify=[...d.querySelectorAll('.chat-followups button')].find(b=>b.textContent==='Conferir resposta');
+ check(verify&&/90,00/.test($('chat-result').textContent),'Atalho de conferência e respostas curtas');
+ $('message').value='rascunho';verify.click();
+ check($('message').value==='rascunho','Atalho preserva rascunho');
+ $('message').value='';verify.click();
+ while($('chat-send').disabled)await ready();
+ check(/90,00/.test($('chat-result').textContent)&&/Conferi/.test($('chat-result').textContent),'Conferência pelo botão');
+ $('chat-clear').click();
+ check(!/90,00/.test(await ask('retomar viagem')),'Isolamento de conversa');
+ return {ok:true,contextTurns:answers.length,metrics,passed:accepted.filter(Boolean).length,failed:accepted.flatMap((ok,i)=>ok?[]:[i]),samples:rows.flatMap((r,i)=>accepted[i]?[]:[i+' '+r.answer.slice(0,130)])};
 }
 let result;
 try{result=await evaluateChat();}catch(e){result={ok:false,error:String(e.stack||e)};}

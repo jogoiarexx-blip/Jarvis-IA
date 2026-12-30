@@ -89,12 +89,14 @@ export function estimateFloor(lines){
  rows.push(['Área líquida',fmt(area),'',''],['Com sobra',fmt(buy),'','']);
  const work=Math.round(rate*area);
  if(rate)body.push('Mão de obra — '+fmt(area)+' m² × '+brl(rate)+' = '+brl(work)+'. Usei a área sem sobra.');
+ let amount;
  if(boxes&&price){
   const subtotal=boxes*price;
   if(!Number.isSafeInteger(subtotal)||subtotal>9e11)return answer('Confira as dimensões, o rendimento e o preço. O total ultrapassa o limite da estimativa.');
   const result=totals(subtotal,{...state,limit:0});
   body.push('Só o piso, sem frete ou instalação, fica em '+brl(subtotal)+' ('+boxes+' × '+brl(price)+').');
   const total=result.total+work;
+  amount=total;
   if(state.discount)body.push('Desconto de '+fmt(state.discount)+'% sobre os produtos — '+brl(result.cut));
   if(freight)body.push('Frete — '+brl(freight));
   body.push('Total — '+brl(total));
@@ -109,5 +111,5 @@ export function estimateFloor(lines){
  }else if(boxes)rows.push(['Caixas',boxes,'','']);
  body.push('A sobra é ajustável. Confira a paginação com quem vai assentar o piso.');
  const file={name:'piso.csv',type:'text/csv',content:'\uFEFFDescrição;Quantidade ou m²;Unitário (R$);Valor (R$)\r\n'+rows.map(r=>r.join(';')).join('\r\n')+'\r\n'};
- return {...answer(body.join('\n')),file};
+ return {...answer(body.join('\n')),file,calculation:{...state,area,buy,boxes,amount}};
 }

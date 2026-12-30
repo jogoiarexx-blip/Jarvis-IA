@@ -174,8 +174,20 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   const [{checklist},{everydayChat},{learningChat}]=await Promise.all([
    import('./action-checklist.js'),import('./everyday-chat.js'),import('./learning-chat.js')
   ]);
+  const active=lastMeaningfulTurn(conversation.turns)?.topic||'';
+  const review=/^(?:(?:por favor|jarvis)[, ]+)?(?:confira|confere|verifique|verifica|revise|recalcule)(?: (?:sua resposta|a resposta|o resultado|a conta|essa conta|esse c[aá]lculo|o c[aá]lculo))?[.?!]*$/i.test(input.trim());
+  const missing=/^(?:o que|oq|quanto) (?:ainda )?falta(?: (?:para|pra) (?:calcular|saber|fechar) (?:o )?(?:total|valor|or[cç]amento))?[.?!]*$/i.test(input.trim());
+  if(review||missing&&/^(?:Calcular piso|Calcular tinta|Planejar a casa|Orçamento de compras|Resolver · |Checklist · )/.test(active)){
+   const {reviewAnswer}=await import('./answer-review.js');
+   deliverActivity(reviewAnswer(input,conversation.transcript));return;
+  }
   const plan=checklist(input,conversation.transcript);
   if(plan){deliverActivity(plan);return;}
+  if(active.startsWith('Resolver · ')||/\b(?:etapas|viagem|viajar|viajo|percorrer|rodar|gasolina|combust[ií]vel|etanol|diesel|comprar|compra|p[aá]ginas?|quest[oõ]es|quest[aã]o|aulas?|exerc[ií]cios?|estudos|problema|racioc[ií]nio contextual)\b/i.test(input)){
+   const {contextualPlan}=await import('./contextual-plan.js');
+   const solution=contextualPlan(input,conversation.transcript);
+   if(solution){deliverActivity(solution);return;}
+  }
   const daily=await learningChat(input,conversation.turns)||everydayChat(input,conversation.transcript);
   if(daily){deliverActivity(daily);return;}
  }

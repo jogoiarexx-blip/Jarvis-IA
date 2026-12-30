@@ -29,6 +29,8 @@ export function localPhrase(input){
  .replace(/\b(?:orcament[o]?|orcmento)\b/g,'orcamento').replace(/\btereno\b/g,'terreno')
  .replace(/\b(?:receira|receta)\b/g,'receita').replace(/\b(?:qrtos?)\b/g,'quartos');
  return quantities(q)
+  .replace(/^(\d+(?:[,.]\d+)?) *(?:m²|m2|metros? quadrados?) (?:por|a|cada) caixa$/,'cada caixa cobre $1 m²')
+  .replace(/^(\d+(?:[,.]\d+)?) *(?:m²|m2|metros? quadrados?) (?:por|a|cada) litro$/,'rende $1 m² por litro')
   .replace(/^(?:na real|na verdade|corrigindo),? (?=(?:faz |faca |ajusta )?(?:pra|para) \d)/,'')
   .replace(/^(?:e )?se eu (?:tiver|so tiver) (?=\d)/,'tenho ')
   .replace(/^(?:e )?(?:se (?:eu )?(?:comprar|conseguir|ganhar|tiver) )?(?:com )?(?=(?:desconto de |\d+(?:[,.]\d+)?% (?:de )?desconto))/,'')

@@ -1,10 +1,9 @@
-import {lastMeaningfulTurn} from './social-dialogue.js';
+import {localPhrase} from './local-language.js';
+import {practicalMemory} from './practical-memory.js';
+import {budgetChat,budgetTopic} from './local-budget.js';
 import {hazard,repairChat} from './house-repairs.js';
 import {homeProject} from './home-project.js';
 import {kitchen} from './kitchen-chat.js';
-const normalize=input=>input.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().replace(/\s+/g,' ')
- .replace(/^(?:(?:oi|ola|bom dia|boa tarde|boa noite|jarvis|jarves|por favor|pfv)[,!. ]+){1,4}/,'')
- .replace(/[.!?]+$/,'').replace(/,? (?:por favor|pfv)$/,'');
 const help='Como posso ajudar';
 const files='Converter arquivos';
 function fileHelp(q){
@@ -28,10 +27,10 @@ function fileHelp(q){
 }
 export function everydayChat(input,turns=[]){
  if(typeof input!=='string'||input.length>450||/[\n\r;<>]/.test(input))return null;
- const q=normalize(input);
+ let q=localPhrase(input);
  if(!q||/^(?:aprenda|ensine que|fato|regra|se |projeto|tarefa|plano|resuma|leia|gerar resposta|responder com|busca neural|pesquisar conversas|buscar aula|memorize|lembre|registre|publique|execute|salve|apague|envie)\b/.test(q))return null;
  if(/^(?:(?:em |com )?(?:oq|o q|o que|que|como|no que|em que) (?:tudo )?(?:(?:vc|voce|voces|tu) )?(?:consegue|pode|sabe|conseguem|podem)(?: me)?(?: ajudar| fazer| ajudar a fazer| fazer por mim| fazer pra mim| fazer para mim| fazer aqui| me ajudar a fazer)|quais (?:sao )?(?:as )?suas (?:funcoes|habilidades|capacidades)|menu de ajuda|ajuda)$/.test(q))
-  return {topic:help,text:'Posso ajudar com tarefas do dia a dia e projetos. Experimente uma destas perguntas.\n\n• Construção — “Quero construir uma casa em um terreno de 10 x 20 m.”\n• Consertos — “Minha torneira está pingando.”\n• Cozinha — “Tenho banana e aveia. O que posso fazer?”\n• Arquivos — “Converta esta foto para PDF.” Use o clipe para anexar.\n\nTambém faço contas, converto medidas, resumo textos e ajudo com sites, programação e jogos. Para procurar uma aula, diga “explorar português” ou “explorar jogos”. Peça “me faça uma pergunta” para praticar ou “simulado” para responder cinco questões com nota. Para começar do zero, diga “trilha de programação”, “trilha de sites”, “trilha de jogos” ou “trilha de IA”.'};
+  return {topic:help,text:'Posso ajudar com tarefas do dia a dia e projetos. Experimente uma destas perguntas.\n\n• Compras — “Montar orçamento de compras de 500 reais”. Adicione itens e baixe a planilha em CSV.\n• Construção — “Quero construir uma casa em um terreno de 10 x 20 m.”\n• Consertos — “Minha torneira está pingando.”\n• Cozinha — “Tenho banana e aveia. O que posso fazer?”\n• Arquivos — “Converta esta foto para PDF.” Use o clipe para anexar.\n\nTambém faço contas, converto medidas, resumo textos e ajudo com sites, programação e jogos. Para procurar uma aula, diga “explorar português” ou “explorar jogos”. Peça “me faça uma pergunta” para praticar ou “simulado” para responder cinco questões com nota. Para começar do zero, diga “trilha de programação”, “trilha de sites”, “trilha de jogos” ou “trilha de IA”.'};
  const file=fileHelp(q);
  if(file)return file;
  if(/^(?:(?:vc |voce )?(?:pode|poderia|consegue|quero|preciso) )?(?:converte|converter|converta|transformar|transforme) (?:(?:a|o|essa|esse|esta|este|minha|meu) )?(?:foto|imagem|documento|planilha|arquivo)$/.test(q))
@@ -41,14 +40,14 @@ export function everydayChat(input,turns=[]){
   return {topic:files,text:'Use o clipe para anexar um arquivo de até 32 MiB e escreva o formato desejado, por exemplo “para PDF”. Revise o plano, toque em “Executar plano aprovado” e depois em “Baixar”.\n\n• Fotos e imagens → PDF, WebP, PNG ou JPEG\n• PDF com texto, Word (.docx) e texto → TXT, DOCX, HTML ou PDF\n• CSV ↔ Excel (.xlsx) e CSV ↔ JSON tabular. CSV e JSON também viram tabelas HTML\n• Áudio compatível → WAV\n\nA conversão de documentos trabalha com o texto e pode perder o layout. Alguns formatos precisam carregar bibliotecas na primeira utilização. O original é preservado.'};
  const safety=hazard(q);
  if(safety)return safety;
- const history=[];
- // Only follow the current subject. Ignore genuine acknowledgements.
- let end=turns.length;
- while(end>0&&history.length<12){
-  const t=lastMeaningfulTurn(turns.slice(0,end));
-  if(!t||!t.topic||!/^(?:Receita|Conserto|Planejar a casa|Calcular piso|Calcular tinta)/.test(t.topic))break;
-  history.unshift({...t,q:normalize(t.input)});
-  end=turns.lastIndexOf(t,end-1);
+ const {history,requested}=practicalMemory(q,turns);
+ const last=history.at(-1);
+ if(requested){
+  if(!last)return {text:'Não encontrei esse assunto nas últimas 30 mensagens desta conversa. Diga os dados de novo para começar.'};
+  if(requested===budgetTopic)q='retomar compras';
+  else if(requested==='Receita · ')q='modo de preparo';
+  else if(requested==='Conserto · ')q='proximo passo';
+  else q='resumo do projeto';
  }
- return homeProject(q,history)||repairChat(q,history.at(-1))||kitchen(q,history);
+ return budgetChat(q,history)||homeProject(q,history)||repairChat(q,last)||kitchen(q,history);
 }

@@ -61,3 +61,19 @@ export function reviewedContext(rows,input,turns){
   (sources.length>1?'\nOutras fontes declaradas: '+sources.slice(1,5).join(' · '):'');
  return {subject,question,text,repeated:!!repeated};
 }
+
+// Draft only. Reuse the editable, version-checked confirmation panel.
+export function teachingDraft(input,turns=[]){
+ if(typeof input!=='string')return null;
+ const prefix=input.trim().match(/^(?:jarvis[, ]+)?(ensinar resposta|aprenda a responder|corrigir (?:a )?(?:[úu]ltima )?resposta|a resposta correta [eé])\s*:\s*/i);
+ if(!prefix)return null;
+ const hint='Use “Ensinar resposta: O que é LOD? => explicação” ou diga “Corrigir resposta: nova explicação” logo após uma pergunta com assunto explícito.';
+ if(input.length>2200||/[\n\r\0]/.test(input))return {error:hint};
+ const parts=input.trim().slice(prefix[0].length).split('=>').map(x=>x.trim());
+ const inline=/^(?:ensinar|aprenda)/i.test(prefix[1]);
+ if(parts.length!==(inline?2:1))return {error:hint};
+ const question=inline?parts[0]:correctionTurn(turns)?.input;
+ const answer=parts.at(-1);
+ if(!questionFrame(question)||!answer||answer.length>1600)return {error:hint};
+ return {question,answer};
+}

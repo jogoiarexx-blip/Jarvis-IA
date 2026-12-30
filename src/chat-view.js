@@ -115,7 +115,20 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    };
    shortcuts.append(button);
   }
-  if(t.topic?.startsWith('Trilha · ')){
+  if(t.topic?.startsWith('Checklist · ')){
+   const step=t.answer.match(/Próxima tarefa — (\d+)\./);
+   if(step)offer('Concluir '+step[1],'Concluí '+step[1]);
+   offer('Encerrar','Encerrar checklist');
+  }else if(t.topic==='Orçamento de compras'){
+   offer('Ver total','Total');
+   offer('Encerrar','Encerrar orçamento');
+  }else if(t.topic==='Calcular piso'){
+   offer('Checklist','Checklist de piso');
+  }else if(t.topic==='Conserto · Computador lento'){
+   offer('Continua lento','Já fiz isso e continua lento');
+   offer('Só no navegador','Só no navegador');
+   offer('Checklist','Checklist de computador');
+  }else if(t.topic?.startsWith('Trilha · ')){
    if(!t.topic.endsWith(' · 1'))offer('Anterior','Etapa anterior');
    if(!t.answer.includes('Resposta comentada'))offer('Ver resposta','Ver resposta');
    offer(t.topic.endsWith(' · 4')?'Concluir':'Próxima etapa','Próxima etapa');
@@ -155,6 +168,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    offer('Arquivos','Converter arquivos');
   }else if(t.topic==='Planejar a casa'){
    offer('Orçamento','Quanto vou gastar?');
+   offer('Checklist','Checklist de casa');
    offer('Documentos','Documentos da obra');
    offer('Etapas','Etapas da obra');
   }else if(t.topic==='Consertos em casa'){
@@ -290,5 +304,13 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
   }
  }
  render();
- return {render,save,recall,showRecall,setBusy};
+ function offerFile({name,type,content}){
+  const owner=conversation.turns.at(-1),button=document.createElement('button');
+  button.type='button';button.textContent='Baixar '+name;
+  button.onclick=()=>{
+   if(!isBusy()&&conversation.turns.at(-1)===owner)download(content,type+';charset=utf-8',name);
+  };
+  shortcuts.append(button);
+ }
+ return {render,save,recall,showRecall,setBusy,offerFile};
 }

@@ -17,7 +17,7 @@ export function exactReply(a,q){return validateReplies(a).find(x=>norm(x.questio
 // No similarity-only answer substitution; preserve accents, digits and subject boundaries.
 // Separate intent families: a definition is not a procedure, risk or example.
 const frames=[
- ['definition',/^(?:o que [eé]|oq [eé]|o q [eé]|o que significa|oq significa|qual (?:[eé] )?o significado de)\s+(.+)$/u],
+ ['definition',/^(?:o que [eé]|oq [eé]|o q [eé]|como (?:vc |voc[eê] )?define|defina|me (?:explique|explica|diga) o que [eé]|(?:vc |voc[eê] )?(?:pode |sabe )?me (?:dizer|explicar) (?:oq|o que|o q) [eé]|o que significa|oq significa|qual (?:[eé] )?o significado de)\s+(.+)$/u],
  ['purpose',/^(?:pra que serve|para que serve|qual (?:[eé] )?a fun[cç][aã]o de)\s+(.+)$/u],
  ['application',/^(?:como (?:posso )?(?:usar|utilizar|aplicar)(?: na pr[aá]tica)?)\s+(.+)$/u],
  ['example',/^(?:me (?:d[aá]|d[eê]|mostre|mostra) um exemplo(?: pr[aá]tico)? de|qual (?:[eé] )?um exemplo de)\s+(.+)$/u],

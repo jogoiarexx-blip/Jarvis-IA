@@ -54,34 +54,47 @@ function render(d,n,shopping,extra=''){
  if(!(n>=1&&n<=48))return {topic:menu,text:'Informe de 1 a 48 porções junto com o prato.'};
  const ratio=n/d.serves;
  const ingredients=d.items.map(([v,u])=>'• '+(v*ratio).toLocaleString('pt-BR',{maximumFractionDigits:2})+' '+u).join('\n');
+ const csv='\uFEFFIngrediente;Quantidade\r\n'+d.items.map(([v,u])=>u+';'+(v*ratio).toLocaleString('pt-BR',{maximumFractionDigits:2,useGrouping:false})).join('\r\n')+'\r\n';
  const hint=d.items.some(([v,u])=>/^ovos?$/.test(u)&&!Number.isInteger(v*ratio))?'\nPara usar uma fração de ovo, bata e meça a parte necessária.':'';
  const notes=ratio!==1?'\nAjuste o tamanho da forma ou faça em lotes. O tempo não muda na mesma proporção.':'';
- return {topic:'Receita · '+d.title,text:d.title+' · '+n+(n===1?' porção':' porções')+extra+'\n\n'+(shopping?'Lista de compras':'Ingredientes')+'\n'+ingredients+hint+(shopping?'':'\n\nPreparo\n'+d.steps+notes)};
+ return {topic:'Receita · '+d.title,csv:shopping?csv:null,text:d.title+' · '+n+(n===1?' porção':' porções')+extra+'\n\n'+(shopping?'Lista de compras':'Ingredientes')+'\n'+ingredients+hint+(shopping?'':'\n\nPreparo\n'+d.steps+notes)};
 }
-export function kitchen(q,history){
- const written={uma:1,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,doze:12};
- q=q.replace(/\b(uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|doze) (?=pessoas?|porcoes|porcao)/g,(_,n)=>written[n]+' ');
- const last=history.at(-1),prior=dishes.find(d=>last?.topic==='Receita · '+d.title);
- const held=prior&&q.match(/^(?:e )?(?:so |eu so |eu )?(?:tenho|sobrou|sobraram|me restam) (\d{1,4}(?:[.,]\d{1,2})?)\s*(kg|g|gramas?|ml|litros?|l|unidades?)? (?:de )?([a-z ]{2,38})$/);
- if(held){
-  const qty=Number(held[1].replace(',','.')),unit=held[2]||'',item=held[3].replace(/s$/,'');
-  const rows=prior.items.filter(([,label])=>{
+// Interpret stock only against the chosen recipe. Never infer mass from volume.
+const scales={g:['g',1],grama:['g',1],gramas:['g',1],kg:['g',1000],ml:['mL',1],l:['mL',1000],litro:['mL',1000],litros:['mL',1000]};
+function adjust(d,q,target,initial=false){
+ const stock=q.match(/\b(?:tenho|sobrou|sobraram|me restam) (?:so |apenas )?(\d.+)$/)?.[1];
+ if(!stock||/\b(?:sem|nao|alerg\w*|intoleran\w*|ou)\b/.test(q))return null;
+ const parts=stock.replace(/ (?:para|pra) \d+ (?:pessoas?|porcoes|porcao)$/,'').split(/(?:, | e )(?=\d)/);
+ const limits=[];
+ for(const part of parts){
+  const m=part.match(/^(\d{1,4}(?:[.,]\d{1,3})?)\s*(kg|g|gramas?|ml|litros?|l|unidades?)? (?:de )?([a-z ]{2,38})$/);
+  if(!m)continue;
+  const qty=Number(m[1].replace(',','.')),item=m[3].replace(/s\b/g,'');
+  const options=d.items.filter(([,label])=>{
    const core=fold(label).replace(/^(?:g|ml|l) de /,'').replace(/s\b/g,'');
    return core===item||core.startsWith(item+' ');
   });
-  if(rows.length===1&&qty>0){
-   const [amount,label]=rows[0],kind=label.match(/^(g|mL|L) de /)?.[1]||'unit';
-   const kitchenUnits={g:['g',1],grama:['g',1],gramas:['g',1],kg:['g',1000],ml:['mL',1],l:['mL',1000],litro:['mL',1000],litros:['mL',1000]};
-   const [type,mult]=kitchenUnits[unit]||['unit',1];
-   const batch=amount*(kind==='L'?1000:1);
-   if(type!==(kind==='L'?'mL':kind))return {topic:prior?'Receita · '+prior.title:menu,text:'Para ajustar '+prior.title+', informe a quantidade de '+item+' em '+(kind==='unit'?'unidades':kind)+'.'};
-   const n=Math.min(48,Math.floor(qty*mult*prior.serves/batch+1e-9));
-   if(!n)return {topic:'Receita · '+prior.title,text:'Essa quantidade não basta para uma porção inteira de '+prior.title+'. Confira a medida.'};
-   return render(prior,n,false,'\nAjustei pelo ingrediente disponível. Confira se há quantidade suficiente dos demais itens.');
-  }
+  if(options.length!==1)continue;
+  const [amount,label]=options[0],kind=label.match(/^(g|mL|L) de /)?.[1]||'unit';
+  const [type,mult]=scales[m[2]]||['unit',1];
+  if(type!==(kind==='L'?'mL':kind))return {topic:'Receita · '+d.title,text:'Para ajustar '+d.title+', informe a quantidade de '+item+' em '+(kind==='unit'?'unidades':kind)+'.'};
+  limits.push({item,n:Math.floor(qty*mult*d.serves/(amount*(kind==='L'?1000:1))+1e-9)});
+ }
+ if(!limits.length)return null;
+ const constraint=limits.sort((a,b)=>a.n-b.n)[0];
+ if(!constraint.n)return {topic:'Receita · '+d.title,text:'Essa quantidade não basta para uma porção inteira de '+d.title+'. Confira a medida.'};
+ const n=Math.min(48,target||(initial?d.serves:48),constraint.n);
+ const note=target>n?'Você pediu '+target+' porções. ':'';
+ return render(d,n,false,'\n'+note+'Ajustei pelo ingrediente disponível. Com a quantidade de '+constraint.item+', o rendimento estimado é de até '+constraint.n+' porções inteiras. Confira os demais itens.');
+}
+export function kitchen(q,history){
+ const last=history.at(-1),prior=dishes.find(d=>last?.topic==='Receita · '+d.title);
+ if(prior&&/^(?:e )?(?:so |eu so |eu )?(?:tenho|sobrou|sobraram|me restam) \d/.test(q)){
+  const adjusted=adjust(prior,q,Number(quantity(q)?.[1]));
+  if(adjusted)return adjusted;
  }
  const more=/^(?:e )?(?:outra(?: receita| opcao| sugestao)?|mais uma(?: receita)?|outra com isso)$/.test(q);
- const shop=/^(?:me (?:da|mostra) (?:a )?)?(?:lista de compras|ingredientes|o que (?:eu )?preciso comprar)$/.test(q);
+ const shop=/^(?:me (?:da|mostra) (?:a )?)?(?:(?:baixar |exportar |gerar )?(?:a )?lista de compras(?: em csv)?|ingredientes|o que (?:eu )?preciso comprar)$/.test(q);
  const count=quantity(q);
  const lacking=/^(?:e )?(?:o que|oq|o q|que ingredientes) (?:falta|faltam|preciso|ainda preciso)(?: comprar| para comprar| pra comprar| comprar ainda)?$/.test(q);
  const change=/^(?:e |agora )?(?:quero cozinhar |cozinhar |faz |faca |mude |ajusta |ajuste )?(?:para|pra|faca para|ajuste para|quero|em)?\s*\d{1,4}(?: pessoas?| porcoes| porcao)?$/.test(q);
@@ -123,6 +136,8 @@ export function kitchen(q,history){
  const simple=category&&!pantry.length&&dishes.find(d=>d.name===category+' simples');
  const d=named||simple||options[0]?.d;
  if(!d)return list();
+ const adjusted=adjust(d,q,Number(count?.[1]),true);
+ if(adjusted)return adjusted;
  const missing=d.keys.filter(w=>!pantry.includes(w));
  const extra=!named&&pantry.length?'\nSugestão do catálogo. '+(missing.length?'Confira os itens adicionais na lista.':'Confira também os temperos e as quantidades.'):'';
  return render(d,count?Number(count[1]):d.serves,false,extra);

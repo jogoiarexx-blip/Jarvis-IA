@@ -1,3 +1,30 @@
+import {simpler} from './local-language.js';
+const analogies={
+ 'Programação':[
+  'Imagine um placar que começa no zero. A palavra pontos é o nome desse placar. O sinal += manda somar ao número que já estava lá. Se você ganhar dez pontos, quanto aparece?',
+  'Uma função é como uma calculadora com uma tarefa definida. Aqui entram dois números, os pontos que você tinha e o prêmio. Some os dois para saber o que sai.',
+  'Pense na altura mínima para entrar em um brinquedo. Quem mede exatamente o mínimo também pode entrar. O sinal >= inclui a igualdade.',
+  'Teste os três vizinhos do limite. Com 49 ainda falta um ponto, com 50 chegou à meta e com 51 passou. Assim você detecta se o 50 foi esquecido.'
+ ],
+ 'Sites':[
+  'A página é como uma folha de jornal. h1 marca a manchete e p marca o parágrafo. Troque só o texto entre as marcas e recarregue a página.',
+  'O HTML contém a notícia e o CSS escolhe a aparência. Diminua a janela. Se precisar arrastar para o lado para ler, alguma coisa ficou larga demais.',
+  'O botão funciona como um interruptor. A cada clique, o texto que estava escondido aparece ou volta a ficar escondido.',
+  'Imagine que o navegador procura uma pasta pelo nome. Se o nome ou uma letra maiúscula estiver diferente, ele pode deixar de encontrar o arquivo de estilo.'
+ ],
+ 'Jogos':[
+  'Imagine uma corrida contra o relógio. Pegue três chaves e vá até a porta. Tente abrir com duas e depois com três. Quando ela deve abrir?',
+  'Você tem 120 passos para distribuir igualmente entre 60 fotos do movimento. Divida 120 por 60 para descobrir quantos passos cabem em cada foto.',
+  'Uma chave recolhida sai do chão. Mesmo que você fique no mesmo lugar, só havia uma chave para guardar.',
+  'Para vencer, três coisas precisam acontecer juntas. Ter as três chaves, chegar ao portal e ainda ter tempo. Se faltar uma, a condição falha.'
+ ],
+ 'Inteligência artificial':[
+  'Pense em separar cartas em caixas. Antes de escolher a caixa, descubra se a pessoa quer comprar algo ou resolver um problema. Se faltar informação, pergunte.',
+  'Use uma lista de exercícios para estudar e uma prova diferente para conferir o aprendizado. Repetir a mesma questão pode medir só memorização.',
+  'Imagine cinco grupos iguais de 20 mensagens. Se acertou 16 em cada grupo, multiplique por cinco para saber quantas acertaria em 100.',
+  'Quando duas caixas parecem servir, faça uma pergunta que separe as opções. Depois, confira se a resposta levou mais pessoas ao atendimento certo.'
+ ]
+};
 // Four short projects. Navigation is confined to the last active lesson.
 const paths=[
  ['Programação','programacao|programar|logica de programacao|javascript',[
@@ -34,6 +61,7 @@ export function guidedStudy(q,previous){
   path=paths.find(([title])=>title===last[1]);
   step=Number(last[2])-1;
   if(!path)return null;
+  if(simpler.test(q))return {topic:previous.topic,text:path[0]+' · Etapa '+(step+1)+' de 4\n\n'+analogies[path[0]][step]+'\n\n'+path[2][step][3]};
   if(/^(?:avancar|proxim[ao](?: passo| etapa| aula)?|continua|continuar|vamos continuar)$/.test(q)){
    if(step===3)return {text:'Você chegou ao final da trilha de '+path[0]+'. Revise o projeto e teste as situações descritas nas quatro etapas.'};
    step++;

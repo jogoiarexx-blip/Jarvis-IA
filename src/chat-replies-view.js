@@ -44,5 +44,16 @@ export function mountReviewedReplies({conversation,isBusy=()=>false}){
  $('reply-save').onclick=()=>{if(isBusy())return;try{const previous=localStorage.getItem(REPLY_KEY),question=$('reply-question').value,answer=$('reply-answer').value,source=$('reply-source').value,a=load(),old=exactReply(a,question);if(followupPrefix(question)&&!old)throw Error('Inclua o assunto na pergunta antes de ensinar. Exemplo: Como usar LOD?');const equivalent=equivalentReplies(a,question).filter(x=>x.id!==old?.id);if(!confirm((old?'Substituir':'Salvar')+' esta resposta como informação fornecida por você, não como fato comprovado? Não inclua senhas ou tokens.'+(equivalent.length?' Há '+equivalent.length+' registro(s) equivalente(s). Se as respostas divergirem, uma pergunta indireta abrirá a opção de comparar. Nenhum outro registro será alterado.':'')))return;if(localStorage.getItem(REPLY_KEY)!==previous)throw Error('A memória mudou; revise novamente.');persist(saveReply(a,{id:old?.id||crypto.randomUUID(),question,answer,source,at:new Date().toISOString()},true));undo={previous,next:localStorage.getItem(REPLY_KEY)};$('reply-undo').disabled=false;out.textContent='Resposta revisada salva localmente.';}catch(e){out.textContent=e.message;}};
  $('reply-clear').onclick=()=>{if(isBusy()||!confirm('Apagar todas as respostas revisadas?'))return;try{localStorage.removeItem(REPLY_KEY);clearUndo();render();changed();out.textContent='Memória de respostas limpa.';}catch(e){out.textContent=e.message;}};
  $('reply-undo').onclick=()=>{if(isBusy()||!undo||!confirm('Desfazer a última correção salva nesta sessão?'))return;try{if(localStorage.getItem(REPLY_KEY)!==undo.next)throw Error('Memória alterada desde a correção; não sobrescrever.');if(undo.previous===null)localStorage.removeItem(REPLY_KEY);else localStorage.setItem(REPLY_KEY,undo.previous);clearUndo();render();changed();out.textContent='Correção anterior restaurada.';}catch(e){out.textContent=e.message;}};
- render();return {prepareCorrection,compare,clearReview,context(input,turns){try{return reviewedContext(load(),input,turns);}catch{return null;}},match(q){try{return formatReviewedMatch(matchReviewedReply(load(),q));}catch{return '';}},recall(q){try{return formatReplies(searchReplies(load(),q));}catch{return ''; }},exact(q){try{const x=exactReply(load(),q);return x?formatReplies([x]):'';}catch{return '';}}};
+ function reviewDraft({question,answer}){
+  if(isBusy())return;
+  if(($('reply-answer').value||$('reply-question').value)&&!confirm('Substituir o texto do editor pela nova proposta? As respostas salvas serão mantidas até você confirmar.'))return;
+  if(!prepareCorrection({input:question}))return;
+  $('reply-answer').value=answer;
+  const old=exact(question);
+  review.textContent=old?'Versão salva para comparar\n'+old:'Proposta ainda não salva. Revise a pergunta, a resposta e a fonte.';
+  review.hidden=false;
+  $('reply-answer').focus();
+ }
+ function exact(q){try{const x=exactReply(load(),q);return x?formatReplies([x]):'';}catch{return '';}}
+ render();return {reviewDraft,prepareCorrection,compare,clearReview,context(input,turns){try{return reviewedContext(load(),input,turns);}catch{return null;}},match(q){try{return formatReviewedMatch(matchReviewedReply(load(),q));}catch{return '';}},recall(q){try{return formatReplies(searchReplies(load(),q));}catch{return ''; }},exact};
 }

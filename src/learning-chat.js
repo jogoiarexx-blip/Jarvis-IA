@@ -1,3 +1,4 @@
+import {simpler,nearLabel} from './local-language.js';
 import {recipeOptions} from './kitchen-chat.js';
 import {repairOptions} from './house-repairs.js';
 import {everydayChat} from './everyday-chat.js';
@@ -36,6 +37,13 @@ async function lookup(name){
  return titles.get(q)||aliases.get(q)||titles.get(subject(q))||aliases.get(subject(q));
 }
 const practical=rows=>rows.map(([title,question])=>({title,open:()=>everydayChat(question)}));
+async function suggestions(q){
+ if(q.length>56||!/^[a-z ]{5,}$/.test(q))return [];
+ const {entries,titles,aliases}=await index();
+ if(titles.has(q)||aliases.has(q))return [];
+ return entries.filter(({labels})=>labels.slice(0,-1).some(x=>nearLabel(q,x))).slice(0,5).map(({r})=>r);
+}
+const uncertain=/^(?:o que e|oq e|o q e|me explica|me explique|defina|quero estudar|quero aprender sobre) (.+)$/;
 async function matches(query){
  let q=fold(query).replace(/^(?:os |as )?(?:conhecimentos|conteudos|aulas|assuntos|temas|materias) (?:de |do |da |sobre )?/,'').replace(/^(?:a |o )/,'');
  if(/^(?:cozinha|culinaria|receitas?)$/.test(q))return recipeOptions();
@@ -60,6 +68,7 @@ async function matches(query){
   if(!exact&&(!n||n/words.length<.6||(!a&&words.length>1&&n<2)))continue;
   hits.push({r,score:100*Number(labels[0]===q)+50*Number(exact)+a*5+n});
  }
+ if(!hits.length)return suggestions(q);
  return hits.sort((a,b)=>b.score-a.score).map(x=>x.r);
 }
 export async function searchLibrary(query){
@@ -89,6 +98,8 @@ async function previousMenu(turns,back=false){
    const move=(p,s)=>Math.max(0,Math.min(Math.ceil(rows.length/5)-1,p+s));
    return {rows,move,page:steps.reverse().reduce(move,0)};
   }
+  const possible=q.match(uncertain);
+  if(possible)return {rows:await suggestions(subject(possible[1])),page:0,move:()=>0};
   if(returnToMenu.test(q)){back=true;end=turns.lastIndexOf(t,end-1);continue;}
   const delta=shift(q);
   if(!delta)break;
@@ -150,6 +161,10 @@ export async function learningChat(input,turns=[]){
  }
  const mode=[studyTopic,practiceTopic,keyTopic].find(t=>topic.startsWith(t));
  const name=mode?topic.slice(mode.length):topic;
+ if(mode&&simpler.test(q)){
+  const r=await lookup(name);
+  if(r)return {topic,text:r.title+'\n\n'+r.explanation.split(/(?<=[.!?])\s/)[0]+'\n\nVeja na prática\n'+r.example};
+ }
  if(mode===practiceTopic&&/^(?:minha resposta(?: e)?|eu acho que|respondo)[: ]+.{1,160}$/.test(q)){
   const r=await lookup(name);
   if(r)return {topic:keyTopic+r.title,text:'Compare sua resposta com o gabarito de '+r.title+'.\n\n'+r.expected+'\n\nA correção é por comparação. Não atribuí nota automática.'};
@@ -169,9 +184,17 @@ export async function learningChat(input,turns=[]){
   const txt=/exemplo/.test(q)?r.example:/cuidados/.test(q)?r.pitfalls||r.explanation:/aplic/.test(q)?r.practice||r.example:r.explanation.split(/(?<=[.!?])\s/)[0];
   return {topic,text:r.title+'\n\n'+txt};
  }
- const m=q.match(/^(?:(?:e )?(?:(?:o que|oq|o q) (?:vc|voce) (?:sabe|conhece) sobre|(?:vc |voce )?(?:pode |consegue )?me explicar(?: o que e)?|o que e|oq e|o q e|oque e|o que significa|como funciona|como usar|como usar corretamente|me explica|me explique|explique|defina|me ensina|quero aprender|quero estudar|estudar|fale|me fale)(?: sobre)? |e (?:sobre )?)(.+)$/);
+ const m=q.match(/^(?:(?:e )?(?:(?:vc |voce )?(?:sabe |pode )?me (?:dizer|explicar) (?:oq|o que|o q) e|(?:o que|oq|o q) (?:vc|voce) (?:sabe|conhece) sobre|(?:vc |voce )?(?:pode |consegue )?me explicar(?: o que e)?|o que e|oq e|o q e|oque e|o que significa|como funciona|como usar|como usar corretamente|me explica|me explique|explique|defina|me ensina|quero aprender|quero estudar|estudar|fale|me fale)(?: sobre)? |e (?:sobre )?)(.+)$/);
  const term=subject(m?.[1]||q);
  const r=small.get(term);
  if(r&&(m||q===term&&q!=='clima'))return open(r);
+ if(uncertain.test(q)&&!/(?:nao|sem|ou| e |meu|minha|publique|apague|execute)/.test(term)){
+  const rows=await suggestions(term);
+  if(rows.length){
+   const result=menu(rows,0);
+   result.text='Você quis dizer uma destas opções? Escolha pelo número.'+result.text.slice(result.text.indexOf('\n'));
+   return result;
+  }
+ }
  return null;
 }

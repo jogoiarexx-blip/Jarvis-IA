@@ -29,7 +29,25 @@ const cases=[
 ];
 export function repairChat(q,last){
  if(/\b(?:jogo|codigo|personagem|html|minecraft|api|porta \d+|porta usb|porta de rede|porta logica|acesso a internet|acessar a internet)\b/.test(q))return null;
+ const failed=/^(?:(?:eu )?ja (?:fiz|tentei|testei|reiniciei)(?: isso| tudo| o pc)?(?:[, ]+(?:e |mas )?)?)?(?:nao (?:funcionou|resolveu|adiantou|melhorou|deu certo)|(?:ainda (?:esta|ta)|continua|segue) (?:muito )?(?:lento|lenta|ruim|igual|travando|caindo|assim))$/.test(q);
  if(last?.topic==='Conserto · Computador lento'){
+  const give=text=>({topic:last.topic,text});
+  if(failed){
+   if(/memoria|ram|cpu|processador|disco/.test(last.q))return give('O consumo continua alto mesmo depois de fechar os aplicativos? Compare o uso logo após reiniciar com o uso ao abrir um único programa. A lentidão afeta tudo ou só um programa?');
+   return give('Vamos isolar a causa. A lentidão afeta tudo ou só um programa? Se puder, durante a lentidão anote o uso de CPU, memória e disco. Diga, por exemplo, “CPU 20%, memória 95%, disco 30%”.');
+  }
+  if(/^(?:em |no )?(?:tudo|todos|todos os programas|pc inteiro|computador inteiro)$/.test(q))return give('Compare o uso de CPU, memória e disco com o computador parado e depois ao abrir um arquivo local. Qual recurso mais subiu?');
+  if(/^(?:so|apenas) (?:em |no )?(?:um (?:programa|aplicativo)|navegador|chrome|jogo)$/.test(q))return give('Teste o mesmo aplicativo com um documento pequeno ou uma única aba. Se ficar rápido, reabra os itens um por um. Se continuar lento, compare com outro aplicativo fazendo a mesma tarefa.');
+  if(/^(?:a |o )?(?:cpu|processador|ram|memoria|disco)\b/.test(q)){
+   const levels=[...q.matchAll(/\b(cpu|processador|memoria|ram|disco) *(?:(?:ta|esta|fica|em|a|no) *)*[:=]? *(\d{1,3}) *%/g)].map(m=>({name:m[1],value:Number(m[2])}));
+   if(levels.some(v=>v.value>100))return give('Confira as porcentagens de uso total, entre 0 e 100%.');
+   if(levels.length>1){
+    const high=levels.filter(v=>v.value>=80).sort((a,b)=>b.value-a.value);
+    if(!high.length)return give('Nenhum valor informado chegou a 80%. Compare novamente durante o travamento. A lentidão afeta tudo ou só um programa?');
+    const top=high[0];
+    return give('Maior uso observado — '+top.name.toUpperCase()+' em '+top.value+'%. É uma pista, não uma confirmação da causa. '+repairChat(top.name+' '+top.value+'%',last).text);
+   }
+  }
   const item=q.match(/^(?:e )?(?:o |a )?(disco|cpu|processador|ram|memoria)(?: esta| ta| fica| chegou| vai)?(?: em| a| perto de| no| nos)? (?:100 ?%|[89]\d ?%|alto|alta|no limite)$/)?.[1];
   const advice={
    disco:'Ordene os processos pela coluna Disco. Observe por alguns minutos se há atualização, sincronização ou cópia em andamento. Se continuar em 100% sem atividade aparente, preserve uma cópia dos arquivos importantes e consulte o diagnóstico do fabricante.',
@@ -39,6 +57,7 @@ export function repairChat(q,last){
   if(item)return {topic:last.topic,text:advice[item==='processador'?'cpu':item==='memoria'?'ram':item]};
  }
  if(last?.topic==='Conserto · Internet'){
+  if(failed)return {topic:last.topic,text:'Para separar uma falha do aparelho de uma falha da rede, compare dois aparelhos no mesmo local. Acontece só no celular ou em todos os aparelhos?'};
   if(/^(?:e |acontece )?(?:so|apenas) (?:no |em |num |no meu )?(?:celular|notebook|um aparelho|um dispositivo)$/.test(q))
    return {topic:last.topic,text:'Se os demais aparelhos funcionam, teste esse aparelho perto do roteador e depois em outra rede conhecida. Desative e reative o Wi-Fi e reinicie o aparelho. Se falhar em várias redes, procure o suporte do aparelho.'};
   if(/^(?:e |acontece )?(?:em |com |nos )?todos(?: os aparelhos| os dispositivos)?$/.test(q))

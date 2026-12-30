@@ -20,7 +20,7 @@ import {mountWorkspace} from './workspace-view.js';
 import {dailyPlan,dailyCombined,localWeather} from './daily.js';
 import {conversationalRoute,keywords,retrieveFacts} from './chat-conversation.js';
 import {mountReviewedReplies} from './chat-replies-view.js';
-import {correctionTurn,followupPrefix} from './review-context.js';
+import {correctionTurn,followupPrefix,teachingDraft} from './review-context.js';
 import {neuralSuggestion,correctionRequest,questionFrame} from './chat-replies.js';
 import {mountAttachments} from './chat-attachments-view.js?v=anexos-20261216';
 import {mountChat} from './chat-view.js';
@@ -103,6 +103,13 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  chatUI.setBusy(true,input);chatFiles.setBusy(true);clearNext();voiceUI?.beforeSend();try{
  if(chatFiles.hasFile()){pendingVideoDownload=null;out.textContent=await chatFiles.prepare(input);conversation.remember(input,{kind:'tool'},out.textContent);showConversation();finishInput();return;}
  chatFiles.resetResult();
+ const draft=teachingDraft(input,conversation.turns);
+ if(draft){
+  if(draft.error){reply(draft.error);return;}
+  nextModule('message','Revisar proposta',()=>reviewedReplies.reviewDraft(draft));
+  reply('Preparei uma proposta para “'+draft.question+'”. Abra a revisão e confirme para salvar no navegador. Nenhuma correção foi salva ainda.');
+  return;
+ }
  const summary=schoolMath(input)||measureChat(input,conversation.turns)||readingChat(input,conversation.turns)||summarizeInput(input,lastMeaningfulTurn(conversation.turns),conversation.turns);
  if(summary){pendingVideoDownload=null;reply(summary.text,summary.topic);return;}
  const videoRequest=parseVideoChat(input,pendingVideoDownload);
@@ -147,10 +154,17 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   reply(socialReply(chatKind,dashboard.getProfile(),conversation.turns).text);return;
  }
  if(input.length<=450&&!reviewedReplies.match(input)){
+  const {checklist}=await import('./action-checklist.js');
+  const plan=checklist(input,conversation.turns);
+  if(plan){reply(plan.text,plan.topic);if(plan.file)chatUI.offerFile(plan.file);return;}
   const {everydayChat}=await import('./everyday-chat.js');
   const {learningChat}=await import('./learning-chat.js');
   const daily=await learningChat(input,conversation.turns)||everydayChat(input,conversation.turns);
-  if(daily){reply(daily.text,daily.topic);return;}
+  if(daily){
+   reply(daily.text,daily.topic);
+   if(daily.csv)chatUI.offerFile({name:daily.topic==='Orçamento de compras'?'orcamento.csv':'lista-de-compras.csv',content:daily.csv,type:'text/csv'});
+   return;
+  }
  }
  const quick=chatHelp(input)||personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);
  if(quick){reply(quick.text,quick.topic);return;}

@@ -43,7 +43,7 @@ export function everydayChat(input,turns=[]){
  const {history,requested}=practicalMemory(q,turns);
  const last=history.at(-1);
  if(requested){
-  if(!last)return {text:'Não encontrei esse assunto nas últimas 30 mensagens desta conversa. Diga os dados de novo para começar.'};
+  if(!last)return {text:'Não encontrei esse assunto no histórico desta conversa. Diga os dados de novo para começar.'};
   if(requested===budgetTopic)q='retomar compras';
   else if(requested==='Receita · ')q='modo de preparo';
   else if(requested==='Conserto · ')q='proximo passo';

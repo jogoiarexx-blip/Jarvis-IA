@@ -1,3 +1,4 @@
+import {activityLimit,isActivitySelection,resumeName} from './activity-navigation.js';
 import {bank} from './quiz-bank.js';
 import {lastMeaningfulTurn} from './social-dialogue.js';
 
@@ -74,15 +75,20 @@ function step(s,q){
 }
 // Rebuild only from recognized user choices in this conversation. Never use
 // a stored answer as an answer key, command, score or question source.
-function restore(turns){
+function restore(turns,back=false){
  let end=turns.length;
  const moves=[];
- while(end>0&&moves.length<30){
-  const t=lastMeaningfulTurn(turns.slice(0,end));
+ while(end>0){
+  if(back){
+   while(end>0&&!turns[end-1].topic?.startsWith(playing)&&!turns[end-1].topic?.startsWith(done))end--;
+   back=false;
+  }
+  const t=lastMeaningfulTurn(turns.slice(Math.max(0,end-4),end));
   if(!t?.topic?.startsWith(playing)&&!t?.topic?.startsWith(done))break;
   const q=clean(t.input).replace(/^(?:quero )?praticar (?!(?:sobre|em|de) )/,'simulado de '),start=parseStart(q);
   end=turns.lastIndexOf(t,end-1);
-  const subject=start?.[1]?choice(start[1]):lastMeaningfulTurn(turns.slice(0,end))?.topic===menuTopic?choice(q):null;
+  if(resumeName(q)==='simulado'||isActivitySelection(turns,end)){back=true;continue;}
+  const subject=start?.[1]?choice(start[1]):lastMeaningfulTurn(turns.slice(Math.max(0,end-4),end))?.topic===menuTopic?choice(q):null;
   if(subject&&t.topic===playing+subject){
    let state=create(subject);
    for(const move of moves.reverse()){
@@ -97,7 +103,12 @@ function restore(turns){
 }
 export function quizChat(input,turns=[]){
  if(typeof input!=='string'||input.length>140||/[\r\n;<>]/.test(input))return null;
+ turns=turns.slice(-activityLimit);
  const normalized=clean(input);
+ if(resumeName(normalized)==='simulado'){
+  const restored=restore(turns,true);
+  return restored?display(restored,restored.finished?'':score(restored)+'\n\n'):{text:'Não consegui recuperar a rodada completa. Escolha um novo simulado.'};
+ }
  const q=normalized.replace(/^(?:quero )?praticar (?!(?:sobre|em|de) )/,'simulado de '),last=lastMeaningfulTurn(turns),topic=last?.topic||'';
  const start=parseStart(q);
  if(!choice(start?.[1])&&/^(?:quero )?praticar /i.test(normalized))return null;

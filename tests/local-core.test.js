@@ -161,9 +161,11 @@ test('sete checklists com marcação idempotente, desfazer, retomada e exportaç
 });
 test('tarefas e planilhas recusam totais parciais se o começo sair do histórico',()=>{
  for(const [begin,cmd] of [['checklist de casa','ver progresso'],['orçamento de compras','total']]){
-  const {ask}=chat();
+  const {ask,history}=chat();
   ask(begin);
   for(let i=0;i<30;i++)ask(cmd);
+  assert.doesNotMatch(ask(cmd).text,/histórico recente/);
+  history.shift(); // Simulate an import without the original task.
   assert.match(ask(cmd).text,/histórico recente/);
  }
 });

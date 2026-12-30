@@ -36,7 +36,34 @@ const remove=/^(?:remova|remover|retire|tirar|excluir) (?:o )?item (\d{1,2})$/;
 const change=/^(?:altere|alterar|corrija|troque|mude) (?:o )?item (\d{1,2}) (?:para|pra) (.+)$/;
 const exportFile=/^(?:baixar|exportar|gerar|baixe|exporte|gere)(?: o| a)? (?:orcamento |lista |planilha )?(?:em |para )?(?:csv|planilha)$/;
 const instructions='Diga “2 sacos de cimento a 35 cada”, “frete de 20”, “desconto de 5%” ou “limite de 500”.';
+const modify=/^(?:mude|alterar|altere|corrija|atualize|troque|ajuste) (?:o |a )?(preco|valor|quantidade) (?:d[ao] |de )?(?:item )?(\d{1,2}|[a-z][a-z0-9 -]{0,54}?) (?:para|pra|por) (?:r\$ *)?([\d.,]+)(?: reais| unidades?)?$/;
+const namedRemove=/^(?:remova|remover|retire|tirar|excluir) (?:o |a |os |as )?([a-z][a-z0-9 -]{0,54})$/;
+function itemIndex(items,ref){
+ if(/^\d+$/.test(ref))return +ref-1;
+ const matches=[];
+ const terms=ref.split(' ');
+ for(const [i,item] of items.entries()){
+  if(terms.every(word=>item.name.split(' ').includes(word)))matches.push(i);
+ }
+ return matches.length===1?matches[0]:matches.length?-2:-1;
+}
 function edit(state,q){
+ const patch=q.match(modify);
+ const drop=!remove.test(q)&&q.match(namedRemove);
+ if(patch||drop){
+  const ref=patch?patch[2]:drop[1];
+  const index=itemIndex(state.items,ref);
+  if(index===-2)return 'Encontrei mais de um item com esse nome. Diga o número do item.';
+  if(index<0||!state.items[index])return 'Não identifiquei esse item na lista. Confira o nome ou o número.';
+  if(drop)state.items.splice(index,1);
+  else{
+   const qty=patch[1]==='quantidade';
+   const value=qty?(/^\d{1,4}$/.test(patch[3])?Number(patch[3]):0):cents(patch[3]);
+   if(!value)return 'Informe preço positivo em reais ou quantidade inteira de 1 a 9999.';
+   state.items[index]={...state.items[index],[qty?'qty':'price']:value};
+  }
+  return '';
+ }
  const update=q.match(change),item=(update?update[2]:q).match(add);
  const row=q.match(remove);
  if(item){
@@ -55,6 +82,41 @@ function edit(state,q){
  }
  return '';
 }
+// Keep immutable snapshots of successful changes only. Replaying the user's inputs
+// also restores the undo and redo stacks after a local history import.
+function perform(model,q){
+ const {past,future}=model;
+ if(/^(?:desfazer|desfaca|voltar atras|refazer|refaca)(?: a ultima (?:alteracao|mudanca))?$/.test(q)){
+  const undo=!/^ref/.test(q),from=undo?past:future,to=undo?future:past;
+  if(!from.length)return 'Não há mais alterações para '+(undo?'desfazer.':'refazer.');
+  to.push(model.current);
+  model.current=from.pop();
+  return undo?'Alteração desfeita.':'Alteração refeita.';
+ }
+ const split=q.match(/^(?:divida|dividir|parcele|parcelar|quanto (?:fica|da)|e se (?:dividir|parcelar))(?: o total)? (?:em|por|entre) (\d{1,3})(?: vezes|x| pessoas| parcelas)?$/);
+ if(split){
+  const n=Number(split[1]),s=model.current;
+  if(n<2||n>120)return 'Escolha de 2 a 120 partes.';
+  const {total}=totals(s.items.reduce((v,x)=>v+x.qty*x.price,0),s);
+  const portion=Math.floor(total/n),extra=total%n;
+  return 'Divisão sem juros — '+(n-extra)+' × '+brl(portion)+(extra?' e '+extra+' × '+brl(portion+1):'')+'.';
+ }
+ const next={...model.current,items:model.current.items.slice()};
+ const parts=q.split(/(?:, | e )(?=\d+ [a-z])/);
+ if(parts.length>1&&parts.some(piece=>add.test(piece))&&!parts.every(piece=>add.test(piece)))return 'Confira cada item e o preço unitário. Não alterei a lista.';
+ const batch=parts.length>1&&parts.every(piece=>add.test(piece));
+ for(const piece of batch?parts:[q]){
+  const error=edit(next,piece);
+  if(error!=='')return error;
+ }
+ if(next.limit!==model.current.limit||next.discount!==model.current.discount||next.freight!==model.current.freight||
+    next.items.length!==model.current.items.length||next.items.some((x,i)=>x!==model.current.items[i])){
+  past.push(model.current);
+  future.length=0;
+  model.current=next;
+ }
+ return '';
+}
 const decimal=c=>(c/100).toFixed(2).replace('.',',');
 function show(state,notice=''){
  const {items,freight,limit}=state;
@@ -67,7 +129,7 @@ function show(state,notice=''){
   'Subtotal;;;'+decimal(subtotal),'Desconto;;;'+decimal(-cut),'Frete;;;'+decimal(freight),'Total;;;'+decimal(total)];
  if(limit)csv.push('Limite;;;'+decimal(limit),'Saldo;;;'+decimal(limit-total));
  return {topic:budgetTopic,text:[notice,budgetTopic,...lines,'Subtotal — '+brl(subtotal),text,'',instructions,
-  items.length?'Para editar, diga “corrija item 1 para 3 sacos a 30” ou “remova item 1”. Baixe a planilha em CSV.':''].filter(Boolean).join('\n'),
+  items.length?'Diga “mude o preço do item 1 para 30”, “remova item 1”, “desfazer” ou “dividir em 3”.':''].filter(Boolean).join('\n'),
   csv:items.length?'\uFEFF'+csv.join('\r\n')+'\r\n':null};
 }
 export function budgetChat(q,history){
@@ -79,15 +141,17 @@ export function budgetChat(q,history){
   const commands=[];
   for(let i=history.length-1;i>=0&&history[i].topic===budgetTopic;i--){
    const prev=history[i].q;
-   if(start.test(prev)){commands.unshift(prev);break;}
-   commands.unshift(prev);
+   if(start.test(prev)){commands.push(prev);break;}
+   commands.push(prev);
   }
+  commands.reverse();
   if(!start.test(commands[0]))return {text:'O início da lista saiu do histórico recente. Abra “novo orçamento de compras” para evitar um total parcial.'};
   state.limit=cents(commands.shift().match(start)[1])||0;
-  for(const cmd of commands)edit(state,cmd);
-  const result=edit(state,q);
+  const model={current:state,past:[],future:[]};
+  for(const cmd of commands)perform(model,cmd);
+  const result=perform(model,q);
   if(result===null)return null;
-  return show(state,result);
+  return show(model.current,result);
  }
  state.limit=cents(create[1])||0;
  return show(state,create[1]&&!state.limit?'Confira o limite em reais.':'');

@@ -1,3 +1,4 @@
+import {activityLimit} from './activity-navigation.js';
 // Rebuild progress from the user's explicit check/uncheck messages, never from assistant text.
 import {lastMeaningfulTurn} from './social-dialogue.js';
 import {localPhrase} from './local-language.js';
@@ -32,7 +33,7 @@ function apply(checks,q,n){
 export function checklist(input,turns=[]){
  if(input.length>120||/[\n\r;<>]/.test(input))return null;
  const q=localPhrase(input),start=q.match(begin),back=resume.test(q);
- const recent=turns.slice(-30);
+ const recent=turns.slice(-activityLimit);
  const last=back?recent.findLast(t=>t.topic?.startsWith(prefix)):lastMeaningfulTurn(recent);
  if(!start&&!back&&(!last?.topic?.startsWith(prefix)||!mark.test(q)&&!/^(?:proxima tarefa|ver progresso|quanto falta|baixar checklist|encerrar checklist)$/.test(q)))return null;
  if(q==='encerrar checklist')return {text:'Checklist encerrado. Você pode dizer “retomar checklist”.'};

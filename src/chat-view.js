@@ -1,3 +1,4 @@
+import {activities,activityTopic} from './activity-navigation.js';
 import {mountVault} from './conversation-vault-view.js';
 import {searchConversations} from './chat-history-search.js';
 import {CHAT_KEY,emptyArchive,validateArchive,saveConversation,removeConversation,formatConversation,exportConversation,importConversation} from './chat-archive.js';
@@ -96,6 +97,17 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  }
  let rendered=[];
  const scroll=$('chat-scroll'),field=$('message');
+ const resume=document.createElement('button');
+ resume.id='chat-resume';resume.type='button';resume.className='sidebar-link';
+ resume.textContent='Retomar atividades';
+ $('home-chat').after(resume);
+ resume.onclick=async()=>{
+  if(isBusy())return;
+  await onNavigate();
+  if(isBusy()||field.value.trim()||hasAttachment()){field.focus();return;}
+  field.value='Retomar atividades';
+  $('chat').requestSubmit();
+ };
  const shortcuts=document.createElement('div');
  shortcuts.className='chat-followups chat-next';
  shortcuts.setAttribute('role','group');
@@ -115,12 +127,16 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
    };
    shortcuts.append(button);
   }
-  if(t.topic?.startsWith('Checklist · ')){
+  if(t.topic===activityTopic){
+   for(const row of activities(conversation.transcript))offer(row.label,'Retomar '+row.id);
+  }else if(t.topic?.startsWith('Checklist · ')){
    const step=t.answer.match(/Próxima tarefa — (\d+)\./);
    if(step)offer('Concluir '+step[1],'Concluí '+step[1]);
    offer('Encerrar','Encerrar checklist');
   }else if(t.topic==='Orçamento de compras'){
    offer('Ver total','Total');
+   offer('Desfazer','Desfazer');
+   offer('Refazer','Refazer');
    offer('Encerrar','Encerrar orçamento');
   }else if(t.topic==='Calcular piso'){
    offer('Checklist','Checklist de piso');
@@ -291,6 +307,7 @@ export function mountChat(conversation,{onChange,onSwitch=()=>{},onNavigate=()=>
  }});
  function setBusy(v,input=''){
   for(const b of shortcuts.children)b.disabled=v;
+  resume.disabled=v;
   $('chat-send').disabled=v;
   $('chat-clear').disabled=v;
   $('chat-save-local').disabled=v;

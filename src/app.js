@@ -1,3 +1,4 @@
+import {navigateActivity} from './activity-navigation.js';
 import {schoolMath} from './school-math.js';
 import {readingChat} from './reading-chat.js';
 import {measureChat} from './measure-chat.js';
@@ -110,6 +111,14 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
   reply('Preparei uma proposta para “'+draft.question+'”. Abra a revisão e confirme para salvar no navegador. Nenhuma correção foi salva ainda.');
   return;
  }
+ function deliverActivity(result){
+  pendingVideoDownload=null;
+  reply(result.text,result.topic);
+  if(result.file)chatUI.offerFile(result.file);
+  if(result.csv)chatUI.offerFile({name:result.topic==='Orçamento de compras'?'orcamento.csv':'lista-de-compras.csv',content:result.csv,type:'text/csv'});
+ }
+ const resumed=await navigateActivity(input,conversation.transcript);
+ if(resumed){deliverActivity(resumed);return;}
  const summary=schoolMath(input)||measureChat(input,conversation.turns)||readingChat(input,conversation.turns)||summarizeInput(input,lastMeaningfulTurn(conversation.turns),conversation.turns);
  if(summary){pendingVideoDownload=null;reply(summary.text,summary.topic);return;}
  const videoRequest=parseVideoChat(input,pendingVideoDownload);
@@ -146,7 +155,7 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  }
  if(input.length<=140&&(/\b(?:quiz|simulado|praticar|teste de conhecimentos)\b/i.test(input)||/^(?:Simulado · |Escolher simulado|Resultado do simulado · )/.test(lastMeaningfulTurn(conversation.turns)?.topic||''))){
   const {quizChat}=await import('./quiz-chat.js');
-  const test=quizChat(input,conversation.turns);
+  const test=quizChat(input,conversation.transcript);
   if(test){reply(test.text,test.topic);return;}
  }
  const chatKind=socialIntent(input);
@@ -155,16 +164,12 @@ $('chat').onsubmit=async e=>{e.preventDefault();if(chatBusy)return;
  }
  if(input.length<=450&&!reviewedReplies.match(input)){
   const {checklist}=await import('./action-checklist.js');
-  const plan=checklist(input,conversation.turns);
-  if(plan){reply(plan.text,plan.topic);if(plan.file)chatUI.offerFile(plan.file);return;}
+  const plan=checklist(input,conversation.transcript);
+  if(plan){deliverActivity(plan);return;}
   const {everydayChat}=await import('./everyday-chat.js');
   const {learningChat}=await import('./learning-chat.js');
-  const daily=await learningChat(input,conversation.turns)||everydayChat(input,conversation.turns);
-  if(daily){
-   reply(daily.text,daily.topic);
-   if(daily.csv)chatUI.offerFile({name:daily.topic==='Orçamento de compras'?'orcamento.csv':'lista-de-compras.csv',content:daily.csv,type:'text/csv'});
-   return;
-  }
+  const daily=await learningChat(input,conversation.turns)||everydayChat(input,conversation.transcript);
+  if(daily){deliverActivity(daily);return;}
  }
  const quick=chatHelp(input)||personalChat(input,conversation.turns,dashboard.getProfile())||conversationMath(input,conversation.turns);
  if(quick){reply(quick.text,quick.topic);return;}

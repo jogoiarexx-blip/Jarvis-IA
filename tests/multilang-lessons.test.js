@@ -58,3 +58,14 @@ test('as 22 aulas especializadas mantêm contexto entre busca, reexplicação, e
   assert.equal(await ask('voltar à lista'),page);
  }
 });
+
+test('retomar aula recupera o exemplo correto das 22 aulas após uma interrupção longa',async()=>{
+ const {navigateActivity}=await import('../src/activity-navigation.js');
+ const interruption=Array.from({length:45},()=>({input:'2+2',answer:'4',topic:'Cálculo'}));
+ for(const lesson of MULTILANG_LESSONS){
+  const topic='Estudo · '+lesson.title;
+  const result=await navigateActivity('Retomar aula',[{input:'a primeira',topic,answer:'Texto antigo'},...interruption]);
+  assert.equal(result.topic,topic);
+  assert.ok(result.text.includes(lesson.example),lesson.id);
+ }
+});
